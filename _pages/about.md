@@ -15,8 +15,9 @@ excerpt: "Academic profile of Thanh-Tai Duong, Ph.D., an Iowa-licensed therapeut
   <div class="credential-pills" aria-label="Key credentials">
     <span class="credential-pill">Iowa License RTH10115</span>
     <span class="credential-pill">AMP — Brachytherapy</span>
-    <span class="credential-pill">U.S. Permanent Resident (EB-1A)</span>
     <span class="credential-pill">Associate Editor, Medical Physics</span>
+    <span class="credential-pill">AAPM Mentorship Program Mentor</span>
+    <span class="credential-pill">U.S. Permanent Resident (EB-1A)</span>
   </div>
   <p class="name-variants"><strong>Indexed publication name variants:</strong> Thanh-Tai Duong · Thanh Tai Duong · Duong Thanh Tai</p>
   <div class="hero-actions">

@@ -23,8 +23,8 @@ Developing patient-specific voxel-wise dosimetry for targeted radioligand therap
   <figcaption><strong>Figure 2. Patient-specific radiopharmaceutical therapy (RPT) dosimetry validation framework.</strong> Pretreatment and post-treatment quantitative imaging inform kinetic modeling, image registration, and Monte Carlo voxel dosimetry, verified against independent checks and uncertainty bounds.</figcaption>
 </figure>
 
-### 2. Advanced Radiotherapy Physics &amp; Brachytherapy
-Evaluating Varian Halcyon O-ring workflows, Elekta Monaco/Agility beam modeling, IMRT/VMAT/SBRT plan quality, TG-142/TG-119 commissioning, and model-based dose-calculation algorithms (beyond TG-43) in HDR and LDR brachytherapy using `egs_brachy` Monte Carlo validation.
+### 2. Advanced Radiotherapy Physics, Monte Carlo &amp; Brachytherapy
+Evaluating Varian Halcyon O-ring workflows, Elekta Monaco/Agility beam modeling, IMRT/VMAT/SBRT plan quality, TG-142/TG-119 commissioning, and model-based dose-calculation algorithms (beyond TG-43) in HDR and LDR brachytherapy using `egs_brachy` Monte Carlo validation. In **ScholarGPS® 2024** prior-5-year global analytics, this body of work ranked in the **Top 1.31% worldwide in Monte Carlo method productivity** (#148 of 14,983 scholars; Top 7.95% overall) and **Top 9.81% in Radiation Therapy productivity** (99,398 scholars).
 
 ### 3. Quantitative Imaging, Adaptive Foundations &amp; AI
 Investigating CT-number-to-relative-electron-density calibration, stratified daily MV-CBCT normal-tissue risk modeling, radiomics, and leakage-aware benchmarking of deep-learning and hybrid quantum–classical models for medical image classification.

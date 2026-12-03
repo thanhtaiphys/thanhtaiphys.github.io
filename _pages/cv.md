@@ -39,7 +39,7 @@ redirect_from:
 - **Postdoctoral Associate**, Robarts Research Institute, Western University, London, Canada · May 2022 – Oct 2024
 - **Lecturer**, Department of Industrial Electronics – Biomedical Engineering, HCMC University of Technology and Education, Vietnam · Sep 2020 – Sep 2022
 - **Clinical Medical Physicist**, Department of Radiation Oncology and Nuclear Medicine, Dong Nai General Hospital, Vietnam · Aug 2009 – Sep 2020
-- **Collaborating Medical Physicist**, Department of Radiation Oncology, University Medical ShingMark Hospital, Vietnam · 2019 – Present *(equipment selection, Halcyon commissioning, staff training, and research collaboration)*
+- **Collaborating Medical Physicist**, Department of Radiation Oncology, University Medical ShingMark Hospital, Vietnam · 2019 – Present *(primary on-site physicist leading installation, commissioning, QA, and staff training for Vietnam’s first clinical Varian Halcyon™ linear accelerator; ongoing research collaboration)*
 
 ## Core Clinical &amp; Technical Expertise
 
@@ -55,7 +55,8 @@ redirect_from:
 - **Editorial Board Member**, *Biomedical Physics &amp; Engineering Express* (IOP Publishing) · Mar 2026 – Present
 - **Physics Advisory Editor**, *Medical Dosimetry* (Elsevier) · 2026 – Present
 - **Academic Editor**, *PLOS ONE* (PLOS) · Nov 2026 – Present
-- **Executive Guest Editor** for special issues on *Halcyon/Ethos Radiotherapy* (JRRAS) and *AI for Adaptive Radiotherapy* (RPC, submissions Jan–Jun 2027)
+- **Executive Guest Editor** for special issues on *Halcyon/Ethos Radiotherapy* (JRRAS) and *AI for Adaptive Radiotherapy* (RPC, submissions Jan 25 – Jun 30, 2027)
+- **Mentor**, AAPM Mentorship Program (July 2022 – Present)
 - **Peer Reviewer** for 26 scientific journals; member of **AAPM, COMP, EFOMP, IRPS, VSMP, and VPS**
 
 ## Research Grants &amp; Funded Collaborations
@@ -66,7 +67,8 @@ redirect_from:
 ## Honors, Awards &amp; Competitive Fellowships
 
 - **2023 AAPM TACTIC Grand Challenge (Targeted Radionuclide Therapy Dosimetry)** — Placed **#2 in Phase 1** and **Top 15 overall** across phases among 120+ participating international teams from 30+ countries
-- **2026 Publication Recognitions** — *EFOMP Featured Article* (*Physica Medica* Vol. 150); *JACMP Top 10 Most-Downloaded 2026 Articles (#9)*; *AAPM JACMP Featured Article* (2025); *OncoDaily Research Feature* (2026)
+- **ScholarGPS® 2024 Global Specialty Analytics (Prior 5 Years)** — Ranked **Top 1.31% worldwide in Monte Carlo method productivity** (#148 of 14,983 scholars; Top 7.95% overall) and **Top 9.81% in Radiation Therapy productivity** (99,398 scholars)
+- **2025–2026 Publication Recognitions** — *EFOMP Featured Article* (*Physica Medica* Vol. 150, 2026); *JACMP Top 10 Most-Downloaded 2026 Articles (#9)*; *AAPM JACMP Featured Article* (2025); *OncoDaily Research Feature* (2026)
 - **Competitive International Travel &amp; Training Awards (2015–2024):**
   - Participation Award, Joint ICTP–IAEA Workshop on Quantitative Imaging and Analysis Methods in Modern Nuclear Medicine (2024)
   - Travel Bursary Awards, Hokkaido University &amp; Stanford University GI-CoRE Summer Schools (2019, 2022)

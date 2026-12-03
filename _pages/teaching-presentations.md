@@ -22,9 +22,11 @@ My teaching philosophy blends rigorous physical fundamentals with hands-on clini
 {{ post.content }}
 {% endfor %}
 
-## Selected Mentorship Outcomes
+## Mentorship &amp; Academic Outreach
 
-I have supervised and mentored **more than 25 undergraduate thesis and research projects** across Viet Nam National University–University of Science (VNUHCM), HCMC University of Technology and Education (HCMUTE), and Nguyen Tat Thanh University. Many former mentees now practice as clinical medical physicists or biomedical technology specialists:
+<p class="cv-note"><strong>AAPM Mentorship Program Mentor (July 2022 – Present):</strong> Active Mentor in the official American Association of Physicists in Medicine (AAPM) Mentorship Program, providing structured career and technical guidance to junior medical physicists across clinical and academic settings.</p>
+
+In addition to professional mentorship through AAPM, I have supervised and mentored **more than 25 undergraduate thesis and research projects** across Viet Nam National University–University of Science (VNUHCM), HCMC University of Technology and Education (HCMUTE), and Nguyen Tat Thanh University, and served as an **invited speaker** for international graduate-training outreach—including the **HCMUTE Office of International Affairs** seminar on *Applying for Ph.D. and Postdoctoral Fellowships in Europe, Canada, and the United States* (August 9, 2025). Many former mentees now practice as clinical medical physicists or biomedical technology specialists:
 
 <div class="mentee-grid">
   <article class="mentee-card">

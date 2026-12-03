@@ -58,8 +58,9 @@ description: "Editorial appointments, special issue call for papers, peer review
   <li><em>Atom Indonesia</em> (Q4)</li>
 </ul>
 
-## Professional Society Memberships
+## Professional Society Memberships &amp; Mentorship
 
+- **Mentor, AAPM Mentorship Program** — American Association of Physicists in Medicine (July 2022 – Present): providing structured career and technical mentorship to junior medical physicists
 - **AAPM** — American Association of Physicists in Medicine (2012 – Present)
 - **COMP** — Canadian Organization of Medical Physicists (2024 – Present)
 - **EFOMP** — European Federation of Organisations for Medical Physics (2024 – Present)

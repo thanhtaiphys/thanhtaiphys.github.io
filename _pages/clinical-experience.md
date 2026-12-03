@@ -51,8 +51,8 @@ description: "Clinical medical physics experience of Thanh-Tai Duong, Ph.D., in 
 
 *Ongoing collaborative relationship distinct from primary U.S. clinical employment.*
 
-- Contributed to establishing a new radiation oncology department, including equipment selection, installation oversight, acceptance testing, and commissioning of a **Varian Halcyon** linear accelerator (ARIA/Eclipse).
-- Assisted with regulatory licensing, staff training, clinical planning workflows, and multi-center dosimetric research.
+- Served as primary on-site medical physicist leading equipment selection, installation oversight, acceptance testing, commissioning, QA protocol design, and staff training for **Vietnam’s first clinical Varian Halcyon™ linear accelerator** (ARIA/Eclipse), recognized by Varian Medical Systems as a benchmark deployment in Southeast Asia.
+- Assisted with regulatory licensing, clinical treatment planning workflows, and multi-center dosimetric research.
 
 ## Clinical &amp; Translational Interests
 
