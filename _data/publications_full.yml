@@ -1,159 +1,171 @@
-- number: 67
+- number: 69
+  year: 2026
+  type: Journal article
+  title: "Does the Quantum Layer Help? A Leakage-Aware Benchmark of Hybrid Quantum-Classical Models for Brain Tumor MRI Classification"
+  venue: "Diagnostics, 16(21), 3485"
+  doi: "10.3390/diagnostics16213485"
+- number: 68
   year: 2026
   type: Journal article
   title: "Clinical applications of the Halcyon O-ring linear accelerator in radiation therapy: a systematic review of treatment efficacy, workflow efficiency, and imaging integration"
   venue: "Physica Medica, 150, 107206"
   doi: "10.1016/j.ejmp.2026.107206"
-- number: 66
+- number: 67
   year: 2026
   type: Proceedings paper
   title: "Optimization of proton energy and target thickness for cyclotron-based 18F production: An ISOTOPIA simulation study"
   venue: "Journal of Physics: Conference Series, 3284, 012027"
   doi: "10.1088/1742-6596/3284/1/012027"
-- number: 65
+- number: 66
   year: 2026
   type: Journal article
   title: "Evaluation of multi-layer shielding effectiveness against high-energy protons and secondary radiation in LEO satellites using PHITS"
   venue: "Radiation Physics and Chemistry, 248, 114076"
   doi: "10.1016/j.radphyschem.2026.114076"
-- number: 64
+- number: 65
   year: 2026
   type: Journal article
   title: "Optimization of proton radiation shielding using multilayer concrete-iron-polyethylene barriers: A PHITS Monte Carlo study"
   venue: "Radiation Physics and Chemistry, 240, 113422"
   doi: "10.1016/j.radphyschem.2025.113422"
-- number: 63
+- number: 64
   year: 2026
   type: Journal article
   title: "Beyond TG-43: A PRISMA-based systematic review on model-based dose-calculation algorithms in brachytherapy"
   venue: "Journal of Applied Clinical Medical Physics, 27, e70627"
   doi: "10.1002/acm2.70627"
-- number: 62
+- number: 63
   year: 2026
   type: Journal article
   title: "Rectal cancer radiotherapy planning in Vietnam: A multi-center dosimetric and radiobiological study"
   venue: "Radiation Physics and Chemistry, 244, 113780"
   doi: "10.1016/j.radphyschem.2026.113780"
-- number: 61
+- number: 62
   year: 2025
   type: Journal article
   title: "From standard to stratified: Modeling NTCP and EAR to personalize daily MV-CBCT in radiotherapy"
   venue: "Journal of Applied Clinical Medical Physics, 26, e70414"
   doi: "10.1002/acm2.70414"
-- number: 60
+- number: 61
   year: 2025
   type: Journal article
   title: "Hippocampal-avoidance whole-brain radiotherapy: Dosimetric comparison of 3D-CRT, IMRT, and VMAT for brain metastases from lung cancer"
   venue: "Cancers, 17, 3744"
   doi: "10.3390/cancers17233744"
-- number: 59
+- number: 60
   year: 2026
   type: Journal article
   title: "Hybrid quantum-classical convolutional neural networks for multiclass lung X-ray image classification"
   venue: "Journal of Radiation Research and Applied Sciences, 19, 102165"
   doi: "10.1016/j.jrras.2026.102165"
-- number: 58
+- number: 59
   year: 2026
   type: Journal article
   title: "Evaluation of the Lawson criterion for aneutronic proton-boron-11 fusion: Effects of ion temperature and bremsstrahlung losses"
   venue: "Frontiers in Nuclear Engineering, 5, 1714531"
   doi: "10.3389/fnuen.2026.1714531"
-- number: 57
+- number: 58
   year: 2026
   type: Journal article
   title: "Assessment of occupational exposure and safety for customs and border protection personnel in Saudi Arabia"
   venue: "Radiation Physics and Chemistry, 245, 113887"
   doi: "10.1016/j.radphyschem.2026.113887"
-- number: 56
+- number: 57
   year: 2026
   type: Journal article
   title: "Quantum convolutional neural network for MRI brain tumor analysis: Binary and multiclass classification using a four-qubit architecture"
   venue: "Radiation Physics and Chemistry, 242, 113545"
   doi: "10.1016/j.radphyschem.2025.113545"
-- number: 55
+- number: 56
   year: 2025
   type: Journal article
   title: "A proof-of-concept study of personalized dosimetry for targeted radioligand therapy using pre-treatment diagnostic dynamic PET/CT and Monte Carlo simulation"
   venue: "Frontiers in Oncology, 15, 1600821"
   doi: "10.3389/fonc.2025.1600821"
-- number: 54
+- number: 55
   year: 2025
   type: Journal article
   title: "Novel validation of HDR brachytherapy dosimetry for cervical cancer using egs brachy Monte Carlo simulations: A comparative analysis with Oncentra treatment planning system"
   venue: "Journal of Applied Clinical Medical Physics, 26(7), e70144"
   doi: "10.1002/acm2.70144"
-- number: 53
+- number: 54
   year: 2025
   type: Journal article
   title: "Application of volumetric modulated arc therapy (VMAT) for craniospinal irradiation: Dosimetric analysis and clinical implementation"
   venue: "Radiation Physics and Chemistry, 236, 112965"
   doi: "10.1016/j.radphyschem.2025.112965"
-- number: 52
+- number: 53
   year: 2025
   type: Journal article
   title: "Assessing efficacy and toxicity in rectal cancer radiotherapy: A comparative study of two fractionation regimens"
   venue: "Oncologie, 27(4), 509-518"
   doi: "10.1515/oncologie-2025-0037"
-- number: 51
+- number: 52
   year: 2025
   type: Journal article
   title: "Assessment of proton shielding properties of rare earth metal-concrete using PHITS Monte Carlo code"
   venue: "Radiation Physics and Chemistry, 236, 112908"
   doi: "10.1016/j.radphyschem.2025.112908"
-- number: 50
+- number: 51
   year: 2025
   type: Journal article
   title: "Impact of radiobiological parameters on tumor control probability in rectal cancer using the Poisson linear quadratic model"
   venue: "Radiation Physics and Chemistry, 236, 112902"
   doi: "10.1016/j.radphyschem.2025.112902"
-- number: 49
+- number: 50
   year: 2025
   type: Journal article
   title: "Enhancing patient positioning accuracy: Evaluating daily cone beam computed tomography in the Halcyon system"
   venue: "Japanese Journal of Clinical Oncology, 55(8), 925-932"
   doi: "10.1093/jjco/hyaf067"
-- number: 48
+- number: 49
   year: 2025
   type: Journal article
   title: "Dosimetric validation of Elekta Synergy 6 MV and 10 MV photon beam models in the Monaco"
   venue: "Radiation Physics and Chemistry, 236, 112819"
   doi: "10.1016/j.radphyschem.2025.112819"
-- number: 47
+- number: 48
   year: 2025
   type: Journal article
   title: "A comparative dosimetric evaluation of dynamic conformal arc therapy and volumetric modulated arc therapy for lung stereotactic body radiotherapy"
   venue: "Nuclear Engineering and Technology, 57(4), 103311"
   doi: "10.1016/j.net.2024.11.013"
-- number: 46
+- number: 47
   year: 2025
   type: Journal article
   title: "Scanning protocol influence on relative electron density-CT number calibrations and radiotherapy dose calculation for a Halcyon linac"
   venue: "Radiation Physics and Chemistry, 236, 112760"
   doi: "10.1016/j.radphyschem.2025.112760"
-- number: 45
+- number: 46
   year: 2025
   type: Journal article
   title: "Dosimetric analysis of beam number variations in IMRT for head-and-neck, breast, and pelvic cancers using Halcyon"
   venue: "Radiation Physics and Chemistry, 236, 112755"
   doi: "10.1016/j.radphyschem.2025.112755"
-- number: 44
+- number: 45
   year: 2025
   type: Journal article
   title: "Evaluation of multi-leaf collimator accuracy in Halcyon system using logfile analysis"
   venue: "Radiation Physics and Chemistry, 236, 112741"
   doi: "10.1016/j.radphyschem.2025.112741"
-- number: 43
+- number: 44
   year: 2025
   type: Journal article
   title: "Improving radiotherapy precision through MLC model optimization for a Monaco treatment planning system"
   venue: "Radiation Physics and Chemistry, 236, 112730"
   doi: "10.1016/j.radphyschem.2025.112730"
-- number: 42
+- number: 43
   year: 2025
   type: Journal article
   title: "Optimizing intensity-modulated radiation therapy for stage II nasopharyngeal cancer: A comparative study of 7-field and 9-field treatment plans"
   venue: "Radiation Physics and Chemistry, 236, 112700"
   doi: "10.1016/j.radphyschem.2025.112700"
+- number: 42
+  year: 2025
+  type: Proceedings paper
+  title: "Monte Carlo simulation of nanolayer shielding for 1 MeV photon and neutron particle"
+  venue: "Journal of Physics: Conference Series, 2973, 012013"
+  doi: "10.1088/1742-6596/2973/1/012013"
 - number: 41
   year: 2025
   type: Journal article

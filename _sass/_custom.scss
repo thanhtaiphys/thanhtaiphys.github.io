@@ -1,49 +1,633 @@
-/* Thanh-Tai Duong profile layer: editorial, calm, and research-forward. */
-.profile-hero { padding: 3.2rem 0 3.8rem; border-bottom: 1px solid rgba(28, 55, 67, .16); }
-.profile-hero h1 { max-width: 820px; margin: .4rem 0 1.25rem; font-size: clamp(2.5rem, 6vw, 5.3rem); line-height: .98; letter-spacing: -.045em; }
-.eyebrow, .section-kicker { color: #167d80; font-size: .75rem; font-weight: 800; letter-spacing: .16em; }
-.hero-role { margin: .5rem 0 0; color: #17343c; font-size: 1.25rem; font-weight: 700; }
-.hero-affiliations { margin: .2rem 0 1.2rem; color: #53656b; font-size: .95rem; }
-.hero-lede { max-width: 710px; font-size: 1.28rem; line-height: 1.65; color: #44565d; }
-.name-variants { max-width: 710px; margin: -.45rem 0 0; color: #53656b; font-size: .9rem; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
-.hero-actions .btn { border-radius: 999px; }
-.btn--primary { background: #167d80; border-color: #167d80; }
-.intro-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(220px, .6fr); gap: 3rem; align-items: center; padding: 3.6rem 0; }
-.role-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding: 0 0 3.6rem; }
-.role-strip > div { padding: 1.35rem; border: 1px solid rgba(28, 55, 67, .14); border-top: 4px solid #167d80; background: rgba(255,255,255,.48); }
-.role-strip h2 { margin: .35rem 0 .5rem; font-size: 1.35rem; }
-.role-strip p:not(.section-kicker) { color: #53656b; }
-.role-strip a { color: #167d80; font-weight: 800; }
-.intro-grid h2, .focus-section h2, .closing-cta h2 { font-size: 2rem; letter-spacing: -.025em; }
-.signal-card { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; padding: 1.7rem; border-left: 4px solid #e5a84b; background: rgba(255,255,255,.62); box-shadow: 0 12px 36px rgba(20, 49, 59, .08); }
-.signal-number { color: #167d80; font-size: 2.5rem; font-weight: 800; line-height: 1; }
-.signal-label { align-self: center; color: #53656b; font-size: .88rem; }
-.focus-section { padding: 3.6rem 0; }
-.focus-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.focus-grid article { padding: 1.35rem; border: 1px solid rgba(28, 55, 67, .14); border-radius: 12px; background: rgba(255,255,255,.48); transition: transform .2s ease, box-shadow .2s ease; }
-.focus-grid article:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(20, 49, 59, .10); }
-.focus-index { color: #e5a84b; font-weight: 800; font-size: .8rem; }
-.focus-grid h3 { margin: .45rem 0 .35rem; }
-.focus-grid p { margin: 0; color: #53656b; }
-.statement-section { margin: 1rem 0 3.6rem; padding: 2rem 2.2rem; border-radius: 14px; background: #17343c; color: #f8f5ef; }
-.statement-section .section-kicker { color: #f1c26b; }
-.statement-section blockquote { margin: 1rem 0; border: 0; padding: 0; font-size: clamp(1.6rem, 3vw, 2.6rem); line-height: 1.1; color: #fff; }
-.statement-section p:last-child { max-width: 760px; color: rgba(255,255,255,.78); }
-.closing-cta { padding: 2.4rem 0 1rem; border-top: 1px solid rgba(28, 55, 67, .16); }
-.closing-cta a { color: #167d80; font-weight: 800; }
-.research-note { margin-top: 2rem; padding: 1rem 1.25rem; border-left: 4px solid #e5a84b; background: rgba(229,168,75,.12); }
-.page__content h2 { margin-top: 2.4rem; }
-.page__content h3 { margin-top: 1.8rem; }
-.cv-note { margin: 1rem 0 1.5rem; padding: .8rem 1rem; border-left: 4px solid #e5a84b; background: rgba(229,168,75,.12); color: #53656b; font-size: .9rem; }
-.page__content a:focus-visible, .hero-actions a:focus-visible { outline: 3px solid #e5a84b; outline-offset: 3px; }
-.archive__item { margin-bottom: 2.6rem; }
-.archive__item-title { line-height: 1.2; }
-.archive__item-title a { text-decoration-thickness: .08em; text-underline-offset: .12em; }
-.archive__item p { margin-bottom: .55rem; }
-.publication-tools { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(150px, .45fr); gap: .4rem .8rem; margin: 0 0 2rem; padding: 1rem 1.15rem; border-left: 4px solid #e5a84b; background: rgba(229,168,75,.12); }
-.publication-tools label { color: #17343c; font-size: .82rem; font-weight: 800; }
-.publication-tools input, .publication-tools select { min-height: 2.5rem; padding: .45rem .65rem; border: 1px solid rgba(28, 55, 67, .25); border-radius: 5px; background: #fff; }
-.publication-count { grid-column: 1 / -1; margin: .25rem 0 0; color: #53656b; font-size: .84rem; }
-.publication-group[hidden] { display: none; }
-@media (max-width: 700px) { .intro-grid, .focus-grid, .role-strip, .publication-tools { grid-template-columns: 1fr; } .profile-hero { padding-top: 1rem; } .hero-lede { font-size: 1.08rem; } .publication-count { grid-column: auto; } }
+/* ==========================================================================
+   Thanh-Tai Duong, Ph.D. — Academic Faculty Design System
+   Classic university & medical-center aesthetic (Light + Dark mode safe)
+   ========================================================================== */
+
+body {
+  font-family: var(--acad-font-sans);
+  color: var(--acad-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3,
+.page__title,
+.archive__subtitle,
+.author__name {
+  font-family: var(--acad-font-serif);
+  color: var(--acad-heading);
+  letter-spacing: -0.015em;
+}
+
+/* Remove jarring delayed fade-in on page navigation */
+.page,
+.archive,
+.sidebar {
+  animation: none !important;
+  -webkit-animation: none !important;
+}
+
+/* Masthead refinement */
+.masthead__menu-item--lg a {
+  font-family: var(--acad-font-serif);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--acad-heading);
+  letter-spacing: -0.01em;
+}
+
+.masthead__menu-item:not(.masthead__menu-item--lg) a {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.masthead__menu-item.selected a {
+  color: var(--acad-navy);
+  border-bottom: 2px solid var(--acad-navy);
+}
+
+/* Sidebar refinement */
+.sidebar .author__avatar img {
+  max-width: 162px;
+  border-radius: 50%;
+  padding: 4px;
+  background: var(--acad-surface);
+  border: 1px solid var(--acad-border-strong);
+  box-shadow: var(--acad-shadow);
+}
+
+.sidebar .author__name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--acad-heading);
+}
+
+.sidebar .author__bio {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--acad-muted);
+  margin-bottom: 1rem;
+}
+
+.sidebar .author__desktop {
+  font-size: 0.82rem;
+  color: var(--acad-muted);
+}
+
+/* ==========================================================================
+   Homepage — Academic Faculty Hero
+   ========================================================================== */
+.profile-hero {
+  padding: 1.4rem 0 2.4rem;
+  border-bottom: 1px solid var(--acad-border);
+}
+
+.eyebrow,
+.section-kicker {
+  margin: 0 0 0.45rem;
+  color: var(--acad-accent);
+  font-family: var(--acad-font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.profile-hero h1 {
+  max-width: 760px;
+  margin: 0.25rem 0 0.9rem;
+  font-family: var(--acad-font-serif);
+  font-size: clamp(1.95rem, 3.2vw, 2.65rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--acad-heading);
+}
+
+.hero-role {
+  margin: 0.25rem 0 0;
+  color: var(--acad-navy);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.hero-affiliations {
+  margin: 0.25rem 0 1.15rem;
+  color: var(--acad-muted);
+  font-size: 0.92rem;
+}
+
+.hero-lede {
+  max-width: 720px;
+  font-size: 1.04rem;
+  line-height: 1.72;
+  color: var(--acad-text);
+  margin-bottom: 1rem;
+}
+
+.credential-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1rem 0 1.15rem;
+}
+
+.credential-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--acad-border-strong);
+  background: var(--acad-surface-subtle);
+  color: var(--acad-text);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.name-variants {
+  max-width: 720px;
+  margin: 0.2rem 0 0;
+  color: var(--acad-muted);
+  font-size: 0.84rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.45rem;
+}
+
+.hero-actions .btn,
+.page__content .btn {
+  border-radius: 6px;
+  font-family: var(--acad-font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.62rem 1.15rem;
+  text-decoration: none;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.btn--primary {
+  background: var(--acad-navy) !important;
+  border: 1px solid var(--acad-navy) !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .btn--primary {
+  color: #0b1120 !important;
+}
+
+.btn--primary:hover {
+  background: var(--acad-navy-hover) !important;
+  border-color: var(--acad-navy-hover) !important;
+}
+
+.btn--inverse {
+  background: var(--acad-surface) !important;
+  border: 1px solid var(--acad-border-strong) !important;
+  color: var(--acad-heading) !important;
+}
+
+.btn--inverse:hover {
+  border-color: var(--acad-navy) !important;
+  color: var(--acad-navy) !important;
+}
+
+/* ==========================================================================
+   Metrics Strip
+   ========================================================================== */
+.metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--acad-border);
+}
+
+.metric-box {
+  padding: 1.1rem 1.15rem;
+  background: var(--acad-surface);
+  border: 1px solid var(--acad-border);
+  border-top: 3px solid var(--acad-navy);
+  border-radius: 6px;
+  box-shadow: var(--acad-shadow);
+}
+
+.metric-value {
+  display: block;
+  font-family: var(--acad-font-serif);
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--acad-heading);
+}
+
+.metric-label {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--acad-muted);
+}
+
+/* ==========================================================================
+   Appointments & Role Cards
+   ========================================================================== */
+.academic-section {
+  padding: 2.3rem 0;
+  border-bottom: 1px solid var(--acad-border);
+}
+
+.academic-section:last-of-type {
+  border-bottom: 0;
+}
+
+.academic-section h2,
+.intro-grid h2,
+.focus-section h2,
+.closing-cta h2 {
+  margin: 0.2rem 0 1.15rem;
+  font-family: var(--acad-font-serif);
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--acad-heading);
+}
+
+.role-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.role-card {
+  padding: 1.35rem 1.45rem;
+  border: 1px solid var(--acad-border);
+  border-left: 3px solid var(--acad-navy);
+  border-radius: 6px;
+  background: var(--acad-surface);
+  box-shadow: var(--acad-shadow);
+}
+
+.role-card h3 {
+  margin: 0.25rem 0 0.45rem;
+  font-size: 1.18rem;
+  color: var(--acad-heading);
+}
+
+.role-card p:not(.section-kicker) {
+  margin: 0 0 0.75rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--acad-muted);
+}
+
+.role-card a {
+  color: var(--acad-navy);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.role-card a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Research Focus Grid
+   ========================================================================== */
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.focus-grid article {
+  padding: 1.3rem 1.4rem;
+  border: 1px solid var(--acad-border);
+  border-radius: 6px;
+  background: var(--acad-surface);
+  box-shadow: var(--acad-shadow);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.focus-grid article:hover {
+  border-color: var(--acad-border-strong);
+  box-shadow: var(--acad-shadow-hover);
+}
+
+.focus-index {
+  display: inline-block;
+  color: var(--acad-accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.focus-grid h3 {
+  margin: 0.35rem 0 0.4rem;
+  font-size: 1.12rem;
+  color: var(--acad-heading);
+}
+
+.focus-grid p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: var(--acad-muted);
+}
+
+/* ==========================================================================
+   Selected Publications on Homepage
+   ========================================================================== */
+.selected-pub-list {
+  display: grid;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.selected-pub-item {
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--acad-border);
+  border-radius: 6px;
+  background: var(--acad-surface);
+  box-shadow: var(--acad-shadow);
+}
+
+.selected-pub-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--acad-muted);
+}
+
+.pub-badge {
+  display: inline-block;
+  padding: 0.14rem 0.52rem;
+  border-radius: 4px;
+  background: var(--acad-navy-soft);
+  color: var(--acad-navy);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.selected-pub-item h3 {
+  margin: 0 0 0.35rem;
+  font-family: var(--acad-font-serif);
+  font-size: 1.05rem;
+  line-height: 1.38;
+  color: var(--acad-heading);
+}
+
+.selected-pub-item h3 a {
+  color: var(--acad-heading);
+  text-decoration: none;
+}
+
+.selected-pub-item h3 a:hover {
+  color: var(--acad-navy);
+  text-decoration: underline;
+}
+
+.selected-pub-authors {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--acad-muted);
+}
+
+/* ==========================================================================
+   Academic Statement Banner
+   ========================================================================== */
+.statement-section {
+  margin: 2rem 0 0;
+  padding: 1.9rem 2.1rem;
+  border-radius: 8px;
+  background: var(--acad-banner-bg);
+  color: var(--acad-banner-text);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.statement-section .section-kicker {
+  color: var(--acad-banner-accent);
+}
+
+.statement-section blockquote {
+  margin: 0.65rem 0 0.85rem;
+  border: 0;
+  padding: 0;
+  font-family: var(--acad-font-serif);
+  font-style: italic;
+  font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+  line-height: 1.28;
+  color: var(--acad-banner-text);
+}
+
+.statement-section p:last-child {
+  margin: 0;
+  max-width: 720px;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--acad-banner-muted);
+}
+
+/* ==========================================================================
+   Callouts, Notes & Content Pages
+   ========================================================================== */
+.research-note,
+.cv-note {
+  margin: 1.25rem 0 1.6rem;
+  padding: 0.95rem 1.2rem;
+  border-left: 3px solid var(--acad-accent);
+  border-radius: 0 6px 6px 0;
+  background: var(--acad-accent-soft);
+  color: var(--acad-text);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.page__content h2 {
+  margin-top: 2.2rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--acad-border);
+}
+
+.page__content h3 {
+  margin-top: 1.5rem;
+}
+
+.page__content a:focus-visible,
+.hero-actions a:focus-visible {
+  outline: 2px solid var(--acad-accent);
+  outline-offset: 2px;
+}
+
+/* Editorial two-column journal list */
+.journal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem 1.5rem;
+  padding-left: 1.15rem;
+  margin-top: 0.75rem;
+}
+
+.journal-grid li {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 0.2rem;
+}
+
+/* ==========================================================================
+   Publications Page — Filter Bar & Cards
+   ========================================================================== */
+.publication-tools {
+  display: grid;
+  grid-template-columns: minmax(200px, 1.4fr) minmax(130px, 0.55fr) minmax(150px, 0.75fr);
+  gap: 0.85rem;
+  margin: 1.25rem 0 2rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--acad-border);
+  border-left: 3px solid var(--acad-navy);
+  border-radius: 6px;
+  background: var(--acad-surface);
+  box-shadow: var(--acad-shadow);
+}
+
+.publication-tool-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.publication-tools label {
+  color: var(--acad-heading);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.publication-tools input,
+.publication-tools select {
+  min-height: 2.45rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--acad-border-strong);
+  border-radius: 5px;
+  background: var(--acad-surface-subtle);
+  color: var(--acad-text);
+  font-size: 0.9rem;
+}
+
+.publication-tools input:focus,
+.publication-tools select:focus {
+  outline: none;
+  border-color: var(--acad-navy);
+  box-shadow: 0 0 0 2px var(--acad-navy-soft);
+}
+
+.publication-count {
+  grid-column: 1 / -1;
+  margin: 0.1rem 0 0;
+  color: var(--acad-muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.publication-group[hidden] {
+  display: none;
+}
+
+.publication-heading {
+  margin-top: 2rem;
+  font-family: var(--acad-font-serif);
+  font-size: 1.45rem;
+  color: var(--acad-heading);
+}
+
+.archive__item {
+  margin-bottom: 1.1rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--acad-border);
+  border-radius: 6px;
+  background: var(--acad-surface);
+  transition: border-color 0.16s ease;
+}
+
+.archive__item:hover {
+  border-color: var(--acad-border-strong);
+}
+
+.archive__item-title {
+  margin: 0 0 0.35rem;
+  font-family: var(--acad-font-serif);
+  font-size: 1.06rem;
+  line-height: 1.35;
+}
+
+.archive__item-title a {
+  color: var(--acad-heading);
+  text-decoration: none;
+}
+
+.archive__item-title a:hover {
+  color: var(--acad-navy);
+  text-decoration: underline;
+}
+
+.archive__item p {
+  margin: 0 0 0.35rem;
+  font-size: 0.88rem;
+  color: var(--acad-muted);
+}
+
+.archive__item p:last-child {
+  margin-bottom: 0;
+}
+
+.publication-meta {
+  font-size: 0.8rem !important;
+  color: var(--acad-muted);
+}
+
+.doi-link {
+  display: inline-block;
+  margin-top: 0.2rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--acad-navy);
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 900px) {
+  .metrics-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .publication-tools {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .role-strip,
+  .focus-grid,
+  .journal-grid {
+    grid-template-columns: 1fr;
+  }
+  .profile-hero {
+    padding-top: 0.5rem;
+  }
+  .hero-lede {
+    font-size: 0.98rem;
+  }
+  .publication-count {
+    grid-column: auto;
+  }
+}

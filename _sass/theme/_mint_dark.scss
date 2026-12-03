@@ -1,34 +1,35 @@
 /* ==========================================================================
-   MINT THEME - DARK VERSION
-   ========================================================================== */
+  ACADEMIC NAVY THEME - DARK VERSION
+  High-contrast deep slate palette for comfortable academic reading
+  ========================================================================== */
 /* Color codes used for the theme */
-$primary-color              : #30e3ca;
-$background                 : #1a2421;
-$background-light           : #243430;
-$background-lighter        : #2e443f;
-$text                      : #e8f5f3;
-$text-muted                : #b8d5d1;
-$link                      : #4effd9;
-$link-dark                 : #7cffdf;
-$link-light                : #2bd4bd;
-$footer                    : #0f1614;
-$border                    : #2e443f;
-$border-light              : #3d5950;
+$primary-color              : #7dd3fc;
+$background                 : #0f172a;
+$background-light           : #162033;
+$background-lighter         : #1e293b;
+$text                       : #e2e8f0;
+$text-muted                 : #94a3b8;
+$link                       : #7dd3fc;
+$link-dark                  : #bae6fd;
+$link-light                 : #38bdf8;
+$footer                     : #0b1120;
+$border                     : #263449;
+$border-light               : #334155;
 
 /* Color codes used for the site */
-$danger-color               : #e74c3c;
-$info-color                 : #4effd9;
-$notice-color               : #30e3ca;
-$success-color              : #2ecc71;
-$warning-color              : #f39c12;
+$danger-color               : #f87171;
+$info-color                 : #7dd3fc;
+$notice-color               : #38bdf8;
+$success-color              : #4ade80;
+$warning-color              : #fbbf24;
 
 /* Other basic settings for the template */
-$border-radius              : 4px;
-$box-shadow                 : 0 1px 1px rgba(0, 0, 0, 0.125);
-$global-transition          : all 0.2s ease-in-out;
-$masthead-height            : 70px;
-$navicon-width              : 28px;
-$navicon-height             : 4px;
+$border-radius              : 6px;
+$box-shadow                 : 0 2px 8px rgba(0, 0, 0, 0.35);
+$global-transition          : all 0.18s ease-in-out;
+$masthead-height            : 66px;
+$navicon-width              : 26px;
+$navicon-height             : 3px;
 $sidebar-link-max-width     : 250px;
 $sidebar-screen-min-width   : 1024px;
 
@@ -40,22 +41,38 @@ html[data-theme="dark"] {
   --global-border-color               : #{$border};
   --global-dark-border-color          : #{$border-light};
   --global-code-background-color      : #{$background-light};
-  --global-code-text-color            : #{$text-muted};
+  --global-code-text-color            : #{$text};
   --global-fig-caption-color          : #{$text-muted};
   --global-link-color                 : #{$link};
   --global-link-color-hover           : #{$link-dark};
-  --global-link-color-visited         : #{$link-light};
+  --global-link-color-visited         : #{$link};
   --global-masthead-link-color        : #{$text};
   --global-masthead-link-color-hover  : #{$primary-color};
   --global-text-color                 : #{$text};
   --global-text-color-light           : #{$text-muted};
   --global-thead-color                : #{$background-lighter};
 
-}
+  /* Custom academic design tokens (dark mode) */
+  --acad-surface                      : #162033;
+  --acad-surface-subtle               : #1c283d;
+  --acad-heading                      : #f8fafc;
+  --acad-text                         : #e2e8f0;
+  --acad-muted                        : #94a3b8;
+  --acad-navy                         : #7dd3fc;
+  --acad-navy-hover                   : #bae6fd;
+  --acad-accent                       : #e5be76;
+  --acad-accent-soft                  : rgba(229, 190, 118, 0.14);
+  --acad-navy-soft                    : rgba(125, 211, 252, 0.12);
+  --acad-border                       : #263449;
+  --acad-border-strong                : #334155;
+  --acad-shadow                       : 0 4px 16px rgba(0, 0, 0, 0.28);
+  --acad-shadow-hover                 : 0 10px 28px rgba(0, 0, 0, 0.40);
+  --acad-banner-bg                    : #162540;
+  --acad-banner-text                  : #f8fafc;
+  --acad-banner-muted                 : #cbd5e1;
+  --acad-banner-accent                : #e5be76;
 
-/* Footer styling for dark mode */
-html[data-theme="dark"] {
   footer {
-    color: #{$text};
+    color: #{$text-muted};
   }
 }

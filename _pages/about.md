@@ -2,72 +2,143 @@
 permalink: /
 title: ""
 author_profile: true
-description: "Academic profile of Thanh Tai Duong (published as Thanh-Tai Duong), Ph.D., a therapeutic medical physicist and researcher in radiation therapy, imaging, Monte Carlo dosimetry, and radiotheranostics."
-excerpt: "Academic profile of Thanh Tai Duong (published as Thanh-Tai Duong), Ph.D., a therapeutic medical physicist and researcher in radiation therapy, imaging, Monte Carlo dosimetry, and radiotheranostics."
+description: "Academic profile of Thanh-Tai Duong, Ph.D. (also published as Thanh Tai Duong / Duong Thanh Tai), an Iowa-licensed therapeutic medical physicist and researcher in radiation therapy, quantitative imaging, Monte Carlo dosimetry, and radiotheranostics."
+excerpt: "Academic profile of Thanh-Tai Duong, Ph.D., an Iowa-licensed therapeutic medical physicist and researcher in radiation therapy, quantitative imaging, Monte Carlo dosimetry, and radiotheranostics."
 ---
 
 <section class="profile-hero">
-  <p class="eyebrow">THANH-TAI DUONG, PH.D.</p>
-  <p class="hero-role">Therapeutic Medical Physicist · Researcher · Lecturer</p>
-  <p class="hero-affiliations">Spencer Hospital · Western University · Nguyen Tat Thanh University</p>
-  <h1>Clinical physics and quantitative research for better radiation care.</h1>
-  <p class="hero-lede">I am <strong>Thanh Tai Duong (published as Thanh-Tai Duong), Ph.D.</strong>, a medical physicist and researcher working at the intersection of radiation therapy, medical imaging, Monte Carlo simulation, and translational cancer research.</p>
-  <p class="name-variants"><strong>Publication name variants:</strong> Duong Thanh Tai · Thanh Tai Duong</p>
+  <p class="eyebrow">THERAPEUTIC MEDICAL PHYSICIST &amp; RESEARCHER</p>
+  <h1>Bridging clinical radiation oncology physics with quantitative dosimetry and translational research.</h1>
+  <p class="hero-role">Thanh-Tai Duong, Ph.D.</p>
+  <p class="hero-affiliations">Jaeger Corporation at Spencer Hospital (Iowa, USA) · Research Associate, Western University (Canada) · Lecturer, Nguyen Tat Thanh University (Vietnam)</p>
+  <p class="hero-lede">I am an Iowa-licensed therapeutic medical physicist with clinical, research, and university teaching experience spanning Vietnam, Canada, and the United States since 2009. My work connects routine clinical radiotherapy implementation with Monte Carlo dose verification, quantitative imaging, and personalized radiotheranostics.</p>
+  <div class="credential-pills" aria-label="Key credentials">
+    <span class="credential-pill">Iowa License RTH10115</span>
+    <span class="credential-pill">AMP — Brachytherapy</span>
+    <span class="credential-pill">U.S. Permanent Resident (EB-1A)</span>
+    <span class="credential-pill">Associate Editor, Medical Physics</span>
+  </div>
+  <p class="name-variants"><strong>Indexed publication name variants:</strong> Thanh-Tai Duong · Thanh Tai Duong · Duong Thanh Tai</p>
   <div class="hero-actions">
-    <a class="btn btn--primary" href="/research/">Explore my research</a>
-    <a class="btn btn--inverse" href="/cv/">View my CV</a>
+    <a class="btn btn--primary" href="/cv/">Curriculum Vitae</a>
+    <a class="btn btn--inverse" href="/publications/">Publications (69)</a>
+    <a class="btn btn--inverse" href="/research/">Research Program</a>
   </div>
 </section>
 
-<section class="intro-grid">
-  <div>
-    <p class="section-kicker">CURRENTLY</p>
-    <h2>Clinician-minded. Research-driven.</h2>
-    <p>I am an Iowa-licensed therapeutic medical physicist supporting radiation therapy at Spencer Hospital, a Research Associate at Western University, and a lecturer at Nguyen Tat Thanh University.</p>
-    <p>My work connects clinical implementation with reproducible imaging, dosimetry, and computational methods. I describe results precisely and keep claims tied to the evidence available in each study.</p>
+<section class="metrics-strip" aria-label="Academic and clinical overview">
+  <div class="metric-box">
+    <span class="metric-value">2009</span>
+    <span class="metric-label">Start of clinical &amp; academic career in medical physics</span>
   </div>
-  <div class="signal-card">
-    <span class="signal-number">2009</span>
-    <span class="signal-label">year clinical and academic work began</span>
-    <span class="signal-number">67</span>
-    <span class="signal-label">publication records in the complete online bibliography</span>
+  <div class="metric-box">
+    <span class="metric-value">69</span>
+    <span class="metric-label">Peer-reviewed articles, proceedings &amp; abstracts</span>
   </div>
-</section>
-
-<section class="role-strip" aria-label="Current and previous positions">
-  <div>
-    <p class="section-kicker">CURRENT ROLE</p>
-    <h2>Clinical physics in Iowa</h2>
-    <p>Medical Physicist with Jaeger Corporation / Spencer Hospital, supporting therapeutic radiation physics, QA, imaging, and treatment planning.</p>
-    <a href="/clinical-experience/">View clinical experience</a>
+  <div class="metric-box">
+    <span class="metric-value">6</span>
+    <span class="metric-label">Current editorial board &amp; editor appointments</span>
   </div>
-  <div>
-    <p class="section-kicker">CAREER FOUNDATION</p>
-    <h2>Research and teaching across institutions</h2>
-    <p>Research Associate at Western University and lecturer at Nguyen Tat Thanh University, with earlier clinical and academic work in Vietnam and Canada.</p>
-    <a href="/cv/">View appointments in CV</a>
+  <div class="metric-box">
+    <span class="metric-value">26</span>
+    <span class="metric-label">Scientific journals served as peer reviewer</span>
   </div>
 </section>
 
-<section class="focus-section">
-  <p class="section-kicker">RESEARCH FOCUS</p>
-  <h2>Four connected themes</h2>
+<section class="academic-section" aria-label="Current and ongoing appointments">
+  <p class="section-kicker">APPOINTMENTS &amp; AFFILIATIONS</p>
+  <h2>Clinical Practice &amp; Academic Engagement</h2>
+  <div class="role-strip">
+    <div class="role-card">
+      <p class="section-kicker">PRIMARY CLINICAL ROLE · 2025–PRESENT</p>
+      <h3>Therapeutic Medical Physicist, Spencer Hospital</h3>
+      <p>Employed by Jaeger Corporation providing full-scope external-beam radiotherapy physics in Iowa: Monaco/MOSAIQ/XVI workflows, IMRT/VMAT/SBRT plan review, ArcCHECK patient-specific QA, monthly TG-142 machine QA, and independent dose verification.</p>
+      <a href="/clinical-experience/">View clinical experience →</a>
+    </div>
+    <div class="role-card">
+      <p class="section-kicker">RESEARCH &amp; ACADEMIC AFFILIATIONS</p>
+      <h3>Western University &amp; Nguyen Tat Thanh University</h3>
+      <p>Ongoing collaborative Research Associate at Robarts Research Institute (Western University, following 2022–2024 postdoctoral fellowship) and academic affiliation with Nguyen Tat Thanh University for research collaboration and student mentorship.</p>
+      <a href="/cv/">View full appointment history →</a>
+    </div>
+  </div>
+</section>
+
+<section class="academic-section">
+  <p class="section-kicker">RESEARCH PROGRAM</p>
+  <h2>Four Connected Areas of Inquiry</h2>
   <div class="focus-grid">
-    <article><span class="focus-index">01</span><h3>Radiation therapy</h3><p>Commissioning, QA, treatment planning, IMRT/VMAT, brachytherapy, and clinical implementation.</p></article>
-    <article><span class="focus-index">02</span><h3>Monte Carlo dosimetry</h3><p>Physics-based dose verification and simulation for complex treatment and imaging systems.</p></article>
-    <article><span class="focus-index">03</span><h3>Medical imaging</h3><p>CBCT, CT calibration, image processing, deep learning, and quantitative imaging workflows.</p></article>
-    <article><span class="focus-index">04</span><h3>Radiotheranostics</h3><p>Personalized dosimetry and combined targeted radionuclide therapy with external beam radiotherapy.</p></article>
+    <article>
+      <span class="focus-index">01</span>
+      <h3>Radiation Therapy Physics</h3>
+      <p>Commissioning, beam modeling, TG-142/TG-119 quality assurance, IMRT/VMAT/SBRT planning, Halcyon O-ring workflows, and HDR/LDR brachytherapy.</p>
+    </article>
+    <article>
+      <span class="focus-index">02</span>
+      <h3>Monte Carlo Dosimetry</h3>
+      <p>Physics-based independent dose verification and transport modeling using EGSnrc, BEAMnrc, TOPAS, egs_brachy, and egs_mird for external beam and brachytherapy.</p>
+    </article>
+    <article>
+      <span class="focus-index">03</span>
+      <h3>Quantitative Imaging &amp; Adaptive Foundations</h3>
+      <p>CT/CBCT calibration, image-to-dose workflows, stratified daily imaging risk modeling, and benchmarked deep-learning / radiomics classification.</p>
+    </article>
+    <article>
+      <span class="focus-index">04</span>
+      <h3>Personalized Radiotheranostics</h3>
+      <p>Voxel-wise patient-specific dosimetry for ¹⁷⁷Lu-PSMA radioligand therapy from dynamic PET/CT and radiobiological modeling of combined-modality regimens.</p>
+    </article>
   </div>
+</section>
+
+<section class="academic-section" aria-label="Selected recent publications">
+  <p class="section-kicker">SELECTED SCHOLARSHIP (2025–2026)</p>
+  <h2>Recent Peer-Reviewed Publications</h2>
+  <div class="selected-pub-list">
+    <article class="selected-pub-item">
+      <div class="selected-pub-meta">
+        <span class="pub-badge">Physica Medica · 2026</span>
+        <span>Vol. 150, 107206</span>
+      </div>
+      <h3><a href="https://doi.org/10.1016/j.ejmp.2026.107206">Clinical applications of the Halcyon O-ring linear accelerator in radiation therapy: a systematic review of treatment efficacy, workflow efficiency, and imaging integration</a></h3>
+      <p class="selected-pub-authors"><strong>Duong, T.T.*</strong>, Tran, D., Bradley, D.A., and Chow, J.C.L.</p>
+    </article>
+    <article class="selected-pub-item">
+      <div class="selected-pub-meta">
+        <span class="pub-badge">JACMP · 2026</span>
+        <span>Vol. 27, e70627</span>
+      </div>
+      <h3><a href="https://doi.org/10.1002/acm2.70627">Beyond TG-43: A PRISMA-based systematic review on model-based dose-calculation algorithms in brachytherapy</a></h3>
+      <p class="selected-pub-authors">Tran, D., <strong>Duong, T.T.*</strong>, Wadi-Ramahi, S., Bradley, D., and Chow, J.C.L.</p>
+    </article>
+    <article class="selected-pub-item">
+      <div class="selected-pub-meta">
+        <span class="pub-badge">Frontiers in Oncology · 2025</span>
+        <span>Article 1600821</span>
+      </div>
+      <h3><a href="https://doi.org/10.3389/fonc.2025.1600821">A proof-of-concept study of personalized dosimetry for targeted radioligand therapy using pre-treatment diagnostic dynamic PET/CT and Monte Carlo simulation</a></h3>
+      <p class="selected-pub-authors"><strong>Duong, T.T.*</strong>, De Sarno, D., Fakir, H., Bauman, G., Martinov, M., Thomson, R., and Lee, T.-Y.</p>
+    </article>
+    <article class="selected-pub-item">
+      <div class="selected-pub-meta">
+        <span class="pub-badge">JACMP · 2025</span>
+        <span>Vol. 26(7), e70144</span>
+      </div>
+      <h3><a href="https://doi.org/10.1002/acm2.70144">Novel Validation of HDR Brachytherapy Dosimetry for Cervical Cancer Using egs_brachy Monte Carlo Simulations: A Comparative Analysis with Oncentra Treatment Planning System</a></h3>
+      <p class="selected-pub-authors"><strong>Duong, T.T.*</strong>, Nguyen, T.A.T., Tran, T.T., Pham, A.T., Chamberland, M.J.P., Sandwall, P., Bradley, D.A., and Chow, J.C.L.</p>
+    </article>
+  </div>
+  <p><a class="btn btn--inverse" href="/publications/">Browse all 69 publications →</a> <a class="btn btn--inverse" href="/editorial-service/">Editorial &amp; peer-review service →</a></p>
 </section>
 
 <section class="statement-section">
-  <p class="section-kicker">A LONG-TERM VIEW</p>
+  <p class="section-kicker">CLINICAL &amp; SCIENTIFIC PHILOSOPHY</p>
   <blockquote>“Measure carefully. Understand deeply. Improve deliberately.”</blockquote>
-  <p>From jaws-only IMRT in Vietnam to targeted radionuclide therapy in Canada and clinical physics in the United States, my career has been shaped by collaboration across institutions, disciplines, and borders.</p>
+  <p>From jaws-only IMRT verification in Vietnam to Monte Carlo radiotheranostics in Canada and clinical therapeutic physics in the United States, my work is guided by rigorous measurement, transparent evidence, and international collaboration.</p>
 </section>
 
-<section class="closing-cta">
-  <h2>Interested in collaborating?</h2>
-  <p>I welcome conversations about medical physics, radiotherapy innovation, quantitative imaging, student mentorship, and interdisciplinary research.</p>
-  <a href="/contact/">Get in touch →</a>
+<section class="academic-section">
+  <h2>Collaboration &amp; Academic Inquiries</h2>
+  <p>I welcome discussions regarding clinical-academic medical physics collaborations, radiotherapy dosimetry and QA research, special issue contributions, and trainee mentorship.</p>
+  <p><a class="btn btn--primary" href="/contact/">Contact &amp; Academic Profiles →</a></p>
 </section>

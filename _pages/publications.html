@@ -3,18 +3,31 @@ layout: archive
 title: "Publications"
 permalink: /publications/
 author_profile: true
-description: "Complete 67-record publication bibliography for Thanh-Tai Duong, Ph.D., across medical physics, radiation therapy, imaging, dosimetry, and related radiation science."
+description: "Complete 69-record publication bibliography for Thanh-Tai Duong, Ph.D., across medical physics, radiation therapy, imaging, Monte Carlo dosimetry, and radiotheranostics."
 ---
 
-This page presents the complete **67-record bibliography** currently represented in the CV. Use the search and year filters to browse journal articles, conference abstracts, and proceedings papers. Selected records also have dedicated pages with additional context.
+<p>This page presents the complete <strong>69-record bibliography</strong> currently represented in the CV, spanning peer-reviewed journal articles, conference abstracts, and proceedings papers. Use the search, year, and type filters below to explore the record set.</p>
 
 <div class="publication-tools" aria-label="Publication filters">
-  <label for="publication-search">Search publications</label>
-  <input id="publication-search" type="search" placeholder="Title, journal, or year" autocomplete="off">
-  <label for="publication-year">Filter by year</label>
-  <select id="publication-year">
-    <option value="all">All years</option>
-  </select>
+  <div class="publication-tool-field">
+    <label for="publication-search">Search publications</label>
+    <input id="publication-search" type="search" placeholder="Keyword, journal, or year…" autocomplete="off">
+  </div>
+  <div class="publication-tool-field">
+    <label for="publication-year">Year</label>
+    <select id="publication-year">
+      <option value="all">All years</option>
+    </select>
+  </div>
+  <div class="publication-tool-field">
+    <label for="publication-type">Category</label>
+    <select id="publication-type">
+      <option value="all">All categories</option>
+      <option value="Journal article">Journal Articles</option>
+      <option value="Conference abstract">Conference Abstracts</option>
+      <option value="Proceedings paper">Proceedings Papers</option>
+    </select>
+  </div>
   <p id="publication-count" class="publication-count" aria-live="polite"></p>
 </div>
 
@@ -23,19 +36,22 @@ This page presents the complete **67-record bibliography** currently represented
 
 {% for type in publication_types %}
   {% assign heading_index = forloop.index0 %}
-  <section class="publication-group" data-publication-group>
-  <h2 class="publication-heading">{{ publication_headings[heading_index] }}</h2><hr />
+  <section class="publication-group" data-publication-group data-group-type="{{ type }}">
+  <h2 class="publication-heading">{{ publication_headings[heading_index] }}</h2>
   {% for item in site.data.publications_full %}
     {% if item.type != type %}
       {% continue %}
     {% endif %}
-    <article class="archive__item" id="publication-{{ item.number }}" data-publication data-year="{{ item.year }}" data-search="{{ item.title | append: ' ' | append: item.venue | append: ' ' | append: item.year | downcase | escape }}">
+    <article class="archive__item" id="publication-{{ item.number }}" data-publication data-year="{{ item.year }}" data-type="{{ item.type }}" data-search="{{ item.title | append: ' ' | append: item.venue | append: ' ' | append: item.year | downcase | escape }}">
+      <div class="selected-pub-meta">
+        <span class="pub-badge">{{ item.year }}</span>
+        <span>CV Record #{{ item.number }}</span>
+      </div>
       <h3 class="archive__item-title">
-        {% if item.doi %}<a href="https://doi.org/{{ item.doi }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}
+        {% if item.doi %}<a href="https://doi.org/{{ item.doi }}" target="_blank" rel="noopener">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}
       </h3>
-      <p>Published in <em>{{ item.venue }}</em>, {{ item.year }}</p>
-      <p class="publication-meta">Publication record {{ item.number }} in the current CV.</p>
-      {% if item.doi %}<p><a href="https://doi.org/{{ item.doi }}">View paper record via DOI</a></p>{% endif %}
+      <p><em>{{ item.venue }}</em>, {{ item.year }}</p>
+      {% if item.doi %}<p><a class="doi-link" href="https://doi.org/{{ item.doi }}" target="_blank" rel="noopener">DOI: {{ item.doi }} ↗</a></p>{% endif %}
     </article>
   {% endfor %}
   </section>
@@ -45,6 +61,7 @@ This page presents the complete **67-record bibliography** currently represented
   document.addEventListener('DOMContentLoaded', function () {
     const search = document.getElementById('publication-search');
     const year = document.getElementById('publication-year');
+    const typeSelect = document.getElementById('publication-type');
     const count = document.getElementById('publication-count');
     const items = Array.from(document.querySelectorAll('[data-publication]'));
     const groups = Array.from(document.querySelectorAll('[data-publication-group]'));
@@ -54,24 +71,25 @@ This page presents the complete **67-record bibliography** currently represented
     function updatePublications() {
       const query = search.value.trim().toLowerCase();
       const selectedYear = year.value;
+      const selectedType = typeSelect.value;
       let visible = 0;
       items.forEach((item) => {
         const matchesText = !query || item.dataset.search.includes(query);
         const matchesYear = selectedYear === 'all' || item.dataset.year === selectedYear;
-        const show = matchesText && matchesYear;
+        const matchesType = selectedType === 'all' || item.dataset.type === selectedType;
+        const show = matchesText && matchesYear && matchesType;
         item.hidden = !show;
         if (show) visible += 1;
       });
       groups.forEach((group) => {
         group.hidden = !group.querySelector('[data-publication]:not([hidden])');
       });
-      count.textContent = visible + (visible === 1 ? ' publication shown' : ' publications shown');
+      count.textContent = 'Showing ' + visible + ' of ' + items.length + (visible === 1 ? ' scholarly record' : ' scholarly records');
     }
 
     search.addEventListener('input', updatePublications);
     year.addEventListener('change', updatePublications);
+    typeSelect.addEventListener('change', updatePublications);
     updatePublications();
   });
 </script>
-
-

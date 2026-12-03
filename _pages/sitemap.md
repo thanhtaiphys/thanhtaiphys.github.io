@@ -7,16 +7,13 @@ author_profile: true
 
 {% include base_path %}
 
-A list of all the posts and pages found on the site. For you robots out there, there is an [XML version]({{ base_path }}/sitemap.xml) available for digesting as well.
+A directory of all pages and scholarly collections on this site. An [XML sitemap]({{ base_path }}/sitemap.xml) is also available for search engines.
 
 <h2>Pages</h2>
 {% for post in site.pages %}
-  {% include archive-single.html %}
-{% endfor %}
-
-<h2>Posts</h2>
-{% for post in site.posts %}
-  {% include archive-single.html %}
+  {% if post.title and post.title != "" and post.url != "/404.html" and post.url != "/sitemap/" %}
+    {% include archive-single.html %}
+  {% endif %}
 {% endfor %}
 
 {% capture written_label %}'None'{% endcapture %}
@@ -25,7 +22,7 @@ A list of all the posts and pages found on the site. For you robots out there, t
 {% unless collection.output == false or collection.label == "posts" %}
   {% capture label %}{{ collection.label }}{% endcapture %}
   {% if label != written_label %}
-  <h2>{{ label }}</h2>
+  <h2>{{ label | capitalize }}</h2>
   {% capture written_label %}{{ label }}{% endcapture %}
   {% endif %}
 {% endunless %}

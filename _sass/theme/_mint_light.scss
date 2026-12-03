@@ -1,38 +1,39 @@
 /* ==========================================================================
-  MINT THEME - LIGHT VERSION
+  ACADEMIC NAVY THEME - LIGHT VERSION
+  Refined university faculty & medical physics aesthetic
   ========================================================================== */
 /* Color codes used for the theme */
-$primary-color              : #11999e;
-$dark-primary-color         : mix(#000, $primary-color, 40%);
-$darker-primary-color       : mix(#000, $primary-color, 60%);
-$light-primary-color        : mix(#fff, $primary-color, 50%);
-$lighter-primary-color      : mix(#fff, $primary-color, 90%);
-$background                 : #f3f6f6;
+$primary-color              : #1b365d;
+$dark-primary-color         : #122644;
+$darker-primary-color       : #0c1a30;
+$light-primary-color        : #2b548a;
+$lighter-primary-color      : #e8eef6;
+$background                 : #fafbfc;
 $background-light           : #ffffff;
-$background-lighter        : #fafbfb;
-$text                      : #40514e;
-$text-muted                : #5c6d6a;
-$link                      : #11999e;
-$link-dark                 : mix(#000, $link, 25%);
-$link-light                : mix(#fff, $link, 25%);
-$footer                    : #30e3ca;
-$border                    : mix(#fff, #40514e, 75%);
-$border-dark               : mix(#fff, #40514e, 60%);
+$background-lighter         : #f4f6f9;
+$text                       : #1e293b;
+$text-muted                 : #526071;
+$link                       : #1d4e89;
+$link-dark                  : #12345e;
+$link-light                 : #2d62a3;
+$footer                     : #f1f5f9;
+$border                     : #dde4ec;
+$border-dark                : #cbd5e1;
 
 /* Color codes used for the site */
-$danger-color               : #e74c3c;
-$info-color                 : #11999e;
-$notice-color               : #30e3ca;
-$success-color              : #2ecc71;
-$warning-color              : #f39c12;
+$danger-color               : #b91c1c;
+$info-color                 : #1d4e89;
+$notice-color               : #1b365d;
+$success-color              : #15803d;
+$warning-color              : #b45309;
 
 /* Other basic settings for the template */
-$border-radius              : 4px;
-$box-shadow                 : 0 1px 1px rgba(0, 0, 0, 0.125);
-$global-transition          : all 0.2s ease-in-out;
-$masthead-height            : 70px;
-$navicon-width              : 28px;
-$navicon-height             : 4px;
+$border-radius              : 6px;
+$box-shadow                 : 0 1px 3px rgba(15, 23, 42, 0.06);
+$global-transition          : all 0.18s ease-in-out;
+$masthead-height            : 66px;
+$navicon-width              : 26px;
+$navicon-height             : 3px;
 $sidebar-link-max-width     : 250px;
 $sidebar-screen-min-width   : 1024px;
 
@@ -43,22 +44,41 @@ $sidebar-screen-min-width   : 1024px;
   --global-footer-bg-color            : #{$footer};
   --global-border-color               : #{$border};
   --global-dark-border-color          : #{$border-dark};
-  --global-code-background-color      : #{$background-light};
+  --global-code-background-color      : #{$background-lighter};
   --global-code-text-color            : #{$darker-primary-color};
   --global-fig-caption-color          : #{$text-muted};
   --global-link-color                 : #{$link};
   --global-link-color-hover           : #{$link-dark};
-  --global-link-color-visited         : #{$link-light};
+  --global-link-color-visited         : #{$link};
   --global-masthead-link-color        : #{$text};
   --global-masthead-link-color-hover  : #{$primary-color};
   --global-text-color                 : #{$text};
   --global-text-color-light           : #{$text-muted};
   --global-thead-color                : #{$lighter-primary-color};
 
+  /* Custom academic design tokens */
+  --acad-font-serif                   : "Newsreader", Georgia, "Times New Roman", serif;
+  --acad-font-sans                    : "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --acad-surface                      : #ffffff;
+  --acad-surface-subtle               : #f4f6f9;
+  --acad-heading                      : #0f1f38;
+  --acad-text                         : #1e293b;
+  --acad-muted                        : #526071;
+  --acad-navy                         : #1b365d;
+  --acad-navy-hover                   : #122644;
+  --acad-accent                       : #9a6b2f;
+  --acad-accent-soft                  : rgba(154, 107, 47, 0.10);
+  --acad-navy-soft                    : rgba(27, 54, 93, 0.07);
+  --acad-border                       : #dde4ec;
+  --acad-border-strong                : #c5d1df;
+  --acad-shadow                       : 0 2px 10px rgba(15, 23, 42, 0.045);
+  --acad-shadow-hover                 : 0 8px 24px rgba(15, 23, 42, 0.08);
+  --acad-banner-bg                    : #13294b;
+  --acad-banner-text                  : #f8fafc;
+  --acad-banner-muted                 : rgba(248, 250, 252, 0.82);
+  --acad-banner-accent                : #e5be76;
 }
 
 footer {
-  color: #{$text};
+  color: var(--global-text-color-light);
 }
-
-
