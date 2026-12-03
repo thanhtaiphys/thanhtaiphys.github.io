@@ -31,6 +31,17 @@ redirect_from:
 - **B.Sc. in Applied Physics**, Viet Nam National University–University of Science, Ho Chi Minh City, Vietnam · Sep 2005 – Sep 2009
   - *Thesis:* Synthesizing and fabricating CdSe nano quantum dots for cancer theranostics. *Advisor:* Prof. Dr. Lam Quang Vinh.
 
+<div class="photo-gallery photo-gallery--two">
+  <figure class="photo-card">
+    <img src="/images/phd-defense-2019.jpg" alt="Dr. Thanh-Tai Duong presenting his Ph.D. dissertation defense at VNU-HCMC University of Science">
+    <figcaption><strong>Ph.D. Dissertation Defense (Sep 2019)</strong>Defending doctoral research on Monte Carlo verification of jaws-only IMRT plans at VNU-HCMC University of Science.</figcaption>
+  </figure>
+  <figure class="photo-card photo-card--portrait">
+    <img src="/images/academic-phd-ceremony.jpg" alt="Dr. Thanh-Tai Duong receiving his Ph.D. diploma at VNU-HCMC University of Science">
+    <figcaption><strong>Ph.D. Commencement Ceremony</strong>Receiving the doctoral diploma at Viet Nam National University–University of Science, Ho Chi Minh City.</figcaption>
+  </figure>
+</div>
+
 ## Professional Appointments
 
 - **Therapeutic Medical Physicist**, Jaeger Corporation at Spencer Hospital, Spencer, Iowa, USA · Jan 2025 – Present *(primary clinical employment)*

@@ -96,6 +96,17 @@ In addition to professional mentorship through AAPM, I have supervised and mento
   </figure>
 </div>
 
+<div class="photo-gallery photo-gallery--two">
+  <figure class="photo-card photo-card--mid">
+    <img src="/images/gicore-2019-poster.jpg" alt="Dr. Thanh-Tai Duong presenting his research poster to international faculty at the 6th GI-CoRE Summer School for Medical Physics, Hokkaido University">
+    <figcaption><strong>GI-CoRE Summer School Poster Session (Japan, 2019)</strong>Presenting Monte Carlo radiotherapy dosimetry research to international faculty at Hokkaido University &amp; Stanford University’s 6th GI-CoRE Summer School.</figcaption>
+  </figure>
+  <figure class="photo-card">
+    <img src="/images/gicore-2019-certificate.jpg" alt="Dr. Thanh-Tai Duong receiving completion certificate at the 6th GI-CoRE Summer School for Medical Physics in Hokkaido, Japan">
+    <figcaption><strong>GI-CoRE Summer School Completion (Japan, 2019)</strong>Receiving the certificate of completion at the closing ceremony of the 6th GI-CoRE Summer School for Medical Physics.</figcaption>
+  </figure>
+</div>
+
 {% for post in site.talks reversed %}
 ### {{ post.title }}
 

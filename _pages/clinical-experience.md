@@ -54,6 +54,17 @@ description: "Clinical medical physics experience of Thanh-Tai Duong, Ph.D., in 
 - Served as primary on-site medical physicist leading equipment selection, installation oversight, acceptance testing, commissioning, QA protocol design, and staff training for **Vietnam’s first clinical Varian Halcyon™ linear accelerator** (ARIA/Eclipse), recognized by Varian Medical Systems as a benchmark deployment in Southeast Asia.
 - Assisted with regulatory licensing, clinical treatment planning workflows, and multi-center dosimetric research.
 
+<div class="photo-gallery photo-gallery--two">
+  <figure class="photo-card photo-card--mid">
+    <img src="/images/clinical-halcyon-commissioning.jpg" alt="Dr. Thanh-Tai Duong performing QA phantom setup on Vietnam's first Varian Halcyon linear accelerator">
+    <figcaption><strong>Halcyon™ Commissioning &amp; QA Setup</strong>Hands-on phantom alignment and dosimetric verification on Vietnam’s first Varian Halcyon O-ring linear accelerator (ShingMark Hospital, 2020).</figcaption>
+  </figure>
+  <figure class="photo-card">
+    <img src="/images/clinical-halcyon-team.jpg" alt="Medical physics commissioning team beside Vietnam's first Varian Halcyon linear accelerator">
+    <figcaption><strong>First Halcyon™ Clinical Deployment in Vietnam</strong>With the commissioning and clinical implementation team beside the Varian Halcyon system at University Medical ShingMark Hospital.</figcaption>
+  </figure>
+</div>
+
 ## Clinical &amp; Translational Interests
 
 - External-beam treatment planning, plan quality, and independent dose verification
