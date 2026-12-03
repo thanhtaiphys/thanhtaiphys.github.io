@@ -54,12 +54,12 @@ excerpt: "Academic profile of Thanh-Tai Duong, Ph.D., an Iowa-licensed therapeut
       <span class="news-text">Appointed <strong>Editor</strong> for <em>Journal of Radiation Research and Applied Sciences</em> (Elsevier) and <strong>Academic Editor</strong> for <em>PLOS ONE</em>.</span>
     </li>
     <li class="news-item">
-      <span class="news-date">2026</span>
-      <span class="news-text">Serving as <strong>Executive Guest Editor</strong> for the <em>Radiation Physics and Chemistry</em> Special Issue on <a href="https://www.sciencedirect.com/special-issue/338344/artificial-intelligence-for-adaptive-radiotherapy-from-imaging-and-dosimetry-to-intelligent-radiation-physics" target="_blank" rel="noopener">Artificial Intelligence for Adaptive Radiotherapy</a> (submissions open January–June 2027).</span>
+      <span class="news-date">Oct 2026</span>
+      <span class="news-text"><em>Physica Medica</em> Vol. 150 systematic review on Halcyon O-ring linacs selected as an <strong>EFOMP Featured Article</strong>; <em>JACMP</em> brachytherapy review ranked <strong>#9 among JACMP Top 10 Most-Downloaded 2026 Articles</strong>.</span>
     </li>
     <li class="news-item">
       <span class="news-date">2026</span>
-      <span class="news-text">Published two systematic reviews on <a href="https://doi.org/10.1016/j.ejmp.2026.107206" target="_blank" rel="noopener">Halcyon O-ring linear accelerators</a> (<em>Physica Medica</em>) and <a href="https://doi.org/10.1002/acm2.70627" target="_blank" rel="noopener">model-based dose-calculation algorithms in brachytherapy</a> (<em>JACMP</em>).</span>
+      <span class="news-text">Serving as <strong>Executive Guest Editor</strong> (with Prof. James C. L. Chow &amp; Dr. Sébastien A. A. Gros) for the <em>Radiation Physics and Chemistry</em> Special Issue on <a href="https://www.sciencedirect.com/special-issue/338344/artificial-intelligence-for-adaptive-radiotherapy-from-imaging-and-dosimetry-to-intelligent-radiation-physics" target="_blank" rel="noopener">AI for Adaptive Radiotherapy</a> (submissions Jan 25 – Jun 30, 2027).</span>
     </li>
     <li class="news-item">
       <span class="news-date">Mar 2026</span>
@@ -125,6 +125,7 @@ excerpt: "Academic profile of Thanh-Tai Duong, Ph.D., an Iowa-licensed therapeut
     <article class="selected-pub-item">
       <div class="selected-pub-meta">
         <span class="pub-badge">Physica Medica · 2026</span>
+        <span class="pub-badge pub-badge--honor">EFOMP Featured Article</span>
         <span>Vol. 150, 107206</span>
       </div>
       <h3><a href="https://doi.org/10.1016/j.ejmp.2026.107206">Clinical applications of the Halcyon O-ring linear accelerator in radiation therapy: a systematic review of treatment efficacy, workflow efficiency, and imaging integration</a></h3>
@@ -133,6 +134,7 @@ excerpt: "Academic profile of Thanh-Tai Duong, Ph.D., an Iowa-licensed therapeut
     <article class="selected-pub-item">
       <div class="selected-pub-meta">
         <span class="pub-badge">JACMP · 2026</span>
+        <span class="pub-badge pub-badge--honor">Top 10 Most-Downloaded 2026 (#9)</span>
         <span>Vol. 27, e70627</span>
       </div>
       <h3><a href="https://doi.org/10.1002/acm2.70627">Beyond TG-43: A PRISMA-based systematic review on model-based dose-calculation algorithms in brachytherapy</a></h3>
@@ -141,6 +143,7 @@ excerpt: "Academic profile of Thanh-Tai Duong, Ph.D., an Iowa-licensed therapeut
     <article class="selected-pub-item">
       <div class="selected-pub-meta">
         <span class="pub-badge">Frontiers in Oncology · 2025</span>
+        <span class="pub-badge pub-badge--honor">OncoDaily Feature</span>
         <span>Article 1600821</span>
       </div>
       <h3><a href="https://doi.org/10.3389/fonc.2025.1600821">A proof-of-concept study of personalized dosimetry for targeted radioligand therapy using pre-treatment diagnostic dynamic PET/CT and Monte Carlo simulation</a></h3>
@@ -149,6 +152,7 @@ excerpt: "Academic profile of Thanh-Tai Duong, Ph.D., an Iowa-licensed therapeut
     <article class="selected-pub-item">
       <div class="selected-pub-meta">
         <span class="pub-badge">JACMP · 2025</span>
+        <span class="pub-badge pub-badge--honor">AAPM JACMP Featured Article</span>
         <span>Vol. 26(7), e70144</span>
       </div>
       <h3><a href="https://doi.org/10.1002/acm2.70144">Novel Validation of HDR Brachytherapy Dosimetry for Cervical Cancer Using egs_brachy Monte Carlo Simulations: A Comparative Analysis with Oncentra Treatment Planning System</a></h3>
@@ -163,16 +167,16 @@ excerpt: "Academic profile of Thanh-Tai Duong, Ph.D., an Iowa-licensed therapeut
   <h2>Clinical QA, Scientific Speaking &amp; Academic Milestones</h2>
   <div class="photo-gallery">
     <figure class="photo-card">
+      <img src="/images/aapm-2026-poster.jpg" alt="Dr. Thanh-Tai Duong presenting Monte Carlo LDR prostate brachytherapy poster at 2026 AAPM Spring Clinical Meeting in Orlando, FL">
+      <figcaption><strong>2026 AAPM Spring Clinical Meeting</strong>Presenting Monte Carlo LDR prostate brachytherapy dosimetry research in Orlando, FL (Mar 2026).</figcaption>
+    </figure>
+    <figure class="photo-card">
       <img src="/images/clinical-linac-qa.jpg" alt="Linear accelerator 3D water-tank dosimetry QA setup with medical physics colleagues">
       <figcaption><strong>Clinical Linac Dosimetry QA</strong>Collaborative 3D water-phantom scanning setup under a clinical linear accelerator.</figcaption>
     </figure>
     <figure class="photo-card">
       <img src="/images/talk-nghean-presentation.jpg" alt="Dr. Thanh-Tai Duong delivering an invited scientific conference presentation">
       <figcaption><strong>Invited Conference Speaker</strong>Opening talk in the Nuclear Medicine &amp; Radiation Physics session (Aug 2026).</figcaption>
-    </figure>
-    <figure class="photo-card photo-card--portrait">
-      <img src="/images/academic-phd-ceremony.jpg" alt="Dr. Thanh-Tai Duong receiving Ph.D. diploma at VNU-HCMC University of Science">
-      <figcaption><strong>Ph.D. Commencement</strong>Receiving the doctoral diploma at VNU-HCMC University of Science.</figcaption>
     </figure>
   </div>
 </section>

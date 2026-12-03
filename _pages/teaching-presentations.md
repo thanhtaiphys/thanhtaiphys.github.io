@@ -73,14 +73,18 @@ I have supervised and mentored **more than 25 undergraduate thesis and research 
 
 ## Selected Scientific Presentations
 
-<div class="photo-gallery photo-gallery--two">
+<div class="photo-gallery">
+  <figure class="photo-card">
+    <img src="/images/aapm-2026-poster.jpg" alt="Dr. Thanh-Tai Duong presenting poster PO-BPC-FOYER-13 at the 2026 AAPM Spring Clinical Meeting in Orlando, FL">
+    <figcaption><strong>AAPM Spring Clinical Meeting (Mar 2026)</strong>Presenting Monte Carlo LDR prostate brachytherapy dosimetry (<code>PO-BPC-FOYER-13</code>) in Orlando, FL.</figcaption>
+  </figure>
   <figure class="photo-card">
     <img src="/images/talk-nghean-presentation.jpg" alt="Dr. Thanh-Tai Duong presenting on stage at the 10th Scientific Conference of Nghe An Oncology Hospital">
-    <figcaption><strong>Invited Oral Presentation (Aug 2026)</strong>Delivering the opening presentation in the Nuclear Medicine &amp; Radiation Physics session at the 10th Scientific Conference of Nghe An Oncology Hospital.</figcaption>
+    <figcaption><strong>Invited Oral Presentation (Aug 2026)</strong>Opening presentation in the Nuclear Medicine &amp; Radiation Physics session, Nghe An Oncology Hospital.</figcaption>
   </figure>
   <figure class="photo-card">
     <img src="/images/talk-nghean-certificate.jpg" alt="Dr. Thanh-Tai Duong receiving speaker certificate at the 10th Scientific Conference of Nghe An Oncology Hospital">
-    <figcaption><strong>Speaker Recognition — Session 9</strong>Receiving the speaker certificate alongside colleagues in the Nuclear Medicine, Radiation Physics &amp; Diagnostic Imaging session.</figcaption>
+    <figcaption><strong>Speaker Recognition — Session 9</strong>Receiving the speaker certificate alongside colleagues in Nuclear Medicine &amp; Radiation Physics.</figcaption>
   </figure>
 </div>
 

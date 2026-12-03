@@ -379,6 +379,11 @@ html[data-theme="dark"] .btn--primary {
   font-weight: 700;
 }
 
+.pub-badge--honor {
+  background: var(--acad-accent-soft);
+  color: var(--acad-accent);
+}
+
 .selected-pub-item h3 {
   margin: 0 0 0.35rem;
   font-family: var(--acad-font-serif);

@@ -7,9 +7,9 @@ description: "Editorial appointments, special issue call for papers, peer review
 ---
 
 <div class="cfp-callout" role="region" aria-label="Open Call for Papers">
-  <p class="section-kicker">OPEN CALL FOR PAPERS · SUBMISSIONS JANUARY – JUNE 2027</p>
+  <p class="section-kicker">OPEN CALL FOR PAPERS · JANUARY 25 – JUNE 30, 2027</p>
   <h3>Special Issue: Artificial Intelligence for Adaptive Radiotherapy</h3>
-  <p>As <strong>Executive Guest Editor</strong> for <em>Radiation Physics and Chemistry</em> (Elsevier), I invite original research articles and authoritative reviews on <em>Artificial Intelligence for Adaptive Radiotherapy: From Imaging and Dosimetry to Intelligent Radiation Physics</em>—covering auto-segmentation, synthetic CT, online plan adaptation, independent dose verification, and clinical QA.</p>
+  <p>As <strong>Executive Guest Editor</strong> for <em>Radiation Physics and Chemistry</em> (Elsevier)—together with co-editors <strong>Prof. James C. L. Chow</strong> (University of Toronto) and <strong>Dr. Sébastien A. A. Gros</strong> (Loyola University Chicago)—I invite original research articles and authoritative reviews on <em>Artificial Intelligence for Adaptive Radiotherapy: From Imaging and Dosimetry to Intelligent Radiation Physics</em>, covering auto-segmentation, synthetic CT, online plan adaptation, independent dose verification, and clinical QA.</p>
   <p><a class="btn btn--primary" href="https://www.sciencedirect.com/special-issue/338344/artificial-intelligence-for-adaptive-radiotherapy-from-imaging-and-dosimetry-to-intelligent-radiation-physics" target="_blank" rel="noopener">View Special Issue on ScienceDirect ↗</a></p>
 </div>
 
