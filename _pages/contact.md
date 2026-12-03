@@ -8,9 +8,9 @@ description: "Professional contact details and research profiles for Thanh-Tai D
 
 I am happy to connect about collaborative research, clinical medical physics, student mentorship, and interdisciplinary projects in radiation therapy and medical imaging.
 
-**Professional email:** [thanhtai.duong@spencerhospital.org](mailto:thanhtai.duong@spencerhospital.org)
+**Primary email:** [thanhtaiphys@gmail.com](mailto:thanhtaiphys@gmail.com)
 
-**Research email:** [tduong28@uwo.ca](mailto:tduong28@uwo.ca)
+**Research affiliation email:** [tduong28@uwo.ca](mailto:tduong28@uwo.ca)
 
 **Research profiles:** [Google Scholar](https://scholar.google.com/citations?hl=en&user=D_fwrx4AAAAJ) · [ORCID](https://orcid.org/0000-0001-7276-8105) · [Scopus](https://www.scopus.com/authid/detail.uri?authorId=57194330291) · [ResearchGate](https://www.researchgate.net/profile/Thanh-Tai-Duong) · [LinkedIn](https://www.linkedin.com/in/drduongthanhtai/) · [GitHub](https://github.com/thanhtaiphys)
 

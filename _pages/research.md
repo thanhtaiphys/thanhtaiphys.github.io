@@ -29,12 +29,16 @@ Evaluating Varian Halcyon O-ring workflows, Elekta Monaco/Agility beam modeling,
 ### 3. Quantitative Imaging, Adaptive Foundations &amp; AI
 Investigating CT-number-to-relative-electron-density calibration, stratified daily MV-CBCT normal-tissue risk modeling, radiomics, and leakage-aware benchmarking of deep-learning and hybrid quantum–classical models for medical image classification.
 
-### 4. Open, Reproducible Tools &amp; Applied Software
-Developing transparent software and analysis pipelines to support reproducible validation across clinical and academic teams:
-- **Open-Source 1D Gamma Index Software** for radiotherapy dose verification ([*J. King Saud Univ. – Science*, 2023](https://doi.org/10.1016/j.jksus.2023.102937)).
-- **Deep Learning Lung Cancer Diagnosis Application** with an accessible clinical interface ([*J. X-Ray Sci. Technol.*, 2024](https://doi.org/10.3233/XST-230255)).
-- **12-Channel ECG Hardware Prototype** developed on the ADS1293 platform ([*Electronics*, 2023](https://doi.org/10.3390/electronics12112389)).
-- **Monte Carlo Dosimetry Workflows** built on `EGSnrc`, `BEAMnrc`, `TOPAS`, `egs_brachy`, and `egs_mird`.
+### 4. Open, Reproducible Tools &amp; GitHub Repositories
+Developing transparent software and analysis pipelines to support reproducible validation across clinical and academic teams ([browse all repositories on GitHub](https://github.com/thanhtaiphys)):
+- **[`astro-2026-mim-dose-constraints`](https://github.com/thanhtaiphys/astro-2026-mim-dose-constraints)** — Scenario-specific ASTRO 2026 Appendix E3 dose constraints for MIM 7.4.5.
+- **[`rt-workforce-planner`](https://github.com/thanhtaiphys/rt-workforce-planner)** — Interactive Global Radiotherapy Equipment &amp; Medical Physics Workforce Planner (2025–2045) &amp; IPEM 2017 Hospital Staffing Calculator.
+- **[`CBCT_Imaging_Analysis`](https://github.com/thanhtaiphys/CBCT_Imaging_Analysis)** — Python toolkit for calculating Normal Tissue Complication Probability (NTCP) from daily CBCT imaging dose in radiotherapy.
+- **[`TCP_Parameter_Study`](https://github.com/thanhtaiphys/TCP_Parameter_Study)** — Supplementary data and code for 4D TCP parameter-space analysis in rectal cancer radiotherapy.
+- **[`DBSCAN_StepByStep_Analyzer`](https://github.com/thanhtaiphys/DBSCAN_StepByStep_Analyzer)** — Phase-space file analyzer for `TOPAS-nBio` microdosimetry simulations.
+- **[`1D Gamma Index Software`](https://github.com/thanhtaiphys/An-open-Source-Software-for-Calculating-1D-Gamma-Index-in-Radiation-Therapy)** — Published open-source radiotherapy dose verification tool ([*J. King Saud Univ. – Science*, 2023](https://doi.org/10.1016/j.jksus.2023.102937)).
+- **[`3ddoseReading`](https://github.com/thanhtaiphys/3ddoseReading)** (`EGSnrc` `.3ddose` parser) &amp; **[`PyiCOM`](https://github.com/thanhtaiphys/PyiCOM)** (Python implementation of the Elekta iCOM library).
+- **Applied Clinical &amp; Hardware Prototypes:** Deep Learning Lung Cancer Diagnosis Application ([*J. X-Ray Sci. Technol.*, 2024](https://doi.org/10.3233/XST-230255)) and 12-Channel ECG Device on ADS1293 ([*Electronics*, 2023](https://doi.org/10.3390/electronics12112389)).
 
 ## Funded Collaborations &amp; Research Grants
 
