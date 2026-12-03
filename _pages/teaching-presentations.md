@@ -6,9 +6,15 @@ author_profile: true
 description: "University teaching, mentorship outcomes of over 25 students, and scientific conference presentations by Thanh-Tai Duong, Ph.D."
 ---
 
-## Teaching &amp; Academic Curriculum
+## Teaching Philosophy &amp; Academic Curriculum
 
-University teaching and academic collaboration have encompassed **Biomedical Imaging Technology** (including full syllabus and curriculum design under AUN-QA programme assessment), **Biomedical Image Processing Lab**, **Biomedical Information Systems Lab**, **Biophysics**, **General Physics Experiments for Pharmacy**, and **Capstone Design Projects**.
+My teaching philosophy blends rigorous physical fundamentals with hands-on clinical and computational problem-solving—connecting chalkboard derivations to modern imaging, Monte Carlo simulation, and AI tools. I am equally committed to **inclusive, student-centered mentorship**, adapting course materials and practical schedules to support learners from diverse academic and personal backgrounds.
+
+### Courses Taught &amp; Curriculum Leadership
+- **HCMC University of Technology and Education (HCMUTE):** *Biomedical Imaging Technology* (`BIIM332865` — authored syllabus and led AUN-QA Criterion 5 assessment), *Biomedical Image Processing Lab* (`BIMP311865`), *Biomedical Information Systems Lab* (`BSPR411965`), and *Capstone Project* (`CAPR411265`).
+- **Lac Hong University:** *General Physics Experiment for Pharmacy* (`Phys102012`).
+- **Tra Vinh University &amp; Dong Nai University:** *Biophysics* (`BIO04213`).
+- **Nguyen Tat Thanh University (2022–Present):** Medical physics lecturing, academic advising, and student research supervision.
 
 {% for post in site.teaching reversed %}
 ### {{ post.title }}

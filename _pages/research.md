@@ -16,7 +16,7 @@ My research connects **clinical medical physics** with physics-based computation
 ## Core Research Directions
 
 ### 1. Personalized Radiotheranostics
-Developing patient-specific voxel-wise dosimetry for targeted radioligand therapy (including ¹⁷⁷Lu-PSMA), combining pretreatment diagnostic dynamic PET/CT, graphical time-integrated activity estimation, and Monte Carlo dose calculation (`egs_mird`), alongside radiobiological modeling of combined-modality regimens with external-beam radiotherapy and brachytherapy. These studies evaluate modeled dose and radiobiological hypotheses rather than claiming established clinical benefit.
+Developing patient-specific voxel-wise dosimetry for targeted radioligand therapy (including ¹⁷⁷Lu-PSMA), combining pretreatment diagnostic dynamic PET/CT, graphical time-integrated activity estimation, and Monte Carlo dose calculation (`egs_mird`), alongside radiobiological modeling of combined-modality regimens with external-beam radiotherapy and brachytherapy. In the **2023 AAPM TACTIC Challenge** (120+ international groups from 30+ countries), this dosimetry methodology ranked **#2 in Phase 1** and **Top 15 overall**. These studies evaluate modeled dose and radiobiological hypotheses rather than claiming established clinical benefit.
 
 <figure class="research-figure">
   <img src="/images/research-rpt-dosimetry.png" alt="Radiopharmaceutical therapy dosimetry validation workflow: pretreatment and post-treatment imaging feeding quantification, kinetics, registration, and Monte Carlo dosimetry, followed by prediction error, uncertainty, and independent checks.">
@@ -29,13 +29,21 @@ Evaluating Varian Halcyon O-ring workflows, Elekta Monaco/Agility beam modeling,
 ### 3. Quantitative Imaging, Adaptive Foundations &amp; AI
 Investigating CT-number-to-relative-electron-density calibration, stratified daily MV-CBCT normal-tissue risk modeling, radiomics, and leakage-aware benchmarking of deep-learning and hybrid quantum–classical models for medical image classification.
 
-### 4. Open, Reproducible Tools
-Developing transparent software and analysis pipelines—such as open-source 1D gamma-index verification software and Monte Carlo workflows (`EGSnrc`, `BEAMnrc`, `TOPAS`, `egs_brachy`, `egs_mird`)—to support reproducible validation across clinical and academic teams.
+### 4. Open, Reproducible Tools &amp; Applied Software
+Developing transparent software and analysis pipelines to support reproducible validation across clinical and academic teams:
+- **Open-Source 1D Gamma Index Software** for radiotherapy dose verification ([*J. King Saud Univ. – Science*, 2023](https://doi.org/10.1016/j.jksus.2023.102937)).
+- **Deep Learning Lung Cancer Diagnosis Application** with an accessible clinical interface ([*J. X-Ray Sci. Technol.*, 2024](https://doi.org/10.3233/XST-230255)).
+- **12-Channel ECG Hardware Prototype** developed on the ADS1293 platform ([*Electronics*, 2023](https://doi.org/10.3390/electronics12112389)).
+- **Monte Carlo Dosimetry Workflows** built on `EGSnrc`, `BEAMnrc`, `TOPAS`, `egs_brachy`, and `egs_mird`.
 
 ## Funded Collaborations &amp; Research Grants
 
 - **Co-Investigator** — *Monte Carlo-Based Investigation of Hybrid HDR Brachytherapy and VMAT (HYBIRT) for Tongue Cancer*, Universiti Sains Malaysia *(listed project funding: RM 290,000)*.
 - **International Collaborator** — *Deep Learning and Explainable AI-Based Classification of Mammographic Lesions for Early Breast Cancer Detection*, Institut Pertanian Bogor, Indonesia *(Riset Kemitraan Internasional, 2026)*.
+
+## International Research Network &amp; Collaborators
+
+My research is built on long-term, multi-institutional collaborations across North America, Asia, and Europe, including colleagues at **Western University / Robarts Research Institute** (Dr. Ting-Yim Lee), **University of Toronto** (Prof. James C. L. Chow), **Sunway University** (Prof. David A. Bradley), **OhioHealth** (Dr. Peter Sandwall), **Loyola University Chicago** (Dr. Sébastien A. A. Gros), **Universiti Sains Malaysia**, **Institut Pertanian Bogor**, **VNUHCM–University of Science**, **Phenikaa University**, and partner clinical radiation oncology centers in Vietnam.
 
 ## Guiding Research Questions
 

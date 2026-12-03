@@ -29,7 +29,7 @@ author:
   bio              : "Therapeutic Medical Physicist · Research Associate · Lecturer"
   location         : "Spencer, Iowa, USA"
   employer         : "Jaeger Corporation / Spencer Hospital · Western University"
-  uri              : "https://sites.google.com/view/drduongthanhtai/home"
+  uri              :
   email            : "thanhtai.duong@spencerhospital.org"
 
   # Academic websites
@@ -43,7 +43,7 @@ author:
   ssrn             : # URL
   pubmed           :
   researchgate     : "https://www.researchgate.net/profile/Thanh-Tai-Duong"
-  scopus           : # URL
+  scopus           : "https://www.scopus.com/authid/detail.uri?authorId=57194330291"
   zotero           : # URL
 
 
@@ -153,11 +153,11 @@ social:
   links:
     - "https://orcid.org/0000-0001-7276-8105"
     - "https://scholar.google.com/citations?hl=en&user=D_fwrx4AAAAJ"
+    - "https://www.scopus.com/authid/detail.uri?authorId=57194330291"
     - "https://www.linkedin.com/in/drduongthanhtai/"
     - "https://www.researchgate.net/profile/Thanh-Tai-Duong"
     - "https://www.jaegercorporation.com/our-team/thanh-tai-duong"
     - "https://github.com/thanhtaiphys"
-    - "https://sites.google.com/view/drduongthanhtai/home"
 
 
 # Analytics

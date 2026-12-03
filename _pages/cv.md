@@ -23,9 +23,13 @@ redirect_from:
 
 ## Education
 
-- **Ph.D. in Nuclear Physics** (Medical Physics dissertation), Viet Nam National University–University of Science, Ho Chi Minh City, Vietnam · 2015–2019 *(GPA: 9.25/10)*
-- **M.Sc. in Nuclear Physics**, Viet Nam National University–University of Science, Ho Chi Minh City, Vietnam · 2010–2012 *(Thesis mark: 9.4/10)*
-- **B.Sc. in Applied Physics**, Viet Nam National University–University of Science, Ho Chi Minh City, Vietnam · 2005–2009
+- **Ph.D. in Nuclear Physics** (Medical Physics dissertation), Viet Nam National University–University of Science, Ho Chi Minh City, Vietnam · Sep 2015 – Sep 2019 *(GPA: 9.25/10)*
+  - *Dissertation:* Dosimetric and Monte Carlo verification of jaws-only IMRT plans calculated by the Collapsed Cone Convolution algorithm for head and neck cancers.
+  - *Advisors:* Prof. Dr. Truong Thi Hong Loan; Dr. rer. nat. Nguyen Dong Son.
+- **M.Sc. in Nuclear Physics**, Viet Nam National University–University of Science, Ho Chi Minh City, Vietnam · Sep 2010 – Sep 2012 *(Thesis mark: 9.4/10)*
+  - *Thesis:* Implementing Jaws-Only Intensity-Modulated Radiotherapy (IMRT) in Dong Nai Hospital: A Clinical and Technical Evaluation. *Advisor:* Prof. Dr. Chau Van Tao.
+- **B.Sc. in Applied Physics**, Viet Nam National University–University of Science, Ho Chi Minh City, Vietnam · Sep 2005 – Sep 2009
+  - *Thesis:* Synthesizing and fabricating CdSe nano quantum dots for cancer theranostics. *Advisor:* Prof. Dr. Lam Quang Vinh.
 
 ## Professional Appointments
 
@@ -58,6 +62,23 @@ redirect_from:
 
 - **International Collaborator** — *Deep Learning and Explainable AI-Based Classification of Mammographic Lesions for Early Breast Cancer Detection*, Institut Pertanian Bogor, Indonesia (Riset Kemitraan Internasional, 2026)
 - **Co-Investigator** — *Monte Carlo-Based Investigation of Hybrid HDR Brachytherapy and VMAT (HYBIRT) for Tongue Cancer*, Universiti Sains Malaysia (listed funding: RM 290,000)
+
+## Honors, Awards &amp; Competitive Fellowships
+
+- **2023 AAPM TACTIC Grand Challenge (Targeted Radionuclide Therapy Dosimetry)** — Placed **#2 in Phase 1** and **Top 15 overall** across phases among 120+ participating international teams from 30+ countries
+- **2026 Publication Recognitions** — *EFOMP Featured Article* (*Physica Medica* Vol. 150); *JACMP Top 10 Most-Downloaded 2026 Articles (#9)*; *AAPM JACMP Featured Article* (2025); *OncoDaily Research Feature* (2026)
+- **Competitive International Travel &amp; Training Awards (2015–2024):**
+  - Participation Award, Joint ICTP–IAEA Workshop on Quantitative Imaging and Analysis Methods in Modern Nuclear Medicine (2024)
+  - Travel Bursary Awards, Hokkaido University &amp; Stanford University GI-CoRE Summer Schools (2019, 2022)
+  - Travel Bursary Award, International Atomic Energy Agency (IAEA) Regional Training Course, Malaysia (2019)
+  - Travel Bursary Awards, Abdus Salam International Centre for Theoretical Physics (ICTP), Trieste, Italy (2015, 2017)
+  - SEAFOMP Travel Award, 22nd International Conference on Medical Physics (ICMP), Thailand (2016)
+  - Student Research &amp; Academic Excellence Awards, VNUHCM–University of Science (2007, 2008)
+
+## Specialized Clinical Training (2025)
+
+- **UT Southwestern Medical Center** — *Stereotactic Body Radiation Therapy (SBRT) Training Course* (Aug 2025)
+- **Elekta Education &amp; Training (Atlanta, GA)** — *Elekta Linear Accelerator Physics*, *Medical Accelerator QA (TG-142)*, and *VMAT Quality Assurance* (May 2025)
 
 ## Selected Publication Highlights
 
