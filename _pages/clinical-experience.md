@@ -19,6 +19,11 @@ description: "Clinical medical physics experience of Thanh-Tai Duong, Ph.D., in 
 - Support planning, record-and-verify, and IGRT workflows using **Monaco, MOSAIQ, and XVI**, and contribute to SBRT/SRS program development and end-to-end testing.
 - Collaborate with radiation oncologists, dosimetrists, therapists, and service engineers on urgent replans, DICOM troubleshooting, and same-day clinical needs.
 
+<figure class="photo-figure">
+  <img src="/images/clinical-linac-qa.jpg" alt="Dr. Thanh-Tai Duong and medical physics colleagues preparing a 3D water-tank scanning system under a Varian VitalBeam linear accelerator">
+  <figcaption><strong>Clinical linear accelerator dosimetry &amp; QA.</strong> Collaborative 3D water-tank phantom setup for beam scanning and machine quality assurance under a clinical linear accelerator.</figcaption>
+</figure>
+
 ## Prior Clinical Experience &amp; Collaborative Implementation
 
 ### Clinical Medical Physicist · Dong Nai General Hospital, Vietnam · Aug 2009 – Sep 2020

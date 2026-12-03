@@ -73,6 +73,17 @@ I have supervised and mentored **more than 25 undergraduate thesis and research 
 
 ## Selected Scientific Presentations
 
+<div class="photo-gallery photo-gallery--two">
+  <figure class="photo-card">
+    <img src="/images/talk-nghean-presentation.jpg" alt="Dr. Thanh-Tai Duong presenting on stage at the 10th Scientific Conference of Nghe An Oncology Hospital">
+    <figcaption><strong>Invited Oral Presentation (Aug 2026)</strong>Delivering the opening presentation in the Nuclear Medicine &amp; Radiation Physics session at the 10th Scientific Conference of Nghe An Oncology Hospital.</figcaption>
+  </figure>
+  <figure class="photo-card">
+    <img src="/images/talk-nghean-certificate.jpg" alt="Dr. Thanh-Tai Duong receiving speaker certificate at the 10th Scientific Conference of Nghe An Oncology Hospital">
+    <figcaption><strong>Speaker Recognition — Session 9</strong>Receiving the speaker certificate alongside colleagues in the Nuclear Medicine, Radiation Physics &amp; Diagnostic Imaging session.</figcaption>
+  </figure>
+</div>
+
 {% for post in site.talks reversed %}
 ### {{ post.title }}
 

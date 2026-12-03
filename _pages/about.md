@@ -158,6 +158,25 @@ excerpt: "Academic profile of Thanh-Tai Duong, Ph.D., an Iowa-licensed therapeut
   <p><a class="btn btn--inverse" href="/publications/">Browse all 69 publications →</a> <a class="btn btn--inverse" href="/editorial-service/">Editorial &amp; peer-review service →</a></p>
 </section>
 
+<section class="academic-section" aria-label="Clinical and academic moments">
+  <p class="section-kicker">IN PRACTICE &amp; ACADEMIA</p>
+  <h2>Clinical QA, Scientific Speaking &amp; Academic Milestones</h2>
+  <div class="photo-gallery">
+    <figure class="photo-card">
+      <img src="/images/clinical-linac-qa.jpg" alt="Linear accelerator 3D water-tank dosimetry QA setup with medical physics colleagues">
+      <figcaption><strong>Clinical Linac Dosimetry QA</strong>Collaborative 3D water-phantom scanning setup under a clinical linear accelerator.</figcaption>
+    </figure>
+    <figure class="photo-card">
+      <img src="/images/talk-nghean-presentation.jpg" alt="Dr. Thanh-Tai Duong delivering an invited scientific conference presentation">
+      <figcaption><strong>Invited Conference Speaker</strong>Opening talk in the Nuclear Medicine &amp; Radiation Physics session (Aug 2026).</figcaption>
+    </figure>
+    <figure class="photo-card photo-card--portrait">
+      <img src="/images/academic-phd-ceremony.jpg" alt="Dr. Thanh-Tai Duong receiving Ph.D. diploma at VNU-HCMC University of Science">
+      <figcaption><strong>Ph.D. Commencement</strong>Receiving the doctoral diploma at VNU-HCMC University of Science.</figcaption>
+    </figure>
+  </div>
+</section>
+
 <section class="statement-section">
   <p class="section-kicker">CLINICAL &amp; SCIENTIFIC PHILOSOPHY</p>
   <blockquote>“Measure carefully. Understand deeply. Improve deliberately.”</blockquote>
