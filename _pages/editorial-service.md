@@ -3,8 +3,15 @@ layout: single
 title: "Editorial & Professional Service"
 permalink: /editorial-service/
 author_profile: true
-description: "Editorial appointments, special issue guest editing, peer review across 26 journals, and professional society memberships of Thanh-Tai Duong, Ph.D."
+description: "Editorial appointments, special issue call for papers, peer review across 26 journals, professional memberships, and media coverage of Thanh-Tai Duong, Ph.D."
 ---
+
+<div class="cfp-callout" role="region" aria-label="Open Call for Papers">
+  <p class="section-kicker">OPEN CALL FOR PAPERS · SUBMISSIONS JANUARY – JUNE 2027</p>
+  <h3>Special Issue: Artificial Intelligence for Adaptive Radiotherapy</h3>
+  <p>As <strong>Executive Guest Editor</strong> for <em>Radiation Physics and Chemistry</em> (Elsevier), I invite original research articles and authoritative reviews on <em>Artificial Intelligence for Adaptive Radiotherapy: From Imaging and Dosimetry to Intelligent Radiation Physics</em>—covering auto-segmentation, synthetic CT, online plan adaptation, independent dose verification, and clinical QA.</p>
+  <p><a class="btn btn--primary" href="https://www.sciencedirect.com/special-issue/338344/artificial-intelligence-for-adaptive-radiotherapy-from-imaging-and-dosimetry-to-intelligent-radiation-physics" target="_blank" rel="noopener">View Special Issue on ScienceDirect ↗</a></p>
+</div>
 
 ## Editorial Appointments
 
@@ -60,8 +67,27 @@ description: "Editorial appointments, special issue guest editing, peer review a
 - **VSMP** — Vietnam Society of Medical Physics (2009 – Present)
 - **VPS** — Vietnam Physical Society (2009 – Present)
 
-## Academic & Institutional Service
+## Selected Media Coverage &amp; Public Outreach
 
-- AUN-QA programme assessment and curriculum development for *Biomedical Imaging Technology*
-- Supervision and mentorship of more than 25 undergraduate thesis and research projects across VNUHCM–University of Science, HCMC University of Technology and Education, and Nguyen Tat Thanh University
-- Multidisciplinary clinical and research collaborations across radiation oncology, medical imaging, and radiation science
+<ul class="media-list">
+  <li>
+    <span class="media-outlet">Thanh Niên Newspaper</span> (Sep 5, 2025) — <em>“Sharing the same bloodline of Lac Hong: Aspiration to improve the quality of cancer treatment in Vietnam”</em>
+    <span class="media-links"><a href="https://thanhnien.vn/chung-dong-mau-lac-hong-khat-vong-nang-cao-chat-luong-dieu-tri-ung-thu-tai-viet-nam-185250904200521187.htm" target="_blank" rel="noopener">[Vietnamese]</a> · <a href="https://drive.google.com/file/d/18Pw_57F_bfefTl53XknYPsGuvGUTPoAS/view?usp=sharing" target="_blank" rel="noopener">[English Translation]</a></span>
+  </li>
+  <li>
+    <span class="media-outlet">Dong Nai Newspaper</span> (Jul 29, 2025) — <em>“Personalizing cancer treatment with targeted radiation therapy”</em>
+    <span class="media-links"><a href="https://baodongnai.com.vn/xa-hoi/y-te/202507/ca-nhan-hoa-dieu-tri-ung-thu-bang-lieu-phap-phong-xa-trung-dich-d091c26" target="_blank" rel="noopener">[Vietnamese]</a> · <a href="https://drive.google.com/file/d/1Wr0twrLD38VFmxkDISFIMGhI5ekgD4-w/view?usp=sharing" target="_blank" rel="noopener">[English Translation]</a></span>
+  </li>
+  <li>
+    <span class="media-outlet">VietnamNet Newspaper</span> (Feb 19, 2025) — <em>“The surprising decision of a U40 doctor in Dong Nai”</em>
+    <span class="media-links"><a href="https://vietnamnet.vn/quyet-dinh-gay-bat-ngo-cua-tien-si-u40-o-dong-nai-2362286.html" target="_blank" rel="noopener">[Vietnamese]</a> · <a href="https://drive.google.com/file/d/11ZKuCDeZxWoRa47dvNkiYytuRLo02LfN/view?usp=sharing" target="_blank" rel="noopener">[English Translation]</a></span>
+  </li>
+  <li>
+    <span class="media-outlet">Dong Nai Newspaper</span> (Jan 24, 2025) — <em>“Journey from Dong Nai General Hospital to international medical physics research”</em>
+    <span class="media-links"><a href="https://baodongnai.com.vn/bao-xuan-2023/202501/hanh-trinh-benh-vien-da-khoa-dong-nai-den-dai-hoc-harvard-fc41a2b" target="_blank" rel="noopener">[Vietnamese]</a> · <a href="https://drive.google.com/file/d/1U5Vw8fcPca4Xs0V89OGO9Rwc0AXCGyWY/view?usp=sharing" target="_blank" rel="noopener">[English Translation]</a></span>
+  </li>
+  <li>
+    <span class="media-outlet">Dong Nai Newspaper</span> (Nov 13, 2016) — <em>“The medical physicist profession”</em>
+    <span class="media-links"><a href="https://baodongnai.com.vn/xahoi/201611/nghe-ky-su-vat-ly-y-khoa-2754692" target="_blank" rel="noopener">[Vietnamese]</a> · <a href="https://drive.google.com/file/d/1S6y68gHDC6yN5b2licDnoQDtygnKkxL9/view?usp=sharing" target="_blank" rel="noopener">[English Translation]</a></span>
+  </li>
+</ul>

@@ -45,6 +45,33 @@ excerpt: "Academic profile of Thanh-Tai Duong, Ph.D., an Iowa-licensed therapeut
   </div>
 </section>
 
+<section class="academic-section" aria-label="Recent news and academic highlights">
+  <p class="section-kicker">RECENT NEWS &amp; HIGHLIGHTS</p>
+  <h2>Academic &amp; Editorial Updates</h2>
+  <ul class="news-list">
+    <li class="news-item">
+      <span class="news-date">Nov 2026</span>
+      <span class="news-text">Appointed <strong>Editor</strong> for <em>Journal of Radiation Research and Applied Sciences</em> (Elsevier) and <strong>Academic Editor</strong> for <em>PLOS ONE</em>.</span>
+    </li>
+    <li class="news-item">
+      <span class="news-date">2026</span>
+      <span class="news-text">Serving as <strong>Executive Guest Editor</strong> for the <em>Radiation Physics and Chemistry</em> Special Issue on <a href="https://www.sciencedirect.com/special-issue/338344/artificial-intelligence-for-adaptive-radiotherapy-from-imaging-and-dosimetry-to-intelligent-radiation-physics" target="_blank" rel="noopener">Artificial Intelligence for Adaptive Radiotherapy</a> (submissions open January–June 2027).</span>
+    </li>
+    <li class="news-item">
+      <span class="news-date">2026</span>
+      <span class="news-text">Published two systematic reviews on <a href="https://doi.org/10.1016/j.ejmp.2026.107206" target="_blank" rel="noopener">Halcyon O-ring linear accelerators</a> (<em>Physica Medica</em>) and <a href="https://doi.org/10.1002/acm2.70627" target="_blank" rel="noopener">model-based dose-calculation algorithms in brachytherapy</a> (<em>JACMP</em>).</span>
+    </li>
+    <li class="news-item">
+      <span class="news-date">Mar 2026</span>
+      <span class="news-text">Presented two Monte Carlo brachytherapy dosimetry posters (LDR prostate and HDR tongue cancer) at the <strong>AAPM Spring Clinical Meeting</strong> in Orlando, FL.</span>
+    </li>
+    <li class="news-item">
+      <span class="news-date">Dec 2025</span>
+      <span class="news-text">Appointed <strong>Associate Editor</strong> of <em>Medical Physics</em> (AAPM/Wiley, 2025–2028) and joined the Editorial Board of <em>Biomedical Physics &amp; Engineering Express</em> (IOP Publishing, Mar 2026).</span>
+    </li>
+  </ul>
+</section>
+
 <section class="academic-section" aria-label="Current and ongoing appointments">
   <p class="section-kicker">APPOINTMENTS &amp; AFFILIATIONS</p>
   <h2>Clinical Practice &amp; Academic Engagement</h2>
