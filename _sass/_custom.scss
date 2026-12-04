@@ -801,6 +801,7 @@ html[data-theme="dark"] .btn--primary {
   box-shadow: var(--acad-shadow);
   display: flex;
   flex-direction: column;
+  justify-content: flex-start;
 }
 
 .photo-card img {
@@ -820,7 +821,9 @@ html[data-theme="dark"] .btn--primary {
 }
 
 .photo-card--wide img {
-  aspect-ratio: 16 / 9;
+  aspect-ratio: auto !important;
+  height: auto !important;
+  object-fit: contain;
   object-position: center center;
 }
 
