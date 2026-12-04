@@ -36,6 +36,7 @@ description: "Complete 69-record publication bibliography for Thanh-Tai Duong, P
       <option value="Proceedings paper">Proceedings Papers</option>
     </select>
   </div>
+  <div id="pub-topic-pills" class="pub-topic-pills" role="group" aria-label="Filter by research theme"></div>
   <p id="publication-count" class="publication-count" aria-live="polite"></p>
 </div>
 
@@ -76,33 +77,73 @@ description: "Complete 69-record publication bibliography for Thanh-Tai Duong, P
     const typeSelect = document.getElementById('publication-type');
     const count = document.getElementById('publication-count');
     const barsWrap = document.getElementById('pub-bars');
+    const topicWrap = document.getElementById('pub-topic-pills');
     const items = Array.from(document.querySelectorAll('[data-publication]'));
     const groups = Array.from(document.querySelectorAll('[data-publication-group]'));
 
-    const yearCounts = {};
+    const topicDefs = [
+      { key: 'all', label: 'All Topics', rx: null },
+      { key: 'mc', label: 'Monte Carlo', rx: /monte carlo|egsnrc|egs_brachy|egs_mird|phits|topas|dosxyznrc|beamnrc/i },
+      { key: 'brachy', label: 'Brachytherapy', rx: /brachytherapy|tg-43|hdr|ldr|egs_brachy/i },
+      { key: 'linac', label: 'Halcyon / Linac & IMRT', rx: /halcyon|imrt|vmat|elekta|monaco|linac|mlc|sbrt|3d-crt|field-in-field|craniospinal|rectal|hippocampal/i },
+      { key: 'rpt', label: 'Radiotheranostics', rx: /radionuclide|radioligand|theranostic|177lu|lu-177|psma|pet\/ct|alpha particle|cyclotron|18f/i },
+      { key: 'img', label: 'Imaging / CBCT', rx: /cbct|computed tomography|ct |imaging|mri|x-ray|urography|radiology/i },
+      { key: 'ai', label: 'AI & Quantum', rx: /quantum|deep learning|neural network|artificial neural|radiomics/i },
+      { key: 'shield', label: 'Shielding & Safety', rx: /shielding|occupational|radiation exposure|neutron|survey meter|protection/i }
+    ];
+    let selectedTopic = 'all';
+
+    function matchesTopic(item, key) {
+      if (key === 'all') return true;
+      const def = topicDefs.find((d) => d.key === key);
+      return def ? def.rx.test(item.dataset.search) : true;
+    }
+
+    const allYearCounts = {};
     items.forEach((item) => {
       const y = item.dataset.year;
-      if (y) yearCounts[y] = (yearCounts[y] || 0) + 1;
+      if (y) allYearCounts[y] = (allYearCounts[y] || 0) + 1;
     });
 
-    const yearsDesc = Object.keys(yearCounts).sort((a, b) => b - a);
-    yearsDesc.forEach((value) => year.insertAdjacentHTML('beforeend', '<option value="' + value + '">' + value + ' (' + yearCounts[value] + ')</option>'));
+    const yearsDesc = Object.keys(allYearCounts).sort((a, b) => b - a);
+    yearsDesc.forEach((value) => year.insertAdjacentHTML('beforeend', '<option value="' + value + '">' + value + ' (' + allYearCounts[value] + ')</option>'));
+    const yearsAsc = Object.keys(allYearCounts).sort((a, b) => a - b);
 
-    const yearsAsc = Object.keys(yearCounts).sort((a, b) => a - b);
-    const maxCount = Math.max(...Object.values(yearCounts), 1);
-
-    if (barsWrap) {
-      yearsAsc.forEach((y) => {
-        const c = yearCounts[y];
-        const pct = Math.max(8, Math.round((c / maxCount) * 82));
+    if (topicWrap) {
+      topicDefs.forEach((def) => {
+        const cnt = items.filter((it) => matchesTopic(it, def.key)).length;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'pub-bar-col';
+        btn.className = 'pub-topic-pill' + (def.key === 'all' ? ' is-active' : '');
+        btn.dataset.topicKey = def.key;
+        btn.textContent = def.label + ' (' + cnt + ')';
+        btn.addEventListener('click', () => {
+          selectedTopic = (selectedTopic === def.key && def.key !== 'all') ? 'all' : def.key;
+          topicWrap.querySelectorAll('.pub-topic-pill').forEach((b) => b.classList.toggle('is-active', b.dataset.topicKey === selectedTopic));
+          updatePublications();
+        });
+        topicWrap.appendChild(btn);
+      });
+    }
+
+    function renderBars(filteredForChart, selectedYear) {
+      if (!barsWrap) return;
+      const counts = {};
+      yearsAsc.forEach((y) => { counts[y] = 0; });
+      filteredForChart.forEach((it) => { if (it.dataset.year) counts[it.dataset.year] = (counts[it.dataset.year] || 0) + 1; });
+      const maxC = Math.max(...Object.values(counts), 1);
+      barsWrap.innerHTML = '';
+      yearsAsc.forEach((y) => {
+        const c = counts[y];
+        const pct = c === 0 ? 3 : Math.max(8, Math.round((c / maxC) * 82));
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pub-bar-col' + (y === selectedYear ? ' is-selected' : '');
         btn.dataset.barYear = y;
         btn.title = y + ': ' + c + ' scholarly records (click to filter)';
         btn.innerHTML =
           '<span class="pub-bar-count">' + c + '</span>' +
-          '<span class="pub-bar-fill" style="height:' + pct + 'px"></span>' +
+          '<span class="pub-bar-fill" style="height:' + pct + 'px;opacity:' + (c === 0 ? 0.18 : '') + '"></span>' +
           '<span class="pub-bar-year">' + y + '</span>';
         btn.addEventListener('click', () => {
           year.value = (year.value === y) ? 'all' : y;
@@ -116,21 +157,22 @@ description: "Complete 69-record publication bibliography for Thanh-Tai Duong, P
       const query = search.value.trim().toLowerCase();
       const selectedYear = year.value;
       const selectedType = typeSelect.value;
+      const chartPool = [];
       let visible = 0;
       items.forEach((item) => {
         const matchesText = !query || item.dataset.search.includes(query);
-        const matchesYear = selectedYear === 'all' || item.dataset.year === selectedYear;
         const matchesType = selectedType === 'all' || item.dataset.type === selectedType;
-        const show = matchesText && matchesYear && matchesType;
+        const matchesTop = matchesTopic(item, selectedTopic);
+        if (matchesText && matchesType && matchesTop) chartPool.push(item);
+        const matchesYear = selectedYear === 'all' || item.dataset.year === selectedYear;
+        const show = matchesText && matchesType && matchesTop && matchesYear;
         item.hidden = !show;
         if (show) visible += 1;
       });
       groups.forEach((group) => {
         group.hidden = !group.querySelector('[data-publication]:not([hidden])');
       });
-      document.querySelectorAll('.pub-bar-col').forEach((b) => {
-        b.classList.toggle('is-selected', b.dataset.barYear === selectedYear);
-      });
+      renderBars(chartPool, selectedYear);
       count.textContent = 'Showing ' + visible + ' of ' + items.length + (visible === 1 ? ' scholarly record' : ' scholarly records');
     }
 
