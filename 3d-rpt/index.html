@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D ¹⁷⁷Lu-PSMA-617 Personalized Radiotheranostics — Thanh-Tai Duong, Ph.D.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: rgba(15, 23, 42, 0.86);
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --navy: #7dd3fc;
+      --gold: #e5be76;
+      --warn: #fb7185;
+      --btn-bg: rgba(30, 41, 59, 0.78);
+      --btn-active: #7dd3fc;
+      --btn-active-txt: #0b1120;
+    }
+    html[data-theme="light"] {
+      --bg: #f4f6f9;
+      --panel: rgba(255, 255, 255, 0.90);
+      --border: rgba(27, 54, 93, 0.16);
+      --text: #1e293b;
+      --muted: #526071;
+      --navy: #1b365d;
+      --gold: #9a6b2f;
+      --warn: #dc2626;
+      --btn-bg: rgba(241, 245, 249, 0.92);
+      --btn-active: #1b365d;
+      --btn-active-txt: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+    #canvas-wrap { position: fixed; inset: 0; }
+    .hud-top {
+      position: fixed;
+      top: 16px;
+      left: 18px;
+      z-index: 10;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 16px;
+      max-width: 445px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+    }
+    .hud-kicker {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+    .hud-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.22;
+      margin-bottom: 4px;
+    }
+    .hud-sub {
+      font-size: 11.4px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .hud-controls {
+      position: fixed;
+      top: 16px;
+      right: 18px;
+      z-index: 10;
+      width: 300px;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ctrl-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .patient-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    button.pill {
+      flex: 1;
+      min-width: 54px;
+      padding: 5.5px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--btn-bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 10.8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    button.pill:hover { border-color: var(--navy); }
+    button.pill.is-active {
+      background: var(--btn-active);
+      border-color: var(--btn-active);
+      color: var(--btn-active-txt);
+    }
+    button.pill-gold { border-color: var(--gold); color: var(--gold); }
+    button.pill-gold.is-active, button.pill-gold:hover { background: var(--gold); color: #0b1120; }
+    input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
+    .toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 11px; }
+    .toggles label { display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--text); }
+    .hud-bottom {
+      position: fixed;
+      bottom: 16px;
+      left: 18px;
+      right: 18px;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      pointer-events: none;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .telemetry-strip {
+      pointer-events: auto;
+      display: flex;
+      gap: 4px;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    }
+    .t-card { padding: 2px 10px; border-right: 1px solid var(--border); }
+    .t-card:last-child { border-right: 0; }
+    .t-k { font-size: 9.2px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .t-v { font-family: 'Newsreader', Georgia, serif; font-size: 17px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+    .t-v.gold { color: var(--gold); }
+    .t-v.warn { color: var(--warn); }
+    .t-sub { font-size: 9.2px; color: var(--muted); }
+    .legend-box {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 10.8px;
+      color: var(--muted);
+    }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+    .workflow-card {
+      position: fixed;
+      bottom: 84px;
+      left: 18px;
+      z-index: 10;
+      width: 315px;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--navy);
+      border-radius: 10px;
+      padding: 10px 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    }
+    .wf-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .wf-title {
+      font-size: 9.8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+    .wf-badge {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+    }
+    .wf-badge.is-conv {
+      background: rgba(244, 63, 94, 0.18);
+      color: #fb7185;
+    }
+    .wf-desc {
+      font-size: 10.6px;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+    #wf-mini-canvas {
+      display: block;
+      width: 100%;
+      height: 76px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+    }
+    .hud-back {
+      display: inline-block;
+      margin-bottom: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--navy);
+      text-decoration: none;
+    }
+    .hud-back:hover { text-decoration: underline; }
+    body.is-embed .hud-top { display: none; }
+    body.is-embed .hud-controls { top: 10px; right: 10px; width: 256px; padding: 10px 11px; gap: 7px; }
+    body.is-embed .workflow-card { bottom: 76px; left: 10px; width: 270px; padding: 8px 10px; }
+    body.is-embed #wf-mini-canvas { height: 60px; }
+    body.is-embed .hud-bottom { bottom: 10px; left: 10px; right: 10px; }
+    body.is-embed .legend-box { display: none; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+
+  <div class="hud-top">
+    <a class="hud-back" href="/research/">← Back to thanhtaiduong.com/research</a>
+    <div class="hud-kicker">3D RADIOTHERANOSTICS STUDIO · FRONTIERS IN ONCOLOGY 2025 (1600821)</div>
+    <div class="hud-title">3D Pre-Treatment <sup>177</sup>Lu-PSMA-617 Voxel Dosimetry</div>
+    <div class="hud-sub">22-min dynamic <sup>18</sup>F-DCFPyL PET/CT → Logan LDV (<em>R</em>² = 0.999973) × Iliac AIF AUC → <code>egs_mird</code> Monte Carlo → Extended LQ BED. Compare all <strong>6 IGPC-2 patients</strong> at a fixed 7.4 GBq cycle (50.6–146.3 Gy tumor spread; 5.3–11.0 Gy femur marrow).</div>
+  </div>
+
+  <div class="hud-controls">
+    <div>
+      <div class="ctrl-label"><span>Dosimetry Workflow Paradigm</span></div>
+      <div class="btn-row">
+        <button class="pill pill-gold is-active" data-wf="proposed">★ Proposed (1 PET)</button>
+        <button class="pill" data-wf="conventional">Normal (3-Day SPECT)</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="ctrl-label"><span>3-Stage Pipeline Map (Figs. 1, 3–4)</span></div>
+      <div class="btn-row">
+        <button class="pill" data-stage="ldv">1. Logan LDV</button>
+        <button class="pill pill-gold is-active" data-stage="dose">2. egs_mird Dose</button>
+        <button class="pill" data-stage="bed">3. LQ BED</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="ctrl-label"><span>IGPC-2 Patient Cohort (Tables 1, 2 &amp; 7)</span></div>
+      <div class="patient-grid">
+        <button class="pill is-active" data-pt="026">IGPC-026</button>
+        <button class="pill" data-pt="029">IGPC-029</button>
+        <button class="pill" data-pt="031">IGPC-031</button>
+        <button class="pill" data-pt="028">IGPC-028</button>
+        <button class="pill" data-pt="032">IGPC-032</button>
+        <button class="pill" data-pt="033">IGPC-033</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="ctrl-label">
+        <span>Administered <sup>177</sup>Lu-PSMA-617</span>
+        <span id="gbq-readout">7.4 GBq (VISION Std)</span>
+      </div>
+      <input id="gbq-slider" type="range" min="3.7" max="10.0" step="0.1" value="7.4" />
+    </div>
+
+    <div>
+      <div class="ctrl-label"><span>Camera View</span></div>
+      <div class="btn-row">
+        <button class="pill is-active" data-cam="iso">3D Iso</button>
+        <button class="pill" data-cam="axial">Axial CT</button>
+        <button class="pill" data-cam="coronal">Coronal</button>
+        <button class="pill" data-cam="orbit">Auto-Orbit</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="ctrl-label"><span>3D Layers &amp; Theme</span></div>
+      <div class="toggles">
+        <label><input id="tog-map" type="checkbox" checked /> Axial Voxel Map</label>
+        <label><input id="tog-beta" type="checkbox" checked /> <sup>177</sup>Lu β⁻ &amp; γ Tracks</label>
+        <label><input id="tog-aif" type="checkbox" checked /> Iliac AIF &amp; Femurs</label>
+        <label><input id="tog-theme" type="checkbox" /> Light Theme</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="workflow-card" id="workflow-card">
+    <div class="wf-head">
+      <span class="wf-title" id="wf-title">Proposed: Logan Plot × AIF</span>
+      <span class="wf-badge" id="wf-badge">0 Post-Tx SPECT</span>
+    </div>
+    <div class="wf-desc" id="wf-desc">Single 22-min pre-treatment <sup>18</sup>F-DCFPyL PET/CT + blood AIF predicts <sup>177</sup>Lu TIA = LDV × ∫C<sub>a</sub>(t)dt <strong>before therapy</strong> (<em>R</em>² = 0.999973).</div>
+    <canvas id="wf-mini-canvas" width="290" height="76"></canvas>
+  </div>
+
+  <div class="hud-bottom">
+    <div class="telemetry-strip">
+      <div class="t-card"><div class="t-k">Tumor LDV</div><div id="tel-ldv" class="t-v">—</div><div id="tel-auc" class="t-sub">—</div></div>
+      <div class="t-card"><div class="t-k">Tumor Dose</div><div id="tel-dose" class="t-v gold">—</div><div id="tel-vol" class="t-sub">—</div></div>
+      <div class="t-card"><div class="t-k">Tumor BED (Eq.12)</div><div id="tel-bed" class="t-v gold">—</div><div class="t-sub">α/β = 3 Gy · G = 0.0093</div></div>
+      <div class="t-card"><div class="t-k">Normal Prostate</div><div id="tel-pros" class="t-v">—</div><div id="tel-pros-bed" class="t-sub">—</div></div>
+      <div class="t-card"><div class="t-k">Femur Marrow (R/L)</div><div id="tel-marrow" class="t-v warn">—</div><div class="t-sub">&gt;2 Gy toxicity alert</div></div>
+    </div>
+    <div class="legend-box">
+      <span><span class="dot" style="background:#f59e0b;"></span>DIL Tumor (30% SUVₘₐₓ)</span>
+      <span><span class="dot" style="background:#38bdf8;"></span>Normal Prostate</span>
+      <span><span class="dot" style="background:#ef4444;"></span>Common Iliac AIF</span>
+      <span><span class="dot" style="background:#e2e8f0;"></span>Femur Bone Marrow</span>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    if (new URLSearchParams(window.location.search).get('embed') === '1') {
+      document.body.classList.add('is-embed');
+    }
+
+    const container = document.getElementById('canvas-wrap');
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0.3, 4.6, 5.2);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.target.set(0, 0.0, 0);
+    controls.minDistance = 2.6;
+    controls.maxDistance = 13;
+
+    // Lighting
+    scene.add(new THREE.AmbientLight(0xdbeafe, 0.85));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.3);
+    keyLight.position.set(5, 8, 5);
+    scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(0x7dd3fc, 0.7);
+    rimLight.position.set(-5, 3, -6);
+    scene.add(rimLight);
+    const tumorLight = new THREE.PointLight(0xf59e0b, 2.0, 5.5);
+    tumorLight.position.set(0.18, 0.05, 0.12);
+    scene.add(tumorLight);
+
+    const gridHelper = new THREE.GridHelper(11, 22, 0x334155, 0x1e293b);
+    gridHelper.position.y = -1.75;
+    scene.add(gridHelper);
+
+    // =========================================================================
+    // 1. 16-CM PELVIC PET/CT VOLUME, PROSTATE, DIL TUMOR, FEMURS & ILIAC ARTERIES
+    // =========================================================================
+    const pelvisGroup = new THREE.Group();
+    scene.add(pelvisGroup);
+
+    // Translucent 16-cm Pelvic Body Volume (oriented along Y = superior-inferior)
+    const bodyGeo = new THREE.CylinderGeometry(1.85, 1.78, 2.4, 48, 1, false);
+    bodyGeo.scale(1.22, 1, 0.82);
+    const bodyMesh = new THREE.Mesh(
+      bodyGeo,
+      new THREE.MeshPhysicalMaterial({
+        color: 0x94a3b8,
+        transparent: true,
+        opacity: 0.11,
+        roughness: 0.3,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      })
+    );
+    pelvisGroup.add(bodyMesh);
+
+    // Whole Prostate Gland (central walnut-shaped 3D structure)
+    const prostateGeo = new THREE.SphereGeometry(0.56, 32, 24);
+    prostateGeo.scale(1.12, 0.92, 0.95);
+    const prostateMat = new THREE.MeshPhysicalMaterial({
+      color: 0x38bdf8,
+      emissive: 0x0284c7,
+      emissiveIntensity: 0.22,
+      transparent: true,
+      opacity: 0.28,
+      roughness: 0.3,
+      depthWrite: false,
+    });
+    const prostateMesh = new THREE.Mesh(prostateGeo, prostateMat);
+    prostateMesh.position.set(0, -0.05, 0.18);
+    pelvisGroup.add(prostateMesh);
+
+    // Dominant Intraprostatic Lesion (DIL Tumor, 30% SUVmax threshold)
+    const tumorPos = new THREE.Vector3(0.18, 0.0, 0.24);
+    const tumorGeo = new THREE.IcosahedronGeometry(0.24, 3);
+    const tPosAttr = tumorGeo.attributes.position;
+    for (let i = 0; i < tPosAttr.count; i++) {
+      const vx = tPosAttr.getX(i), vy = tPosAttr.getY(i), vz = tPosAttr.getZ(i);
+      const m = 1 + 0.14 * Math.sin(vx * 9 + vy * 8);
+      tPosAttr.setXYZ(i, vx * m * 1.1, vy * m * 0.95, vz * m * 1.15);
+    }
+    tumorGeo.computeVertexNormals();
+    const tumorMat = new THREE.MeshStandardMaterial({
+      color: 0xf59e0b,
+      emissive: 0xd97706,
+      emissiveIntensity: 0.75,
+      roughness: 0.28,
+      metalness: 0.1,
+    });
+    const tumorMesh = new THREE.Mesh(tumorGeo, tumorMat);
+    tumorMesh.position.copy(tumorPos);
+    pelvisGroup.add(tumorMesh);
+
+    // 3D Voxelized Dose / BED Halo around DIL Tumor
+    const haloMat = new THREE.MeshPhongMaterial({
+      color: 0xfbbf24,
+      emissive: 0xf59e0b,
+      emissiveIntensity: 0.4,
+      transparent: true,
+      opacity: 0.24,
+      wireframe: true,
+      depthWrite: false,
+    });
+    const tumorHalo = new THREE.Mesh(new THREE.SphereGeometry(0.38, 22, 16), haloMat);
+    tumorHalo.position.copy(tumorPos);
+    pelvisGroup.add(tumorHalo);
+
+    // Bilateral Femurs + Red Bone Marrow Cavities & Common Iliac Arteries (AIF)
+    const aifFemurGroup = new THREE.Group();
+    pelvisGroup.add(aifFemurGroup);
+
+    const femurBoneMat = new THREE.MeshPhysicalMaterial({
+      color: 0xe2e8f0,
+      transparent: true,
+      opacity: 0.28,
+      roughness: 0.4,
+      depthWrite: false,
+    });
+    const marrowMatR = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.35, transparent: true, opacity: 0.72 });
+    const marrowMatL = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.35, transparent: true, opacity: 0.72 });
+
+    [-1, 1].forEach((side) => {
+      const fGroup = new THREE.Group();
+      // Femoral head + shaft (lateral pelvis)
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.34, 24, 18), femurBoneMat);
+      head.position.set(side * 1.25, 0.12, 0.02);
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.21, 1.55, 20), femurBoneMat);
+      shaft.position.set(side * 1.48, -0.58, 0.02);
+      shaft.rotation.z = side * 0.18;
+      fGroup.add(head, shaft);
+
+      // Active Red Bone Marrow core inside femur (egs_mird OAR!)
+      const mMat = side > 0 ? marrowMatR : marrowMatL;
+      const mCore = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.10, 1.35, 16), mMat);
+      mCore.position.set(side * 1.46, -0.55, 0.02);
+      mCore.rotation.z = side * 0.18;
+      const mHead = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 14), mMat);
+      mHead.position.set(side * 1.25, 0.12, 0.02);
+      fGroup.add(mCore, mHead);
+      aifFemurGroup.add(fGroup);
+    });
+
+    // Left & Right Common Iliac Arteries (~10 mm diameter — sampled for image-derived AIF Ca(t)!)
+    const arteryMat = new THREE.MeshStandardMaterial({
+      color: 0xef4444,
+      emissive: 0xb91c1c,
+      emissiveIntensity: 0.45,
+      roughness: 0.35,
+    });
+    const arteryCurves = [];
+    [-1, 1].forEach((side) => {
+      const curve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, 1.15, -0.25),
+        new THREE.Vector3(side * 0.38, 0.72, -0.18),
+        new THREE.Vector3(side * 0.68, 0.15, -0.06),
+        new THREE.Vector3(side * 0.85, -0.55, 0.04),
+      ]);
+      arteryCurves.push(curve);
+      aifFemurGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 32, 0.065, 14, false), arteryMat));
+    });
+
+    // Flowing radioligand tracer boluses along Common Iliac Arteries (AIF visualization)
+    const aifBoluses = [];
+    const bolusGeo = new THREE.SphereGeometry(0.085, 12, 12);
+    const bolusMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+    for (let i = 0; i < 6; i++) {
+      const m = new THREE.Mesh(bolusGeo, bolusMat);
+      aifFemurGroup.add(m);
+      aifBoluses.push({ mesh: m, curveIdx: i % 2, u: (i / 6) });
+    }
+
+    // =========================================================================
+    // 2. AXIAL PET/CT VOXEL HEATMAP SLICE (DIRECTLY INSPIRED BY FIGS. 3 & 4!)
+    // =========================================================================
+    const mapCanvas = document.createElement('canvas');
+    mapCanvas.width = 256;
+    mapCanvas.height = 256;
+    const mctx = mapCanvas.getContext('2d');
+    const mapTex = new THREE.CanvasTexture(mapCanvas);
+    const axialSlice = new THREE.Mesh(
+      new THREE.PlaneGeometry(4.5, 3.05),
+      new THREE.MeshBasicMaterial({ map: mapTex, transparent: true, opacity: 0.82, depthWrite: false, side: THREE.DoubleSide })
+    );
+    axialSlice.rotation.x = -Math.PI / 2;
+    axialSlice.position.set(0, -0.02, 0);
+    pelvisGroup.add(axialSlice);
+
+    function drawAxialVoxelMap(pt, stage, gbq) {
+      const scale = gbq / 7.4;
+      mctx.clearRect(0, 0, 256, 256);
+      mctx.save();
+      // Clip to pelvic axial CT ellipse (matching Figs. 3 & 4)
+      mctx.beginPath();
+      mctx.ellipse(128, 128, 116, 102, 0, 0, Math.PI * 2);
+      mctx.clip();
+
+      // Deep navy background (low-dose tissue)
+      mctx.fillStyle = 'rgba(15, 29, 64, 0.72)';
+      mctx.fillRect(0, 0, 256, 256);
+
+      // Compute normalized intensities by stage
+      let tumorIntensity = 0.6;
+      let prosIntensity = 0.35;
+      let marrowIntensity = 0.25;
+      if (stage === 'ldv') {
+        tumorIntensity = Math.min(1, pt.ldv / 5.5);
+        prosIntensity = Math.min(1, pt.prosLdv / 2.2);
+        marrowIntensity = Math.min(1, pt.femR_ldv / 0.6);
+      } else if (stage === 'dose') {
+        tumorIntensity = Math.min(1, (pt.tumorD * scale) / 145);
+        prosIntensity = Math.min(1, (pt.prosD * scale) / 65);
+        marrowIntensity = Math.min(1, (pt.femR_D * scale) / 14);
+      } else {
+        const bedT = calcBED(pt.tumorD * scale);
+        tumorIntensity = Math.min(1, bedT / 230);
+        prosIntensity = Math.min(1, calcBED(pt.prosD * scale) / 75);
+        marrowIntensity = Math.min(1, calcBED(pt.femR_D * scale) / 16);
+      }
+
+      // Bilateral Femur Bone Marrow hotspots
+      [58, 198].forEach((fx) => {
+        const fg = mctx.createRadialGradient(fx, 130, 3, fx, 130, 24);
+        fg.addColorStop(0, `rgba(56, 189, 248, ${0.28 + 0.55 * marrowIntensity})`);
+        fg.addColorStop(0.6, `rgba(29, 78, 216, ${0.22 + 0.3 * marrowIntensity})`);
+        fg.addColorStop(1, 'rgba(0,0,0,0)');
+        mctx.fillStyle = fg;
+        mctx.beginPath(); mctx.arc(fx, 130, 24, 0, Math.PI * 2); mctx.fill();
+      });
+
+      // Whole Prostate warm cyan-teal glow
+      const pg = mctx.createRadialGradient(128, 142, 4, 128, 142, 34);
+      pg.addColorStop(0, `rgba(56, 189, 248, ${0.35 + 0.45 * prosIntensity})`);
+      pg.addColorStop(0.55, `rgba(14, 165, 233, ${0.22 + 0.25 * prosIntensity})`);
+      pg.addColorStop(1, 'rgba(0,0,0,0)');
+      mctx.fillStyle = pg;
+      mctx.beginPath(); mctx.arc(128, 142, 34, 0, Math.PI * 2); mctx.fill();
+
+      // DIL Tumor vibrant hot core (yellow -> orange -> red matching Figs. 3 & 4!)
+      const tx = 138, ty = 148;
+      const tRad = 14 + 10 * Math.sqrt(pt.vol / 1.7);
+      const tg = mctx.createRadialGradient(tx, ty, 2, tx, ty, tRad);
+      tg.addColorStop(0, `rgba(239, 68, 68, ${0.55 + 0.45 * tumorIntensity})`);
+      tg.addColorStop(0.45, `rgba(245, 158, 11, ${0.45 + 0.45 * tumorIntensity})`);
+      tg.addColorStop(0.8, `rgba(250, 204, 21, ${0.2 + 0.35 * tumorIntensity})`);
+      tg.addColorStop(1, 'rgba(0,0,0,0)');
+      mctx.fillStyle = tg;
+      mctx.beginPath(); mctx.arc(tx, ty, tRad, 0, Math.PI * 2); mctx.fill();
+
+      // Crisp contour outline of pelvic CT
+      mctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
+      mctx.lineWidth = 2;
+      mctx.beginPath();
+      mctx.ellipse(128, 128, 115, 101, 0, 0, Math.PI * 2);
+      mctx.stroke();
+
+      mctx.restore();
+      mapTex.needsUpdate = true;
+    }
+
+    // =========================================================================
+    // 3. 177Lu SHORT-RANGE BETA (β⁻) CURLED TRACKS & 208 keV GAMMA EMISSIONS
+    // =========================================================================
+    const betaGroup = new THREE.Group();
+    scene.add(betaGroup);
+    const activeTracks = [];
+
+    function spawnLu177Track() {
+      const isGamma = Math.random() < 0.16; // 177Lu is predominantly short-range β⁻ (~0.6-2 mm) + minor 208 keV γ
+      const origin = tumorPos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 0.32, (Math.random() - 0.5) * 0.28, (Math.random() - 0.5) * 0.32));
+      const pts = [origin.clone()];
+      let cur = origin.clone();
+      let dir = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize();
+
+      if (isGamma) {
+        // Long straighter 208 keV gamma track escaping toward pelvis/femurs
+        cur = cur.clone().addScaledVector(dir, 1.3 + Math.random() * 0.9);
+        pts.push(cur);
+      } else {
+        // Short curled stochastic β⁻ electron track depositing local tumor dose (egs_mird)
+        const segs = 5 + Math.floor(Math.random() * 3);
+        for (let s = 0; s < segs; s++) {
+          cur = cur.clone().addScaledVector(dir, 0.055 + Math.random() * 0.055);
+          pts.push(cur);
+          dir.add(new THREE.Vector3((Math.random() - 0.5) * 1.7, (Math.random() - 0.5) * 1.7, (Math.random() - 0.5) * 1.7)).normalize();
+        }
+      }
+      const geo = new THREE.BufferGeometry().setFromPoints(pts);
+      const mat = new THREE.LineBasicMaterial({
+        color: isGamma ? 0x7dd3fc : 0xfbbf24,
+        transparent: true,
+        opacity: isGamma ? 0.55 : 0.92,
+      });
+      const line = new THREE.Line(geo, mat);
+      betaGroup.add(line);
+      activeTracks.push({ line, geo, mat, age: 0, maxAge: isGamma ? 26 : 36 });
+      if (activeTracks.length > 48) {
+        const old = activeTracks.shift();
+        betaGroup.remove(old.line);
+        old.geo.dispose();
+        old.mat.dispose();
+      }
+    }
+
+    // =========================================================================
+    // 4. EXACT PUBLISHED TABLES 1, 2, 3, 7 DATA (ALL 6 IGPC-2 PATIENTS)
+    // =========================================================================
+    // Exact Table 3 constants & Eq. 10 Lea-Catcheside G (Frontiers in Oncology 2025)
+    const T_half = 6.67, T_rep = 1.5 / 24, T_t = 33.5, alphaOverBeta = 3.0;
+    const lam = Math.LN2 / T_half;
+    const mu = Math.LN2 / T_rep;
+    const G_factor = Math.abs(
+      (2 / (mu - lam)) * Math.pow(lam / (1 - Math.exp(-lam * T_t)), 2) *
+      ((Math.exp(-(mu + lam) * T_t) - 1) / (mu + lam) - (Math.exp(-2 * lam * T_t) - 1) / (2 * lam))
+    );
+    function calcBED(D) {
+      return D * (1 + (D * G_factor) / alphaOverBeta); // T_t (33.5 d) < T_k (56 d)
+    }
+
+    const patients = {
+      '026': { id: 'IGPC-02-026', vol: 1.68, ldv: 5.38, prosLdv: 1.56, femR_ldv: 0.26, auc: '1.50×10⁸', tumorD: 146.3, tumorBED: 230.4, prosD: 43.3, prosBED: 51.0, femR_D: 6.7, femL_D: 6.7 },
+      '029': { id: 'IGPC-02-029', vol: 0.71, ldv: 2.16, prosLdv: 1.17, femR_ldv: 0.32, auc: '2.00×10⁸', tumorD: 77.7,  tumorBED: 97.7,  prosD: 43.5, prosBED: 50.1, femR_D: 11.0, femL_D: 10.9 },
+      '031': { id: 'IGPC-01-031', vol: 2.60, ldv: 2.72, prosLdv: 1.19, femR_ldv: 0.29, auc: '1.58×10⁸', tumorD: 77.4,  tumorBED: 99.1,  prosD: 34.6, prosBED: 38.9, femR_D: 7.7, femL_D: 7.2 },
+      '028': { id: 'IGPC-02-028', vol: 1.06, ldv: 2.78, prosLdv: 1.67, femR_ldv: 0.36, auc: '1.13×10⁸', tumorD: 57.2,  tumorBED: 68.4,  prosD: 35.0, prosBED: 40.2, femR_D: 7.0, femL_D: 6.9 },
+      '032': { id: 'IGPC-02-032', vol: 1.77, ldv: 2.03, prosLdv: 1.54, femR_ldv: 0.30, auc: '1.38×10⁸', tumorD: 50.9,  tumorBED: 59.5,  prosD: 38.9, prosBED: 44.1, femR_D: 7.1, femL_D: 7.4 },
+      '033': { id: 'IGPC-02-033', vol: 1.37, ldv: 2.77, prosLdv: 1.63, femR_ldv: 0.32, auc: '1.00×10⁸', tumorD: 50.6,  tumorBED: 59.1,  prosD: 30.2, prosBED: 33.4, femR_D: 5.3, femL_D: 5.4 },
+    };
+
+    let currentPt = '026';
+    let currentStage = 'dose';
+    let currentWf = 'proposed';
+    let autoOrbit = false;
+    let frameN = 0;
+
+    const wfCanvas = document.getElementById('wf-mini-canvas');
+    const wfCtx = wfCanvas ? wfCanvas.getContext('2d') : null;
+
+    function drawWorkflowMiniPlot(pt) {
+      if (!wfCtx) return;
+      const w = wfCanvas.width, h = wfCanvas.height;
+      wfCtx.clearRect(0, 0, w, h);
+
+      const wfTitle = document.getElementById('wf-title');
+      const wfBadge = document.getElementById('wf-badge');
+      const wfDesc = document.getElementById('wf-desc');
+
+      if (currentWf === 'proposed') {
+        wfTitle.textContent = 'Proposed: Logan Plot (LDV × ∫Cₐ dt)';
+        wfBadge.textContent = 'Pre-Tx · 0 SPECT';
+        wfBadge.classList.remove('is-conv');
+        wfDesc.innerHTML = '1 × 22-min diagnostic PET + blood AIF predicts <sup>177</sup>Lu TIA <strong>before cycle 1</strong> (slope LDV = <strong>' + pt.ldv.toFixed(2) + ' mL/g</strong>, <em>R</em>² = 0.99997).';
+
+        // Draw crisp linear Logan plot (X = ∫Ca/ROI, Y = ∫ROI/ROI, slope = LDV)
+        wfCtx.strokeStyle = 'rgba(148,163,184,0.28)';
+        wfCtx.beginPath(); wfCtx.moveTo(28, 10); wfCtx.lineTo(28, h - 14); wfCtx.lineTo(w - 12, h - 14); wfCtx.stroke();
+
+        const slopeNorm = Math.min(1, pt.ldv / 5.5);
+        const yEnd = (h - 22) - slopeNorm * (h - 34);
+        wfCtx.strokeStyle = '#e5be76';
+        wfCtx.lineWidth = 2;
+        wfCtx.beginPath(); wfCtx.moveTo(36, h - 18); wfCtx.lineTo(w - 18, yEnd); wfCtx.stroke();
+
+        // Linear equilibrium points along Logan line
+        for (let i = 0; i < 8; i++) {
+          const f = i / 7;
+          const px = 36 + f * (w - 54);
+          const py = (h - 18) + f * (yEnd - (h - 18));
+          wfCtx.fillStyle = '#7dd3fc';
+          wfCtx.beginPath(); wfCtx.arc(px, py, 2.3, 0, Math.PI * 2); wfCtx.fill();
+        }
+        wfCtx.fillStyle = '#e5be76';
+        wfCtx.font = '700 9px Inter, sans-serif';
+        wfCtx.fillText('Slope = LDV (' + pt.ldv.toFixed(2) + ')', 36, 16);
+        wfCtx.fillStyle = '#94a3b8';
+        wfCtx.font = '500 8px Inter, sans-serif';
+        wfCtx.fillText('∫Cₐ(τ)dτ / ROI(t)', w - 82, h - 4);
+      } else {
+        wfTitle.textContent = 'Normal: Multi-Day Post-Tx SPECT/CT';
+        wfBadge.textContent = '3 Hospital Visits';
+        wfBadge.classList.add('is-conv');
+        wfDesc.innerHTML = 'Requires <strong>24 h, 48 h, 72 h post-treatment SPECT/CT</strong>; sparse 3-point multi-exponential fit has high uncertainty &amp; cannot guide pre-tx planning.';
+
+        // Draw sparse 3-point exponential decay curve-fitting plot
+        wfCtx.strokeStyle = 'rgba(148,163,184,0.28)';
+        wfCtx.beginPath(); wfCtx.moveTo(28, 10); wfCtx.lineTo(28, h - 14); wfCtx.lineTo(w - 12, h - 14); wfCtx.stroke();
+
+        // Uncertainty band (underdetermined fit)
+        wfCtx.fillStyle = 'rgba(244, 63, 94, 0.14)';
+        wfCtx.beginPath();
+        for (let i = 0; i <= 40; i++) {
+          const f = i / 40;
+          const x = 32 + f * (w - 48);
+          const y = 14 + (1 - Math.exp(-2.1 * f)) * (h - 32) - f * 7;
+          i === 0 ? wfCtx.moveTo(x, y) : wfCtx.lineTo(x, y);
+        }
+        for (let i = 40; i >= 0; i--) {
+          const f = i / 40;
+          const x = 32 + f * (w - 48);
+          const y = 14 + (1 - Math.exp(-3.4 * f)) * (h - 32) + f * 4;
+          wfCtx.lineTo(x, y);
+        }
+        wfCtx.closePath(); wfCtx.fill();
+
+        // Mean curve + 3 sparse SPECT points (24h, 48h, 72h)
+        wfCtx.strokeStyle = '#fb7185'; wfCtx.lineWidth = 1.6; wfCtx.setLineDash([4, 3]);
+        wfCtx.beginPath();
+        for (let i = 0; i <= 40; i++) {
+          const f = i / 40;
+          const x = 32 + f * (w - 48);
+          const y = 14 + (1 - Math.exp(-2.7 * f)) * (h - 30);
+          i === 0 ? wfCtx.moveTo(x, y) : wfCtx.lineTo(x, y);
+        }
+        wfCtx.stroke(); wfCtx.setLineDash([]);
+
+        [
+          { f: 0.22, lbl: '24h' },
+          { f: 0.48, lbl: '48h' },
+          { f: 0.74, lbl: '72h' },
+        ].forEach((sp) => {
+          const x = 32 + sp.f * (w - 48);
+          const y = 14 + (1 - Math.exp(-2.7 * sp.f)) * (h - 30);
+          wfCtx.fillStyle = '#38bdf8';
+          wfCtx.beginPath(); wfCtx.arc(x, y, 3.3, 0, Math.PI * 2); wfCtx.fill();
+          wfCtx.fillStyle = '#94a3b8'; wfCtx.font = '600 8px Inter, sans-serif';
+          wfCtx.fillText(sp.lbl, x - 7, h - 4);
+        });
+        wfCtx.fillStyle = '#fb7185'; wfCtx.font = '700 8.8px Inter, sans-serif';
+        wfCtx.fillText('Sparse fit ±20% error (Post-Tx only)', 98, 16);
+      }
+    }
+
+    const gbqSlider = document.getElementById('gbq-slider');
+    const gbqReadout = document.getElementById('gbq-readout');
+
+    function updatePatientView() {
+      const pt = patients[currentPt];
+      const gbq = parseFloat(gbqSlider.value);
+      const scale = gbq / 7.4;
+
+      gbqReadout.textContent = gbq.toFixed(1) + ' GBq' + (Math.abs(gbq - 7.4) < 0.05 ? ' (VISION Std)' : '');
+
+      const dTumor = pt.tumorD * scale;
+      // Match exact published Table 7 at 7.4 GBq, scale via Eq. 12 otherwise
+      const bedTumor = Math.abs(gbq - 7.4) < 0.05 ? pt.tumorBED : calcBED(dTumor);
+      const dPros = pt.prosD * scale;
+      const bedPros = Math.abs(gbq - 7.4) < 0.05 ? pt.prosBED : calcBED(dPros);
+      const dFemR = pt.femR_D * scale;
+      const dFemL = pt.femL_D * scale;
+
+      document.getElementById('tel-ldv').textContent = pt.ldv.toFixed(2) + ' mL/g';
+      document.getElementById('tel-auc').textContent = 'AIF AUC: ' + pt.auc;
+      document.getElementById('tel-dose').textContent = dTumor.toFixed(1) + ' Gy';
+      document.getElementById('tel-vol').textContent = pt.id + ' · ' + pt.vol.toFixed(2) + ' mL';
+      document.getElementById('tel-bed').textContent = bedTumor.toFixed(1) + ' Gy';
+      document.getElementById('tel-pros').textContent = dPros.toFixed(1) + ' Gy';
+      document.getElementById('tel-pros-bed').textContent = 'BED: ' + bedPros.toFixed(1) + ' Gy';
+      document.getElementById('tel-marrow').textContent = dFemR.toFixed(1) + ' / ' + dFemL.toFixed(1) + ' Gy';
+
+      // Scale 3D DIL tumor volume realistically by patient's Table 7 volume
+      const vScale = Math.cbrt(pt.vol / 1.53);
+      tumorMesh.scale.setScalar(vScale);
+      tumorHalo.scale.setScalar(vScale * (0.95 + 0.35 * Math.min(1, dTumor / 145)));
+
+      // Glow intensity proportional to selected stage
+      const normGlow = currentStage === 'ldv'
+        ? Math.min(1, pt.ldv / 5.4)
+        : currentStage === 'dose'
+          ? Math.min(1, dTumor / 146)
+          : Math.min(1, bedTumor / 230);
+      tumorMat.emissiveIntensity = 0.25 + 1.15 * normGlow;
+      tumorLight.intensity = 0.8 + 2.2 * normGlow;
+
+      // Highlight Femur Bone Marrow color from cool cyan (5 Gy) -> warm rose-red (11 Gy, IGPC-029!)
+      const mNorm = Math.min(1, dFemR / 11.5);
+      const mCol = new THREE.Color().setHSL(0.55 - 0.52 * mNorm, 0.85, 0.58);
+      marrowMatR.color.copy(mCol); marrowMatR.emissive.copy(mCol);
+      marrowMatL.color.copy(mCol); marrowMatL.emissive.copy(mCol);
+
+      drawAxialVoxelMap(pt, currentStage, gbq);
+      drawWorkflowMiniPlot(pt);
+    }
+
+    document.querySelectorAll('[data-wf]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentWf = btn.dataset.wf;
+        document.querySelectorAll('[data-wf]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        updatePatientView();
+      });
+    });
+
+    document.querySelectorAll('[data-stage]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentStage = btn.dataset.stage;
+        document.querySelectorAll('[data-stage]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        updatePatientView();
+      });
+    });
+
+    document.querySelectorAll('[data-pt]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentPt = btn.dataset.pt;
+        document.querySelectorAll('[data-pt]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        updatePatientView();
+      });
+    });
+
+    gbqSlider.addEventListener('input', updatePatientView);
+
+    document.querySelectorAll('[data-cam]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const c = btn.dataset.cam;
+        document.querySelectorAll('[data-cam]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        autoOrbit = c === 'orbit';
+        if (c === 'iso') camera.position.set(0.3, 4.6, 5.2);
+        if (c === 'axial') camera.position.set(0, 6.6, 0.15);
+        if (c === 'coronal') camera.position.set(0, 0.3, 6.4);
+        controls.target.set(0, 0, 0);
+        controls.update();
+      });
+    });
+
+    document.getElementById('tog-map').addEventListener('change', (e) => { axialSlice.visible = e.target.checked; });
+    document.getElementById('tog-beta').addEventListener('change', (e) => { betaGroup.visible = e.target.checked; });
+    document.getElementById('tog-aif').addEventListener('change', (e) => { aifFemurGroup.visible = e.target.checked; });
+    document.getElementById('tog-theme').addEventListener('change', (e) => {
+      document.documentElement.setAttribute('data-theme', e.target.checked ? 'light' : 'dark');
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // =========================================================================
+    // 5. MAIN 60FPS ANIMATION LOOP
+    // =========================================================================
+    function animate() {
+      requestAnimationFrame(animate);
+      frameN += 1;
+
+      if (autoOrbit) {
+        const t = performance.now() * 0.00028;
+        camera.position.x = Math.cos(t) * 6.0;
+        camera.position.z = Math.sin(t) * 6.0;
+        camera.position.y = 3.8;
+        camera.lookAt(0, 0, 0);
+      }
+      controls.update();
+
+      // Animate arterial tracer flow along Common Iliac Arteries (AIF)
+      aifBoluses.forEach((b) => {
+        b.u = (b.u + 0.006) % 1;
+        b.mesh.position.copy(arteryCurves[b.curveIdx].getPoint(b.u));
+      });
+
+      // Spawn 177Lu β⁻ & γ tracks scaled by activity
+      const rate = parseFloat(gbqSlider.value) >= 7.0 ? 2 : 4;
+      if (frameN % rate === 0) {
+        spawnLu177Track();
+      }
+
+      for (let i = activeTracks.length - 1; i >= 0; i--) {
+        const tr = activeTracks[i];
+        tr.age += 1;
+        if (tr.age >= tr.maxAge) {
+          betaGroup.remove(tr.line);
+          tr.geo.dispose();
+          tr.mat.dispose();
+          activeTracks.splice(i, 1);
+        } else {
+          tr.mat.opacity = (1 - tr.age / tr.maxAge) * 0.9;
+        }
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    updatePatientView();
+    animate();
+  </script>
+</body>
+</html>

@@ -155,6 +155,17 @@ excerpt: "Academic profile of Thanh-Tai Duong, Ph.D., an Iowa-licensed therapeut
       <span class="lab-mini-desc">Utrecht ¹⁹²Ir stepping source &amp; 3D pear isodose contraction across pelvic bone &amp; rectal air (egs_brachy MC).</span>
       <span class="lab-mini-go">Launch 3D Brachy studio <span class="lab-mini-arrow">→</span></span>
     </a>
+    <a class="lab-mini-card" href="/3d-rpt/" style="grid-column: 1 / -1; border-left-width: 4px;">
+      <div class="lab-mini-head">
+        <svg class="lab-mini-svg" viewBox="0 0 56 44" aria-hidden="true"><ellipse cx="28" cy="22" rx="22" ry="15" fill="currentColor" fill-opacity="0.10" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.55"/><circle cx="14" cy="22" r="4.5" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1"/><circle cx="42" cy="22" r="4.5" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1"/><circle cx="28" cy="23" r="6" fill="currentColor" fill-opacity="0.22"/><circle cx="30" cy="24" r="3.2" fill="#ef4444"/><path d="M22 6 L20 18 M34 6 L36 18" stroke="#ef4444" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <div>
+          <span class="lab-mini-kicker">★ 3D Studio 03 · Frontiers in Oncology 2025 (1600821)</span>
+          <span class="lab-mini-title">3D Pre-Treatment ¹⁷⁷Lu-PSMA-617 Voxel Dosimetry (Proposed 1-PET vs. 3-Day SPECT)</span>
+        </div>
+      </div>
+      <span class="lab-mini-desc">Compare all 6 IGPC-2 patients (50.6–146.3 Gy tumor dose, 59.1–230.4 Gy BED, 5.3–11.0 Gy femur marrow) with live Logan Plot (R² = 0.99997), Iliac AIF flow, and ¹⁷⁷Lu β⁻/γ Monte Carlo tracks.</span>
+      <span class="lab-mini-go">Launch 3D ¹⁷⁷Lu-PSMA studio <span class="lab-mini-arrow">→</span></span>
+    </a>
     <a class="lab-mini-card" href="/research/#lab-brachy">
       <div class="lab-mini-head">
         <svg class="lab-mini-svg" viewBox="0 0 56 44" aria-hidden="true"><circle cx="20" cy="22" r="16" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2"/><circle cx="20" cy="22" r="10" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="2 2"/><circle cx="20" cy="22" r="3.5" fill="var(--acad-accent)"/><rect x="34" y="10" width="14" height="24" rx="2" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2"/></svg>

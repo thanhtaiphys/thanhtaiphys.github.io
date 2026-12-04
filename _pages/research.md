@@ -60,11 +60,12 @@ My research is built on long-term, multi-institutional collaborations across Nor
 
 ## Interactive Medical Physics Demonstrations
 
-The two interactive 3D WebGL studios and five paper-backed demonstrations below translate core equations and published findings from my peer-reviewed papers into hands-on visual explorations. *(Educational conceptual demonstrations of published methodology; not intended for clinical treatment planning.)*
+The three interactive 3D WebGL studios and five paper-backed demonstrations below translate core equations and published findings from my peer-reviewed papers into hands-on visual explorations. *(Educational conceptual demonstrations of published methodology; not intended for clinical treatment planning.)*
 
 <nav class="lab-jump-nav" aria-label="Jump to interactive laboratory">
   <a class="lab-jump-pill" href="#lab-3d-vmat">★ 3D VMAT Studio</a>
   <a class="lab-jump-pill" href="#lab-3d-brachy">★ 3D HDR Brachytherapy Studio</a>
+  <a class="lab-jump-pill" href="#lab-3d-rpt">★ 3D ¹⁷⁷Lu-PSMA Studio</a>
   <a class="lab-jump-pill" href="#lab-brachy">Lab 01: Beyond TG-43 (2D Tables)</a>
   <a class="lab-jump-pill" href="#lab-aircavity">Lab 02: JO-IMRT Air-Cavity MC</a>
   <a class="lab-jump-pill" href="#lab-gamma">Lab 03: 1D Gamma Index QA</a>
@@ -96,6 +97,19 @@ The two interactive 3D WebGL studios and five paper-backed demonstrations below 
     <iframe src="/3d-brachy/?embed=1" title="Interactive 3D HDR Brachytherapy Studio" loading="lazy" style="width:100%;height:100%;border:0;display:block;"></iframe>
   </div>
   <p class="lab-footnote"><strong>Source data:</strong> Duong et al., <em>JACMP</em> 26(7), e70144 (2025), Tables 5–7 (12 <sup>192</sup>Ir Utrecht HDR cervical fractions, Oncentra TG-43 vs. <code>egs_brachy</code> MC: HR-CTV D<sub>90</sub> −7.9%, Bladder D<sub>2cc</sub> −3.9%, Rectum D<sub>2cc</sub> −3.6%, Sigmoid D<sub>2cc</sub> −4.2%) &amp; Tran, Duong et al., <em>JACMP</em> 27, e70627 (2026, #9 Most-Downloaded).</p>
+</section>
+
+<section id="lab-3d-rpt" class="physics-lab-card" aria-label="Interactive 3D 177Lu-PSMA-617 Personalized Radiotheranostics Studio">
+  <p class="lab-kicker">INTERACTIVE 3D WEBGL STUDIO 03 · FRONTIERS IN ONCOLOGY 2025 (1600821)</p>
+  <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.5rem;">
+    <h3>3D Pre-Treatment <sup>177</sup>Lu-PSMA-617 Voxel Dosimetry &amp; Logan Graphical Analysis</h3>
+    <a class="lab-play-btn" href="/3d-rpt/" target="_blank" rel="noopener" style="text-decoration:none;">Launch Full-Screen 3D RPT ↗</a>
+  </div>
+  <p class="lab-question">“How can a single 22-min pre-treatment dynamic <sup>18</sup>F-DCFPyL PET/CT scan (Logan LDV × Iliac AIF AUC) predict 3D <code>egs_mird</code> tumor &amp; bone marrow doses without 3-day post-treatment SPECT/CT?”</p>
+  <div style="position:relative;width:100%;height:540px;border-radius:8px;overflow:hidden;border:1px solid var(--acad-border);background:#0b1220;">
+    <iframe src="/3d-rpt/?embed=1" title="Interactive 3D 177Lu-PSMA-617 Radiotheranostics Studio" loading="lazy" style="width:100%;height:100%;border:0;display:block;"></iframe>
+  </div>
+  <p class="lab-footnote"><strong>Source data:</strong> Duong et al., <em>Frontiers in Oncology</em> 15:1600821 (2025), Tables 1–7 &amp; Figs. 1–4 — all 6 IGPC-2 prostate cancer patients (NCT04009174), voxel-wise Logan LDV (mean R² = 0.999973 ± 0.000047), <code>egs_mird</code> Monte Carlo (Tumor 50.6–146.3 Gy, BED 59.1–230.4 Gy, Femur Marrow 5.3–11.0 Gy at 7.4 GBq).</p>
 </section>
 
 <section id="lab-brachy" class="physics-lab-card" aria-label="Beyond TG-43 Brachytherapy Demo">
