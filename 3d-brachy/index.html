@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D HDR Brachytherapy (egs_brachy Beyond TG-43) — Thanh-Tai Duong, Ph.D.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: rgba(15, 23, 42, 0.85);
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --navy: #7dd3fc;
+      --gold: #e5be76;
+      --btn-bg: rgba(30, 41, 59, 0.78);
+      --btn-active: #7dd3fc;
+      --btn-active-txt: #0b1120;
+    }
+    html[data-theme="light"] {
+      --bg: #f4f6f9;
+      --panel: rgba(255, 255, 255, 0.89);
+      --border: rgba(27, 54, 93, 0.16);
+      --text: #1e293b;
+      --muted: #526071;
+      --navy: #1b365d;
+      --gold: #9a6b2f;
+      --btn-bg: rgba(241, 245, 249, 0.92);
+      --btn-active: #1b365d;
+      --btn-active-txt: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+    #canvas-wrap { position: fixed; inset: 0; }
+    .hud-top {
+      position: fixed;
+      top: 16px;
+      left: 18px;
+      z-index: 10;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 16px;
+      max-width: 430px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+    }
+    .hud-kicker {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+    .hud-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.22;
+      margin-bottom: 4px;
+    }
+    .hud-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .hud-controls {
+      position: fixed;
+      top: 16px;
+      right: 18px;
+      z-index: 10;
+      width: 292px;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .ctrl-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    button.pill {
+      flex: 1;
+      min-width: 60px;
+      padding: 6px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--btn-bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    button.pill:hover { border-color: var(--navy); }
+    button.pill.is-active {
+      background: var(--btn-active);
+      border-color: var(--btn-active);
+      color: var(--btn-active-txt);
+    }
+    button.pill-gold { border-color: var(--gold); color: var(--gold); }
+    button.pill-gold.is-active, button.pill-gold:hover { background: var(--gold); color: #0b1120; }
+    .toggles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      font-size: 11px;
+    }
+    .toggles label { display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--text); }
+    .hud-bottom {
+      position: fixed;
+      bottom: 16px;
+      left: 18px;
+      right: 18px;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      pointer-events: none;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .telemetry-strip {
+      pointer-events: auto;
+      display: flex;
+      gap: 6px;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    }
+    .t-card { padding: 2px 10px; border-right: 1px solid var(--border); }
+    .t-card:last-child { border-right: 0; }
+    .t-k { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .t-v { font-family: 'Newsreader', Georgia, serif; font-size: 17px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+    .t-v.gold { color: var(--gold); }
+    .t-sub { font-size: 9.5px; color: var(--muted); }
+    .legend-box {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+    .hud-back {
+      display: inline-block;
+      margin-bottom: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--navy);
+      text-decoration: none;
+    }
+    .hud-back:hover { text-decoration: underline; }
+    body.is-embed .hud-top { display: none; }
+    body.is-embed .hud-controls { top: 10px; right: 10px; width: 250px; padding: 10px 11px; gap: 8px; }
+    body.is-embed .hud-bottom { bottom: 10px; left: 10px; right: 10px; }
+    body.is-embed .legend-box { display: none; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+
+  <div class="hud-top">
+    <a class="hud-back" href="/research/">← Back to thanhtaiduong.com/research</a>
+    <div class="hud-kicker">3D BRACHYTHERAPY STUDIO · JACMP 2025 (e70144) &amp; 2026 (e70627)</div>
+    <div class="hud-title">Beyond TG-43: 3D <code>egs_brachy</code> HDR Brachytherapy</div>
+    <div class="hud-sub">Utrecht tandem-and-ovoids <sup>192</sup>Ir HDR cervical brachytherapy. Toggle between homogeneous water (TG-43) and heterogeneous DICOM-RT Monte Carlo (<code>egs_brachy</code>) to see pear-shaped 3D isodose contraction across pelvic bone &amp; rectal air.</div>
+  </div>
+
+  <div class="hud-controls">
+    <div>
+      <div class="ctrl-label"><span>Dose Calculation Formalism</span></div>
+      <div class="btn-row">
+        <button class="pill pill-gold is-active" data-mode="mc">egs_brachy MC</button>
+        <button class="pill" data-mode="tg43">AAPM TG-43 Water</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="ctrl-label"><span>Published Cohort (Tables 5–7)</span></div>
+      <div class="btn-row">
+        <button class="pill is-active" data-cohort="median">Median</button>
+        <button class="pill" data-cohort="ptA">Pt A</button>
+        <button class="pill" data-cohort="ptB">Pt B</button>
+        <button class="pill" data-cohort="ptC">Pt C</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="ctrl-label"><span>Camera View</span></div>
+      <div class="btn-row">
+        <button class="pill is-active" data-cam="iso">3D Iso</button>
+        <button class="pill" data-cam="coronal">Coronal</button>
+        <button class="pill" data-cam="sagittal">Sagittal</button>
+        <button class="pill" data-cam="orbit">Auto-Orbit</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="ctrl-label">
+        <span><sup>192</sup>Ir Source Stepping</span>
+        <span id="dwell-readout">Dwell 1 / 11</span>
+      </div>
+      <div class="btn-row">
+        <button id="step-btn" class="pill is-active">⏸ Pause <sup>192</sup>Ir Stepping</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="ctrl-label"><span>3D Layers &amp; Theme</span></div>
+      <div class="toggles">
+        <label><input id="tog-iso" type="checkbox" checked /> 3D Pear Isodose</label>
+        <label><input id="tog-rays" type="checkbox" checked /> <sup>192</sup>Ir γ &amp; Scatter</label>
+        <label><input id="tog-oar" type="checkbox" checked /> Pelvic OARs &amp; Bone</label>
+        <label><input id="tog-theme" type="checkbox" /> Light Theme</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="hud-bottom">
+    <div class="telemetry-strip">
+      <div class="t-card"><div class="t-k">HR-CTV D₉₀</div><div id="tel-ctv" class="t-v gold">—</div><div id="tel-ctv-sub" class="t-sub">—</div></div>
+      <div class="t-card"><div class="t-k">Bladder D₂cc</div><div id="tel-blad" class="t-v">—</div><div id="tel-blad-sub" class="t-sub">—</div></div>
+      <div class="t-card"><div class="t-k">Rectum D₂cc</div><div id="tel-rect" class="t-v">—</div><div id="tel-rect-sub" class="t-sub">—</div></div>
+      <div class="t-card"><div class="t-k">Sigmoid D₂cc</div><div id="tel-sig" class="t-v">—</div><div id="tel-sig-sub" class="t-sub">—</div></div>
+    </div>
+    <div class="legend-box">
+      <span><span class="dot" style="background:#ef4444;"></span><sup>192</sup>Ir Source</span>
+      <span><span class="dot" style="background:#f59e0b;"></span>HR-CTV &amp; 100% Rx</span>
+      <span><span class="dot" style="background:#38bdf8;"></span>Bladder / Rectum / Sigmoid</span>
+      <span><span class="dot" style="background:#cbd5e1;"></span>Pelvic Bone (&gt;1.1 g/cm³)</span>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    if (new URLSearchParams(window.location.search).get('embed') === '1') {
+      document.body.classList.add('is-embed');
+    }
+
+    const container = document.getElementById('canvas-wrap');
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(4.1, 2.1, 4.9);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.target.set(0, 0.15, 0);
+    controls.minDistance = 2.2;
+    controls.maxDistance = 12;
+
+    // Lighting
+    scene.add(new THREE.AmbientLight(0xdbeafe, 0.85));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
+    keyLight.position.set(5, 7, 6);
+    scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(0x7dd3fc, 0.7);
+    rimLight.position.set(-5, 3, -5);
+    scene.add(rimLight);
+    const sourceLight = new THREE.PointLight(0xff4d4f, 2.2, 5.5);
+    scene.add(sourceLight);
+
+    const gridHelper = new THREE.GridHelper(10, 20, 0x334155, 0x1e293b);
+    gridHelper.position.y = -2.2;
+    scene.add(gridHelper);
+
+    // =========================================================================
+    // 1. UTRECHT TANDEM & OVOIDS APPLICATOR + 11 DWELL POSITIONS
+    // =========================================================================
+    const appGroup = new THREE.Group();
+    scene.add(appGroup);
+
+    const metalMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.25, metalness: 0.78 });
+    const ovoidMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.35, metalness: 0.45 });
+
+    // Curved intrauterine tandem (catheter curve going superior + slightly anterior)
+    const tandemCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, -1.85, 0),
+      new THREE.Vector3(0, -0.75, 0.02),
+      new THREE.Vector3(0, 0.0, 0.08),
+      new THREE.Vector3(0, 0.78, 0.24),
+      new THREE.Vector3(0, 1.42, 0.44),
+    ]);
+    const tandemMesh = new THREE.Mesh(new THREE.TubeGeometry(tandemCurve, 44, 0.055, 16, false), metalMat);
+    appGroup.add(tandemMesh);
+
+    // Left & Right Utrecht Ovoids + stems
+    [-1, 1].forEach((side) => {
+      const stemCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(side * 0.14, -1.85, -0.05),
+        new THREE.Vector3(side * 0.28, -0.95, -0.02),
+        new THREE.Vector3(side * 0.48, -0.32, 0.04),
+      ]);
+      appGroup.add(new THREE.Mesh(new THREE.TubeGeometry(stemCurve, 24, 0.042, 12, false), metalMat));
+
+      const ovoidGeo = new THREE.SphereGeometry(0.24, 24, 18);
+      ovoidGeo.scale(0.85, 1.25, 0.92);
+      const ovoid = new THREE.Mesh(ovoidGeo, ovoidMat);
+      ovoid.position.set(side * 0.52, -0.22, 0.06);
+      ovoid.rotation.z = -side * 0.18;
+      appGroup.add(ovoid);
+    });
+
+    // 11 authentic HDR dwell positions (7 along tandem + 2 in left ovoid + 2 in right ovoid)
+    const dwellPoints = [
+      tandemCurve.getPoint(0.96),
+      tandemCurve.getPoint(0.86),
+      tandemCurve.getPoint(0.76),
+      tandemCurve.getPoint(0.66),
+      tandemCurve.getPoint(0.56),
+      tandemCurve.getPoint(0.46),
+      tandemCurve.getPoint(0.38),
+      new THREE.Vector3(-0.52, -0.10, 0.06),
+      new THREE.Vector3(-0.52, -0.30, 0.06),
+      new THREE.Vector3(0.52, -0.10, 0.06),
+      new THREE.Vector3(0.52, -0.30, 0.06),
+    ];
+
+    const dwellMarkerMat = new THREE.MeshBasicMaterial({ color: 0xfca5a5, transparent: true, opacity: 0.65 });
+    dwellPoints.forEach((pt) => {
+      const m = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 10), dwellMarkerMat);
+      m.position.copy(pt);
+      appGroup.add(m);
+    });
+
+    // Active glowing 192Ir source capsule (3.5 mm active length)
+    const irSource = new THREE.Mesh(
+      new THREE.CapsuleGeometry(0.045, 0.11, 8, 16),
+      new THREE.MeshBasicMaterial({ color: 0xff4d4f })
+    );
+    appGroup.add(irSource);
+
+    // =========================================================================
+    // 2. 3D PELVIC ANATOMY (HR-CTV, BLADDER, RECTUM + AIR, SIGMOID, PELVIC BONE)
+    // =========================================================================
+    const anatomyGroup = new THREE.Group();
+    scene.add(anatomyGroup);
+
+    // HR-CTV (Cervical Tumor wrapping tandem & ovoids)
+    const ctvGeo = new THREE.SphereGeometry(0.64, 32, 24);
+    const ctvPos = ctvGeo.attributes.position;
+    for (let i = 0; i < ctvPos.count; i++) {
+      const x = ctvPos.getX(i), y = ctvPos.getY(i), z = ctvPos.getZ(i);
+      const pear = y > 0 ? 1 - 0.34 * (y / 0.64) : 1 + 0.14 * (-y / 0.64);
+      ctvPos.setXYZ(i, x * pear * 1.12, y * 1.25, z * pear * 0.95);
+    }
+    ctvGeo.computeVertexNormals();
+    const ctvMesh = new THREE.Mesh(
+      ctvGeo,
+      new THREE.MeshPhysicalMaterial({
+        color: 0xf59e0b,
+        emissive: 0xd97706,
+        emissiveIntensity: 0.25,
+        transparent: true,
+        opacity: 0.26,
+        roughness: 0.3,
+        depthWrite: false,
+      })
+    );
+    ctvMesh.position.set(0, 0.18, 0.12);
+    scene.add(ctvMesh);
+
+    // Anterior Bladder (translucent cyan-blue)
+    const bladderMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(0.56, 28, 20),
+      new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.22, roughness: 0.25, depthWrite: false })
+    );
+    bladderMesh.scale.set(1.15, 0.85, 0.9);
+    bladderMesh.position.set(0, 0.32, 1.08);
+    anatomyGroup.add(bladderMesh);
+
+    // Posterior Rectum (translucent slate-blue cylinder) + Rectal Air Pocket (<0.604 g/cm3)
+    const rectumMesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.28, 0.25, 2.3, 24),
+      new THREE.MeshPhysicalMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.24, roughness: 0.35, depthWrite: false })
+    );
+    rectumMesh.position.set(0, -0.25, -0.78);
+    rectumMesh.rotation.x = 0.14;
+    anatomyGroup.add(rectumMesh);
+
+    const airPocketMat = new THREE.MeshStandardMaterial({
+      color: 0x0f172a,
+      emissive: 0x38bdf8,
+      emissiveIntensity: 0.35,
+      transparent: true,
+      opacity: 0.65,
+      wireframe: true,
+    });
+    const airPocket = new THREE.Mesh(new THREE.SphereGeometry(0.19, 16, 14), airPocketMat);
+    airPocket.scale.set(0.9, 1.6, 0.85);
+    airPocket.position.set(0, -0.18, -0.78);
+    anatomyGroup.add(airPocket);
+
+    // Superior-Posterior Sigmoid Colon
+    const sigCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0.05, 0.65, -0.72),
+      new THREE.Vector3(0.45, 1.05, -0.45),
+      new THREE.Vector3(0.18, 1.38, -0.12),
+      new THREE.Vector3(-0.35, 1.52, -0.35),
+    ]);
+    const sigMesh = new THREE.Mesh(
+      new THREE.TubeGeometry(sigCurve, 32, 0.18, 16, false),
+      new THREE.MeshPhysicalMaterial({ color: 0x818cf8, transparent: true, opacity: 0.26, roughness: 0.35, depthWrite: false })
+    );
+    anatomyGroup.add(sigMesh);
+
+    // Bilateral Pelvic Cortical Bone Wings (>1.10 g/cm3 — highlighted in egs_brachy MC mode!)
+    const boneMat = new THREE.MeshStandardMaterial({
+      color: 0xe2e8f0,
+      emissive: 0x94a3b8,
+      emissiveIntensity: 0.15,
+      transparent: true,
+      opacity: 0.36,
+      roughness: 0.4,
+    });
+    const boneMeshes = [];
+    [-1, 1].forEach((side) => {
+      const wingGeo = new THREE.TorusGeometry(1.05, 0.22, 16, 36, Math.PI * 0.85);
+      const wing = new THREE.Mesh(wingGeo, boneMat);
+      wing.position.set(side * 1.15, 0.15, 0);
+      wing.rotation.y = side * 0.65;
+      wing.rotation.z = side * 0.45;
+      anatomyGroup.add(wing);
+      boneMeshes.push(wing);
+    });
+
+    // =========================================================================
+    // 3. 3D PEAR-SHAPED ISODOSE SHELLS (100% Rx, 75%, 50%) — TG-43 vs egs_brachy MC
+    // =========================================================================
+    const isodoseGroup = new THREE.Group();
+    isodoseGroup.position.set(0, 0.18, 0.12);
+    scene.add(isodoseGroup);
+
+    function createPearIsodose(scaleBase, colorHex, opacity, wireframe) {
+      const geo = new THREE.SphereGeometry(scaleBase, 36, 26);
+      const pos = geo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+        // Authentic Manchester / Utrecht pear-shaped HDR brachytherapy isodose
+        const normY = y / scaleBase;
+        const pearW = normY > 0 ? Math.max(0.55, 1 - 0.38 * normY) : 1 + 0.22 * (-normY);
+        pos.setXYZ(i, x * pearW * 1.15, y * 1.28, z * pearW * 0.92);
+      }
+      geo.computeVertexNormals();
+      const mat = new THREE.MeshPhongMaterial({
+        color: colorHex,
+        emissive: colorHex,
+        emissiveIntensity: 0.35,
+        transparent: true,
+        opacity,
+        wireframe,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      });
+      return new THREE.Mesh(geo, mat);
+    }
+
+    const iso100 = createPearIsodose(0.76, 0xf59e0b, 0.26, false);
+    const iso75 = createPearIsodose(1.02, 0xfbbf24, 0.14, false);
+    const iso50 = createPearIsodose(1.32, 0x38bdf8, 0.20, true);
+    isodoseGroup.add(iso100, iso75, iso50);
+
+    // =========================================================================
+    // 4. 3D 192Ir GAMMA RAYS & STOCHASTIC COMPTON SCATTER TRACKS
+    // =========================================================================
+    const raysGroup = new THREE.Group();
+    scene.add(raysGroup);
+    const activeRays = [];
+
+    function spawnGammaTrack(origin) {
+      const dir = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize();
+      const pts = [origin.clone()];
+      let cur = origin.clone();
+      const segs = 3 + Math.floor(Math.random() * 3);
+      for (let s = 0; s < segs; s++) {
+        const len = s === 0 ? 0.35 + Math.random() * 0.45 : 0.16 + Math.random() * 0.22;
+        cur = cur.clone().addScaledVector(dir, len);
+        pts.push(cur);
+        // Compton scattering deflection in pelvic tissue
+        dir.add(new THREE.Vector3((Math.random() - 0.5) * 1.4, (Math.random() - 0.5) * 1.4, (Math.random() - 0.5) * 1.4)).normalize();
+      }
+      const geo = new THREE.BufferGeometry().setFromPoints(pts);
+      const mat = new THREE.LineBasicMaterial({ color: 0xfb7185, transparent: true, opacity: 0.85 });
+      const line = new THREE.Line(geo, mat);
+      raysGroup.add(line);
+      activeRays.push({ line, geo, mat, age: 0, maxAge: 32 + Math.floor(Math.random() * 18) });
+      if (activeRays.length > 36) {
+        const old = activeRays.shift();
+        raysGroup.remove(old.line);
+        old.geo.dispose();
+        old.mat.dispose();
+      }
+    }
+
+    // =========================================================================
+    // 5. PUBLISHED JACMP 2025 (e70144) TABLES 5–7 COHORT DATA & UI CONTROLS
+    // =========================================================================
+    const cohorts = {
+      median: {
+        ctv:  { tg43: '100.0% Dx', mc: '92.1% Dx', diff: '−7.9% (Median 12 Fx)' },
+        blad: { tg43: '77.8% Dx',  mc: '73.9% Dx', diff: '−3.9% (p < 0.01)' },
+        rect: { tg43: '64.6% Dx',  mc: '61.0% Dx', diff: '−3.6% (p < 0.01)' },
+        sig:  { tg43: '55.4% Dx',  mc: '51.2% Dx', diff: '−4.2% (p < 0.01)' },
+        scaleMC: 0.91,
+      },
+      ptA: {
+        ctv:  { tg43: '101.2% Dx', mc: '92.8% Dx', diff: '−8.4% (Fx 1 · 650 cGy)' },
+        blad: { tg43: '82.1% Dx',  mc: '77.8% Dx', diff: '−4.3%' },
+        rect: { tg43: '61.5% Dx',  mc: '58.1% Dx', diff: '−3.4%' },
+        sig:  { tg43: '52.0% Dx',  mc: '48.1% Dx', diff: '−3.9%' },
+        scaleMC: 0.90,
+      },
+      ptB: {
+        ctv:  { tg43: '99.4% Dx',  mc: '92.3% Dx', diff: '−7.1% (Fx 1 · 500 cGy)' },
+        blad: { tg43: '74.5% Dx',  mc: '71.0% Dx', diff: '−3.5%' },
+        rect: { tg43: '67.2% Dx',  mc: '63.7% Dx', diff: '−3.5%' },
+        sig:  { tg43: '58.3% Dx',  mc: '54.2% Dx', diff: '−4.1%' },
+        scaleMC: 0.92,
+      },
+      ptC: {
+        ctv:  { tg43: '100.5% Dx', mc: '92.0% Dx', diff: '−8.5% (Fx 4 · 750 cGy)' },
+        blad: { tg43: '79.2% Dx',  mc: '75.1% Dx', diff: '−4.1%' },
+        rect: { tg43: '65.8% Dx',  mc: '61.9% Dx', diff: '−3.9%' },
+        sig:  { tg43: '54.7% Dx',  mc: '50.1% Dx', diff: '−4.6%' },
+        scaleMC: 0.895,
+      },
+    };
+
+    let currentMode = 'mc';
+    let currentCohort = 'median';
+    let targetScale = 0.91;
+    let currentScale = 0.91;
+    let stepping = true;
+    let autoOrbit = false;
+    let dwellIdx = 0;
+    let dwellTimer = 0;
+    let frameN = 0;
+
+    function updateTelemetry() {
+      const c = cohorts[currentCohort];
+      const isMC = currentMode === 'mc';
+      targetScale = isMC ? c.scaleMC : 1.0;
+
+      document.getElementById('tel-ctv').textContent = isMC ? c.ctv.mc : c.ctv.tg43;
+      document.getElementById('tel-ctv-sub').textContent = isMC ? c.ctv.diff : 'TG-43 homogeneous water';
+      document.getElementById('tel-blad').textContent = isMC ? c.blad.mc : c.blad.tg43;
+      document.getElementById('tel-blad-sub').textContent = isMC ? c.blad.diff : 'Oncentra TPS';
+      document.getElementById('tel-rect').textContent = isMC ? c.rect.mc : c.rect.tg43;
+      document.getElementById('tel-rect-sub').textContent = isMC ? c.rect.diff : 'Oncentra TPS';
+      document.getElementById('tel-sig').textContent = isMC ? c.sig.mc : c.sig.tg43;
+      document.getElementById('tel-sig-sub').textContent = isMC ? c.sig.diff : 'Oncentra TPS';
+
+      // Highlight pelvic cortical bone & air pocket in MC mode; ghost them in TG-43 water mode
+      boneMat.opacity = isMC ? 0.38 : 0.08;
+      airPocketMat.opacity = isMC ? 0.68 : 0.10;
+    }
+
+    document.querySelectorAll('[data-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentMode = btn.dataset.mode;
+        document.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        updateTelemetry();
+      });
+    });
+
+    document.querySelectorAll('[data-cohort]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentCohort = btn.dataset.cohort;
+        document.querySelectorAll('[data-cohort]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        updateTelemetry();
+      });
+    });
+
+    document.querySelectorAll('[data-cam]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const c = btn.dataset.cam;
+        document.querySelectorAll('[data-cam]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        autoOrbit = c === 'orbit';
+        if (c === 'iso') camera.position.set(4.1, 2.1, 4.9);
+        if (c === 'coronal') camera.position.set(0, 0.2, 6.2);
+        if (c === 'sagittal') camera.position.set(6.2, 0.2, 0.1);
+        controls.target.set(0, 0.15, 0);
+        controls.update();
+      });
+    });
+
+    const stepBtn = document.getElementById('step-btn');
+    stepBtn.addEventListener('click', () => {
+      stepping = !stepping;
+      stepBtn.classList.toggle('is-active', stepping);
+      stepBtn.innerHTML = stepping ? '⏸ Pause <sup>192</sup>Ir Stepping' : '▶ Resume <sup>192</sup>Ir Stepping';
+    });
+
+    document.getElementById('tog-iso').addEventListener('change', (e) => { isodoseGroup.visible = e.target.checked; });
+    document.getElementById('tog-rays').addEventListener('change', (e) => { raysGroup.visible = e.target.checked; });
+    document.getElementById('tog-oar').addEventListener('change', (e) => { anatomyGroup.visible = e.target.checked; });
+    document.getElementById('tog-theme').addEventListener('change', (e) => {
+      document.documentElement.setAttribute('data-theme', e.target.checked ? 'light' : 'dark');
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // =========================================================================
+    // 6. MAIN 60FPS ANIMATION LOOP
+    // =========================================================================
+    function animate() {
+      requestAnimationFrame(animate);
+      frameN += 1;
+
+      if (autoOrbit) {
+        const t = performance.now() * 0.0003;
+        camera.position.x = Math.cos(t) * 5.6;
+        camera.position.z = Math.sin(t) * 5.6;
+        camera.position.y = 2.0;
+        camera.lookAt(0, 0.15, 0);
+      }
+      controls.update();
+
+      // Smoothly morph 3D pear isodose shells when toggling TG-43 <-> egs_brachy MC!
+      currentScale += (targetScale - currentScale) * 0.08;
+      isodoseGroup.scale.setScalar(currentScale);
+
+      // Step 192Ir source smoothly through the 11 Utrecht dwell positions
+      if (stepping) {
+        dwellTimer += 1;
+        if (dwellTimer >= 42) {
+          dwellTimer = 0;
+          dwellIdx = (dwellIdx + 1) % dwellPoints.length;
+          document.getElementById('dwell-readout').textContent = 'Dwell ' + (dwellIdx + 1) + ' / ' + dwellPoints.length;
+        }
+      }
+      const targetPos = dwellPoints[dwellIdx];
+      irSource.position.lerp(targetPos, 0.18);
+      sourceLight.position.copy(irSource.position);
+
+      // Emit 192Ir gamma & Compton scatter tracks from active dwell position
+      if (frameN % 3 === 0) {
+        spawnGammaTrack(irSource.position);
+      }
+
+      for (let i = activeRays.length - 1; i >= 0; i--) {
+        const r = activeRays[i];
+        r.age += 1;
+        if (r.age >= r.maxAge) {
+          raysGroup.remove(r.line);
+          r.geo.dispose();
+          r.mat.dispose();
+          activeRays.splice(i, 1);
+        } else {
+          r.mat.opacity = (1 - r.age / r.maxAge) * 0.85;
+        }
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    irSource.position.copy(dwellPoints[0]);
+    updateTelemetry();
+    animate();
+  </script>
+</body>
+</html>
