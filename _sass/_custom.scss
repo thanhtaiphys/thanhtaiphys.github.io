@@ -827,6 +827,172 @@ html[data-theme="dark"] .btn--primary {
   object-position: center center;
 }
 
+/* ==========================================================================
+   Interactive Medical Physics Lab Demos (Research Page)
+   Editorial notebook aesthetic inspired by physics laboratory demonstrations
+   ========================================================================== */
+.physics-lab-card {
+  margin: 1.5rem 0 2.1rem;
+  padding: 1.35rem 1.45rem 1.2rem;
+  border: 1px solid var(--acad-border-strong);
+  border-top: 3px solid var(--acad-navy);
+  border-radius: 8px;
+  background: var(--acad-surface);
+  box-shadow: var(--acad-shadow);
+}
+
+.lab-kicker {
+  margin: 0 0 0.25rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--acad-accent);
+}
+
+.physics-lab-card h3 {
+  margin: 0 0 0.35rem !important;
+  font-family: var(--acad-font-serif);
+  font-size: 1.22rem;
+  color: var(--acad-heading);
+}
+
+.lab-question {
+  margin: 0 0 0.95rem;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--acad-muted);
+}
+
+.lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.lab-toggle {
+  padding: 0.38rem 0.85rem;
+  border: 1px solid var(--acad-border-strong);
+  border-radius: 5px;
+  background: var(--acad-surface-subtle);
+  color: var(--acad-text);
+  font-family: var(--acad-font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.lab-toggle:hover {
+  border-color: var(--acad-navy);
+}
+
+.lab-toggle.is-active {
+  background: var(--acad-navy);
+  border-color: var(--acad-navy);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .lab-toggle.is-active {
+  color: #0b1120;
+}
+
+.lab-sliders {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1.2rem;
+  margin: 0.4rem 0 0.95rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 6px;
+  background: var(--acad-surface-subtle);
+  border: 1px solid var(--acad-border);
+}
+
+.lab-slider-field label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--acad-heading);
+  margin-bottom: 0.25rem;
+}
+
+.lab-slider-field input[type="range"] {
+  width: 100%;
+  accent-color: var(--acad-navy);
+  cursor: pointer;
+}
+
+.lab-canvas {
+  display: block;
+  width: 100%;
+  height: 250px;
+  border: 1px solid var(--acad-border);
+  border-radius: 6px;
+  background: var(--acad-surface-subtle);
+}
+
+.lab-readout-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+
+.lab-readout-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.lab-stat {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--acad-border);
+  border-radius: 5px;
+  background: var(--acad-surface-subtle);
+}
+
+.lab-stat-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--acad-muted);
+}
+
+.lab-stat-val {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--acad-font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--acad-navy);
+}
+
+.lab-note {
+  margin: 0.85rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.52;
+  color: var(--acad-text);
+}
+
+.lab-footnote {
+  margin: 0.55rem 0 0;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--acad-border);
+  font-size: 0.74rem;
+  color: var(--acad-muted);
+}
+
+@media (max-width: 700px) {
+  .lab-sliders,
+  .lab-readout-grid,
+  .lab-readout-grid--two {
+    grid-template-columns: 1fr;
+  }
+}
+
 .photo-card figcaption {
   padding: 0.75rem 0.9rem 0.85rem;
   font-size: 0.81rem;

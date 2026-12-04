@@ -57,3 +57,74 @@ My research is built on long-term, multi-institutional collaborations across Nor
 - How can advanced radiotherapy technologies be commissioned, verified, and taught safely across diverse clinical settings?
 
 <div class="research-note"><strong>Open to collaboration.</strong> I welcome collaborative projects spanning radiation oncology physics, adaptive radiotherapy, Monte Carlo dosimetry, quantitative imaging, and multi-center validation. See the <a href="/publications/">complete 69-record bibliography</a> or <a href="/contact/">get in touch</a>.</div>
+
+## Interactive Medical Physics Demonstrations
+
+The three interactive demonstrations below translate core equations and published findings from my peer-reviewed papers into hands-on visual explorations. *(Educational conceptual demonstrations of published methodology; not intended for clinical treatment planning.)*
+
+<section class="physics-lab-card" aria-label="Beyond TG-43 Brachytherapy Demo">
+  <p class="lab-kicker">INTERACTIVE LAB 01 · JACMP 2025 (e70144) &amp; JACMP 2026 (e70627)</p>
+  <h3>Beyond TG-43: <code>egs_brachy</code> Monte Carlo vs. Water-Based HDR Brachytherapy</h3>
+  <p class="lab-question">“How much can homogeneous-water TG-43 overestimate pelvic HDR brachytherapy dose compared to patient-specific Monte Carlo?”</p>
+  <div class="lab-controls" role="group" aria-label="Brachytherapy calculation formalism">
+    <button type="button" class="lab-toggle is-active" data-brachy-mode="mc">egs_brachy Monte Carlo (DICOM-RT)</button>
+    <button type="button" class="lab-toggle" data-brachy-mode="tg43">AAPM TG-43 (Homogeneous Water)</button>
+  </div>
+  <canvas id="demo-brachy-canvas" class="lab-canvas" height="250"></canvas>
+  <p id="demo-brachy-readout" class="lab-note"></p>
+  <p class="lab-footnote"><strong>Source data:</strong> Duong et al., <em>J. Appl. Clin. Med. Phys.</em> 26(7), e70144 (2025) — 12 <sup>192</sup>Ir HDR cervical cancer fractions (Oncentra Brachy v4 vs. <code>egs_brachy</code> / <code>eb_gui</code>); Tran, Duong et al., <em>JACMP</em> 27, e70627 (2026).</p>
+</section>
+
+<section class="physics-lab-card" aria-label="Interactive 1D Gamma Index QA Explorer">
+  <p class="lab-kicker">INTERACTIVE LAB 02 · J. KING SAUD UNIV. – SCIENCE 2023 (102937)</p>
+  <h3>1D Gamma Index Radiotherapy QA Explorer</h3>
+  <p class="lab-question">“How do Dose-Difference (DD) and Distance-to-Agreement (DTA) tolerances detect spatial shifts and output errors in a 6 MV beam profile?”</p>
+  <div class="lab-controls" role="group" aria-label="Gamma criteria">
+    <button type="button" class="lab-toggle" data-gamma-crit="3/3">3% / 3 mm</button>
+    <button type="button" class="lab-toggle is-active" data-gamma-crit="3/2">3% / 2 mm (AAPM TG-218)</button>
+    <button type="button" class="lab-toggle" data-gamma-crit="2/2">2% / 2 mm (Strict)</button>
+  </div>
+  <div class="lab-sliders">
+    <div class="lab-slider-field">
+      <label for="gamma-shift"><span>Spatial Shift (DTA perturbation)</span><span id="gamma-shift-val">+1.5 mm</span></label>
+      <input id="gamma-shift" type="range" min="-4" max="4" step="0.1" value="1.5">
+    </div>
+    <div class="lab-slider-field">
+      <label for="gamma-dose"><span>Dose Output Error (DD perturbation)</span><span id="gamma-dose-val">+1.5%</span></label>
+      <input id="gamma-dose" type="range" min="-5" max="5" step="0.1" value="1.5">
+    </div>
+  </div>
+  <canvas id="demo-gamma-canvas" class="lab-canvas" height="260"></canvas>
+  <div class="lab-readout-grid lab-readout-grid--two">
+    <div class="lab-stat"><span class="lab-stat-label">1D Gamma Pass Rate (γ ≤ 1, ≥10% dose)</span><span id="gamma-pass-rate" class="lab-stat-val">—</span></div>
+    <div class="lab-stat"><span class="lab-stat-label">Maximum γ Value</span><span id="gamma-max-val" class="lab-stat-val">—</span></div>
+  </div>
+  <p class="lab-footnote"><strong>Source algorithm:</strong> Duong et al., <em>J. King Saud Univ. – Science</em> 35(10), 102937 (2023) &amp; <a href="https://github.com/thanhtaiphys/An-open-Source-Software-for-Calculating-1D-Gamma-Index-in-Radiation-Therapy" target="_blank" rel="noopener">open-source 1D Gamma Index repository</a>.</p>
+</section>
+
+<section class="physics-lab-card" aria-label="Personalized 177Lu-PSMA Radiotheranostics Dosimetry Demo">
+  <p class="lab-kicker">INTERACTIVE LAB 03 · FRONTIERS IN ONCOLOGY 2025 (1600821)</p>
+  <h3>Personalized <sup>177</sup>Lu-PSMA-617 Radiotheranostics Dosimetry &amp; BED</h3>
+  <p class="lab-question">“Why does a fixed 7.4 GBq radioligand cycle produce widely different tumor absorbed doses and BEDs across prostate cancer patients?”</p>
+  <div class="lab-controls" role="group" aria-label="Patient tumor avidity profile">
+    <button type="button" class="lab-toggle" data-rpt-avidity="low">Low Avidity (5.5 Gy/GBq)</button>
+    <button type="button" class="lab-toggle is-active" data-rpt-avidity="mean">Cohort Mean (10.4 Gy/GBq)</button>
+    <button type="button" class="lab-toggle" data-rpt-avidity="high">High Avidity (15.3 Gy/GBq)</button>
+  </div>
+  <div class="lab-sliders">
+    <div class="lab-slider-field" style="grid-column: 1 / -1;">
+      <label for="rpt-activity"><span>Administered <sup>177</sup>Lu-PSMA-617 Activity</span><span id="rpt-activity-val">7.4 GBq</span></label>
+      <input id="rpt-activity" type="range" min="3.7" max="10.0" step="0.1" value="7.4">
+    </div>
+  </div>
+  <canvas id="demo-rpt-canvas" class="lab-canvas" height="240"></canvas>
+  <div class="lab-readout-grid">
+    <div class="lab-stat"><span class="lab-stat-label">Tumor Absorbed Dose</span><span id="rpt-tumor-dose" class="lab-stat-val">—</span></div>
+    <div class="lab-stat"><span class="lab-stat-label">Tumor BED (Eq. 10 &amp; 12)</span><span id="rpt-tumor-bed" class="lab-stat-val">—</span></div>
+    <div class="lab-stat"><span class="lab-stat-label">Normal Prostate</span><span id="rpt-prostate-dose" class="lab-stat-val">—</span></div>
+    <div class="lab-stat"><span class="lab-stat-label">Bone Marrow (OAR)</span><span id="rpt-marrow-dose" class="lab-stat-val">—</span></div>
+  </div>
+  <p class="lab-footnote"><strong>Source model &amp; Table 1 parameters:</strong> Duong et al., <em>Frontiers in Oncology</em> 1600821 (2025) — <sup>18</sup>F-PSMA-1007 PET/CT Logan graphical analysis (mean R² = 0.999973) + <code>egs_mird</code> (Tumor 10.4 ± 4.9, Prostate 5.1 ± 0.7, Bone Marrow 1.0 ± 0.3 Gy/GBq; T<sub>1/2</sub> = 6.67 d, T<sub>rep</sub> = 1.5 h, T<sub>t</sub> = 33.5 d, α/β = 3 Gy).</p>
+</section>
+
+<script defer src="/assets/js/physics-demos.js"></script>
