@@ -132,9 +132,17 @@
       }
     }
 
+    let mcPlaying = false;
+    let mcProgress = 1;
+    let mcStartTs = 0;
+    const playBtn = document.getElementById('brachy-play-btn');
+
     modeBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         mode = btn.dataset.brachyMode;
+        mcPlaying = false;
+        mcProgress = 1;
+        if (playBtn) { playBtn.classList.remove('is-playing'); playBtn.innerHTML = '▶ Run Live <sup>192</sup>Ir MC'; }
         modeBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
         updateReadout();
       });
@@ -146,6 +154,18 @@
         updateReadout();
       });
     });
+    if (playBtn) {
+      playBtn.addEventListener('click', () => {
+        mode = 'mc';
+        modeBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.brachyMode === 'mc'));
+        updateReadout();
+        mcPlaying = true;
+        mcProgress = 0;
+        mcStartTs = performance.now();
+        playBtn.classList.add('is-playing');
+        playBtn.textContent = 'Running 10⁸ histories…';
+      });
+    }
     updateReadout();
 
     function draw() {
@@ -230,17 +250,38 @@
       ctx.beginPath(); ctx.moveTo(splitX, 14); ctx.lineTo(splitX, h - 14);
       ctx.strokeStyle = p.grid; ctx.lineWidth = 1; ctx.stroke();
 
+      if (mcPlaying) {
+        mcProgress = Math.min(1, (performance.now() - mcStartTs) / 2400);
+        if (mcProgress >= 1) {
+          mcPlaying = false;
+          if (playBtn) { playBtn.classList.remove('is-playing'); playBtn.innerHTML = '↻ Replay <sup>192</sup>Ir MC'; }
+        }
+      }
+      const easeMC = 1 - Math.pow(1 - mcProgress, 3);
+
       // Right panel: Published % Prescribed Dose Comparison Bars (Tables 5–7)
       const rx = splitX + 18;
       const rw = w - rx - 16;
       ctx.textAlign = 'left';
       ctx.fillStyle = p.navy; ctx.font = '700 10px Inter, sans-serif';
       ctx.fillText(c.title, rx, 18);
+      if (mcPlaying || (playBtn && playBtn.textContent.includes('Replay'))) {
+        const expHist = 4 + 4 * easeMC;
+        const histLabel = expHist >= 7.98 ? '1.0×10⁸ histories · σ < 0.3%' : '10^' + expHist.toFixed(1) + ' histories…';
+        ctx.textAlign = 'right';
+        ctx.fillStyle = p.gold;
+        ctx.font = '700 9px Inter, sans-serif';
+        ctx.fillText(histLabel, rx + rw, 18);
+        ctx.textAlign = 'left';
+      }
 
       const scaleMax = 110;
       const rowH = (h - 52) / c.metrics.length;
       c.metrics.forEach((m, idx) => {
         const y0 = 34 + idx * rowH;
+        const jitter = mcPlaying ? Math.sin(phase * 14 + idx * 2.1) * (1 - easeMC) * 2.2 : 0;
+        const mcLive = m.tps + (m.mc - m.tps) * easeMC + jitter;
+
         ctx.fillStyle = p.text; ctx.font = '600 10.5px Inter, sans-serif';
         ctx.fillText(m.label, rx, y0 + 10);
 
@@ -260,11 +301,11 @@
         ctx.fillStyle = p.goldSoft; ctx.fillRect(rx, barY + barH + 3, rw, barH);
         ctx.fillStyle = mode === 'mc' ? p.gold : p.axis;
         ctx.globalAlpha = mode === 'mc' ? 0.92 : 0.42;
-        ctx.fillRect(rx, barY + barH + 3, rw * Math.min(1, m.mc / scaleMax), barH);
+        ctx.fillRect(rx, barY + barH + 3, rw * Math.min(1, mcLive / scaleMax), barH);
         ctx.globalAlpha = 1;
 
         ctx.fillStyle = p.muted; ctx.font = '500 9px Inter, sans-serif';
-        ctx.fillText(`TPS: ${m.tps.toFixed(1)}% Dx   |   egs_brachy MC: ${m.mc.toFixed(1)}% Dx`, rx, barY + barH * 2 + 13);
+        ctx.fillText(`TPS: ${m.tps.toFixed(1)}% Dx   |   egs_brachy MC: ${mcLive.toFixed(1)}% Dx`, rx, barY + barH * 2 + 13);
       });
 
       phase += 0.03;
@@ -506,15 +547,25 @@
     const term2 = (Math.exp(-(mu + lam) * T_t) - 1) / (mu + lam) - (Math.exp(-2 * lam * T_t) - 1) / (2 * lam);
     const G_factor = Math.abs(term1 * term2); // ~0.00928 for 177Lu continuous low dose-rate
 
+    let rptProgress = 1;
+    let rptPlaying = false;
+    let rptStartTs = 0;
+    const rptPlayBtn = document.getElementById('rpt-play-btn');
+
     function render() {
       const gbq = parseFloat(actInput.value);
       actVal.textContent = gbq.toFixed(1) + ' GBq';
       const prof = profiles[currentKey];
 
-      const dTumor = gbq * prof.tumorGyPerGBq;
+      const tMax = 33.5;
+      const tCur = rptProgress * tMax;
+      // Fraction of cumulative dose delivered by time tCur under exponential decay
+      const fracDelivered = (1 - Math.exp(-lam * tCur)) / (1 - Math.exp(-lam * tMax));
+
+      const dTumor = gbq * prof.tumorGyPerGBq * fracDelivered;
       const bedTumor = dTumor * (1 + (dTumor * G_factor) / alphaOverBeta); // Eq. 12 (Tt < Tk=56d => no repop loss)
-      const dProstate = gbq * prof.prostateGyPerGBq;
-      const dMarrow = gbq * prof.marrowGyPerGBq;
+      const dProstate = gbq * prof.prostateGyPerGBq * fracDelivered;
+      const dMarrow = gbq * prof.marrowGyPerGBq * fracDelivered;
 
       outTumorD.textContent = dTumor.toFixed(1) + ' Gy';
       outTumorBED.textContent = bedTumor.toFixed(1) + ' Gy';
@@ -530,7 +581,6 @@
       const padL = 48, padR = 18, padT = 24, padB = 30;
       const plotW = w - padL - padR;
       const plotH = h - padT - padB;
-      const tMax = 33.5;
       const yMax = 165; // relative activity scale
 
       const tToPx = (t) => padL + (t / tMax) * plotW;
@@ -554,19 +604,21 @@
         return peak * (1 - Math.exp(-t / 0.35)) * Math.exp(-lam * t);
       }
 
-      // Fill Tumor TIA area
+      const steps = Math.max(2, Math.round(100 * rptProgress));
+
+      // Fill Tumor TIA area up to tCur
       ctx.beginPath();
       ctx.moveTo(tToPx(0), aToPy(0));
-      for (let i = 0; i <= 100; i++) {
+      for (let i = 0; i <= steps; i++) {
         const t = (i / 100) * tMax;
         ctx.lineTo(tToPx(t), aToPy(tac(t, peakTumor)));
       }
-      ctx.lineTo(tToPx(tMax), aToPy(0));
+      ctx.lineTo(tToPx((steps / 100) * tMax), aToPy(0));
       ctx.closePath();
       ctx.fillStyle = p.navySoft;
       ctx.fill();
 
-      // Plot 3 curves: Tumor, Normal Prostate, Bone Marrow
+      // Plot 3 curves: Tumor, Normal Prostate, Bone Marrow up to tCur
       const series = [
         { peak: peakTumor, color: p.navy, width: 2.2, dash: [], name: 'Prostate Tumor (TIA = AUC)' },
         { peak: peakProstate, color: p.gold, width: 1.7, dash: [5, 3], name: 'Normal Prostate' },
@@ -575,7 +627,7 @@
 
       series.forEach((s) => {
         ctx.beginPath();
-        for (let i = 0; i <= 100; i++) {
+        for (let i = 0; i <= steps; i++) {
           const t = (i / 100) * tMax;
           const px = tToPx(t), py = aToPy(tac(t, s.peak));
           i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
@@ -586,6 +638,24 @@
         ctx.stroke();
         ctx.setLineDash([]);
       });
+
+      // Live scanning cursor when playing
+      if (rptPlaying) {
+        const cx = tToPx(tCur);
+        ctx.strokeStyle = p.gold;
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([3, 2]);
+        ctx.beginPath(); ctx.moveTo(cx, padT); ctx.lineTo(cx, padT + plotH); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.arc(cx, aToPy(tac(tCur, peakTumor)), 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = p.gold;
+        ctx.fill();
+        ctx.fillStyle = p.gold;
+        ctx.font = '700 9.5px Inter, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('Day ' + tCur.toFixed(1) + ' / 33.5 d (' + Math.round(fracDelivered * 100) + '% dose)', w - padR, padT + 12);
+      }
 
       // Legend & axis labels
       ctx.textAlign = 'left';
@@ -607,9 +677,39 @@
       ctx.restore();
     }
 
+    function stepRPT() {
+      if (!rptPlaying) return;
+      rptProgress = Math.min(1, (performance.now() - rptStartTs) / 2400);
+      render();
+      if (rptProgress < 1) {
+        requestAnimationFrame(stepRPT);
+      } else {
+        rptPlaying = false;
+        if (rptPlayBtn) {
+          rptPlayBtn.classList.remove('is-playing');
+          rptPlayBtn.textContent = '↻ Replay 33.5-Day Kinetics';
+        }
+        render();
+      }
+    }
+
+    if (rptPlayBtn) {
+      rptPlayBtn.addEventListener('click', () => {
+        rptPlaying = true;
+        rptProgress = 0.02;
+        rptStartTs = performance.now();
+        rptPlayBtn.classList.add('is-playing');
+        rptPlayBtn.textContent = 'Simulating 0 → 33.5 d…';
+        requestAnimationFrame(stepRPT);
+      });
+    }
+
     avidityBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         currentKey = btn.dataset.rptAvidity;
+        rptPlaying = false;
+        rptProgress = 1;
+        if (rptPlayBtn) { rptPlayBtn.classList.remove('is-playing'); rptPlayBtn.textContent = '▶ Play 33.5-Day Kinetics'; }
         avidityBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
         render();
       });

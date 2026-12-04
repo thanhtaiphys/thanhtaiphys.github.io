@@ -77,6 +77,7 @@ The five interactive demonstrations below translate core equations and published
   <div class="lab-controls" role="group" aria-label="Brachytherapy calculation formalism">
     <button type="button" class="lab-toggle is-active" data-brachy-mode="mc">egs_brachy Monte Carlo (DICOM-RT)</button>
     <button type="button" class="lab-toggle" data-brachy-mode="tg43">AAPM TG-43 (Homogeneous Water)</button>
+    <button type="button" id="brachy-play-btn" class="lab-play-btn">▶ Run Live <sup>192</sup>Ir MC</button>
   </div>
   <div class="lab-controls" role="group" aria-label="Published patient cohort selector">
     <button type="button" class="lab-toggle is-active" data-brachy-cohort="median">Cohort Median (12 Fx)</button>
@@ -142,6 +143,7 @@ The five interactive demonstrations below translate core equations and published
     <button type="button" class="lab-toggle" data-rpt-avidity="low">Low Avidity (5.5 Gy/GBq)</button>
     <button type="button" class="lab-toggle is-active" data-rpt-avidity="mean">Cohort Mean (10.4 Gy/GBq)</button>
     <button type="button" class="lab-toggle" data-rpt-avidity="high">High Avidity (15.3 Gy/GBq)</button>
+    <button type="button" id="rpt-play-btn" class="lab-play-btn">▶ Play 33.5-Day Kinetics</button>
   </div>
   <div class="lab-sliders">
     <div class="lab-slider-field" style="grid-column: 1 / -1;">

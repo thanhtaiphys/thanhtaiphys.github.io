@@ -7,10 +7,18 @@ excerpt: "Academic profile of Thanh-Tai Duong, Ph.D., an Iowa-licensed therapeut
 ---
 
 <section class="profile-hero">
-  <p class="eyebrow">THERAPEUTIC MEDICAL PHYSICIST &amp; RESEARCHER</p>
-  <h1>Bridging clinical radiation oncology physics with quantitative dosimetry and translational research.</h1>
-  <p class="hero-role">Thanh-Tai Duong, Ph.D.</p>
-  <p class="hero-affiliations">Jaeger Corporation at Spencer Hospital (Iowa, USA) · Research Associate, Western University (Canada) · Lecturer, Nguyen Tat Thanh University (Vietnam)</p>
+  <div class="profile-hero-grid">
+    <div class="profile-hero-main">
+      <p class="eyebrow">THERAPEUTIC MEDICAL PHYSICIST &amp; RESEARCHER</p>
+      <h1>Bridging clinical radiation oncology physics with quantitative dosimetry and translational research.</h1>
+      <p class="hero-role">Thanh-Tai Duong, Ph.D.</p>
+      <p class="hero-affiliations">Jaeger Corporation at Spencer Hospital (Iowa, USA) · Research Associate, Western University (Canada) · Lecturer, Nguyen Tat Thanh University (Vietnam)</p>
+    </div>
+    <figure class="hero-viz-wrap" aria-label="Ambient VMAT gantry and Monte Carlo photon transport visualization">
+      <canvas id="hero-physics-canvas" width="230" height="230"></canvas>
+      <figcaption class="hero-viz-caption">VMAT Arc · Monte Carlo Transport</figcaption>
+    </figure>
+  </div>
   <p class="hero-lede">I am an Iowa-licensed therapeutic medical physicist with clinical, research, and university teaching experience spanning Vietnam, Canada, and the United States since 2009. My work connects routine clinical radiotherapy implementation with Monte Carlo dose verification, quantitative imaging, and personalized radiotheranostics.</p>
   <div class="credential-pills" aria-label="Key credentials">
     <span class="credential-pill">Iowa License RTH10115</span>
@@ -29,19 +37,19 @@ excerpt: "Academic profile of Thanh-Tai Duong, Ph.D., an Iowa-licensed therapeut
 
 <section class="metrics-strip" aria-label="Academic and clinical overview">
   <div class="metric-box">
-    <span class="metric-value">2009</span>
+    <span class="metric-value" data-count="2009">2009</span>
     <span class="metric-label">Start of clinical &amp; academic career in medical physics</span>
   </div>
   <div class="metric-box">
-    <span class="metric-value">69</span>
+    <span class="metric-value" data-count="69">69</span>
     <span class="metric-label">Peer-reviewed articles, proceedings &amp; abstracts</span>
   </div>
   <div class="metric-box">
-    <span class="metric-value">6</span>
+    <span class="metric-value" data-count="6">6</span>
     <span class="metric-label">Current editorial board &amp; editor appointments</span>
   </div>
   <div class="metric-box">
-    <span class="metric-value">26</span>
+    <span class="metric-value" data-count="26">26</span>
     <span class="metric-label">Scientific journals served as peer reviewer</span>
   </div>
 </section>
@@ -125,31 +133,62 @@ excerpt: "Academic profile of Thanh-Tai Duong, Ph.D., an Iowa-licensed therapeut
   <p style="margin:0 0 0.4rem;color:var(--acad-muted);font-size:0.92rem;">Hands-on simulations built directly from equations, source code, and clinical data in my peer-reviewed papers:</p>
   <div class="labs-spotlight">
     <a class="lab-mini-card" href="/research/#lab-brachy">
-      <span class="lab-mini-kicker">Lab 01 · JACMP 2025 &amp; 2026</span>
-      <span class="lab-mini-title">Beyond TG-43: egs_brachy MC vs. Water</span>
-      <span class="lab-mini-desc">Compare 12 HDR cervical fractions across Patients A–C (CTV D₉₀ +7.9%, Rectum D₂cc +3.6%).</span>
+      <div class="lab-mini-head">
+        <svg class="lab-mini-svg" viewBox="0 0 56 44" aria-hidden="true"><circle cx="20" cy="22" r="16" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2"/><circle cx="20" cy="22" r="10" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="2 2"/><circle cx="20" cy="22" r="3.5" fill="var(--acad-accent)"/><rect x="34" y="10" width="14" height="24" rx="2" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2"/></svg>
+        <div>
+          <span class="lab-mini-kicker">Lab 01 · JACMP 2025 &amp; 2026</span>
+          <span class="lab-mini-title">Beyond TG-43: egs_brachy MC vs. Water</span>
+        </div>
+      </div>
+      <span class="lab-mini-desc">Compare 12 HDR cervical fractions across Patients A–C with live ¹⁹²Ir MC convergence.</span>
+      <span class="lab-mini-go">Launch interactive lab <span class="lab-mini-arrow">→</span></span>
     </a>
     <a class="lab-mini-card" href="/research/#lab-aircavity">
-      <span class="lab-mini-kicker">Lab 02 · RPOR 2019 (Figs. 7–8)</span>
-      <span class="lab-mini-title">JO-IMRT Small-Field Air-Cavity Re-Buildup</span>
+      <div class="lab-mini-head">
+        <svg class="lab-mini-svg" viewBox="0 0 56 44" aria-hidden="true"><rect x="20" y="6" width="16" height="32" fill="var(--acad-accent)" fill-opacity="0.16"/><path d="M4 12 L20 15 Q28 33 36 16 L52 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 12 L20 15 L36 19 L52 24" fill="none" stroke="var(--acad-accent)" stroke-width="1.4" stroke-dasharray="3 2"/></svg>
+        <div>
+          <span class="lab-mini-kicker">Lab 02 · RPOR 2019 (Figs. 7–8)</span>
+          <span class="lab-mini-title">JO-IMRT Small-Field Air-Cavity Re-Buildup</span>
+        </div>
+      </div>
       <span class="lab-mini-desc">Toggle 1×1, 3×3, and 5×5 cm² 6 MV jaws to see electronic disequilibrium &amp; EGSnrc vs. CCC.</span>
+      <span class="lab-mini-go">Launch interactive lab <span class="lab-mini-arrow">→</span></span>
     </a>
     <a class="lab-mini-card" href="/research/#lab-gamma">
-      <span class="lab-mini-kicker">Lab 03 · JKSUS 2023 Open Software</span>
-      <span class="lab-mini-title">1D Gamma Index QA Explorer</span>
+      <div class="lab-mini-head">
+        <svg class="lab-mini-svg" viewBox="0 0 56 44" aria-hidden="true"><path d="M4 32 L13 32 L17 10 L39 10 L43 32 L52 32" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 32 L15 32 L19 12 L41 12 L45 32 L52 32" fill="none" stroke="var(--acad-accent)" stroke-width="1.5" stroke-dasharray="2.5 2"/><rect x="14" y="36" width="28" height="4" rx="1.5" fill="#15803d" fill-opacity="0.75"/></svg>
+        <div>
+          <span class="lab-mini-kicker">Lab 03 · JKSUS 2023 Open Software</span>
+          <span class="lab-mini-title">1D Gamma Index QA Explorer</span>
+        </div>
+      </div>
       <span class="lab-mini-desc">Drag spatial shift and dose-error sliders under 3%/3mm, TG-218 (3%/2mm), and 2%/2mm criteria.</span>
+      <span class="lab-mini-go">Launch interactive lab <span class="lab-mini-arrow">→</span></span>
     </a>
     <a class="lab-mini-card" href="/research/#lab-rpt">
-      <span class="lab-mini-kicker">Lab 04 · Frontiers in Oncology 2025</span>
-      <span class="lab-mini-title">¹⁷⁷Lu-PSMA Dosimetry &amp; BED Calculator</span>
-      <span class="lab-mini-desc">Explore how PET/CT avidity &amp; injected GBq drive personalized tumor dose and Lea–Catcheside BED.</span>
+      <div class="lab-mini-head">
+        <svg class="lab-mini-svg" viewBox="0 0 56 44" aria-hidden="true"><path d="M6 10 Q18 14 28 24 T50 36 L50 38 L6 38 Z" fill="var(--acad-accent)" fill-opacity="0.16"/><path d="M6 10 Q18 14 28 24 T50 36" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="22" cy="19" r="3" fill="var(--acad-accent)"/></svg>
+        <div>
+          <span class="lab-mini-kicker">Lab 04 · Frontiers in Oncology 2025</span>
+          <span class="lab-mini-title">¹⁷⁷Lu-PSMA Dosimetry &amp; BED Calculator</span>
+        </div>
+      </div>
+      <span class="lab-mini-desc">Explore PET/CT avidity, injected GBq, and live 33.5-day decay &amp; Lea–Catcheside BED kinetics.</span>
+      <span class="lab-mini-go">Launch interactive lab <span class="lab-mini-arrow">→</span></span>
     </a>
     <a class="lab-mini-card" href="/research/#lab-cbct" style="grid-column: 1 / -1;">
-      <span class="lab-mini-kicker">Lab 05 · JACMP 2025 (e70414) &amp; Open Python Toolkit</span>
-      <span class="lab-mini-title">Stratified Daily MV-CBCT Imaging Dose, NTCP &amp; Secondary Cancer Risk (EAR)</span>
+      <div class="lab-mini-head">
+        <svg class="lab-mini-svg" viewBox="0 0 56 44" aria-hidden="true"><rect x="6" y="8" width="16" height="30" fill="var(--acad-accent)" fill-opacity="0.16"/><path d="M6 10 Q18 24 50 36" fill="none" stroke="var(--acad-accent)" stroke-width="2"/><path d="M6 20 Q20 30 50 37" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2"/><circle cx="17" cy="19" r="2.8" fill="var(--acad-accent)"/></svg>
+        <div>
+          <span class="lab-mini-kicker">Lab 05 · JACMP 2025 (e70414) &amp; Open Python Toolkit</span>
+          <span class="lab-mini-title">Stratified Daily MV-CBCT Imaging Dose, NTCP &amp; Secondary Cancer Risk (EAR)</span>
+        </div>
+      </div>
       <span class="lab-mini-desc">Compare 5 MU vs. 10 MU Varian Halcyon daily MV-CBCT across Breast (25 fx), Pelvis (28 fx), and Head &amp; Neck (35 fx) cohorts with live age-stratified Schneider EAR curves (&lt;40, 40–60, &gt;60 yrs).</span>
+      <span class="lab-mini-go">Launch interactive lab <span class="lab-mini-arrow">→</span></span>
     </a>
   </div>
+  <script defer src="/assets/js/site-motion.js"></script>
 </section>
 
 <section class="academic-section" aria-label="Global career trajectory">

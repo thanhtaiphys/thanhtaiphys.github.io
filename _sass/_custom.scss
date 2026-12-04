@@ -223,6 +223,12 @@ html[data-theme="dark"] .btn--primary {
   border-top: 3px solid var(--acad-navy);
   border-radius: 6px;
   box-shadow: var(--acad-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.metric-box:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--acad-shadow-hover);
 }
 
 .metric-value {
@@ -232,6 +238,54 @@ html[data-theme="dark"] .btn--primary {
   font-weight: 700;
   line-height: 1.1;
   color: var(--acad-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hero Ambient Medical Physics Canvas Grid */
+.profile-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 236px;
+  gap: 1.4rem;
+  align-items: center;
+}
+
+.hero-viz-wrap {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 0.55rem 0.45rem;
+  border: 1px solid var(--acad-border);
+  border-radius: 10px;
+  background: var(--acad-surface);
+  box-shadow: var(--acad-shadow);
+}
+
+.hero-viz-wrap canvas {
+  display: block;
+  width: 230px;
+  height: 230px;
+}
+
+.hero-viz-caption {
+  margin-top: 0.2rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--acad-muted);
+  text-align: center;
+}
+
+@media (max-width: 820px) {
+  .profile-hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-viz-wrap {
+    max-width: 254px;
+    margin: 0.4rem 0 0.8rem;
+  }
 }
 
 .metric-label {
@@ -1143,7 +1197,8 @@ html[data-theme="dark"] .lab-toggle.is-active {
 }
 
 .lab-mini-card {
-  display: block;
+  display: flex;
+  flex-direction: column;
   padding: 1rem 1.15rem;
   border: 1px solid var(--acad-border);
   border-left: 3px solid var(--acad-accent);
@@ -1151,12 +1206,93 @@ html[data-theme="dark"] .lab-toggle.is-active {
   background: var(--acad-surface);
   text-decoration: none !important;
   box-shadow: var(--acad-shadow);
-  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  transition: transform 0.22s ease, border-color 0.2s ease, box-shadow 0.22s ease;
 }
 
 .lab-mini-card:hover {
+  transform: translateY(-3px);
   border-color: var(--acad-navy);
   box-shadow: var(--acad-shadow-hover);
+}
+
+.lab-mini-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.45rem;
+}
+
+.lab-mini-svg {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 44px;
+  padding: 3px;
+  border: 1px solid var(--acad-border);
+  border-radius: 5px;
+  background: var(--acad-surface-subtle);
+  color: var(--acad-navy);
+}
+
+.lab-mini-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.55rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--acad-navy);
+}
+
+.lab-mini-arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.lab-mini-card:hover .lab-mini-arrow {
+  transform: translateX(4px);
+}
+
+.lab-play-btn {
+  margin-left: auto;
+  padding: 0.38rem 0.9rem;
+  border: 1px solid var(--acad-accent);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--acad-accent);
+  font-family: var(--acad-font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.lab-play-btn:hover,
+.lab-play-btn.is-playing {
+  background: var(--acad-accent);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .lab-play-btn:hover,
+html[data-theme="dark"] .lab-play-btn.is-playing {
+  color: #0b1120;
+}
+
+.role-card,
+.focus-grid article {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.role-card:hover,
+.focus-grid article:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--acad-shadow-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 
 .lab-mini-kicker {
