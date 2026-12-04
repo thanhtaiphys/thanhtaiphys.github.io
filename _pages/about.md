@@ -119,6 +119,104 @@ excerpt: "Academic profile of Thanh-Tai Duong, Ph.D., an Iowa-licensed therapeut
   </div>
 </section>
 
+<section class="academic-section" aria-label="Interactive physics laboratories">
+  <p class="section-kicker">INTERACTIVE RESEARCH LABS</p>
+  <h2>Explore Published Physics Directly in Your Browser</h2>
+  <p style="margin:0 0 0.4rem;color:var(--acad-muted);font-size:0.92rem;">Hands-on simulations built directly from equations, source code, and clinical data in my peer-reviewed papers:</p>
+  <div class="labs-spotlight">
+    <a class="lab-mini-card" href="/research/#lab-brachy">
+      <span class="lab-mini-kicker">Lab 01 · JACMP 2025 &amp; 2026</span>
+      <span class="lab-mini-title">Beyond TG-43: egs_brachy MC vs. Water</span>
+      <span class="lab-mini-desc">Compare 12 HDR cervical fractions across Patients A–C (CTV D₉₀ +7.9%, Rectum D₂cc +3.6%).</span>
+    </a>
+    <a class="lab-mini-card" href="/research/#lab-aircavity">
+      <span class="lab-mini-kicker">Lab 02 · RPOR 2019 (Figs. 7–8)</span>
+      <span class="lab-mini-title">JO-IMRT Small-Field Air-Cavity Re-Buildup</span>
+      <span class="lab-mini-desc">Toggle 1×1, 3×3, and 5×5 cm² 6 MV jaws to see electronic disequilibrium &amp; EGSnrc vs. CCC.</span>
+    </a>
+    <a class="lab-mini-card" href="/research/#lab-gamma">
+      <span class="lab-mini-kicker">Lab 03 · JKSUS 2023 Open Software</span>
+      <span class="lab-mini-title">1D Gamma Index QA Explorer</span>
+      <span class="lab-mini-desc">Drag spatial shift and dose-error sliders under 3%/3mm, TG-218 (3%/2mm), and 2%/2mm criteria.</span>
+    </a>
+    <a class="lab-mini-card" href="/research/#lab-rpt">
+      <span class="lab-mini-kicker">Lab 04 · Frontiers in Oncology 2025</span>
+      <span class="lab-mini-title">¹⁷⁷Lu-PSMA Dosimetry &amp; BED Calculator</span>
+      <span class="lab-mini-desc">Explore how PET/CT avidity &amp; injected GBq drive personalized tumor dose and Lea–Catcheside BED.</span>
+    </a>
+  </div>
+</section>
+
+<section class="academic-section" aria-label="Global career trajectory">
+  <p class="section-kicker">GLOBAL TRAJECTORY · 2009–2026</p>
+  <h2>Across Three Continents in Medical Physics</h2>
+  <div class="career-timeline">
+    <div class="timeline-track" role="tablist" aria-label="Career milestones">
+      <button type="button" class="timeline-node" data-tl="2009" role="tab">
+        <span class="timeline-year">2009–2020</span>
+        <span class="timeline-place">Dong Nai, Vietnam</span>
+      </button>
+      <button type="button" class="timeline-node" data-tl="2015" role="tab">
+        <span class="timeline-year">2015–2019</span>
+        <span class="timeline-place">Ph.D. · ICTP · Japan</span>
+      </button>
+      <button type="button" class="timeline-node" data-tl="2020" role="tab">
+        <span class="timeline-year">2019–2022</span>
+        <span class="timeline-place">1st Halcyon &amp; Faculty</span>
+      </button>
+      <button type="button" class="timeline-node" data-tl="2022" role="tab">
+        <span class="timeline-year">2022–2024</span>
+        <span class="timeline-place">Western Univ., Canada</span>
+      </button>
+      <button type="button" class="timeline-node is-active" data-tl="2025" role="tab">
+        <span class="timeline-year">2025–2026</span>
+        <span class="timeline-place">Iowa, United States</span>
+      </button>
+    </div>
+    <div id="timeline-detail" class="timeline-detail" aria-live="polite">
+      <h3>U.S. Clinical Practice, Editorial Leadership &amp; AAPM Mentorship (2025–Present)</h3>
+      <p>Iowa-licensed Therapeutic Medical Physicist (<code>RTH10115</code>, AMP Brachytherapy) with Jaeger Corporation at Spencer Hospital (Elekta Versa HD, Monaco/MOSAIQ/XVI, Varian TrueBeam). U.S. Permanent Resident (EB-1A), Associate Editor of <em>Medical Physics</em> &amp; <em>Radiation Physics and Chemistry</em>, Editor of <em>JRRAS</em>, Executive Guest Editor for <em>AI for Adaptive Radiotherapy</em>, and AAPM Mentorship Program Mentor.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const data = {
+      '2009': {
+        title: 'Clinical Foundation at Dong Nai General Hospital (2009–2020)',
+        body: '11 years of hands-on clinical radiotherapy physics in Vietnam: CT simulation, 3D-CRT, pioneering jaws-only IMRT (JO-IMRT) on Prowess Panther, HDR brachytherapy QA and source calibration, Siemens Primus TG-142 QA, and Radiation Safety Committee service.'
+      },
+      '2015': {
+        title: 'Ph.D. Research & International Fellowships (2015–2019)',
+        body: 'Completed Ph.D. in Nuclear Physics (GPA 9.25/10, VNUHCM–University of Science) validating JO-IMRT via EGSnrc Monte Carlo (RPOR 2019). Awarded competitive fellowships to ICTP Trieste (Italy, 2015 & 2017), SEAFOMP (Thailand, 2016), IAEA (Malaysia, 2019), and Hokkaido–Stanford GI-CoRE Summer School (Japan, 2019).'
+      },
+      '2020': {
+        title: 'Vietnam’s First Varian Halcyon™ & University Teaching (2019–2022)',
+        body: 'Served as primary on-site physicist leading commissioning, QA, and staff training for Vietnam’s first clinical Varian Halcyon™ linear accelerator at ShingMark Hospital (confirmed by Varian Medical Systems). Taught Biomedical Imaging Technology at HCMUTE (AUN-QA Criterion 5) and mentored 25+ undergraduate theses.'
+      },
+      '2022': {
+        title: 'Postdoctoral Fellowship at Robarts Research Institute, Canada (2022–2024)',
+        body: 'Conducted personalized ¹⁷⁷Lu-PSMA radiotheranostics research at Western University under Dr. Ting-Yim Lee using dynamic ¹⁸F-PSMA PET/CT, Logan graphical analysis, and egs_mird Monte Carlo. Placed #2 in Phase 1 and Top 15 overall in the 2023 AAPM TACTIC Grand Challenge (120+ international teams).'
+      },
+      '2025': {
+        title: 'U.S. Clinical Practice, Editorial Leadership & AAPM Mentorship (2025–Present)',
+        body: 'Iowa-licensed Therapeutic Medical Physicist (RTH10115, AMP Brachytherapy) with Jaeger Corporation at Spencer Hospital (Elekta Versa HD, Monaco/MOSAIQ/XVI, Varian TrueBeam). U.S. Permanent Resident (EB-1A), Associate Editor of Medical Physics & Radiation Physics and Chemistry, Editor of JRRAS, Executive Guest Editor for AI for Adaptive Radiotherapy, and AAPM Mentorship Program Mentor.'
+      }
+    };
+    const nodes = document.querySelectorAll('[data-tl]');
+    const detail = document.getElementById('timeline-detail');
+    nodes.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = data[btn.dataset.tl];
+        if (!item || !detail) return;
+        nodes.forEach((n) => n.classList.toggle('is-active', n === btn));
+        detail.innerHTML = '<h3>' + item.title + '</h3><p>' + item.body + '</p>';
+      });
+    });
+  });
+</script>
+
 <section class="academic-section" aria-label="Selected recent publications">
   <p class="section-kicker">SELECTED SCHOLARSHIP (2025–2026)</p>
   <h2>Recent Peer-Reviewed Publications</h2>

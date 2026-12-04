@@ -3,10 +3,18 @@ layout: archive
 title: "Publications"
 permalink: /publications/
 author_profile: true
-description: "Complete 69-record publication bibliography for Thanh-Tai Duong, Ph.D., across medical physics, radiation therapy, imaging, Monte Carlo dosimetry, and radiotheranostics."
+description: "Complete 69-record publication bibliography for Thanh-Tai Duong, Ph.D., with interactive output timeline, search/category filters, and one-click BibTeX citation export."
 ---
 
-<p>This page presents the complete <strong>69-record bibliography</strong> currently represented in the CV, spanning peer-reviewed journal articles, conference abstracts, and proceedings papers. Use the search, year, and type filters below to explore the record set.</p>
+<p>This page presents the complete <strong>69-record bibliography</strong> currently represented in the CV, spanning peer-reviewed journal articles, conference abstracts, and proceedings papers. Click any year bar below or use the filters to explore, and copy formatted citations or BibTeX with one click.</p>
+
+<section class="pub-chart-card" aria-label="Publication output by year">
+  <div class="pub-chart-header">
+    <h2 class="pub-chart-title" style="border:0;margin:0;padding:0;">Scholarly Output Trajectory (2016–2026)</h2>
+    <span class="pub-chart-hint">Click a year bar to filter · Click again to show all 69 records</span>
+  </div>
+  <div id="pub-bars" class="pub-bars" role="group" aria-label="Filter publications by year bar"></div>
+</section>
 
 <div class="publication-tools" aria-label="Publication filters">
   <div class="publication-tool-field">
@@ -42,7 +50,7 @@ description: "Complete 69-record publication bibliography for Thanh-Tai Duong, P
     {% if item.type != type %}
       {% continue %}
     {% endif %}
-    <article class="archive__item" id="publication-{{ item.number }}" data-publication data-year="{{ item.year }}" data-type="{{ item.type }}" data-search="{{ item.title | append: ' ' | append: item.venue | append: ' ' | append: item.year | downcase | escape }}">
+    <article class="archive__item" id="publication-{{ item.number }}" data-publication data-num="{{ item.number }}" data-year="{{ item.year }}" data-type="{{ item.type }}" data-title="{{ item.title | escape }}" data-venue="{{ item.venue | escape }}" data-doi="{{ item.doi | default: '' | escape }}" data-search="{{ item.title | append: ' ' | append: item.venue | append: ' ' | append: item.year | downcase | escape }}">
       <div class="selected-pub-meta">
         <span class="pub-badge">{{ item.year }}</span>
         <span>CV Record #{{ item.number }}</span>
@@ -51,7 +59,11 @@ description: "Complete 69-record publication bibliography for Thanh-Tai Duong, P
         {% if item.doi %}<a href="https://doi.org/{{ item.doi }}" target="_blank" rel="noopener">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}
       </h3>
       <p><em>{{ item.venue }}</em>, {{ item.year }}</p>
-      {% if item.doi %}<p><a class="doi-link" href="https://doi.org/{{ item.doi }}" target="_blank" rel="noopener">DOI: {{ item.doi }} ↗</a></p>{% endif %}
+      <div class="pub-actions-row">
+        {% if item.doi %}<a class="doi-link" href="https://doi.org/{{ item.doi }}" target="_blank" rel="noopener">DOI: {{ item.doi }} ↗</a>{% endif %}
+        <button type="button" class="cite-btn" data-copy-cite>Copy Citation</button>
+        <button type="button" class="cite-btn" data-copy-bib>Copy BibTeX</button>
+      </div>
     </article>
   {% endfor %}
   </section>
@@ -63,10 +75,42 @@ description: "Complete 69-record publication bibliography for Thanh-Tai Duong, P
     const year = document.getElementById('publication-year');
     const typeSelect = document.getElementById('publication-type');
     const count = document.getElementById('publication-count');
+    const barsWrap = document.getElementById('pub-bars');
     const items = Array.from(document.querySelectorAll('[data-publication]'));
     const groups = Array.from(document.querySelectorAll('[data-publication-group]'));
-    const years = [...new Set(items.map((item) => item.dataset.year).filter(Boolean))].sort((a, b) => b - a);
-    years.forEach((value) => year.insertAdjacentHTML('beforeend', '<option value="' + value + '">' + value + '</option>'));
+
+    const yearCounts = {};
+    items.forEach((item) => {
+      const y = item.dataset.year;
+      if (y) yearCounts[y] = (yearCounts[y] || 0) + 1;
+    });
+
+    const yearsDesc = Object.keys(yearCounts).sort((a, b) => b - a);
+    yearsDesc.forEach((value) => year.insertAdjacentHTML('beforeend', '<option value="' + value + '">' + value + ' (' + yearCounts[value] + ')</option>'));
+
+    const yearsAsc = Object.keys(yearCounts).sort((a, b) => a - b);
+    const maxCount = Math.max(...Object.values(yearCounts), 1);
+
+    if (barsWrap) {
+      yearsAsc.forEach((y) => {
+        const c = yearCounts[y];
+        const pct = Math.max(8, Math.round((c / maxCount) * 82));
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pub-bar-col';
+        btn.dataset.barYear = y;
+        btn.title = y + ': ' + c + ' scholarly records (click to filter)';
+        btn.innerHTML =
+          '<span class="pub-bar-count">' + c + '</span>' +
+          '<span class="pub-bar-fill" style="height:' + pct + 'px"></span>' +
+          '<span class="pub-bar-year">' + y + '</span>';
+        btn.addEventListener('click', () => {
+          year.value = (year.value === y) ? 'all' : y;
+          updatePublications();
+        });
+        barsWrap.appendChild(btn);
+      });
+    }
 
     function updatePublications() {
       const query = search.value.trim().toLowerCase();
@@ -84,8 +128,42 @@ description: "Complete 69-record publication bibliography for Thanh-Tai Duong, P
       groups.forEach((group) => {
         group.hidden = !group.querySelector('[data-publication]:not([hidden])');
       });
+      document.querySelectorAll('.pub-bar-col').forEach((b) => {
+        b.classList.toggle('is-selected', b.dataset.barYear === selectedYear);
+      });
       count.textContent = 'Showing ' + visible + ' of ' + items.length + (visible === 1 ? ' scholarly record' : ' scholarly records');
     }
+
+    function copyText(text, btn, defaultLabel) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          btn.textContent = 'Copied ✓';
+          btn.classList.add('is-copied');
+          setTimeout(() => { btn.textContent = defaultLabel; btn.classList.remove('is-copied'); }, 1600);
+        });
+      }
+    }
+
+    document.addEventListener('click', function (e) {
+      const citeBtn = e.target.closest('[data-copy-cite]');
+      const bibBtn = e.target.closest('[data-copy-bib]');
+      if (!citeBtn && !bibBtn) return;
+      const art = e.target.closest('[data-publication]');
+      if (!art) return;
+      const title = art.dataset.title;
+      const venue = art.dataset.venue;
+      const yr = art.dataset.year;
+      const doi = art.dataset.doi;
+      const num = art.dataset.num;
+      if (citeBtn) {
+        const str = 'Duong, T.-T. et al. (' + yr + '). ' + title + '. ' + venue + '.' + (doi ? ' https://doi.org/' + doi : '');
+        copyText(str, citeBtn, 'Copy Citation');
+      } else if (bibBtn) {
+        const entryType = art.dataset.type === 'Proceedings paper' ? 'inproceedings' : 'article';
+        const bib = '@' + entryType + '{duong' + yr + '_rec' + num + ',\n  author  = {Duong, Thanh-Tai and others},\n  title   = {' + title + '},\n  journal = {' + venue + '},\n  year    = {' + yr + '}' + (doi ? ',\n  doi     = {' + doi + '}' : '') + '\n}';
+        copyText(bib, bibBtn, 'Copy BibTeX');
+      }
+    });
 
     search.addEventListener('input', updatePublications);
     year.addEventListener('change', updatePublications);
