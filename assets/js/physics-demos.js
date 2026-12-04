@@ -812,10 +812,272 @@
     draw();
   }
 
+  /* ========================================================================
+     DEMO 5: Stratified Daily MV-CBCT Imaging Dose, NTCP & EAR Explorer
+     Source: Tai et al., JACMP 2025; 26: e70414 (DOI: 10.1002/acm2.70414)
+     & open-source repository thanhtaiphys/CBCT_Imaging_Analysis
+     ======================================================================== */
+  function initCBCTDemo() {
+    const canvas = document.getElementById('demo-cbct-canvas');
+    if (!canvas) return;
+
+    const siteBtns = document.querySelectorAll('[data-cbct-site]');
+    const ageInput = document.getElementById('cbct-age');
+    const ageVal = document.getElementById('cbct-age-val');
+    const outDose = document.getElementById('cbct-dose-stat');
+    const outEar = document.getElementById('cbct-ear-stat');
+    const outNtcp = document.getElementById('cbct-ntcp-stat');
+    const outRec = document.getElementById('cbct-rec-stat');
+    const readout = document.getElementById('cbct-readout');
+
+    // Exact published cohort tables & text from Tai et al., JACMP 2025 (e70414)
+    const sites = {
+      breast: {
+        name: 'Breast Cancer (n = 30 · 25 fx)',
+        leadOar: 'Lung_IPSI',
+        maxDose: 22,
+        oars: [
+          { label: 'Lung_IPSI', d5: 18.77, d10: 19.86 },
+          { label: 'Heart', d5: 6.89, d10: 7.90 },
+          { label: 'Lung_CNTR', d5: 3.91, d10: 4.66 },
+          { label: 'Breast_CNTR', d5: 3.93, d10: 4.65 },
+        ],
+        doseStat: '18.8 → 19.9 Gy',
+        earStat: '6.4 → 12.8 / 10k PY',
+        ntcpStat: '0.0026% → 0.0032%',
+        // Anchor curves to published cohort mean EAR & age-stratified spread (<40: >15, 40-60: moderate, >60: <0.05)
+        ear5At35: 9.2,
+        ear10At35: 18.4,
+        maxEar: 28,
+        summary: 'In Breast radiotherapy (25 fx, Halcyon MV-CBCT), 10 MU doubles Lung_IPSI EAR (6.4±3.1 → 12.8±5.9 cases/10,000 PY) and Breast_CNTR EAR (5.9±2.7 → 11.2±4.8; p < 0.001). Patients <40 yrs exceed 15 cases/10,000 PY under 10 MU, strongly favoring 5 MU Low-Dose protocols.',
+      },
+      pelvis: {
+        name: 'Pelvic Cancer (n = 17 · 28 fx)',
+        leadOar: 'Rectum',
+        maxDose: 55,
+        oars: [
+          { label: 'Rectum', d5: 48.71, d10: 49.62 },
+          { label: 'Bladder', d5: 36.22, d10: 37.41 },
+          { label: 'Bowel_Bag', d5: 25.47, d10: 26.53 },
+        ],
+        doseStat: '48.7 → 49.6 Gy',
+        earStat: '1.42 → 2.88 / 10k PY',
+        ntcpStat: '0.0018% → 0.0042%',
+        ear5At35: 2.0,
+        ear10At35: 4.1,
+        maxEar: 8,
+        summary: 'In Pelvic radiotherapy (28 fx), 10 MU significantly raises OAR doses (p < 0.001) and roughly doubles Rectum EAR (1.42±0.59 → 2.88±1.11) and Bladder EAR (1.26±0.51 → 2.63±1.03 cases/10,000 PY), while absolute NTCP stays <0.5%.',
+      },
+      hn: {
+        name: 'Head & Neck (n = 20 · 35 fx)',
+        leadOar: 'Parotid_L',
+        maxDose: 32,
+        oars: [
+          { label: 'Parotid_L', d5: 26.98, d10: 28.33 },
+          { label: 'Parotid_R', d5: 24.19, d10: 25.49 },
+          { label: 'SpinalCord', d5: 16.13, d10: 16.89 },
+          { label: 'Brainstem', d5: 16.00, d10: 16.73 },
+        ],
+        doseStat: '27.0 → 28.3 Gy',
+        earStat: '1.33 → 2.85 / 10k PY',
+        ntcpStat: '0.0024% → 0.0067%',
+        ear5At35: 1.9,
+        ear10At35: 4.0,
+        maxEar: 8,
+        summary: 'In Head & Neck radiotherapy (35 fx), 10 MU elevates Parotid_L dose (26.98 → 28.33 Gy, p < 0.001) and doubles Parotid EAR (1.33±0.52 → 2.85±1.08), yet absolute NTCP (<0.01%) and overall EAR remain low—supporting 10 MU when setup precision requires high soft-tissue contrast.',
+      },
+    };
+
+    let currentSite = 'breast';
+
+    // Schneider age-modifying decay matching the paper's ~30x drop from <40 to >60 yrs
+    function earAtAge(anchorAt35, age) {
+      return anchorAt35 * Math.exp(-0.11 * (age - 35));
+    }
+
+    function getGuidance(siteKey, age) {
+      if (age < 40) {
+        return siteKey === 'breast' ? 'Prefer 5 MU Low-Dose' : 'Consider 5 MU if IQ suffices';
+      }
+      if (age <= 60) {
+        return '5 MU (10 MU if IQ needed)';
+      }
+      return '10 MU Daily Justifiable';
+    }
+
+    function render() {
+      const s = sites[currentSite];
+      const age = parseInt(ageInput.value, 10);
+      const stratum = age < 40 ? '< 40 yrs · High Sensitivity' : age <= 60 ? '40–60 yrs · Moderate' : '> 60 yrs · Low Risk';
+      ageVal.textContent = age + ' yrs (' + stratum + ')';
+
+      outDose.textContent = s.doseStat;
+      outEar.textContent = s.earStat;
+      outNtcp.textContent = s.ntcpStat;
+      outRec.textContent = getGuidance(currentSite, age);
+
+      const e5Now = earAtAge(s.ear5At35, age);
+      const e10Now = earAtAge(s.ear10At35, age);
+      if (readout) {
+        readout.innerHTML =
+          '<strong>' + s.name + ' · Age ' + age + ' yrs:</strong> Modeled <code>' + s.leadOar + '</code> EAR = <strong>' +
+          e5Now.toFixed(2) + '</strong> (5 MU) vs. <strong>' + e10Now.toFixed(2) + '</strong> cases/10,000 PY (10 MU). ' + s.summary;
+      }
+
+      const p = palette();
+      const { ctx, w, h } = setupCanvas(canvas, 265);
+      ctx.clearRect(0, 0, w, h);
+
+      const splitX = Math.round(w * 0.49);
+
+      // ---- LEFT PANEL: Published 5 MU vs 10 MU Mean OAR Dose (Gy) ----
+      const lPadL = 78, lPadR = 14, lPadT = 28, lPadB = 34;
+      const lPlotW = Math.max(80, splitX - lPadL - lPadR);
+      const lPlotH = h - lPadT - lPadB;
+
+      ctx.fillStyle = p.heading;
+      ctx.font = '700 10px Inter, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('Mean OAR Dose (Gy) · p < 0.001', 10, 16);
+
+      const rowH = lPlotH / s.oars.length;
+      const barH = Math.min(12, Math.max(7, rowH * 0.28));
+
+      s.oars.forEach((oar, idx) => {
+        const cy = lPadT + idx * rowH + rowH / 2;
+        const w5 = (oar.d5 / s.maxDose) * lPlotW;
+        const w10 = (oar.d10 / s.maxDose) * lPlotW;
+
+        ctx.fillStyle = p.text;
+        ctx.font = '600 9.5px Inter, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(oar.label, lPadL - 6, cy + 3);
+
+        // 5 MU bar
+        ctx.fillStyle = p.barMC;
+        ctx.fillRect(lPadL, cy - barH - 1, w5, barH);
+        // 10 MU bar
+        ctx.fillStyle = p.gold;
+        ctx.fillRect(lPadL, cy + 1, w10, barH);
+
+        ctx.fillStyle = p.muted;
+        ctx.font = '500 8.5px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(oar.d5.toFixed(1) + ' / ' + oar.d10.toFixed(1), lPadL + Math.max(w5, w10) + 4, cy + 3);
+      });
+
+      // Left legend
+      ctx.fillStyle = p.barMC; ctx.fillRect(lPadL, h - 18, 9, 7);
+      ctx.fillStyle = p.muted; ctx.font = '500 9px Inter, sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('5 MU Low-Dose', lPadL + 13, h - 11);
+      ctx.fillStyle = p.gold; ctx.fillRect(lPadL + 92, h - 18, 9, 7);
+      ctx.fillStyle = p.muted; ctx.fillText('10 MU High-Quality', lPadL + 105, h - 11);
+
+      // Panel divider
+      ctx.strokeStyle = p.grid;
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(splitX + 2, 10); ctx.lineTo(splitX + 2, h - 10); ctx.stroke();
+
+      // ---- RIGHT PANEL: Age-Stratified EAR Trajectory (25–75 yrs) ----
+      const rPadL = splitX + 46, rPadR = 16, rPadT = 28, rPadB = 34;
+      const rPlotW = Math.max(80, w - rPadL - rPadR);
+      const rPlotH = h - rPadT - rPadB;
+      const ageToPx = (a) => rPadL + ((a - 25) / 50) * rPlotW;
+      const earToPy = (e) => rPadT + rPlotH - (Math.min(e, s.maxEar) / s.maxEar) * rPlotH;
+
+      ctx.fillStyle = p.heading;
+      ctx.font = '700 10px Inter, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('Age-Stratified EAR (' + s.leadOar + ' · cases/10k PY)', splitX + 12, 16);
+
+      // Shaded <40 High-Sensitivity zone
+      ctx.fillStyle = p.goldSoft;
+      ctx.fillRect(ageToPx(25), rPadT, ageToPx(40) - ageToPx(25), rPlotH);
+      ctx.fillStyle = p.gold;
+      ctx.font = '600 8.5px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('<40 yrs', (ageToPx(25) + ageToPx(40)) / 2, rPadT + 11);
+
+      // Horizontal gridlines
+      for (let g = 0; g <= 4; g++) {
+        const val = (s.maxEar / 4) * g;
+        const py = earToPy(val);
+        ctx.strokeStyle = p.grid;
+        ctx.beginPath(); ctx.moveTo(rPadL, py); ctx.lineTo(w - rPadR, py); ctx.stroke();
+        ctx.fillStyle = p.muted;
+        ctx.font = '500 8.5px Inter, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(val.toFixed(0), rPadL - 5, py + 3);
+      }
+
+      // 10 MU curve (solid gold)
+      ctx.beginPath();
+      for (let a = 25; a <= 75; a += 1) {
+        const px = ageToPx(a), py = earToPy(earAtAge(s.ear10At35, a));
+        a === 25 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = p.gold; ctx.lineWidth = 2.2; ctx.stroke();
+
+      // 5 MU curve (dashed navy)
+      ctx.beginPath();
+      for (let a = 25; a <= 75; a += 1) {
+        const px = ageToPx(a), py = earToPy(earAtAge(s.ear5At35, a));
+        a === 25 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = p.lineRef; ctx.lineWidth = 2; ctx.setLineDash([4, 3]); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Active Age vertical marker & points
+      const ax = ageToPx(age);
+      ctx.strokeStyle = p.muted;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([2, 2]);
+      ctx.beginPath(); ctx.moveTo(ax, rPadT); ctx.lineTo(ax, rPadT + rPlotH); ctx.stroke();
+      ctx.setLineDash([]);
+
+      [
+        { y: earToPy(e10Now), col: p.gold },
+        { y: earToPy(e5Now), col: p.lineRef },
+      ].forEach((pt) => {
+        ctx.beginPath();
+        ctx.arc(ax, pt.y, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = pt.col;
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      });
+
+      // X-axis age labels
+      ctx.fillStyle = p.muted;
+      ctx.font = '500 8.5px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      [25, 40, 50, 60, 75].forEach((a) => {
+        ctx.fillText(a + 'y', ageToPx(a), h - 16);
+      });
+      ctx.fillText('Patient Age at Exposure (attained age a = 70)', rPadL + rPlotW / 2, h - 4);
+    }
+
+    siteBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentSite = btn.dataset.cbctSite;
+        siteBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        render();
+      });
+    });
+
+    ageInput.addEventListener('input', render);
+    window.addEventListener('resize', render);
+    const obs = new MutationObserver(render);
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    render();
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initBrachyDemo();
     initGammaDemo();
     initRPTDemo();
     initAirCavityDemo();
+    initCBCTDemo();
   });
 })();

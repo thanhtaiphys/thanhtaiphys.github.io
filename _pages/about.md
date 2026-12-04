@@ -144,6 +144,11 @@ excerpt: "Academic profile of Thanh-Tai Duong, Ph.D., an Iowa-licensed therapeut
       <span class="lab-mini-title">¹⁷⁷Lu-PSMA Dosimetry &amp; BED Calculator</span>
       <span class="lab-mini-desc">Explore how PET/CT avidity &amp; injected GBq drive personalized tumor dose and Lea–Catcheside BED.</span>
     </a>
+    <a class="lab-mini-card" href="/research/#lab-cbct" style="grid-column: 1 / -1;">
+      <span class="lab-mini-kicker">Lab 05 · JACMP 2025 (e70414) &amp; Open Python Toolkit</span>
+      <span class="lab-mini-title">Stratified Daily MV-CBCT Imaging Dose, NTCP &amp; Secondary Cancer Risk (EAR)</span>
+      <span class="lab-mini-desc">Compare 5 MU vs. 10 MU Varian Halcyon daily MV-CBCT across Breast (25 fx), Pelvis (28 fx), and Head &amp; Neck (35 fx) cohorts with live age-stratified Schneider EAR curves (&lt;40, 40–60, &gt;60 yrs).</span>
+    </a>
   </div>
 </section>
 

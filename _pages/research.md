@@ -60,13 +60,14 @@ My research is built on long-term, multi-institutional collaborations across Nor
 
 ## Interactive Medical Physics Demonstrations
 
-The four interactive demonstrations below translate core equations and published findings from my peer-reviewed papers into hands-on visual explorations. *(Educational conceptual demonstrations of published methodology; not intended for clinical treatment planning.)*
+The five interactive demonstrations below translate core equations and published findings from my peer-reviewed papers into hands-on visual explorations. *(Educational conceptual demonstrations of published methodology; not intended for clinical treatment planning.)*
 
 <nav class="lab-jump-nav" aria-label="Jump to interactive laboratory">
   <a class="lab-jump-pill" href="#lab-brachy">Lab 01: Beyond TG-43 Brachytherapy</a>
   <a class="lab-jump-pill" href="#lab-aircavity">Lab 02: JO-IMRT Air-Cavity MC</a>
   <a class="lab-jump-pill" href="#lab-gamma">Lab 03: 1D Gamma Index QA</a>
   <a class="lab-jump-pill" href="#lab-rpt">Lab 04: ¹⁷⁷Lu-PSMA Dosimetry &amp; BED</a>
+  <a class="lab-jump-pill" href="#lab-cbct">Lab 05: Stratified MV-CBCT NTCP &amp; EAR</a>
 </nav>
 
 <section id="lab-brachy" class="physics-lab-card" aria-label="Beyond TG-43 Brachytherapy Demo">
@@ -156,6 +157,32 @@ The four interactive demonstrations below translate core equations and published
     <div class="lab-stat"><span class="lab-stat-label">Bone Marrow (OAR)</span><span id="rpt-marrow-dose" class="lab-stat-val">—</span></div>
   </div>
   <p class="lab-footnote"><strong>Source model &amp; Table 1 parameters:</strong> Duong et al., <em>Frontiers in Oncology</em> 1600821 (2025) — <sup>18</sup>F-PSMA-1007 PET/CT Logan graphical analysis (mean R² = 0.999973) + <code>egs_mird</code> (Tumor 10.4 ± 4.9, Prostate 5.1 ± 0.7, Bone Marrow 1.0 ± 0.3 Gy/GBq; T<sub>1/2</sub> = 6.67 d, T<sub>rep</sub> = 1.5 h, T<sub>t</sub> = 33.5 d, α/β = 3 Gy).</p>
+</section>
+
+<section id="lab-cbct" class="physics-lab-card" aria-label="Stratified Daily MV-CBCT Imaging Dose, NTCP and EAR Explorer">
+  <p class="lab-kicker">INTERACTIVE LAB 05 · JACMP 2025 (e70414) &amp; OPEN-SOURCE CBCT TOOLKIT</p>
+  <h3>Stratified Daily MV-CBCT Imaging Dose, NTCP &amp; Secondary Cancer Risk (EAR)</h3>
+  <p class="lab-question">“When does daily 10 MU High-Quality MV-CBCT on Varian Halcyon justify its cumulative imaging dose versus 5 MU Low-Dose across age and anatomical site?”</p>
+  <div class="lab-controls" role="group" aria-label="Anatomical cohort selector">
+    <button type="button" class="lab-toggle is-active" data-cbct-site="breast">Breast (n = 30 · 25 fx)</button>
+    <button type="button" class="lab-toggle" data-cbct-site="pelvis">Pelvis (n = 17 · 28 fx)</button>
+    <button type="button" class="lab-toggle" data-cbct-site="hn">Head &amp; Neck (n = 20 · 35 fx)</button>
+  </div>
+  <div class="lab-sliders">
+    <div class="lab-slider-field" style="grid-column: 1 / -1;">
+      <label for="cbct-age"><span>Patient Age at Exposure (Schneider OED / EAR Stratification)</span><span id="cbct-age-val">35 yrs (&lt; 40 yrs · High Sensitivity)</span></label>
+      <input id="cbct-age" type="range" min="25" max="75" step="1" value="35">
+    </div>
+  </div>
+  <canvas id="demo-cbct-canvas" class="lab-canvas" height="265"></canvas>
+  <div class="lab-readout-grid">
+    <div class="lab-stat"><span class="lab-stat-label">Lead OAR Dose (5 → 10 MU)</span><span id="cbct-dose-stat" class="lab-stat-val">—</span></div>
+    <div class="lab-stat"><span class="lab-stat-label">Cohort EAR (5 → 10 MU)</span><span id="cbct-ear-stat" class="lab-stat-val">—</span></div>
+    <div class="lab-stat"><span class="lab-stat-label">Published Peak NTCP</span><span id="cbct-ntcp-stat" class="lab-stat-val">—</span></div>
+    <div class="lab-stat"><span class="lab-stat-label">Stratified Guidance</span><span id="cbct-rec-stat" class="lab-stat-val" style="font-size:0.96rem;">—</span></div>
+  </div>
+  <p id="cbct-readout" class="lab-note"></p>
+  <p class="lab-footnote"><strong>Source data &amp; code:</strong> Tai et al., <em>J. Appl. Clin. Med. Phys.</em> 26, e70414 (2025) (<a href="https://doi.org/10.1002/acm2.70414" target="_blank" rel="noopener">DOI: 10.1002/acm2.70414</a>) — 67 Varian Halcyon patients (Eclipse v15.5 AAA, 5 vs. 10 MU daily MV-CBCT, logistic/LKB NTCP &amp; Schneider OED/EAR model, α′ = 0.085 Gy⁻¹); open-source Python scripts at <a href="https://github.com/thanhtaiphys/CBCT_Imaging_Analysis" target="_blank" rel="noopener">CBCT_Imaging_Analysis</a>. <em>(Theoretical model estimates; UNSCEAR 2012 notes ≥3× uncertainty in radiation carcinogenesis modeling.)</em></p>
 </section>
 
 <script defer src="/assets/js/physics-demos.js"></script>
