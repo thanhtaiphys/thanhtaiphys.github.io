@@ -132,6 +132,17 @@ excerpt: "Academic profile of Thanh-Tai Duong, Ph.D., an Iowa-licensed therapeut
   <h2>Explore Published Physics Directly in Your Browser</h2>
   <p style="margin:0 0 0.4rem;color:var(--acad-muted);font-size:0.92rem;">Hands-on simulations built directly from equations, source code, and clinical data in my peer-reviewed papers:</p>
   <div class="labs-spotlight">
+    <a class="lab-mini-card" href="/3d-vmat/" style="grid-column: 1 / -1; border-left-width: 4px;">
+      <div class="lab-mini-head">
+        <svg class="lab-mini-svg" viewBox="0 0 56 44" aria-hidden="true"><circle cx="28" cy="22" r="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-opacity="0.75"/><circle cx="28" cy="22" r="12" fill="none" stroke="var(--acad-accent)" stroke-width="1" stroke-dasharray="2.5 2"/><polygon points="28,6 22,26 34,26" fill="currentColor" fill-opacity="0.18"/><circle cx="28" cy="21" r="4.5" fill="var(--acad-accent)"/><ellipse cx="28" cy="29" rx="5" ry="2.2" fill="currentColor" fill-opacity="0.55"/></svg>
+        <div>
+          <span class="lab-mini-kicker">★ Featured 3D WebGL Studio · Halcyon™ O-Ring &amp; Versa HD</span>
+          <span class="lab-mini-title">Interactive 3D VMAT Linac, Volumetric Isodose Sculpting &amp; Compton Scatter</span>
+        </div>
+      </div>
+      <span class="lab-mini-desc">Rotate and zoom a live 3D radiotherapy suite: watch 6 MV photon beams deliver cumulative 3D 95%/80%/50% isodose shells to a PTV while dynamic MLC modulation spares adjacent Spinal Cord &amp; Lung OARs.</span>
+      <span class="lab-mini-go">Launch full-screen 3D studio <span class="lab-mini-arrow">→</span></span>
+    </a>
     <a class="lab-mini-card" href="/research/#lab-brachy">
       <div class="lab-mini-head">
         <svg class="lab-mini-svg" viewBox="0 0 56 44" aria-hidden="true"><circle cx="20" cy="22" r="16" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2"/><circle cx="20" cy="22" r="10" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="2 2"/><circle cx="20" cy="22" r="3.5" fill="var(--acad-accent)"/><rect x="34" y="10" width="14" height="24" rx="2" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2"/></svg>

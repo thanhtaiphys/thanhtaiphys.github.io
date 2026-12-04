@@ -60,15 +60,29 @@ My research is built on long-term, multi-institutional collaborations across Nor
 
 ## Interactive Medical Physics Demonstrations
 
-The five interactive demonstrations below translate core equations and published findings from my peer-reviewed papers into hands-on visual explorations. *(Educational conceptual demonstrations of published methodology; not intended for clinical treatment planning.)*
+The interactive 3D simulator and five paper-backed demonstrations below translate core equations and published findings from my peer-reviewed papers into hands-on visual explorations. *(Educational conceptual demonstrations of published methodology; not intended for clinical treatment planning.)*
 
 <nav class="lab-jump-nav" aria-label="Jump to interactive laboratory">
+  <a class="lab-jump-pill" href="#lab-3d-vmat">★ 3D VMAT Studio (Halcyon &amp; Versa HD)</a>
   <a class="lab-jump-pill" href="#lab-brachy">Lab 01: Beyond TG-43 Brachytherapy</a>
   <a class="lab-jump-pill" href="#lab-aircavity">Lab 02: JO-IMRT Air-Cavity MC</a>
   <a class="lab-jump-pill" href="#lab-gamma">Lab 03: 1D Gamma Index QA</a>
   <a class="lab-jump-pill" href="#lab-rpt">Lab 04: ¹⁷⁷Lu-PSMA Dosimetry &amp; BED</a>
   <a class="lab-jump-pill" href="#lab-cbct">Lab 05: Stratified MV-CBCT NTCP &amp; EAR</a>
 </nav>
+
+<section id="lab-3d-vmat" class="physics-lab-card" aria-label="Interactive 3D VMAT Linac and Volumetric Isodose Studio">
+  <p class="lab-kicker">INTERACTIVE 3D WEBGL STUDIO · VARIAN HALCYON™ O-RING &amp; ELEKTA VERSA HD</p>
+  <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.5rem;">
+    <h3>3D VMAT Linac, Volumetric Isodose Sculpting &amp; Compton Scatter</h3>
+    <a class="lab-play-btn" href="/3d-vmat/" target="_blank" rel="noopener" style="text-decoration:none;">Launch Full-Screen 3D Studio ↗</a>
+  </div>
+  <p class="lab-question">“How does a 360° VMAT arc sculpt nested 95%/80%/50% 3D isodose shells tightly around a PTV while dynamic MLC modulation spares adjacent organs at risk?”</p>
+  <div style="position:relative;width:100%;height:520px;border-radius:8px;overflow:hidden;border:1px solid var(--acad-border);background:#0b1220;">
+    <iframe src="/3d-vmat/?embed=1" title="Interactive 3D VMAT Radiotherapy Studio" loading="lazy" style="width:100%;height:100%;border:0;display:block;"></iframe>
+  </div>
+  <p class="lab-footnote"><strong>Interactive controls:</strong> Drag to rotate 360°, scroll to zoom, switch between <strong>Halcyon™ O-Ring</strong> and <strong>Versa HD C-Arm</strong> platforms, toggle 3D isodose shells (95%/80%/50%), stochastic 3D Compton scatter tracks, OAR anatomy, or camera presets (<em>3D Iso, Axial, Sagittal, Auto-Orbit</em>). Built in pure client-side WebGL (Three.js).</p>
+</section>
 
 <section id="lab-brachy" class="physics-lab-card" aria-label="Beyond TG-43 Brachytherapy Demo">
   <p class="lab-kicker">INTERACTIVE LAB 01 · JACMP 2025 (e70144) &amp; JACMP 2026 (e70627)</p>

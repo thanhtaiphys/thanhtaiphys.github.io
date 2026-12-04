@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D VMAT Radiotherapy Prototype — Thanh-Tai Duong, Ph.D.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: rgba(15, 23, 42, 0.84);
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --navy: #7dd3fc;
+      --gold: #e5be76;
+      --btn-bg: rgba(30, 41, 59, 0.75);
+      --btn-active: #7dd3fc;
+      --btn-active-txt: #0b1120;
+    }
+    html[data-theme="light"] {
+      --bg: #f4f6f9;
+      --panel: rgba(255, 255, 255, 0.88);
+      --border: rgba(27, 54, 93, 0.16);
+      --text: #1e293b;
+      --muted: #526071;
+      --navy: #1b365d;
+      --gold: #9a6b2f;
+      --btn-bg: rgba(241, 245, 249, 0.9);
+      --btn-active: #1b365d;
+      --btn-active-txt: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+    #canvas-wrap {
+      position: fixed;
+      inset: 0;
+    }
+    .hud-top {
+      position: fixed;
+      top: 16px;
+      left: 18px;
+      z-index: 10;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 16px;
+      max-width: 410px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+    }
+    .hud-kicker {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+    .hud-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .hud-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .hud-controls {
+      position: fixed;
+      top: 16px;
+      right: 18px;
+      z-index: 10;
+      width: 285px;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .ctrl-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    button.pill {
+      flex: 1;
+      min-width: 68px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--btn-bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    button.pill:hover { border-color: var(--navy); }
+    button.pill.is-active {
+      background: var(--btn-active);
+      border-color: var(--btn-active);
+      color: var(--btn-active-txt);
+    }
+    button.pill-gold {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    button.pill-gold.is-active,
+    button.pill-gold:hover {
+      background: var(--gold);
+      color: #0b1120;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+    .toggles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      font-size: 11px;
+    }
+    .toggles label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .hud-bottom {
+      position: fixed;
+      bottom: 16px;
+      left: 18px;
+      right: 18px;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      pointer-events: none;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .telemetry-strip {
+      pointer-events: auto;
+      display: flex;
+      gap: 8px;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    }
+    .t-card {
+      padding: 2px 10px;
+      border-right: 1px solid var(--border);
+    }
+    .t-card:last-child { border-right: 0; }
+    .t-k {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .t-v {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+    .t-v.gold { color: var(--gold); }
+    .legend-box {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .hud-back {
+      display: inline-block;
+      margin-bottom: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--navy);
+      text-decoration: none;
+    }
+    .hud-back:hover { text-decoration: underline; }
+    body.is-embed .hud-top { display: none; }
+    body.is-embed .hud-controls { top: 10px; right: 10px; width: 245px; padding: 10px 11px; gap: 8px; }
+    body.is-embed .hud-bottom { bottom: 10px; left: 10px; right: 10px; }
+    body.is-embed .legend-box { display: none; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+
+  <div class="hud-top">
+    <a class="hud-back" href="/research/">← Back to thanhtaiduong.com/research</a>
+    <div class="hud-kicker">3D MEDICAL PHYSICS STUDIO · THANHTAIDUONG.COM</div>
+    <div class="hud-title">3D VMAT Linac &amp; Volumetric Isodose Sculpting</div>
+    <div class="hud-sub">Drag to rotate · Scroll to zoom · Watch 6 MV photon beams deliver cumulative 3D conformal dose to the PTV while MLC modulation spares adjacent OARs.</div>
+  </div>
+
+  <div class="hud-controls">
+    <div>
+      <div class="ctrl-label"><span>Radiotherapy Platform</span></div>
+      <div class="btn-row">
+        <button class="pill is-active" data-machine="halcyon">Halcyon™ O-Ring</button>
+        <button class="pill" data-machine="carm">Versa HD C-Arm</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="ctrl-label"><span>Camera View</span></div>
+      <div class="btn-row">
+        <button class="pill is-active" data-cam="iso">3D Iso</button>
+        <button class="pill" data-cam="axial">Axial</button>
+        <button class="pill" data-cam="sagittal">Sagittal</button>
+        <button class="pill" data-cam="orbit">Auto-Orbit</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="ctrl-label">
+        <span>VMAT Arc Delivery</span>
+        <span id="arc-readout">G 000° · Rx 0%</span>
+      </div>
+      <input id="arc-slider" type="range" min="0" max="360" step="1" value="0" />
+      <div class="btn-row" style="margin-top:6px;">
+        <button id="play-btn" class="pill pill-gold is-active">⏸ Pause Arc</button>
+        <button id="replay-btn" class="pill">↻ Replay 0→360°</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="ctrl-label"><span>3D Layers &amp; Theme</span></div>
+      <div class="toggles">
+        <label><input id="tog-iso" type="checkbox" checked /> 3D Isodose Shells</label>
+        <label><input id="tog-scat" type="checkbox" checked /> Compton Scatter</label>
+        <label><input id="tog-oar" type="checkbox" checked /> OAR Anatomy</label>
+        <label><input id="tog-theme" type="checkbox" /> Light Theme</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="hud-bottom">
+    <div class="telemetry-strip">
+      <div class="t-card"><div class="t-k">Gantry Angle</div><div id="tel-gantry" class="t-v">000°</div></div>
+      <div class="t-card"><div class="t-k">Delivered Rx</div><div id="tel-rx" class="t-v gold">0%</div></div>
+      <div class="t-card"><div class="t-k">PTV D₉₅</div><div id="tel-ptv" class="t-v gold">0.0 Gy</div></div>
+      <div class="t-card"><div class="t-k">Spinal Cord Dₘₐₓ</div><div id="tel-cord" class="t-v">0.0 Gy</div></div>
+      <div class="t-card"><div class="t-k">MLC Aperture</div><div id="tel-mlc" class="t-v">Open</div></div>
+    </div>
+    <div class="legend-box">
+      <span><span class="dot" style="background:#f59e0b;"></span>PTV (Tumor)</span>
+      <span><span class="dot" style="background:#38bdf8;"></span>Spinal Cord / Lungs (OAR)</span>
+      <span><span class="dot" style="background:#fbbf24;"></span>95% / 80% / 50% Isodose</span>
+      <span><span class="dot" style="background:#f43f5e;"></span>Compton Scatter</span>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    if (new URLSearchParams(window.location.search).get('embed') === '1') {
+      document.body.classList.add('is-embed');
+    }
+
+    const container = document.getElementById('canvas-wrap');
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(5.4, 3.3, 6.2);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.target.set(0, 0.1, 0);
+    controls.minDistance = 2.6;
+    controls.maxDistance = 14;
+
+    // Lighting
+    const ambient = new THREE.AmbientLight(0xdbeafe, 0.85);
+    scene.add(ambient);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
+    keyLight.position.set(5, 8, 6);
+    scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(0x7dd3fc, 0.75);
+    rimLight.position.set(-6, 3, -5);
+    scene.add(rimLight);
+    const warmLight = new THREE.PointLight(0xf59e0b, 1.1, 8);
+    warmLight.position.set(0, 0.35, 0);
+    scene.add(warmLight);
+
+    // Subtle floor calibration grid
+    const gridHelper = new THREE.GridHelper(12, 24, 0x334155, 0x1e293b);
+    gridHelper.position.y = -2.35;
+    scene.add(gridHelper);
+
+    // =========================================================================
+    // 1. TREATMENT COUCH & TRANSLUCENT 3D PATIENT PHANTOM + ANATOMY
+    // =========================================================================
+    const patientGroup = new THREE.Group();
+    scene.add(patientGroup);
+
+    // Carbon-fiber couch top
+    const couchMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.45, metalness: 0.35 });
+    const couchTop = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.08, 4.6), couchMat);
+    couchTop.position.set(0, -0.78, 0.7);
+    patientGroup.add(couchTop);
+
+    const couchPedestal = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.28, 1.55, 24), couchMat);
+    couchPedestal.position.set(0, -1.58, 2.1);
+    patientGroup.add(couchPedestal);
+
+    // Translucent 3D Patient Torso Phantom (aligned along Z axis)
+    const torsoGeo = new THREE.CylinderGeometry(0.92, 0.86, 2.9, 40, 1, false);
+    torsoGeo.scale(1.18, 1, 0.72);
+    torsoGeo.rotateX(Math.PI / 2);
+    const torsoMat = new THREE.MeshPhysicalMaterial({
+      color: 0x94a3b8,
+      transparent: true,
+      opacity: 0.14,
+      roughness: 0.25,
+      metalness: 0.05,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+    });
+    const torsoMesh = new THREE.Mesh(torsoGeo, torsoMat);
+    torsoMesh.position.set(0, -0.05, 0.1);
+    patientGroup.add(torsoMesh);
+
+    // Axial slice contour rings on phantom for clinical clarity
+    const sliceRingMat = new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.35 });
+    [-0.9, 0, 0.9].forEach((zOff) => {
+      const pts = [];
+      for (let i = 0; i <= 64; i++) {
+        const a = (i / 64) * Math.PI * 2;
+        pts.push(new THREE.Vector3(Math.cos(a) * 1.07, Math.sin(a) * 0.65 - 0.05, zOff));
+      }
+      patientGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), sliceRingMat));
+    });
+
+    // OAR Group (Spinal Cord, Left/Right Lungs, Heart)
+    const oarGroup = new THREE.Group();
+    patientGroup.add(oarGroup);
+
+    // Spinal Cord (posterior critical OAR running along Z)
+    const cordMat = new THREE.MeshStandardMaterial({
+      color: 0x38bdf8,
+      emissive: 0x0284c7,
+      emissiveIntensity: 0.35,
+      transparent: true,
+      opacity: 0.82,
+      roughness: 0.3,
+    });
+    const cordMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 2.7, 20), cordMat);
+    cordMesh.rotation.x = Math.PI / 2;
+    cordMesh.position.set(0, -0.34, 0.1);
+    oarGroup.add(cordMesh);
+
+    // Left & Right Lungs (flanking OARs)
+    const lungMat = new THREE.MeshPhysicalMaterial({
+      color: 0x38bdf8,
+      transparent: true,
+      opacity: 0.19,
+      roughness: 0.35,
+      depthWrite: false,
+    });
+    [-0.52, 0.52].forEach((xOff) => {
+      const lungGeo = new THREE.SphereGeometry(0.38, 24, 20);
+      lungGeo.scale(0.85, 1.05, 2.2);
+      const lung = new THREE.Mesh(lungGeo, lungMat);
+      lung.position.set(xOff, -0.02, 0.05);
+      oarGroup.add(lung);
+    });
+
+    // Anterior Heart contour
+    const heartGeo = new THREE.SphereGeometry(0.24, 20, 16);
+    heartGeo.scale(1.05, 0.85, 1.25);
+    const heartMesh = new THREE.Mesh(
+      heartGeo,
+      new THREE.MeshPhysicalMaterial({ color: 0xf472b6, transparent: true, opacity: 0.24, roughness: 0.35, depthWrite: false })
+    );
+    heartMesh.position.set(0.18, 0.24, -0.18);
+    oarGroup.add(heartMesh);
+
+    // =========================================================================
+    // 2. 3D TUMOR (PTV) & CUMULATIVE 3D VOLUMETRIC ISODOSE SHELLS (95/80/50%)
+    // =========================================================================
+    const ptvCenter = new THREE.Vector3(0, 0.12, 0);
+    const ptvGeo = new THREE.IcosahedronGeometry(0.24, 3);
+    // Slightly organic tumor shape
+    const ptvPos = ptvGeo.attributes.position;
+    for (let i = 0; i < ptvPos.count; i++) {
+      const vx = ptvPos.getX(i), vy = ptvPos.getY(i), vz = ptvPos.getZ(i);
+      const mod = 1 + 0.12 * Math.sin(vx * 9 + vy * 7) * Math.cos(vz * 8);
+      ptvPos.setXYZ(i, vx * mod * 1.15, vy * mod * 0.92, vz * mod * 1.25);
+    }
+    ptvGeo.computeVertexNormals();
+    const ptvMat = new THREE.MeshStandardMaterial({
+      color: 0xf59e0b,
+      emissive: 0xd97706,
+      emissiveIntensity: 0.25,
+      roughness: 0.35,
+      metalness: 0.1,
+    });
+    const ptvMesh = new THREE.Mesh(ptvGeo, ptvMat);
+    ptvMesh.position.copy(ptvCenter);
+    patientGroup.add(ptvMesh);
+
+    // 3D Volumetric Isodose Shells (nested, concave indentation near posterior spinal cord!)
+    const isodoseGroup = new THREE.Group();
+    isodoseGroup.position.copy(ptvCenter);
+    patientGroup.add(isodoseGroup);
+
+    function createConformalShell(radius, colorHex, wireframe) {
+      const geo = new THREE.SphereGeometry(radius, 32, 24);
+      const pos = geo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        let x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+        // Carve concave sparing indent on posterior (-Y) side to spare Spinal Cord!
+        if (y < 0) {
+          const cordProx = Math.exp(-(x * x) / (radius * radius * 0.45));
+          y *= 1 - 0.34 * cordProx;
+        }
+        pos.setXYZ(i, x * 1.15, y * 0.95, z * 1.22);
+      }
+      geo.computeVertexNormals();
+      const mat = new THREE.MeshPhongMaterial({
+        color: colorHex,
+        emissive: colorHex,
+        emissiveIntensity: 0.35,
+        transparent: true,
+        opacity: 0.0,
+        wireframe,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      });
+      return new THREE.Mesh(geo, mat);
+    }
+
+    const iso95 = createConformalShell(0.32, 0xf59e0b, false);
+    const iso80 = createConformalShell(0.45, 0xfbbf24, false);
+    const iso50 = createConformalShell(0.62, 0x38bdf8, true);
+    isodoseGroup.add(iso95, iso80, iso50);
+
+    // Cumulative 3D Axial Dose-Wash Ring (paints progressively around PTV as arc sweeps!)
+    const doseCanvas = document.createElement('canvas');
+    doseCanvas.width = 256;
+    doseCanvas.height = 256;
+    const dctx = doseCanvas.getContext('2d');
+    const doseTex = new THREE.CanvasTexture(doseCanvas);
+    const dosePlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(2.15, 1.35),
+      new THREE.MeshBasicMaterial({ map: doseTex, transparent: true, opacity: 0.92, depthWrite: false, side: THREE.DoubleSide })
+    );
+    dosePlane.position.set(0, -0.05, 0.01);
+    patientGroup.add(dosePlane);
+
+    function clearDoseWash() {
+      dctx.clearRect(0, 0, 256, 256);
+      doseTex.needsUpdate = true;
+    }
+
+    function paintDoseSlice(gantryRad) {
+      const cx = 128, cy = 128 - 26; // PTV center in plane UV
+      dctx.save();
+      // Clip inside torso ellipse
+      dctx.beginPath();
+      dctx.ellipse(128, 128, 118, 114, 0, 0, Math.PI * 2);
+      dctx.clip();
+
+      const ux = -Math.sin(gantryRad);
+      const uy = Math.cos(gantryRad);
+      const px = -uy, py = ux;
+      const gx = cx - ux * 140, gy = cy - uy * 140;
+      const ex = cx + ux * 140, ey = cy + uy * 140;
+
+      // Low-dose beamlet wash
+      const grad = dctx.createLinearGradient(gx, gy, ex, ey);
+      grad.addColorStop(0, 'rgba(56,189,248,0.032)');
+      grad.addColorStop(0.55, 'rgba(56,189,248,0.018)');
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      dctx.beginPath();
+      dctx.moveTo(gx + px * 10, gy + py * 10);
+      dctx.lineTo(gx - px * 10, gy - py * 10);
+      dctx.lineTo(ex - px * 26, ey - py * 26);
+      dctx.lineTo(ex + px * 26, ey + py * 26);
+      dctx.closePath();
+      dctx.fillStyle = grad;
+      dctx.fill();
+
+      // Hot conformal dose buildup on PTV
+      const pGrad = dctx.createRadialGradient(cx, cy, 2, cx, cy, 38);
+      pGrad.addColorStop(0, 'rgba(245,158,11,0.048)');
+      pGrad.addColorStop(0.6, 'rgba(251,191,36,0.018)');
+      pGrad.addColorStop(1, 'rgba(0,0,0,0)');
+      dctx.beginPath();
+      dctx.arc(cx, cy, 38, 0, Math.PI * 2);
+      dctx.fillStyle = pGrad;
+      dctx.fill();
+
+      // Carve out posterior spinal cord OAR
+      dctx.globalCompositeOperation = 'destination-out';
+      dctx.beginPath();
+      dctx.arc(128, 128 + 54, 18, 0, Math.PI * 2);
+      dctx.fillStyle = 'rgba(0,0,0,0.35)';
+      dctx.fill();
+
+      dctx.restore();
+      doseTex.needsUpdate = true;
+    }
+
+    // =========================================================================
+    // 3. RADIOTHERAPY MACHINES: HALCYON O-RING & VERSA HD C-ARM
+    // =========================================================================
+    // --- A. Varian Halcyon™ O-Ring Shell (stationary outer ring) ---
+    const halcyonGroup = new THREE.Group();
+    scene.add(halcyonGroup);
+
+    const ringShellMat = new THREE.MeshStandardMaterial({
+      color: 0xe2e8f0,
+      roughness: 0.28,
+      metalness: 0.18,
+      transparent: true,
+      opacity: 0.34,
+    });
+    const outerRing = new THREE.Mesh(new THREE.TorusGeometry(2.15, 0.36, 28, 72), ringShellMat);
+    outerRing.position.set(0, 0.12, 0);
+    halcyonGroup.add(outerRing);
+
+    // Glowing Halcyon inner bore status ring
+    const boreRing = new THREE.Mesh(
+      new THREE.TorusGeometry(1.78, 0.025, 12, 72),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
+    );
+    boreRing.position.set(0, 0.12, 0.25);
+    halcyonGroup.add(boreRing);
+
+    // Base stand for Halcyon
+    const halcyonBase = new THREE.Mesh(
+      new THREE.BoxGeometry(3.2, 0.35, 1.15),
+      new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.5, metalness: 0.3 })
+    );
+    halcyonBase.position.set(0, -2.18, 0);
+    halcyonGroup.add(halcyonBase);
+
+    // --- B. C-Arm Linac (Elekta Versa HD style) ---
+    const carmStaticStand = new THREE.Mesh(
+      new THREE.BoxGeometry(1.3, 3.6, 0.9),
+      new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.4, metalness: 0.35 })
+    );
+    carmStaticStand.position.set(0, -0.55, -2.15);
+    carmStaticStand.visible = false;
+    scene.add(carmStaticStand);
+
+    // --- C. Rotating Linac Gantry Head + Dual-Layer MLC + 6 MV Photon Beam Cone ---
+    const gantryPivot = new THREE.Group();
+    gantryPivot.position.copy(ptvCenter);
+    scene.add(gantryPivot);
+
+    const gantryR = 2.05;
+    const headMat = new THREE.MeshStandardMaterial({ color: 0x1e3a5f, roughness: 0.32, metalness: 0.55 });
+    const linacHead = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.44, 0.62), headMat);
+    linacHead.position.set(0, gantryR, 0);
+    gantryPivot.add(linacHead);
+
+    // C-Arm boom connecting head to rear stand (shown only in Versa HD mode)
+    const carmBoom = new THREE.Mesh(
+      new THREE.BoxGeometry(0.42, 0.36, 2.15),
+      new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.38, metalness: 0.45 })
+    );
+    carmBoom.position.set(0, gantryR, -1.05);
+    carmBoom.visible = false;
+    gantryPivot.add(carmBoom);
+
+    // Opposite Portal Imager (MV/EPID panel)
+    const epidPanel = new THREE.Mesh(
+      new THREE.BoxGeometry(0.75, 0.06, 0.75),
+      new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.4, metalness: 0.5 })
+    );
+    epidPanel.position.set(0, -gantryR + 0.25, 0);
+    gantryPivot.add(epidPanel);
+
+    // Dynamic MLC aperture jaws (gold accent)
+    const mlcMat = new THREE.MeshStandardMaterial({ color: 0xe5be76, roughness: 0.3, metalness: 0.65 });
+    const mlcLeft = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.09, 0.34), mlcMat);
+    const mlcRight = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.09, 0.34), mlcMat);
+    mlcLeft.position.set(-0.16, gantryR - 0.24, 0);
+    mlcRight.position.set(0.16, gantryR - 0.24, 0);
+    gantryPivot.add(mlcLeft, mlcRight);
+
+    // 6 MV Photon Beam Cone (streaming INWARD from Linac head through PTV)
+    const beamConeGeo = new THREE.CylinderGeometry(0.14, 0.46, 3.3, 28, 1, true);
+    const beamConeMat = new THREE.MeshBasicMaterial({
+      color: 0x7dd3fc,
+      transparent: true,
+      opacity: 0.16,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+    const beamCone = new THREE.Mesh(beamConeGeo, beamConeMat);
+    beamCone.position.set(0, gantryR - 1.85, 0);
+    gantryPivot.add(beamCone);
+
+    // Inward-streaming 3D Primary Photon Rays inside the beam cone
+    const photonCount = 28;
+    const photonGeo = new THREE.BufferGeometry();
+    const photonPos = new Float32Array(photonCount * 6);
+    const photonState = [];
+    for (let i = 0; i < photonCount; i++) {
+      photonState.push({
+        u: i / photonCount,
+        ax: (Math.random() - 0.5) * 0.75,
+        az: (Math.random() - 0.5) * 0.75,
+        speed: 0.015 + Math.random() * 0.01,
+      });
+    }
+    photonGeo.setAttribute('position', new THREE.BufferAttribute(photonPos, 3));
+    const photonLines = new THREE.LineSegments(
+      photonGeo,
+      new THREE.LineBasicMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.82 })
+    );
+    gantryPivot.add(photonLines);
+
+    // =========================================================================
+    // 4. 3D STOCHASTIC ZIG-ZAG COMPTON / SECONDARY ELECTRON SCATTERING
+    // =========================================================================
+    const scatterGroup = new THREE.Group();
+    scene.add(scatterGroup);
+    const activeScatters = [];
+
+    function spawn3DScatter(gantryRad) {
+      // Primary beam direction in world space (pointing INWARD from gantry head -> PTV)
+      const beamDir = new THREE.Vector3(Math.sin(gantryRad), -Math.cos(gantryRad), 0).normalize();
+      const perp = new THREE.Vector3(Math.cos(gantryRad), Math.sin(gantryRad), 0);
+
+      // Interaction vertex inside the 3D tumor / surrounding tissue
+      const start = ptvCenter.clone()
+        .addScaledVector(beamDir, (Math.random() - 0.5) * 0.75)
+        .addScaledVector(perp, (Math.random() - 0.5) * 0.36)
+        .add(new THREE.Vector3(0, 0, (Math.random() - 0.5) * 0.45));
+
+      const pts = [start.clone()];
+      let cur = start.clone();
+      // Forward-peaked Compton initial deflection
+      let dir = beamDir.clone()
+        .add(new THREE.Vector3((Math.random() - 0.5) * 1.1, (Math.random() - 0.5) * 1.1, (Math.random() - 0.5) * 1.1))
+        .normalize();
+
+      const steps = 4 + Math.floor(Math.random() * 3);
+      for (let s = 0; s < steps; s++) {
+        cur = cur.clone().addScaledVector(dir, 0.11 + Math.random() * 0.12);
+        pts.push(cur);
+        // Stochastic multiple-scattering deflection at each vertex
+        dir.add(new THREE.Vector3((Math.random() - 0.5) * 1.35, (Math.random() - 0.5) * 1.35, (Math.random() - 0.5) * 1.35)).normalize();
+      }
+
+      const geo = new THREE.BufferGeometry().setFromPoints(pts);
+      const mat = new THREE.LineBasicMaterial({ color: 0xf43f5e, transparent: true, opacity: 0.9 });
+      const line = new THREE.Line(geo, mat);
+      scatterGroup.add(line);
+      activeScatters.push({ line, geo, mat, age: 0, maxAge: 34 + Math.floor(Math.random() * 20) });
+      if (activeScatters.length > 34) {
+        const old = activeScatters.shift();
+        scatterGroup.remove(old.line);
+        old.geo.dispose();
+        old.mat.dispose();
+      }
+    }
+
+    // =========================================================================
+    // 5. UI CONTROLS & STATE
+    // =========================================================================
+    let isPlaying = true;
+    let autoOrbit = false;
+    let arcDeg = 0;
+    let holdFrames = 0;
+    let frameN = 0;
+
+    const slider = document.getElementById('arc-slider');
+    const arcReadout = document.getElementById('arc-readout');
+    const playBtn = document.getElementById('play-btn');
+    const replayBtn = document.getElementById('replay-btn');
+    const telGantry = document.getElementById('tel-gantry');
+    const telRx = document.getElementById('tel-rx');
+    const telPtv = document.getElementById('tel-ptv');
+    const telCord = document.getElementById('tel-cord');
+    const telMlc = document.getElementById('tel-mlc');
+
+    function updateVisualsForArc(deg) {
+      const rad = (deg * Math.PI) / 180;
+      gantryPivot.rotation.z = -rad;
+
+      const frac = Math.min(1, deg / 360);
+      // Dynamic MLC sparing when beam aligns near posterior Spinal Cord (around 180 deg & 0 deg)
+      const cordRisk = Math.pow(Math.abs(Math.cos(rad)), 3);
+      const mlcGap = 0.18 - 0.07 * cordRisk;
+      mlcLeft.position.x = -mlcGap - 0.06;
+      mlcRight.position.x = mlcGap + 0.06;
+      beamCone.scale.x = 1 - 0.28 * cordRisk;
+
+      // Progressive 3D volumetric isodose buildup (0% -> 100% Rx)
+      ptvMat.emissiveIntensity = 0.2 + 0.95 * frac;
+      iso95.material.opacity = frac * 0.32;
+      iso80.material.opacity = Math.max(0, (frac - 0.15) / 0.85) * 0.18;
+      iso50.material.opacity = Math.max(0, (frac - 0.30) / 0.70) * 0.22;
+      warmLight.intensity = 0.5 + 1.6 * frac;
+
+      // Update telemetry
+      const rxPct = Math.round(frac * 100);
+      slider.value = String(Math.round(deg));
+      arcReadout.textContent = 'G ' + String(Math.round(deg) % 360).padStart(3, '0') + '° · Rx ' + rxPct + '%';
+      telGantry.textContent = String(Math.round(deg) % 360).padStart(3, '0') + '°';
+      telRx.textContent = rxPct + '%';
+      telPtv.textContent = (frac * 60.0).toFixed(1) + ' Gy';
+      telCord.textContent = (frac * 28.4).toFixed(1) + ' Gy';
+      telMlc.textContent = cordRisk > 0.55 ? 'Cord Shield' : 'Conformal';
+    }
+
+    document.querySelectorAll('[data-machine]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const m = btn.dataset.machine;
+        document.querySelectorAll('[data-machine]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        halcyonGroup.visible = m === 'halcyon';
+        carmStaticStand.visible = m === 'carm';
+        carmBoom.visible = m === 'carm';
+      });
+    });
+
+    document.querySelectorAll('[data-cam]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const c = btn.dataset.cam;
+        document.querySelectorAll('[data-cam]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        autoOrbit = c === 'orbit';
+        if (c === 'iso') camera.position.set(5.4, 3.3, 6.2);
+        if (c === 'axial') camera.position.set(0, 0.2, 6.5);
+        if (c === 'sagittal') camera.position.set(6.8, 0.3, 0.2);
+        controls.target.set(0, 0.1, 0);
+        controls.update();
+      });
+    });
+
+    playBtn.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      playBtn.classList.toggle('is-active', isPlaying);
+      playBtn.textContent = isPlaying ? '⏸ Pause Arc' : '▶ Resume Arc';
+    });
+
+    replayBtn.addEventListener('click', () => {
+      clearDoseWash();
+      arcDeg = 0;
+      holdFrames = 0;
+      isPlaying = true;
+      playBtn.classList.add('is-active');
+      playBtn.textContent = '⏸ Pause Arc';
+      updateVisualsForArc(0);
+    });
+
+    slider.addEventListener('input', () => {
+      isPlaying = false;
+      playBtn.classList.remove('is-active');
+      playBtn.textContent = '▶ Resume Arc';
+      const target = parseFloat(slider.value);
+      clearDoseWash();
+      for (let d = 0; d <= target; d += 3) paintDoseSlice((d * Math.PI) / 180);
+      arcDeg = target;
+      updateVisualsForArc(arcDeg);
+    });
+
+    document.getElementById('tog-iso').addEventListener('change', (e) => {
+      isodoseGroup.visible = e.target.checked;
+      dosePlane.visible = e.target.checked;
+    });
+    document.getElementById('tog-scat').addEventListener('change', (e) => {
+      scatterGroup.visible = e.target.checked;
+    });
+    document.getElementById('tog-oar').addEventListener('change', (e) => {
+      oarGroup.visible = e.target.checked;
+    });
+    document.getElementById('tog-theme').addEventListener('change', (e) => {
+      document.documentElement.setAttribute('data-theme', e.target.checked ? 'light' : 'dark');
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // =========================================================================
+    // 6. MAIN 60FPS ANIMATION LOOP
+    // =========================================================================
+    function animate() {
+      requestAnimationFrame(animate);
+      frameN += 1;
+
+      if (autoOrbit) {
+        const t = performance.now() * 0.00028;
+        camera.position.x = Math.cos(t) * 6.8;
+        camera.position.z = Math.sin(t) * 6.8;
+        camera.position.y = 2.6;
+        camera.lookAt(0, 0.1, 0);
+      }
+      controls.update();
+
+      if (isPlaying) {
+        if (holdFrames > 0) {
+          holdFrames -= 1;
+          beamCone.visible = false;
+          photonLines.visible = false;
+          if (holdFrames === 0) {
+            clearDoseWash();
+            arcDeg = 0;
+            beamCone.visible = true;
+            photonLines.visible = true;
+          }
+        } else {
+          arcDeg += 0.72;
+          if (arcDeg >= 360) {
+            arcDeg = 360;
+            holdFrames = 100;
+          }
+          paintDoseSlice((arcDeg * Math.PI) / 180);
+          updateVisualsForArc(arcDeg);
+
+          // Animate inward 3D primary photons along cone
+          const pArr = photonGeo.attributes.position.array;
+          for (let i = 0; i < photonCount; i++) {
+            const st = photonState[i];
+            st.u += st.speed;
+            if (st.u > 1) st.u -= 1;
+            const y0 = gantryR - 0.25 - st.u * 3.1;
+            const y1 = y0 - 0.18;
+            const spread = 0.14 + st.u * 0.32;
+            pArr[i * 6] = st.ax * spread;
+            pArr[i * 6 + 1] = y0;
+            pArr[i * 6 + 2] = st.az * spread;
+            pArr[i * 6 + 3] = st.ax * (spread + 0.02);
+            pArr[i * 6 + 4] = y1;
+            pArr[i * 6 + 5] = st.az * (spread + 0.02);
+          }
+          photonGeo.attributes.position.needsUpdate = true;
+
+          // Spawn 3D zig-zag Compton scattering tracks inside tissue
+          if (frameN % 3 === 0) {
+            spawn3DScatter((arcDeg * Math.PI) / 180);
+          }
+        }
+      }
+
+      // Fade out active 3D scattering tracks
+      for (let i = activeScatters.length - 1; i >= 0; i--) {
+        const sc = activeScatters[i];
+        sc.age += 1;
+        if (sc.age >= sc.maxAge) {
+          scatterGroup.remove(sc.line);
+          sc.geo.dispose();
+          sc.mat.dispose();
+          activeScatters.splice(i, 1);
+        } else {
+          sc.mat.opacity = (1 - sc.age / sc.maxAge) * 0.9;
+        }
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    updateVisualsForArc(0);
+    animate();
+  </script>
+</body>
+</html>
