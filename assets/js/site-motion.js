@@ -491,8 +491,25 @@
     }
   }
 
+  function initHero3DThemeSync() {
+    const iframe = document.getElementById('hero-3d-iframe');
+    if (!iframe) return;
+    const sync = () => {
+      const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      try {
+        if (iframe.contentWindow) {
+          iframe.contentWindow.postMessage({ type: 'set-theme', theme }, '*');
+        }
+      } catch (e) {}
+    };
+    iframe.addEventListener('load', sync);
+    const obs = new MutationObserver(sync);
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initHeroPhysicsCanvas();
+    initHero3DThemeSync();
     initCounters();
   });
 })();

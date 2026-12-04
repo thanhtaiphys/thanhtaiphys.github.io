@@ -234,6 +234,26 @@
     body.is-embed .hud-controls { top: 10px; right: 10px; width: 245px; padding: 10px 11px; gap: 8px; }
     body.is-embed .hud-bottom { bottom: 10px; left: 10px; right: 10px; }
     body.is-embed .legend-box { display: none; }
+    body.is-hero .hud-top,
+    body.is-hero .hud-controls,
+    body.is-hero .hud-bottom { display: none !important; }
+    .hero-mini-hud {
+      display: none;
+      position: fixed;
+      bottom: 7px;
+      left: 10px;
+      right: 10px;
+      z-index: 10;
+      justify-content: space-between;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      pointer-events: none;
+      font-variant-numeric: tabular-nums;
+    }
+    body.is-hero .hero-mini-hud { display: flex; }
+    body.is-hero .hero-mini-rx { color: var(--gold); }
   </style>
   <script type="importmap">
     {
@@ -312,19 +332,43 @@
     </div>
   </div>
 
+  <div class="hero-mini-hud" aria-hidden="true">
+    <span id="hero-mini-g">G 000°</span>
+    <span id="hero-mini-rx" class="hero-mini-rx">Rx 0%</span>
+  </div>
+
   <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-    if (new URLSearchParams(window.location.search).get('embed') === '1') {
-      document.body.classList.add('is-embed');
+    const params = new URLSearchParams(window.location.search);
+    const isEmbed = params.get('embed') === '1';
+    const isHero = params.get('hero') === '1';
+    if (isEmbed) document.body.classList.add('is-embed');
+    if (isHero) {
+      document.body.classList.add('is-hero');
+      try {
+        const parentTheme = window.parent && window.parent.document && window.parent.document.documentElement.getAttribute('data-theme');
+        if (parentTheme === 'light' || parentTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', parentTheme);
+        }
+      } catch (e) {}
     }
+    window.addEventListener('message', (ev) => {
+      if (ev.data && ev.data.type === 'set-theme' && (ev.data.theme === 'light' || ev.data.theme === 'dark')) {
+        document.documentElement.setAttribute('data-theme', ev.data.theme);
+      }
+    });
 
     const container = document.getElementById('canvas-wrap');
     const scene = new THREE.Scene();
 
     const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.set(5.4, 3.3, 6.2);
+    if (isHero) {
+      camera.position.set(4.1, 2.3, 4.7);
+    } else {
+      camera.position.set(5.4, 3.3, 6.2);
+    }
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -336,9 +380,13 @@
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
-    controls.target.set(0, 0.1, 0);
+    controls.target.set(0, 0.08, 0);
     controls.minDistance = 2.6;
     controls.maxDistance = 14;
+    if (isHero) {
+      controls.enableZoom = false; // Never hijack homepage scroll wheel
+      controls.enablePan = false;
+    }
 
     // Lighting
     const ambient = new THREE.AmbientLight(0xdbeafe, 0.85);
@@ -776,6 +824,10 @@
       arcReadout.textContent = 'G ' + String(Math.round(deg) % 360).padStart(3, '0') + '° · Rx ' + rxPct + '%';
       telGantry.textContent = String(Math.round(deg) % 360).padStart(3, '0') + '°';
       telRx.textContent = rxPct + '%';
+      const miniG = document.getElementById('hero-mini-g');
+      const miniRx = document.getElementById('hero-mini-rx');
+      if (miniG) miniG.textContent = 'G ' + String(Math.round(deg) % 360).padStart(3, '0') + '°';
+      if (miniRx) miniRx.textContent = 'Rx ' + rxPct + '%';
       telPtv.textContent = (frac * 60.0).toFixed(1) + ' Gy';
       telCord.textContent = (frac * 28.4).toFixed(1) + ' Gy';
       telMlc.textContent = cordRisk > 0.55 ? 'Cord Shield' : 'Conformal';
