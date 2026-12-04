@@ -70,7 +70,21 @@ description: "Editorial appointments, special issue call for papers, peer review
 
 ## Selected Media Coverage &amp; Public Outreach
 
+<div class="photo-gallery photo-gallery--two">
+  <figure class="photo-card photo-card--wide">
+    <img src="/images/media-dntv-2026-banner.jpg" alt="Dr. Thanh-Tai Duong featured as guest expert on Dong Nai Television (DN RTV) program Nuclear Energy and Everyday Life, August 2026">
+    <figcaption><strong>Dong Nai Television (DN RTV) — August 2026</strong>Featured guest expert on <em>“Nuclear Energy &amp; Everyday Life”</em> discussing modern radiotherapy, clinical quality assurance, and medical physics practice in the United States and Vietnam.</figcaption>
+  </figure>
+  <figure class="photo-card photo-card--wide">
+    <img src="/images/media-dntv-2026-interview.jpg" alt="Studio discussion on Dong Nai Television (DN RTV) regarding radiation oncology physics and cancer treatment safety">
+    <figcaption><strong>Television Studio Discussion (30-min Broadcast)</strong>Public science outreach explaining radiation safety, precision treatment planning, and multidisciplinary cancer care.</figcaption>
+  </figure>
+</div>
+
 <ul class="media-list">
+  <li>
+    <span class="media-outlet">Dong Nai Television (DN RTV)</span> (Aug 2026) — <em>“Nuclear Energy &amp; Everyday Life” (Năng lượng nguyên tử và Đời sống)</em>, 30-minute television broadcast featuring Dr. Thanh-Tai Duong on modern radiotherapy physics and clinical safety.
+  </li>
   <li>
     <span class="media-outlet">Thanh Niên Newspaper</span> (Sep 5, 2025) — <em>“Sharing the same bloodline of Lac Hong: Aspiration to improve the quality of cancer treatment in Vietnam”</em>
     <span class="media-links"><a href="https://thanhnien.vn/chung-dong-mau-lac-hong-khat-vong-nang-cao-chat-luong-dieu-tri-ung-thu-tai-viet-nam-185250904200521187.htm" target="_blank" rel="noopener">[Vietnamese]</a> · <a href="https://drive.google.com/file/d/18Pw_57F_bfefTl53XknYPsGuvGUTPoAS/view?usp=sharing" target="_blank" rel="noopener">[English Translation]</a></span>
