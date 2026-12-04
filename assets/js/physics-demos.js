@@ -924,18 +924,18 @@
           e5Now.toFixed(2) + '</strong> (5 MU) vs. <strong>' + e10Now.toFixed(2) + '</strong> cases/10,000 PY (10 MU). ' + s.summary;
       }
 
-      const p = palette();
-      const { ctx, w, h } = setupCanvas(canvas, 265);
+      const p = getPalette();
+      const { ctx, w, h } = setupCanvas(canvas);
       ctx.clearRect(0, 0, w, h);
 
       const splitX = Math.round(w * 0.49);
 
       // ---- LEFT PANEL: Published 5 MU vs 10 MU Mean OAR Dose (Gy) ----
-      const lPadL = 78, lPadR = 14, lPadT = 28, lPadB = 34;
+      const lPadL = 78, lPadR = 56, lPadT = 28, lPadB = 34;
       const lPlotW = Math.max(80, splitX - lPadL - lPadR);
       const lPlotH = h - lPadT - lPadB;
 
-      ctx.fillStyle = p.heading;
+      ctx.fillStyle = p.text;
       ctx.font = '700 10px Inter, sans-serif';
       ctx.textAlign = 'left';
       ctx.fillText('Mean OAR Dose (Gy) · p < 0.001', 10, 16);
@@ -954,7 +954,7 @@
         ctx.fillText(oar.label, lPadL - 6, cy + 3);
 
         // 5 MU bar
-        ctx.fillStyle = p.barMC;
+        ctx.fillStyle = p.navy;
         ctx.fillRect(lPadL, cy - barH - 1, w5, barH);
         // 10 MU bar
         ctx.fillStyle = p.gold;
@@ -967,7 +967,7 @@
       });
 
       // Left legend
-      ctx.fillStyle = p.barMC; ctx.fillRect(lPadL, h - 18, 9, 7);
+      ctx.fillStyle = p.navy; ctx.fillRect(lPadL, h - 18, 9, 7);
       ctx.fillStyle = p.muted; ctx.font = '500 9px Inter, sans-serif'; ctx.textAlign = 'left';
       ctx.fillText('5 MU Low-Dose', lPadL + 13, h - 11);
       ctx.fillStyle = p.gold; ctx.fillRect(lPadL + 92, h - 18, 9, 7);
@@ -985,7 +985,7 @@
       const ageToPx = (a) => rPadL + ((a - 25) / 50) * rPlotW;
       const earToPy = (e) => rPadT + rPlotH - (Math.min(e, s.maxEar) / s.maxEar) * rPlotH;
 
-      ctx.fillStyle = p.heading;
+      ctx.fillStyle = p.text;
       ctx.font = '700 10px Inter, sans-serif';
       ctx.textAlign = 'left';
       ctx.fillText('Age-Stratified EAR (' + s.leadOar + ' · cases/10k PY)', splitX + 12, 16);
