@@ -13,7 +13,7 @@ title                    : "Thanh-Tai Duong, Ph.D."
 title_separator          : "—"
 name                     : &name "Thanh-Tai Duong"
 description              : &description "Thanh-Tai Duong, Ph.D. (also published as Thanh Tai Duong / Duong Thanh Tai) is an Iowa-licensed therapeutic medical physicist and researcher working across radiation therapy, quantitative imaging, Monte Carlo dosimetry, and radiotheranostics."
-url                      : https://thanhtaiphys.github.io
+url                      : https://thanhtaiduong.com
                                                            # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "thanhtaiphys/thanhtaiphys.github.io"
