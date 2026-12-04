@@ -60,23 +60,47 @@ My research is built on long-term, multi-institutional collaborations across Nor
 
 ## Interactive Medical Physics Demonstrations
 
-The three interactive demonstrations below translate core equations and published findings from my peer-reviewed papers into hands-on visual explorations. *(Educational conceptual demonstrations of published methodology; not intended for clinical treatment planning.)*
+The four interactive demonstrations below translate core equations and published findings from my peer-reviewed papers into hands-on visual explorations. *(Educational conceptual demonstrations of published methodology; not intended for clinical treatment planning.)*
 
 <section class="physics-lab-card" aria-label="Beyond TG-43 Brachytherapy Demo">
   <p class="lab-kicker">INTERACTIVE LAB 01 · JACMP 2025 (e70144) &amp; JACMP 2026 (e70627)</p>
   <h3>Beyond TG-43: <code>egs_brachy</code> Monte Carlo vs. Water-Based HDR Brachytherapy</h3>
-  <p class="lab-question">“How much can homogeneous-water TG-43 overestimate pelvic HDR brachytherapy dose compared to patient-specific Monte Carlo?”</p>
+  <p class="lab-question">“How much can homogeneous-water TG-43 overestimate pelvic HDR brachytherapy dose compared to patient-specific Monte Carlo across patients and fractions?”</p>
   <div class="lab-controls" role="group" aria-label="Brachytherapy calculation formalism">
     <button type="button" class="lab-toggle is-active" data-brachy-mode="mc">egs_brachy Monte Carlo (DICOM-RT)</button>
     <button type="button" class="lab-toggle" data-brachy-mode="tg43">AAPM TG-43 (Homogeneous Water)</button>
   </div>
-  <canvas id="demo-brachy-canvas" class="lab-canvas" height="250"></canvas>
+  <div class="lab-controls" role="group" aria-label="Published patient cohort selector">
+    <button type="button" class="lab-toggle is-active" data-brachy-cohort="median">Cohort Median (12 Fx)</button>
+    <button type="button" class="lab-toggle" data-brachy-cohort="patientA">Patient A · Fx 1 (650 cGy)</button>
+    <button type="button" class="lab-toggle" data-brachy-cohort="patientB">Patient B · Fx 1 (500 cGy)</button>
+    <button type="button" class="lab-toggle" data-brachy-cohort="patientC">Patient C · Fx 4 (750 cGy)</button>
+  </div>
+  <canvas id="demo-brachy-canvas" class="lab-canvas" height="255"></canvas>
   <p id="demo-brachy-readout" class="lab-note"></p>
-  <p class="lab-footnote"><strong>Source data:</strong> Duong et al., <em>J. Appl. Clin. Med. Phys.</em> 26(7), e70144 (2025) — 12 <sup>192</sup>Ir HDR cervical cancer fractions (Oncentra Brachy v4 vs. <code>egs_brachy</code> / <code>eb_gui</code>); Tran, Duong et al., <em>JACMP</em> 27, e70627 (2026).</p>
+  <p class="lab-footnote"><strong>Source data:</strong> Duong et al., <em>J. Appl. Clin. Med. Phys.</em> 26(7), e70144 (2025) — Tables 5–7 (12 <sup>192</sup>Ir HDR cervical cancer fractions, Utrecht applicator, Oncentra Brachy v4.3 vs. <code>egs_brachy</code> / <code>eb_gui</code>); Tran, Duong et al., <em>JACMP</em> 27, e70627 (2026).</p>
+</section>
+
+<section class="physics-lab-card" aria-label="JO-IMRT Air-Cavity Small-Field Monte Carlo Demo">
+  <p class="lab-kicker">INTERACTIVE LAB 02 · REPORTS OF PRACTICAL ONCOLOGY &amp; RADIOTHERAPY 2019 (24:105–114)</p>
+  <h3>Small-Field Air-Cavity Dose Re-Buildup in Jaws-Only IMRT (EGSnrc vs. CCC)</h3>
+  <p class="lab-question">“How strongly does a 4 cm head-and-neck air cavity perturb depth-dose curves as JO-IMRT segment size shrinks from 5×5 cm² to 1×1 cm²?”</p>
+  <div class="lab-controls" role="group" aria-label="Field size selector">
+    <button type="button" class="lab-toggle is-active" data-air-fs="1x1">1×1 cm² (Small Segment)</button>
+    <button type="button" class="lab-toggle" data-air-fs="3x3">3×3 cm²</button>
+    <button type="button" class="lab-toggle" data-air-fs="5x5">5×5 cm²</button>
+  </div>
+  <canvas id="demo-aircavity-canvas" class="lab-canvas" height="250"></canvas>
+  <div class="lab-readout-grid lab-readout-grid--two">
+    <div class="lab-stat"><span class="lab-stat-label">Min Dose Inside 4 cm Air Cavity (MC)</span><span id="air-min-dose" class="lab-stat-val">—</span></div>
+    <div class="lab-stat"><span class="lab-stat-label">Distal Interface Re-Buildup Peak</span><span id="air-rebuildup" class="lab-stat-val">—</span></div>
+  </div>
+  <p id="air-readout" class="lab-note"></p>
+  <p class="lab-footnote"><strong>Source data:</strong> Duong et al., <em>Rep. Pract. Oncol. Radiother.</em> 24(1), 105–114 (2019), Figs. 7–8 — 6 MV Siemens Primus (6.04 MeV, 2×10<sup>9</sup> histories, <code>BEAMnrc/DOSXYZnrc</code>) vs. Prowess Panther CCC; 15 clinical nasopharyngeal JO-IMRT plans (49 segments/plan): gamma pass rates 93.3 ± 3.1% (3%/3 mm), 92.8 ± 3.2% (2%/2 mm), 92.4 ± 3.4% (1%/1 mm).</p>
 </section>
 
 <section class="physics-lab-card" aria-label="Interactive 1D Gamma Index QA Explorer">
-  <p class="lab-kicker">INTERACTIVE LAB 02 · J. KING SAUD UNIV. – SCIENCE 2023 (102937)</p>
+  <p class="lab-kicker">INTERACTIVE LAB 03 · J. KING SAUD UNIV. – SCIENCE 2023 (102937)</p>
   <h3>1D Gamma Index Radiotherapy QA Explorer</h3>
   <p class="lab-question">“How do Dose-Difference (DD) and Distance-to-Agreement (DTA) tolerances detect spatial shifts and output errors in a 6 MV beam profile?”</p>
   <div class="lab-controls" role="group" aria-label="Gamma criteria">
@@ -96,14 +120,14 @@ The three interactive demonstrations below translate core equations and publishe
   </div>
   <canvas id="demo-gamma-canvas" class="lab-canvas" height="260"></canvas>
   <div class="lab-readout-grid lab-readout-grid--two">
-    <div class="lab-stat"><span class="lab-stat-label">1D Gamma Pass Rate (γ ≤ 1, ≥10% dose)</span><span id="gamma-pass-rate" class="lab-stat-val">—</span></div>
-    <div class="lab-stat"><span class="lab-stat-label">Maximum γ Value</span><span id="gamma-max-val" class="lab-stat-val">—</span></div>
+    <div class="lab-stat"><span class="lab-stat-label">1D Gamma Pass Rate (<span style="text-transform:none">γ</span> ≤ 1, ≥10% dose)</span><span id="gamma-pass-rate" class="lab-stat-val">—</span></div>
+    <div class="lab-stat"><span class="lab-stat-label">Maximum <span style="text-transform:none">γ</span> Value</span><span id="gamma-max-val" class="lab-stat-val">—</span></div>
   </div>
   <p class="lab-footnote"><strong>Source algorithm:</strong> Duong et al., <em>J. King Saud Univ. – Science</em> 35(10), 102937 (2023) &amp; <a href="https://github.com/thanhtaiphys/An-open-Source-Software-for-Calculating-1D-Gamma-Index-in-Radiation-Therapy" target="_blank" rel="noopener">open-source 1D Gamma Index repository</a>.</p>
 </section>
 
 <section class="physics-lab-card" aria-label="Personalized 177Lu-PSMA Radiotheranostics Dosimetry Demo">
-  <p class="lab-kicker">INTERACTIVE LAB 03 · FRONTIERS IN ONCOLOGY 2025 (1600821)</p>
+  <p class="lab-kicker">INTERACTIVE LAB 04 · FRONTIERS IN ONCOLOGY 2025 (1600821)</p>
   <h3>Personalized <sup>177</sup>Lu-PSMA-617 Radiotheranostics Dosimetry &amp; BED</h3>
   <p class="lab-question">“Why does a fixed 7.4 GBq radioligand cycle produce widely different tumor absorbed doses and BEDs across prostate cancer patients?”</p>
   <div class="lab-controls" role="group" aria-label="Patient tumor avidity profile">

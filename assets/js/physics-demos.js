@@ -67,38 +67,82 @@
 
   /* ========================================================================
      DEMO 1: Beyond TG-43 — egs_brachy MC vs. Oncentra TG-43 (JACMP 2025/2026)
+     Exact Tables 5, 6, 7 data (Patients A, B, C; 12 fractions; Utrecht applicator)
      ======================================================================== */
   function initBrachyDemo() {
     const canvas = document.getElementById('demo-brachy-canvas');
     if (!canvas) return;
-    const buttons = document.querySelectorAll('[data-brachy-mode]');
+    const modeBtns = document.querySelectorAll('[data-brachy-mode]');
+    const cohortBtns = document.querySelectorAll('[data-brachy-cohort]');
     const readout = document.getElementById('demo-brachy-readout');
 
     let mode = 'mc'; // 'tg43' or 'mc'
+    let cohortKey = 'median';
     let phase = 0;
 
-    // Exact published median % differences (Oncentra TG-43 vs egs_brachy MC, 12 fractions, JACMP 2025 e70144)
-    const metrics = [
-      { label: 'CTV D90', tg43: 100.0, mc: 92.1, diff: '+7.9%', iqr: 'IQR 6.4–9.8%' },
-      { label: 'Rectum D2cc', tg43: 100.0, mc: 96.4, diff: '+3.6%', iqr: 'IQR 2.8–5.6%' },
-      { label: 'Bladder D2cc', tg43: 100.0, mc: 99.3, diff: '+0.7%', iqr: 'IQR 0.4–2.3%' },
-    ];
+    // Exact published values from Tables 5, 6, 7 (Duong et al., JACMP 2025, 26:e70144)
+    const cohorts = {
+      median: {
+        title: 'COHORT MEDIAN (12 FRACTIONS, TABLES 5–7)',
+        desc: '12 192Ir HDR fractions across 3 cervical cancer patients (Utrecht plastic CT/MR applicator, 10^8 histories).',
+        metrics: [
+          { label: 'CTV D90', tps: 82.7, mc: 78.5, diff: '+7.9%', sub: 'IQR 6.4–9.8%' },
+          { label: 'Rectum D2cc', tps: 60.6, mc: 57.2, diff: '+3.6%', sub: 'IQR 2.8–5.6%' },
+          { label: 'Bladder D2cc', tps: 65.1, mc: 64.8, diff: '+0.7%', sub: 'IQR 0.4–2.3%' },
+        ],
+      },
+      patientA: {
+        title: 'PATIENT A — FX 1 (Dx = 650 cGy, TABLES 5–7)',
+        desc: 'Patient A, Fraction 1 (650 cGy/fx): CTV D90 diff +6.6%, Rectum D2cc +5.6%, Bladder D2cc −9.4% (local heterogeneity).',
+        metrics: [
+          { label: 'CTV D90', tps: 105.2, mc: 98.7, diff: '+6.6%', sub: '4-fx range 6.6–10.4%' },
+          { label: 'Rectum D2cc', tps: 53.6, mc: 50.7, diff: '+5.6%', sub: '4-fx range 2.7–5.6%' },
+          { label: 'Bladder D2cc', tps: 89.4, mc: 98.6, diff: '−9.4%', sub: '4-fx range −9.4–4.8%' },
+        ],
+      },
+      patientB: {
+        title: 'PATIENT B — FX 1 (Dx = 500 cGy, TABLES 5–7)',
+        desc: 'Patient B, Fraction 1 (500 cGy/fx): CTV D90 diff +8.7%, Rectum D2cc +6.4%, Bladder D2cc −3.3%.',
+        metrics: [
+          { label: 'CTV D90', tps: 86.8, mc: 79.9, diff: '+8.7%', sub: '4-fx range 6.7–10.3%' },
+          { label: 'Rectum D2cc', tps: 89.8, mc: 84.4, diff: '+6.4%', sub: '4-fx range 3.9–6.4%' },
+          { label: 'Bladder D2cc', tps: 60.2, mc: 62.2, diff: '−3.3%', sub: '4-fx range −3.3–5.4%' },
+        ],
+      },
+      patientC: {
+        title: 'PATIENT C — FX 4 (Dx = 750 cGy, TABLES 5–7)',
+        desc: 'Patient C, Fraction 4 (750 cGy/fx): CTV D90 diff +7.6%, Rectum D2cc +2.8%, Bladder D2cc +0.4%.',
+        metrics: [
+          { label: 'CTV D90', tps: 86.4, mc: 80.2, diff: '+7.6%', sub: '4-fx range 0.4–7.6%' },
+          { label: 'Rectum D2cc', tps: 63.2, mc: 61.4, diff: '+2.8%', sub: '4-fx range 0.9–3.3%' },
+          { label: 'Bladder D2cc', tps: 100.0, mc: 99.6, diff: '+0.4%', sub: '4-fx range 0.4–1.8%' },
+        ],
+      },
+    };
 
     function updateReadout() {
       if (!readout) return;
+      const c = cohorts[cohortKey];
       if (mode === 'tg43') {
         readout.innerHTML =
-          '<strong>AAPM TG-43 Formalism:</strong> Assumes an infinite homogeneous water medium. Overlooks applicator attenuation, pelvic bone/air heterogeneities, and finite scatter—consistently overestimating CTV D<sub>90</sub> (median <strong>+7.9%</strong>) and Rectum D<sub>2cc</sub> (median <strong>+3.6%</strong>) in 12 HDR cervical fractions.';
+          `<strong>AAPM TG-43 (Oncentra Brachy v4.3):</strong> Assumes an infinite homogeneous water medium, neglecting tissue-specific mass-energy absorption coefficients (μ<sub>en</sub>/ρ) and pelvic heterogeneities. <em>${c.desc}</em>`;
       } else {
         readout.innerHTML =
-          '<strong>egs_brachy Monte Carlo (DICOM-RT):</strong> Models patient-specific CT density, tissue composition, and applicator shielding. Median TG-43 vs. MC differences: <strong>CTV D<sub>90</sub> +7.9%</strong> (IQR 6.4–9.8%), <strong>Rectum D<sub>2cc</sub> +3.6%</strong> (IQR 2.8–5.6%), <strong>Bladder D<sub>2cc</sub> +0.7%</strong> (IQR 0.4–2.3%).';
+          `<strong>egs_brachy Monte Carlo (TG-186 DICOM-RT):</strong> Assigns air (&lt;0.604 g/cm³), female soft tissue (0.604–1.10 g/cm³), and cortical bone (&gt;1.10 g/cm³) with 10<sup>8</sup> histories (Type A &lt;2%, combined ~5% uncertainty). <em>${c.desc}</em>`;
       }
     }
 
-    buttons.forEach((btn) => {
+    modeBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         mode = btn.dataset.brachyMode;
-        buttons.forEach((b) => b.classList.toggle('is-active', b === btn));
+        modeBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        updateReadout();
+      });
+    });
+    cohortBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        cohortKey = btn.dataset.brachyCohort;
+        cohortBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
         updateReadout();
       });
     });
@@ -107,18 +151,18 @@
     function draw() {
       const { ctx, w, h } = setupCanvas(canvas);
       const p = getPalette();
+      const c = cohorts[cohortKey];
       ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = p.bg;
       ctx.fillRect(0, 0, w, h);
 
-      const splitX = Math.round(w * 0.48);
+      const splitX = Math.round(w * 0.44);
 
       // Left panel: Technical Line-Art Pelvic Brachytherapy Cross-Section
       const cx = splitX * 0.50;
-      const cy = h * 0.52;
-      const rad = Math.min(splitX * 0.38, h * 0.38);
+      const cy = h * 0.54;
+      const rad = Math.min(splitX * 0.36, h * 0.35);
 
-      // Medium backdrop
       ctx.save();
       ctx.beginPath();
       ctx.ellipse(cx, cy, rad * 1.15, rad * 0.92, 0, 0, Math.PI * 2);
@@ -130,9 +174,7 @@
       ctx.stroke();
       ctx.restore();
 
-      // Heterogeneities in MC mode (pelvic bone + rectal air pocket + applicator shielding)
       if (mode === 'mc') {
-        // Pelvic bones (left & right)
         ctx.fillStyle = p.navySoft;
         ctx.strokeStyle = p.navy;
         ctx.lineWidth = 1.1;
@@ -142,130 +184,87 @@
           ctx.fill();
           ctx.stroke();
         });
-        // Bladder (anterior/top)
         ctx.beginPath();
-        ctx.ellipse(cx, cy - rad * 0.56, rad * 0.34, rad * 0.16, 0, 0, Math.PI * 2);
-        ctx.fillStyle = p.water;
-        ctx.fill();
-        ctx.strokeStyle = p.axis;
-        ctx.stroke();
-        // Rectum with air pocket (posterior/bottom)
+        ctx.ellipse(cx, cy - rad * 0.58, rad * 0.34, rad * 0.15, 0, 0, Math.PI * 2);
+        ctx.fillStyle = p.water; ctx.fill(); ctx.strokeStyle = p.axis; ctx.stroke();
         ctx.beginPath();
-        ctx.ellipse(cx, cy + rad * 0.56, rad * 0.26, rad * 0.15, 0, 0, Math.PI * 2);
-        ctx.fillStyle = p.bg;
-        ctx.fill();
-        ctx.strokeStyle = p.gold;
-        ctx.lineWidth = 1.3;
-        ctx.stroke();
+        ctx.ellipse(cx, cy + rad * 0.58, rad * 0.26, rad * 0.14, 0, 0, Math.PI * 2);
+        ctx.fillStyle = p.bg; ctx.fill(); ctx.strokeStyle = p.gold; ctx.lineWidth = 1.3; ctx.stroke();
       } else {
-        // Dashed water-equivalent organ outlines
-        ctx.strokeStyle = p.axis;
-        ctx.lineWidth = 1;
-        ctx.setLineDash([3, 3]);
-        ctx.beginPath();
-        ctx.ellipse(cx, cy - rad * 0.56, rad * 0.34, rad * 0.16, 0, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.ellipse(cx, cy + rad * 0.56, rad * 0.26, rad * 0.15, 0, 0, Math.PI * 2);
-        ctx.stroke();
+        ctx.strokeStyle = p.axis; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.ellipse(cx, cy - rad * 0.58, rad * 0.34, rad * 0.15, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(cx, cy + rad * 0.58, rad * 0.26, rad * 0.14, 0, 0, Math.PI * 2); ctx.stroke();
         ctx.setLineDash([]);
       }
 
-      // CTV contour around tandem & ovoids
       ctx.beginPath();
-      ctx.ellipse(cx, cy, rad * 0.38, rad * 0.30, 0, 0, Math.PI * 2);
-      ctx.strokeStyle = p.gold;
-      ctx.lineWidth = 1.6;
-      ctx.stroke();
+      ctx.ellipse(cx, cy, rad * 0.36, rad * 0.28, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = p.gold; ctx.lineWidth = 1.6; ctx.stroke();
 
-      // Animated 192Ir photon rays
       const rayCount = 14;
       for (let i = 0; i < rayCount; i++) {
         const ang = (i / rayCount) * Math.PI * 2;
         const atten = mode === 'mc' && (Math.abs(Math.cos(ang)) > 0.72 || Math.sin(ang) > 0.75) ? 0.76 : 1.0;
-        const maxR = rad * 0.98 * atten;
-        const rStart = ((phase * 32 + i * 11) % maxR);
-        const rEnd = Math.min(rStart + 14, maxR);
+        const maxR = rad * 0.96 * atten;
+        const rStart = ((phase * 30 + i * 11) % maxR);
+        const rEnd = Math.min(rStart + 13, maxR);
         ctx.beginPath();
         ctx.moveTo(cx + Math.cos(ang) * rStart, cy + Math.sin(ang) * rStart);
         ctx.lineTo(cx + Math.cos(ang) * rEnd, cy + Math.sin(ang) * rEnd);
         ctx.strokeStyle = mode === 'mc' && atten < 1 ? p.gold : p.navy;
-        ctx.globalAlpha = 0.55;
-        ctx.lineWidth = 1.35;
-        ctx.stroke();
+        ctx.globalAlpha = 0.55; ctx.lineWidth = 1.3; ctx.stroke();
       }
       ctx.globalAlpha = 1;
 
-      // 192Ir HDR source & tandem center
-      ctx.beginPath();
-      ctx.arc(cx, cy, 5.5, 0, Math.PI * 2);
-      ctx.fillStyle = p.gold;
-      ctx.fill();
-      ctx.strokeStyle = p.navy;
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+      ctx.fillStyle = p.gold; ctx.fill(); ctx.strokeStyle = p.navy; ctx.lineWidth = 1.4; ctx.stroke();
 
-      // Labels on schematic
-      ctx.fillStyle = p.muted;
-      ctx.font = '600 10px Inter, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('BLADDER', cx, cy - rad * 0.56 + 3);
-      ctx.fillText('RECTUM', cx, cy + rad * 0.56 + 3);
+      ctx.fillStyle = p.muted; ctx.font = '600 9.5px Inter, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('BLADDER', cx, cy - rad * 0.58 + 3);
+      ctx.fillText('RECTUM', cx, cy + rad * 0.58 + 3);
       ctx.fillStyle = p.text;
-      ctx.fillText('192Ir HDR · CTV', cx, cy + rad * 0.30 + 13);
-      ctx.fillStyle = p.navy;
-      ctx.font = '700 10.5px Inter, sans-serif';
-      ctx.fillText(mode === 'tg43' ? 'HOMOGENEOUS WATER (TG-43)' : 'HETEROGENEOUS CT + APPLICATOR (MC)', cx, 18);
+      ctx.fillText('192Ir · CTV', cx, cy + rad * 0.28 + 11);
+      ctx.fillStyle = p.navy; ctx.font = '700 10px Inter, sans-serif';
+      ctx.fillText(mode === 'tg43' ? 'HOMOGENEOUS WATER (TG-43)' : 'HETEROGENEOUS CT (MC)', cx, 18);
 
-      // Divider
-      ctx.beginPath();
-      ctx.moveTo(splitX, 14);
-      ctx.lineTo(splitX, h - 14);
-      ctx.strokeStyle = p.grid;
-      ctx.lineWidth = 1;
-      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(splitX, 14); ctx.lineTo(splitX, h - 14);
+      ctx.strokeStyle = p.grid; ctx.lineWidth = 1; ctx.stroke();
 
-      // Right panel: Published DVH Dose Comparison Bars (JACMP 2025)
-      const rx = splitX + 20;
-      const rw = w - rx - 18;
+      // Right panel: Published % Prescribed Dose Comparison Bars (Tables 5–7)
+      const rx = splitX + 18;
+      const rw = w - rx - 16;
       ctx.textAlign = 'left';
-      ctx.fillStyle = p.navy;
-      ctx.font = '700 10.5px Inter, sans-serif';
-      ctx.fillText('PUBLISHED MEDIAN DOSE (TG-43 = 100%)', rx, 18);
+      ctx.fillStyle = p.navy; ctx.font = '700 10px Inter, sans-serif';
+      ctx.fillText(c.title, rx, 18);
 
-      const rowH = (h - 56) / metrics.length;
-      metrics.forEach((m, idx) => {
-        const y0 = 36 + idx * rowH;
-        ctx.fillStyle = p.text;
-        ctx.font = '600 11px Inter, sans-serif';
+      const scaleMax = 110;
+      const rowH = (h - 52) / c.metrics.length;
+      c.metrics.forEach((m, idx) => {
+        const y0 = 34 + idx * rowH;
+        ctx.fillStyle = p.text; ctx.font = '600 10.5px Inter, sans-serif';
         ctx.fillText(m.label, rx, y0 + 10);
 
-        ctx.fillStyle = p.gold;
-        ctx.font = '700 10.5px Inter, sans-serif';
+        ctx.fillStyle = p.gold; ctx.font = '700 10px Inter, sans-serif';
         ctx.textAlign = 'right';
-        ctx.fillText(`TG-43 vs MC: ${m.diff} (${m.iqr})`, rx + rw, y0 + 10);
+        ctx.fillText(`Δ ${m.diff} (${m.sub})`, rx + rw, y0 + 10);
         ctx.textAlign = 'left';
 
-        const barY = y0 + 18;
-        const barH = 11;
-        // TG-43 bar (100%)
-        ctx.fillStyle = p.navySoft;
-        ctx.fillRect(rx, barY, rw, barH);
+        const barY = y0 + 16;
+        const barH = 10;
+        ctx.fillStyle = p.navySoft; ctx.fillRect(rx, barY, rw, barH);
         ctx.fillStyle = mode === 'tg43' ? p.navy : p.axis;
-        ctx.globalAlpha = mode === 'tg43' ? 0.9 : 0.35;
-        ctx.fillRect(rx, barY, rw, barH);
+        ctx.globalAlpha = mode === 'tg43' ? 0.92 : 0.38;
+        ctx.fillRect(rx, barY, rw * Math.min(1, m.tps / scaleMax), barH);
         ctx.globalAlpha = 1;
 
-        // MC bar
-        const mcW = rw * (m.mc / 100);
+        ctx.fillStyle = p.goldSoft; ctx.fillRect(rx, barY + barH + 3, rw, barH);
         ctx.fillStyle = mode === 'mc' ? p.gold : p.axis;
-        ctx.globalAlpha = mode === 'mc' ? 0.92 : 0.4;
-        ctx.fillRect(rx, barY + barH + 4, mcW, barH);
+        ctx.globalAlpha = mode === 'mc' ? 0.92 : 0.42;
+        ctx.fillRect(rx, barY + barH + 3, rw * Math.min(1, m.mc / scaleMax), barH);
         ctx.globalAlpha = 1;
 
-        ctx.fillStyle = p.muted;
-        ctx.font = '500 9.5px Inter, sans-serif';
-        ctx.fillText(`TG-43: 100%  |  egs_brachy MC: ${m.mc.toFixed(1)}%`, rx, barY + barH * 2 + 15);
+        ctx.fillStyle = p.muted; ctx.font = '500 9px Inter, sans-serif';
+        ctx.fillText(`TPS: ${m.tps.toFixed(1)}% Dx   |   egs_brachy MC: ${m.mc.toFixed(1)}% Dx`, rx, barY + barH * 2 + 13);
       });
 
       phase += 0.03;
@@ -623,9 +622,200 @@
     render();
   }
 
+  /* ========================================================================
+     DEMO 4: Small-Field Air-Cavity Dose Re-Buildup in JO-IMRT (RPOR 2019)
+     Exact Fig. 7 & Fig. 8 physics: 6 MV Siemens Primus (6.04 MeV, EGSnrc),
+     30x30x20 cm3 acrylic phantom with 4.0 cm air cavity at z = 2.5–6.5 cm
+     ======================================================================== */
+  function initAirCavityDemo() {
+    const canvas = document.getElementById('demo-aircavity-canvas');
+    if (!canvas) return;
+    const fsBtns = document.querySelectorAll('[data-air-fs]');
+    const outMin = document.getElementById('air-min-dose');
+    const outRebuildup = document.getElementById('air-rebuildup');
+    const outNote = document.getElementById('air-readout');
+
+    let fsKey = '1x1';
+    let phase = 0;
+
+    // Digitized PDD curves from Fig. 7 & Fig. 8 (Duong et al., RPOR 24(2019):105–114)
+    // Depth z (cm) from 0.5 to 9.5 cm
+    const zGrid = [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5];
+    const curves = {
+      '1x1': {
+        label: '1×1 cm² (Small JO-IMRT Segment)',
+        mc:  [83, 98, 100, 98, 93, 52, 31, 23, 19, 17, 15, 14, 15, 56, 75, 77, 76, 75, 73],
+        ccc: [82, 99, 100, 98, 95, 74, 48, 30, 22, 18, 13,  9, 11, 54, 74, 76, 75, 74, 73],
+        minDose: '14%',
+        rebuildup: '77% (at 7.5–8 cm)',
+        jawGap: 10,
+        note: '<strong>1×1 cm² Small Field (Fig. 7 &amp; Fig. 8):</strong> Severe lateral electronic disequilibrium inside the 4 cm air cavity drops central-axis dose to <strong>~14%</strong> before sharp dose re-buildup to ~77% at the distal tissue interface. Near head-and-neck air/bone interfaces in 15 JO-IMRT plans, EGSnrc vs. Panther CCC achieved <strong>93.3 ± 3.1%</strong> (3%/3 mm) gamma pass rate.',
+      },
+      '3x3': {
+        label: '3×3 cm² (Intermediate Segment)',
+        mc:  [83, 98, 100, 98, 95, 72, 57, 48, 42, 38, 35, 33, 35, 68, 78, 78, 76, 75, 73],
+        ccc: [83, 98, 100, 98, 96, 78, 63, 53, 46, 41, 37, 34, 37, 68, 78, 78, 76, 75, 73],
+        minDose: '33%',
+        rebuildup: '78% (at 7.5 cm)',
+        jawGap: 24,
+        note: '<strong>3×3 cm² Intermediate Field (Fig. 7):</strong> Increased lateral electron scatter partially mitigates dose loss in the 4 cm air cavity (minimum <strong>~33%</strong> at 6.0 cm), with faster re-buildup at the distal acrylic interface.',
+      },
+      '5x5': {
+        label: '5×5 cm² (Broader Field)',
+        mc:  [83, 98, 100, 99, 96, 80, 74, 69, 65, 61, 59, 57, 58, 76, 81, 80, 78, 76, 74],
+        ccc: [83, 98, 100, 99, 96, 82, 76, 71, 67, 63, 60, 58, 60, 77, 81, 80, 78, 76, 74],
+        minDose: '57%',
+        rebuildup: '81% (at 7.5 cm)',
+        jawGap: 40,
+        note: '<strong>5×5 cm² Broader Field (Fig. 7):</strong> Dose reduction inside the air cavity is markedly smaller (minimum <strong>~57%</strong>), confirming that air-cavity perturbation decreases as field size increases.',
+      },
+    };
+
+    function updateInfo() {
+      const c = curves[fsKey];
+      if (outMin) outMin.textContent = c.minDose;
+      if (outRebuildup) outRebuildup.textContent = c.rebuildup;
+      if (outNote) outNote.innerHTML = c.note;
+    }
+
+    fsBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        fsKey = btn.dataset.airFs;
+        fsBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        updateInfo();
+      });
+    });
+    updateInfo();
+
+    function draw() {
+      const { ctx, w, h } = setupCanvas(canvas);
+      const p = getPalette();
+      const c = curves[fsKey];
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = p.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const splitX = Math.round(w * 0.36);
+
+      // Left Panel: 6 MV Siemens Primus Jaws-Only Beam -> Acrylic Phantom with 4 cm Air Cavity
+      const cx = splitX * 0.5;
+      const topY = 26;
+      const jawY = 52;
+      const phTop = 76;
+      const phH = h - phTop - 22;
+      const phW = Math.min(130, splitX - 36);
+
+      ctx.fillStyle = p.navy; ctx.font = '700 9.5px Inter, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('6 MV JO-IMRT JAWS', cx, 16);
+
+      // Jaws blocks
+      const halfGap = c.jawGap * 0.5;
+      ctx.fillStyle = p.ink;
+      ctx.fillRect(cx - phW * 0.52, jawY, phW * 0.52 - halfGap, 12);
+      ctx.fillRect(cx + halfGap, jawY, phW * 0.52 - halfGap, 12);
+
+      // Phantom box (0 to 10 cm depth)
+      ctx.fillStyle = p.water;
+      ctx.fillRect(cx - phW / 2, phTop, phW, phH);
+      ctx.strokeStyle = p.ink; ctx.lineWidth = 1.2;
+      ctx.strokeRect(cx - phW / 2, phTop, phW, phH);
+
+      // 4 cm Air cavity (z = 2.5 to 6.5 cm)
+      const cavY1 = phTop + (2.5 / 10) * phH;
+      const cavY2 = phTop + (6.5 / 10) * phH;
+      ctx.fillStyle = p.bg;
+      ctx.fillRect(cx - phW * 0.38, cavY1, phW * 0.76, cavY2 - cavY1);
+      ctx.strokeStyle = p.gold; ctx.lineWidth = 1.3; ctx.setLineDash([4, 3]);
+      ctx.strokeRect(cx - phW * 0.38, cavY1, phW * 0.76, cavY2 - cavY1);
+      ctx.setLineDash([]);
+
+      // Animated photon rays through jaws & phantom
+      const nRays = 5;
+      for (let i = 0; i < nRays; i++) {
+        const frac = nRays === 1 ? 0 : (i / (nRays - 1)) * 2 - 1;
+        const xJaw = cx + frac * (halfGap - 1.5);
+        const xBot = cx + frac * (halfGap * 1.35);
+        const yOff = ((phase * 55 + i * 23) % (phH + 20));
+        const yStart = jawY + 12 + yOff;
+        const yEnd = Math.min(yStart + 18, phTop + phH);
+        if (yStart < phTop + phH) {
+          const t1 = (yStart - jawY) / (phTop + phH - jawY);
+          const t2 = (yEnd - jawY) / (phTop + phH - jawY);
+          ctx.beginPath();
+          ctx.moveTo(xJaw + (xBot - xJaw) * t1, yStart);
+          ctx.lineTo(xJaw + (xBot - xJaw) * t2, yEnd);
+          ctx.strokeStyle = (yStart > cavY1 && yStart < cavY2) ? p.gold : p.navy;
+          ctx.globalAlpha = 0.65; ctx.lineWidth = 1.4; ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = 1;
+
+      ctx.fillStyle = p.gold; ctx.font = '700 8.5px Inter, sans-serif';
+      ctx.fillText('AIR CAVITY', cx, (cavY1 + cavY2) / 2 - 2);
+      ctx.fillText('2.5–6.5 cm', cx, (cavY1 + cavY2) / 2 + 9);
+      ctx.fillStyle = p.muted; ctx.font = '500 8.5px Inter, sans-serif';
+      ctx.fillText('Acrylic (1.1 g/cm³)', cx, h - 7);
+
+      // Divider
+      ctx.beginPath(); ctx.moveTo(splitX, 14); ctx.lineTo(splitX, h - 14);
+      ctx.strokeStyle = p.grid; ctx.lineWidth = 1; ctx.stroke();
+
+      // Right Panel: PDD Curve (0 to 10 cm, Fig. 7 & Fig. 8)
+      const padL = splitX + 42, padR = 16, padT = 26, padB = 28;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const zToPx = (z) => padL + (z / 10) * plotW;
+      const dToPy = (d) => padT + plotH * (1 - d / 110);
+
+      // Shaded air cavity band on plot
+      ctx.fillStyle = p.goldSoft;
+      ctx.fillRect(zToPx(2.5), padT, zToPx(6.5) - zToPx(2.5), plotH);
+
+      // Grid lines
+      ctx.strokeStyle = p.grid; ctx.lineWidth = 1;
+      [0, 50, 100].forEach((d) => {
+        const y = dToPy(d);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = p.muted; ctx.font = '500 9px Inter, sans-serif'; ctx.textAlign = 'right';
+        ctx.fillText(d + '%', padL - 5, y + 3);
+      });
+
+      // MC curve (solid navy)
+      ctx.beginPath();
+      zGrid.forEach((z, i) => {
+        const px = zToPx(z), py = dToPy(c.mc[i]);
+        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      });
+      ctx.strokeStyle = p.lineRef; ctx.lineWidth = 2.2; ctx.stroke();
+
+      // CCC TPS curve (dashed gold)
+      ctx.beginPath();
+      zGrid.forEach((z, i) => {
+        const px = zToPx(z), py = dToPy(c.ccc[i]);
+        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      });
+      ctx.strokeStyle = p.lineTest; ctx.lineWidth = 1.7; ctx.setLineDash([4, 3]); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Legend & axis labels
+      ctx.textAlign = 'left'; ctx.font = '600 9.5px Inter, sans-serif';
+      ctx.fillStyle = p.lineRef; ctx.fillText('— EGSnrc MC', padL + 4, 16);
+      ctx.fillStyle = p.lineTest; ctx.fillText('--- Panther CCC', padL + 92, 16);
+      ctx.fillStyle = p.gold; ctx.fillText('■ 4 cm Air Cavity', padL + 190, 16);
+
+      ctx.fillStyle = p.muted; ctx.textAlign = 'center'; ctx.font = '500 9px Inter, sans-serif';
+      [0, 2, 4, 6, 8, 10].forEach((cm) => ctx.fillText(cm + ' cm', zToPx(cm), h - 9));
+
+      phase += 0.03;
+      requestAnimationFrame(draw);
+    }
+    draw();
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initBrachyDemo();
     initGammaDemo();
     initRPTDemo();
+    initAirCavityDemo();
   });
 })();
