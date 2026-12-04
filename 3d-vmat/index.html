@@ -254,6 +254,17 @@
     }
     body.is-hero .hero-mini-hud { display: flex; }
     body.is-hero .hero-mini-rx { color: var(--gold); }
+    @media (max-width: 560px) {
+      .hud-top { max-width: calc(100vw - 24px); left: 12px; top: 10px; padding: 9px 11px; }
+      .hud-title { font-size: 15px; }
+      .hud-sub { display: none; }
+      body.is-embed .hud-controls { display: none !important; }
+      .telemetry-strip { flex-wrap: wrap; gap: 4px 6px; padding: 6px 8px; max-width: calc(100vw - 20px); }
+      .t-card { padding: 2px 6px; border-right: 0; }
+      .t-v { font-size: 13px; }
+      .t-k { font-size: 8.5px; }
+      .legend-box { display: none; }
+    }
   </style>
   <script type="importmap">
     {

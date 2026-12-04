@@ -1431,6 +1431,27 @@ html[data-theme="dark"] .lab-play-btn.is-playing {
   font-weight: 700;
 }
 
+@media (max-width: 560px) {
+  .pub-chart-card {
+    padding: 0.95rem 0.8rem 0.85rem;
+    overflow: hidden;
+  }
+  .pub-bars {
+    gap: 0.16rem;
+  }
+  .pub-bar-col {
+    min-width: 0;
+    flex: 1 1 0;
+  }
+  .pub-bar-year {
+    font-size: 0.56rem;
+    letter-spacing: -0.03em;
+  }
+  .pub-bar-count {
+    font-size: 0.6rem;
+  }
+}
+
 .pub-actions-row {
   display: flex;
   flex-wrap: wrap;
