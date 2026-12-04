@@ -74,31 +74,115 @@
     const cy = size / 2;
     const gantryR = 86;
 
-    // Tumor (PTV) at isocenter; two adjacent OARs (e.g., posterior cord & lateral OAR)
+    // Offscreen cumulative VMAT dose-painting canvas (accumulates as gantry sweeps 0 -> 360 deg)
+    const doseCanvas = document.createElement('canvas');
+    doseCanvas.width = size;
+    doseCanvas.height = size;
+    const dctx = doseCanvas.getContext('2d');
+
+    // Tumor (PTV) at isocenter; three adjacent OARs (posterior cord/rectum + two lateral OARs)
     const tx = cx;
     const ty = cy - 4;
     const oars = [
-      { x: cx, y: cy + 16, rx: 6.5, ry: 5.5, tag: 'OAR' },      // posterior critical OAR (e.g., spinal cord / rectum)
-      { x: cx - 20, y: cy - 3, rx: 7.5, ry: 9.5, tag: '' },     // lateral OAR (e.g., parotid / heart)
-      { x: cx + 20, y: cy - 3, rx: 7.5, ry: 9.5, tag: '' },     // contralateral OAR
+      { x: cx, y: cy + 16, rx: 6.5, ry: 5.5 },
+      { x: cx - 20, y: cy - 3, rx: 7.5, ry: 9.5 },
+      { x: cx + 20, y: cy - 3, rx: 7.5, ry: 9.5 },
     ];
 
-    // Primary 6 MV photon packets streaming INWARD from gantry head -> phantom -> exit
+    // Primary 6 MV photon packets streaming INWARD from gantry head -> phantom
     const photons = [];
-    for (let i = 0; i < 14; i++) {
+    for (let i = 0; i < 12; i++) {
       photons.push({
-        u: (i / 14),                      // 0 = gantry head, 1 = exit side
-        lat: ((i % 5) - 2) * 0.36,        // lateral offset inside collimated fan
-        speed: 0.011 + (i % 3) * 0.0022,
-        scatterAt: 0.38 + (i % 4) * 0.09, // interaction depth inside phantom
-        scatterSign: i % 2 === 0 ? 1 : -1,
-        scatterAng: 0.35 + (i % 3) * 0.22 // forward-peaked Compton angle (rad)
+        u: i / 12,
+        lat: ((i % 5) - 2) * 0.34,
+        speed: 0.012 + (i % 3) * 0.0025,
       });
     }
 
-    let theta = -Math.PI / 3; // Gantry angle (rad)
+    // Multi-segment stochastic zig-zag Compton / secondary electron scattering tracks
+    const scatters = [];
+    function spawnScatter(ix, iy, beamAng) {
+      const pts = [{ x: ix, y: iy }];
+      let ang = beamAng + (Math.random() < 0.5 ? 1 : -1) * (0.35 + Math.random() * 0.55);
+      let x = ix;
+      let y = iy;
+      const segs = 4 + Math.floor(Math.random() * 3); // 4–6 zig-zag steps
+      for (let s = 0; s < segs; s++) {
+        const stepLen = 3.2 + Math.random() * 3.8;
+        x += Math.cos(ang) * stepLen;
+        y += Math.sin(ang) * stepLen;
+        pts.push({ x, y });
+        // Stochastic multiple-scattering deflection at each vertex
+        ang += (Math.random() - 0.5) * 1.45;
+      }
+      scatters.push({ pts, age: 0, maxAge: 28 + Math.floor(Math.random() * 18) });
+      if (scatters.length > 26) scatters.shift();
+    }
+
+    const startTheta = -Math.PI / 2; // Start at Gantry 0 deg (top)
+    let theta = startTheta;
+    let arcRad = 0;       // Accumulated gantry rotation (0 .. 2*PI)
+    let holdFrames = 0;   // Brief hold at 100% Rx before starting next arc
+    let frameCount = 0;
+    let lastDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+    function clearDose() {
+      dctx.clearRect(0, 0, size, size);
+      arcRad = 0;
+      holdFrames = 0;
+    }
+
+    function depositBeamletDose(gx, gy, ux, uy, px, py, halfExitW, isDark) {
+      dctx.save();
+      // Clip dose deposition strictly inside the patient body phantom
+      dctx.beginPath();
+      dctx.ellipse(cx, cy, 48, 35, 0, 0, Math.PI * 2);
+      dctx.clip();
+
+      // 1. Subtle low-dose entrance/exit bath along current beamlet
+      const exitX = tx + ux * 58;
+      const exitY = ty + uy * 58;
+      const bathGrad = dctx.createLinearGradient(gx, gy, exitX, exitY);
+      bathGrad.addColorStop(0, isDark ? 'rgba(125,211,252,0.022)' : 'rgba(27,54,93,0.018)');
+      bathGrad.addColorStop(0.55, isDark ? 'rgba(125,211,252,0.014)' : 'rgba(27,54,93,0.012)');
+      bathGrad.addColorStop(1, 'rgba(0,0,0,0)');
+
+      dctx.beginPath();
+      dctx.moveTo(gx + px * 3.5, gy + py * 3.5);
+      dctx.lineTo(gx - px * 3.5, gy - py * 3.5);
+      dctx.lineTo(exitX - px * halfExitW, exitY - py * halfExitW);
+      dctx.lineTo(exitX + px * halfExitW, exitY + py * halfExitW);
+      dctx.closePath();
+      dctx.fillStyle = bathGrad;
+      dctx.fill();
+
+      // 2. High-dose conformal intersection buildup tightly sculpted on the PTV tumor
+      const ptvGrad = dctx.createRadialGradient(tx, ty, 1, tx, ty, 14);
+      ptvGrad.addColorStop(0, isDark ? 'rgba(229,190,118,0.032)' : 'rgba(180,83,9,0.028)');
+      ptvGrad.addColorStop(0.65, isDark ? 'rgba(229,190,118,0.012)' : 'rgba(180,83,9,0.010)');
+      ptvGrad.addColorStop(1, 'rgba(0,0,0,0)');
+      dctx.beginPath();
+      dctx.ellipse(tx, ty, 14, 11.5, -0.15, 0, Math.PI * 2);
+      dctx.fillStyle = ptvGrad;
+      dctx.fill();
+
+      // 3. MLC OAR sparing: gently carve out dose over adjacent critical OARs
+      dctx.globalCompositeOperation = 'destination-out';
+      oars.forEach((oar) => {
+        dctx.beginPath();
+        dctx.ellipse(oar.x, oar.y, oar.rx - 0.5, oar.ry - 0.5, 0, 0, Math.PI * 2);
+        dctx.fillStyle = 'rgba(0,0,0,0.22)';
+        dctx.fill();
+      });
+      dctx.restore();
+    }
 
     function drawFrame() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark !== lastDark) {
+        lastDark = isDark;
+        clearDose();
+      }
       const c = getThemeColors();
       ctx.clearRect(0, 0, size, size);
 
@@ -108,6 +192,16 @@
       ctx.strokeStyle = c.ring;
       ctx.lineWidth = 1.25;
       ctx.stroke();
+
+      // Progress arc along gantry ring showing swept VMAT angle
+      const arcFrac = reducedMotion ? 1 : Math.min(1, arcRad / (Math.PI * 2));
+      ctx.beginPath();
+      ctx.arc(cx, cy, gantryR, startTheta, startTheta + arcFrac * Math.PI * 2);
+      ctx.strokeStyle = c.gold;
+      ctx.globalAlpha = 0.55;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
 
       for (let deg = 0; deg < 360; deg += 30) {
         const rad = (deg * Math.PI) / 180;
@@ -137,56 +231,75 @@
       const dx = tx - gx;
       const dy = ty - gy;
       const distGT = Math.hypot(dx, dy);
-      const ux = dx / distGT; // unit vector pointing INWARD from gantry -> tumor
+      const ux = dx / distGT;
       const uy = dy / distGT;
-      const px = -uy;         // perpendicular to beam axis
+      const px = -uy;
       const py = ux;
 
-      // Dynamic MLC modulation: slightly narrow beam when aligned near posterior OAR
+      // Dynamic MLC modulation: narrow beam when passing near posterior OAR
       const oarAlignment = Math.abs(Math.sin(theta - Math.PI / 2));
-      const halfExitW = 14 + 4.5 * oarAlignment;
-      const exitX = tx + ux * 60;
-      const exitY = ty + uy * 60;
+      const halfExitW = 13.5 + 4.5 * oarAlignment;
+      const exitX = tx + ux * 58;
+      const exitY = ty + uy * 58;
 
-      // Collimated 6 MV photon beam fan (strongest at entrance/tumor, attenuated at exit)
-      const grad = ctx.createLinearGradient(gx, gy, exitX, exitY);
-      grad.addColorStop(0, c.beamStart);
-      grad.addColorStop(0.58, c.beamMid);
-      grad.addColorStop(1, c.beamEnd);
+      // Deposit cumulative dose on offscreen canvas as gantry sweeps
+      if (!reducedMotion && holdFrames === 0) {
+        depositBeamletDose(gx, gy, ux, uy, px, py, halfExitW, isDark);
+      }
 
-      ctx.beginPath();
-      ctx.moveTo(gx + px * 3.5, gy + py * 3.5);
-      ctx.lineTo(gx - px * 3.5, gy - py * 3.5);
-      ctx.lineTo(exitX - px * halfExitW, exitY - py * halfExitW);
-      ctx.lineTo(exitX + px * halfExitW, exitY + py * halfExitW);
-      ctx.closePath();
-      ctx.fillStyle = grad;
-      ctx.fill();
+      // Draw accumulated conformal dose wash inside patient phantom!
+      if (reducedMotion) {
+        const doseGrad = ctx.createRadialGradient(tx, ty, 2, tx, ty, 22);
+        doseGrad.addColorStop(0, c.tumorFill);
+        doseGrad.addColorStop(0.6, c.iso50);
+        doseGrad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.beginPath();
+        ctx.arc(tx, ty, 22, 0, Math.PI * 2);
+        ctx.fillStyle = doseGrad;
+        ctx.fill();
+      } else {
+        ctx.drawImage(doseCanvas, 0, 0);
+      }
 
-      // 4. Conformal VMAT Dose Distribution (tightly sculpting around tumor, sparing posterior OAR)
-      const doseGrad = ctx.createRadialGradient(tx, ty, 2, tx, ty, 24);
-      doseGrad.addColorStop(0, c.tumorFill);
-      doseGrad.addColorStop(0.55, c.iso50);
-      doseGrad.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.beginPath();
-      ctx.arc(tx, ty, 24, 0, Math.PI * 2);
-      ctx.fillStyle = doseGrad;
-      ctx.fill();
+      // Collimated 6 MV photon beam fan (active while delivering arc)
+      if (holdFrames === 0 || reducedMotion) {
+        const grad = ctx.createLinearGradient(gx, gy, exitX, exitY);
+        grad.addColorStop(0, c.beamStart);
+        grad.addColorStop(0.58, c.beamMid);
+        grad.addColorStop(1, c.beamEnd);
 
-      // 50% and 80% conformal isodose contours (slightly concave near posterior OAR)
-      ctx.beginPath();
-      ctx.ellipse(tx, ty - 1, 18, 13.5, 0, 0, Math.PI * 2);
-      ctx.strokeStyle = c.iso50;
-      ctx.lineWidth = 1;
-      ctx.setLineDash([3, 2.5]);
-      ctx.stroke();
-      ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.moveTo(gx + px * 3.5, gy + py * 3.5);
+        ctx.lineTo(gx - px * 3.5, gy - py * 3.5);
+        ctx.lineTo(exitX - px * halfExitW, exitY - py * halfExitW);
+        ctx.lineTo(exitX + px * halfExitW, exitY + py * halfExitW);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+      }
 
-      ctx.beginPath();
-      ctx.ellipse(tx, ty - 0.5, 12.5, 9.5, 0, 0, Math.PI * 2);
-      ctx.strokeStyle = c.iso80;
-      ctx.lineWidth = 1.1;
-      ctx.stroke();
+      // 4. Progressive Isodose Contours growing crisper as Rx approaches 100%
+      if (arcFrac > 0.15) {
+        const isoAlpha = Math.min(1, (arcFrac - 0.15) / 0.75);
+        ctx.save();
+        ctx.globalAlpha = isoAlpha;
+        ctx.beginPath();
+        ctx.ellipse(tx, ty - 1, 17.5, 13, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = c.iso50;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([3, 2.5]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        if (arcFrac > 0.40) {
+          ctx.beginPath();
+          ctx.ellipse(tx, ty - 0.5, 12.2, 9.2, 0, 0, Math.PI * 2);
+          ctx.strokeStyle = c.iso80;
+          ctx.lineWidth = 1.15;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
 
       // 5. Adjacent Healthy Organs at Risk (OARs) — clearly spared beside the tumor
       oars.forEach((oar) => {
@@ -199,16 +312,18 @@
         ctx.stroke();
       });
 
-      // 6. Central Tumor (PTV) + 95% prescription isodose wrap
+      // 6. Central Tumor (PTV) contour + intensifying prescription fill
       ctx.beginPath();
       ctx.ellipse(tx, ty, 8.2, 6.8, -0.15, 0, Math.PI * 2);
       ctx.fillStyle = c.tumorFill;
+      ctx.globalAlpha = 0.25 + 0.75 * arcFrac;
       ctx.fill();
+      ctx.globalAlpha = 1;
       ctx.strokeStyle = c.tumorStroke;
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 1.45;
       ctx.stroke();
 
-      // Minimalist micro-labels inside phantom (PTV & OAR)
+      // Minimalist micro-labels inside phantom
       ctx.font = '700 7.2px Inter, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillStyle = c.tumorStroke;
@@ -216,50 +331,67 @@
       ctx.fillStyle = c.oarStroke;
       ctx.fillText('OAR', cx, cy + 18.5);
 
-      // 7. Primary 6 MV photons traveling INWARD from gantry + forward Compton scatter in tissue
-      const beamLen = distGT + 56;
-      photons.forEach((pt) => {
-        if (!reducedMotion) {
-          pt.u += pt.speed;
-          if (pt.u > 1) pt.u -= 1;
-        }
-        const dNow = pt.u * beamLen;
-        const spread = (3.5 + (halfExitW - 3.5) * pt.u) * pt.lat;
-        const x0 = gx + ux * dNow + px * spread;
-        const y0 = gy + uy * dNow + py * spread;
-        const x1 = x0 + ux * 6.5;
-        const y1 = y0 + uy * 6.5;
+      // 7. Primary 6 MV photons traveling INWARD + Stochastic Zig-Zag Compton Scattering
+      if (holdFrames === 0) {
+        const beamLen = distGT + 54;
+        const beamAng = Math.atan2(uy, ux);
+        photons.forEach((pt) => {
+          if (!reducedMotion) {
+            pt.u += pt.speed;
+            if (pt.u > 1) pt.u -= 1;
+          }
+          const dNow = pt.u * beamLen;
+          const spread = (3.5 + (halfExitW - 3.5) * pt.u) * pt.lat;
+          const x0 = gx + ux * dNow + px * spread;
+          const y0 = gy + uy * dNow + py * spread;
+          const x1 = x0 + ux * 6;
+          const y1 = y0 + uy * 6;
 
-        // Primary photon ray (fades slightly past tumor due to attenuation)
-        const atten = pt.u < 0.65 ? 0.85 : Math.max(0.12, (1 - pt.u) * 2.1);
-        ctx.beginPath();
-        ctx.moveTo(x0, y0);
-        ctx.lineTo(x1, y1);
-        ctx.strokeStyle = c.photon;
-        ctx.globalAlpha = atten;
-        ctx.lineWidth = 1.25;
-        ctx.stroke();
-
-        // Forward-peaked Compton scatter branching off once photon enters tissue (u > scatterAt)
-        if (pt.u > pt.scatterAt && pt.u < pt.scatterAt + 0.30) {
-          const sProg = (pt.u - pt.scatterAt) / 0.30;
-          const dInt = pt.scatterAt * beamLen;
-          const sSpread = (3.5 + (halfExitW - 3.5) * pt.scatterAt) * pt.lat;
-          const ix = gx + ux * dInt + px * sSpread;
-          const iy = gy + uy * dInt + py * sSpread;
-          const baseAng = Math.atan2(uy, ux) + pt.scatterSign * pt.scatterAng;
-          const sx = ix + Math.cos(baseAng) * (sProg * 16);
-          const sy = iy + Math.sin(baseAng) * (sProg * 16);
-
+          const atten = pt.u < 0.65 ? 0.85 : Math.max(0.10, (1 - pt.u) * 2.0);
           ctx.beginPath();
-          ctx.moveTo(ix + Math.cos(baseAng) * (sProg * 7), iy + Math.sin(baseAng) * (sProg * 7));
-          ctx.lineTo(sx, sy);
-          ctx.strokeStyle = c.scatter;
-          ctx.globalAlpha = (1 - sProg) * 0.85;
-          ctx.lineWidth = 1.05;
+          ctx.moveTo(x0, y0);
+          ctx.lineTo(x1, y1);
+          ctx.strokeStyle = c.photon;
+          ctx.globalAlpha = atten;
+          ctx.lineWidth = 1.2;
           ctx.stroke();
+        });
+
+        // Spawn stochastic zig-zag Compton / secondary electron tracks inside the phantom
+        if (!reducedMotion && frameCount % 4 === 0) {
+          const uInt = 0.42 + Math.random() * 0.26; // inside body tissue / tumor region
+          const dInt = uInt * beamLen;
+          const latInt = (Math.random() - 0.5) * 1.4 * (3.5 + (halfExitW - 3.5) * uInt);
+          const ix = gx + ux * dInt + px * latInt;
+          const iy = gy + uy * dInt + py * latInt;
+          // Verify interaction vertex lies inside the patient phantom ellipse
+          if (Math.pow((ix - cx) / 46, 2) + Math.pow((iy - cy) / 33, 2) <= 1) {
+            spawnScatter(ix, iy, beamAng);
+          }
         }
-      });
+      }
+
+      // Render active stochastic zig-zag scattering tracks (progressive random walk)
+      for (let i = scatters.length - 1; i >= 0; i--) {
+        const sc = scatters[i];
+        sc.age += 1;
+        if (sc.age >= sc.maxAge) {
+          scatters.splice(i, 1);
+          continue;
+        }
+        const life = sc.age / sc.maxAge;
+        const visVerts = Math.min(sc.pts.length, Math.max(2, Math.ceil(life * sc.pts.length * 1.8)));
+        ctx.beginPath();
+        ctx.moveTo(sc.pts[0].x, sc.pts[0].y);
+        for (let k = 1; k < visVerts; k++) {
+          ctx.lineTo(sc.pts[k].x, sc.pts[k].y);
+        }
+        ctx.strokeStyle = c.scatter;
+        ctx.globalAlpha = (1 - life) * 0.85;
+        ctx.lineWidth = 1.05;
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+      }
       ctx.globalAlpha = 1;
 
       // 8. Rotating Linac Gantry Head + MLC jaws on outer ring
@@ -270,21 +402,40 @@
       ctx.beginPath();
       ctx.roundRect(-10, -6, 20, 12, 3);
       ctx.fill();
-      // MLC aperture leaves on inner face
       ctx.fillStyle = c.gold;
       ctx.fillRect(-7, 4, 4.5, 2.6);
       ctx.fillRect(2.5, 4, 4.5, 2.6);
       ctx.restore();
 
-      // Subtle gantry angle readout
+      // Corner telemetry readouts: Gantry Angle (left) & Cumulative Rx Dose % (right)
       const degDisplay = Math.round(((theta * 180) / Math.PI + 450) % 360);
+      const rxPct = Math.round(arcFrac * 100);
       ctx.fillStyle = c.label;
-      ctx.font = '600 9px Inter, sans-serif';
+      ctx.font = '600 8.8px Inter, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('G ' + String(degDisplay).padStart(3, '0') + '°', 6, size - 6);
       ctx.textAlign = 'right';
-      ctx.fillText('G ' + String(degDisplay).padStart(3, '0') + '°', size - 6, size - 6);
+      ctx.fillStyle = rxPct >= 98 ? c.tumorStroke : c.label;
+      ctx.fillText('Rx ' + rxPct + '%', size - 6, size - 6);
 
       if (!reducedMotion) {
-        theta += 0.0085;
+        frameCount += 1;
+        if (holdFrames > 0) {
+          holdFrames -= 1;
+          if (holdFrames === 0) {
+            // Smoothly start next VMAT arc
+            clearDose();
+            theta = startTheta;
+          }
+        } else {
+          const step = 0.0115;
+          theta += step;
+          arcRad += step;
+          if (arcRad >= Math.PI * 2) {
+            arcRad = Math.PI * 2;
+            holdFrames = 95; // Hold ~1.6s at 100% conformal Rx dose so viewer admires it
+          }
+        }
         requestAnimationFrame(drawFrame);
       }
     }
