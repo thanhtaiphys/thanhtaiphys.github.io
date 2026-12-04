@@ -16,7 +16,7 @@ excerpt: "Academic profile of Thanh-Tai Duong, Ph.D., an Iowa-licensed therapeut
     </div>
     <figure class="hero-viz-wrap" aria-label="Ambient VMAT gantry and Monte Carlo photon transport visualization">
       <canvas id="hero-physics-canvas" width="230" height="230"></canvas>
-      <figcaption class="hero-viz-caption">VMAT Arc · Monte Carlo Transport</figcaption>
+      <figcaption class="hero-viz-caption">VMAT · Conformal Dose &amp; OAR Sparing</figcaption>
     </figure>
   </div>
   <p class="hero-lede">I am an Iowa-licensed therapeutic medical physicist with clinical, research, and university teaching experience spanning Vietnam, Canada, and the United States since 2009. My work connects routine clinical radiotherapy implementation with Monte Carlo dose verification, quantitative imaging, and personalized radiotheranostics.</p>
