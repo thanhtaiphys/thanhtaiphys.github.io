@@ -1,4 +1,4 @@
-# Header navigation links — concise labels so all items fit cleanly on desktop.
+# Header navigation links — Option B (9 concise items balancing Personal Academic Portfolio & Innovation Platform).
 
 main:
   - title: "About"
@@ -12,6 +12,9 @@ main:
 
   - title: "Publications"
     url: /publications/
+
+  - title: "Innovation"
+    url: /innovation/
 
   - title: "Editorial"
     url: /editorial-service/

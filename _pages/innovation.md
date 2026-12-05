@@ -1,0 +1,190 @@
+---
+layout: single
+title: "Innovation & Scientific Tools"
+permalink: /innovation/
+author_profile: true
+description: "Medical Physics Innovation Platform by Thanh-Tai Duong, Ph.D.: 3 interactive 3D WebGL Studios, 5 paper-backed dosimetry labs with 3b1b ManimCE explainers, and 8 open-source GitHub software toolkits."
+---
+
+This hub brings together the **interactive 3D WebGL studios**, **paper-backed medical physics laboratories**, **3Blue1Brown-style animated mathematical explainers**, and **open-source software repositories** developed across my clinical and translational research.
+
+<div class="research-note" style="margin-bottom:1.25rem;">
+  <strong>Educational &amp; Research Scope Disclaimer:</strong> <em>All interactive studios, labs, videos, and open-source research scripts listed on this page are intended for educational and research demonstration purposes only. They are not validated clinical dose calculation engines or treatment planning systems and must not be used for patient-specific clinical decisions.</em>
+</div>
+
+<nav class="lab-jump-nav" aria-label="Jump to innovation sections" style="margin-bottom:1.5rem;">
+  <a class="lab-jump-pill" href="#studios-3d">★ 3D WebGL Studios (3)</a>
+  <a class="lab-jump-pill" href="#labs-2d">Interactive Labs &amp; 3b1b Videos (5)</a>
+  <a class="lab-jump-pill" href="#software">Open-Source Software &amp; GitHub (8)</a>
+</nav>
+
+<h2 id="studios-3d">Interactive 3D WebGL Studios</h2>
+<p>Client-side Three.js 3D visualizations with full 360° orbit, zoom, light/dark theme support, WebGL fallbacks, and direct links back to the underlying peer-reviewed literature.</p>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1rem;margin-bottom:2rem;">
+  <article class="physics-lab-card" style="margin:0;padding:1.1rem 1.2rem;">
+    <p class="lab-kicker" style="margin-bottom:0.35rem;">3D STUDIO 01 · EDUCATIONAL SIMULATION</p>
+    <h3 style="margin:0 0 0.45rem;font-size:1.08rem;">3D VMAT Linac &amp; Volumetric Isodose Sculpting</h3>
+    <p style="font-size:0.88rem;margin:0 0 0.75rem;">Switch between <strong>Varian Halcyon™ O-Ring</strong> and <strong>Elekta Versa HD C-Arm</strong> platforms to inspect dynamic MLC modulation, 95%/80%/50% isodose shells, and Compton scatter tracks.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+      <a class="lab-play-btn" href="/3d-vmat/" target="_blank" rel="noopener" style="text-decoration:none;">Launch 3D VMAT ↗</a>
+      <a class="doi-link" href="/research/#lab-3d-vmat">Embedded View</a>
+    </div>
+  </article>
+
+  <article class="physics-lab-card" style="margin:0;padding:1.1rem 1.2rem;">
+    <p class="lab-kicker" style="margin-bottom:0.35rem;">3D STUDIO 02 · PRECOMPUTED MC &amp; JACMP 2025/2026</p>
+    <h3 style="margin:0 0 0.45rem;font-size:1.08rem;">Beyond TG-43: 3D <code>egs_brachy</code> HDR Brachytherapy</h3>
+    <p style="font-size:0.88rem;margin:0 0 0.75rem;">Visualize Utrecht tandem-and-ovoids <sup>192</sup>Ir pear-shaped isodose contraction across pelvic cortical bone and rectal air (HR-CTV D<sub>90</sub> −7.9% vs. TG-43).</p>
+    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+      <a class="lab-play-btn" href="/3d-brachy/" target="_blank" rel="noopener" style="text-decoration:none;">Launch 3D Brachy ↗</a>
+      <a class="doi-link" href="https://doi.org/10.1002/acm2.70144" target="_blank" rel="noopener">JACMP 2025 ↗</a>
+    </div>
+  </article>
+
+  <article class="physics-lab-card" style="margin:0;padding:1.1rem 1.2rem;">
+    <p class="lab-kicker" style="margin-bottom:0.35rem;">3D STUDIO 03 · PUBLISHED DATA &amp; FRONTIERS 2025</p>
+    <h3 style="margin:0 0 0.45rem;font-size:1.08rem;">3D Pre-Treatment <sup>177</sup>Lu-PSMA-617 Voxel Dosimetry</h3>
+    <p style="font-size:0.88rem;margin:0 0 0.75rem;">Compare all <strong>6 IGPC-2 patients</strong> using 22-min dynamic <sup>18</sup>F-DCFPyL PET/CT Logan LDV (R² = 0.999973) + <code>egs_mird</code> predicted dosimetry vs. 3-day SPECT.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+      <a class="lab-play-btn" href="/3d-rpt/" target="_blank" rel="noopener" style="text-decoration:none;">Launch 3D RPT ↗</a>
+      <a class="doi-link" href="https://doi.org/10.3389/fonc.2025.1600821" target="_blank" rel="noopener">Frontiers 2025 ↗</a>
+    </div>
+  </article>
+</div>
+
+<h2 id="labs-2d">Paper-Backed Interactive Labs &amp; 3b1b Animated Math Explainers</h2>
+<p>Each interactive 2D laboratory on <a href="/research/">/research/</a> pairs real-time parameter sliders with a lightweight (&lt; 0.8 MB) <strong>3Blue1Brown-style ManimCE animated explainer</strong> breaking down the governing medical physics equations.</p>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1rem;margin-bottom:2rem;">
+  <article class="physics-lab-card" style="margin:0;padding:1rem 1.15rem;">
+    <p class="lab-kicker" style="margin-bottom:0.3rem;">LAB 01 · PUBLISHED DATA &amp; PRECOMPUTED MC</p>
+    <h3 style="margin:0 0 0.35rem;font-size:1.02rem;">Beyond TG-43: <code>egs_brachy</code> vs. Water</h3>
+    <p style="font-size:0.86rem;margin:0 0 0.6rem;">AAPM TG-43U1 line-source formalism vs. heterogeneous pelvic MC across 12 HDR cervical fractions (<em>JACMP</em> 2025 &amp; 2026).</p>
+    <a class="doi-link" href="/research/#lab-brachy">Open Lab 01 &amp; 3b1b Video →</a>
+  </article>
+
+  <article class="physics-lab-card" style="margin:0;padding:1rem 1.15rem;">
+    <p class="lab-kicker" style="margin-bottom:0.3rem;">LAB 02 · PRECOMPUTED MC · RPOR 2019</p>
+    <h3 style="margin:0 0 0.35rem;font-size:1.02rem;">Small-Field Air-Cavity LCPE &amp; Re-Buildup</h3>
+    <p style="font-size:0.86rem;margin:0 0 0.6rem;">6 MV lateral charged-particle equilibrium loss across a 4 cm head-and-neck air cavity (5×5 to 1×1 cm²; EGSnrc vs. CCC).</p>
+    <a class="doi-link" href="/research/#lab-aircavity">Open Lab 02 &amp; 3b1b Video →</a>
+  </article>
+
+  <article class="physics-lab-card" style="margin:0;padding:1rem 1.15rem;">
+    <p class="lab-kicker" style="margin-bottom:0.3rem;">LAB 03 · ANALYTICAL MODEL · JKSUS 2023</p>
+    <h3 style="margin:0 0 0.35rem;font-size:1.02rem;">1D Gamma Index Radiotherapy QA Explorer</h3>
+    <p style="font-size:0.86rem;margin:0 0 0.6rem;">Interactive DD/DTA tolerance explorer (3%/2 mm AAPM TG-218) + geometric acceptance-ellipse ManimCE explainer.</p>
+    <a class="doi-link" href="/research/#lab-gamma">Open Lab 03 &amp; 3b1b Video →</a>
+  </article>
+
+  <article class="physics-lab-card" style="margin:0;padding:1rem 1.15rem;">
+    <p class="lab-kicker" style="margin-bottom:0.3rem;">LAB 04 · PUBLISHED DATA · FRONTIERS 2025</p>
+    <h3 style="margin:0 0 0.35rem;font-size:1.02rem;"><sup>177</sup>Lu-PSMA Predicted Dosimetry &amp; BED</h3>
+    <p style="font-size:0.86rem;margin:0 0 0.6rem;">Dynamic <sup>18</sup>F-DCFPyL PET Logan Plot &amp; Lea–Catcheside BED (G ≈ 0.00928) across avidity scenarios at 3.7–10.0 GBq.</p>
+    <a class="doi-link" href="/research/#lab-rpt">Open Lab 04 &amp; 3b1b Video →</a>
+  </article>
+
+  <article class="physics-lab-card" style="margin:0;padding:1rem 1.15rem;">
+    <p class="lab-kicker" style="margin-bottom:0.3rem;">LAB 05 · PUBLISHED DATA · JACMP 2025</p>
+    <h3 style="margin:0 0 0.35rem;font-size:1.02rem;">Stratified Daily MV-CBCT ΔNTCP &amp; EAR</h3>
+    <p style="font-size:0.86rem;margin:0 0 0.6rem;">5 vs. 10 MU Halcyon MV-CBCT imaging dose, Schneider plateau OED/EAR, and age-stratified guidance across 67 patients.</p>
+    <a class="doi-link" href="/research/#lab-cbct">Open Lab 05 &amp; 3b1b Video →</a>
+  </article>
+</div>
+
+<h2 id="software">Open-Source Software &amp; Scientific Toolkits (GitHub)</h2>
+<p>Reproducible Python, MATLAB, and clinical workflow tools maintained publicly at <a href="https://github.com/thanhtaiphys" target="_blank" rel="noopener">github.com/thanhtaiphys ↗</a>.</p>
+
+<div class="lab-controls" role="group" aria-label="Filter open-source software by domain" id="sw-filter-bar" style="margin-bottom:1rem;">
+  <button type="button" class="lab-toggle is-active" data-sw-filter="all">All Toolkits (8)</button>
+  <button type="button" class="lab-toggle" data-sw-filter="dosimetry">Dosimetry &amp; MC (4)</button>
+  <button type="button" class="lab-toggle" data-sw-filter="clinical">Clinical QA &amp; Planning (4)</button>
+</div>
+
+<div id="sw-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0.95rem;margin-bottom:1.5rem;">
+  <article class="physics-lab-card" data-sw-cat="clinical" style="margin:0;padding:0.95rem 1.1rem;">
+    <p class="lab-kicker" style="margin-bottom:0.25rem;">CLINICAL PLANNING · MIM 7.4.5</p>
+    <h3 style="margin:0 0 0.35rem;font-size:1rem;"><code>astro-2026-mim-dose-constraints</code></h3>
+    <p style="font-size:0.85rem;margin:0 0 0.55rem;">Scenario-specific ASTRO 2026 Appendix E3 dose constraints templates structured for MIM 7.4.5.</p>
+    <a class="doi-link" href="https://github.com/thanhtaiphys/astro-2026-mim-dose-constraints" target="_blank" rel="noopener">GitHub Repo ↗</a>
+  </article>
+
+  <article class="physics-lab-card" data-sw-cat="clinical" style="margin:0;padding:0.95rem 1.1rem;">
+    <p class="lab-kicker" style="margin-bottom:0.25rem;">WORKFORCE &amp; STAFFING · IPEM 2017</p>
+    <h3 style="margin:0 0 0.35rem;font-size:1rem;"><code>rt-workforce-planner</code></h3>
+    <p style="font-size:0.85rem;margin:0 0 0.55rem;">Interactive Global Radiotherapy Equipment &amp; Medical Physics Workforce Planner (2025–2045) and IPEM 2017 Hospital Staffing Calculator.</p>
+    <a class="doi-link" href="https://github.com/thanhtaiphys/rt-workforce-planner" target="_blank" rel="noopener">GitHub Repo ↗</a>
+  </article>
+
+  <article class="physics-lab-card" data-sw-cat="dosimetry" style="margin:0;padding:0.95rem 1.1rem;">
+    <p class="lab-kicker" style="margin-bottom:0.25rem;">IMAGING DOSE &amp; RISK · JACMP 2025</p>
+    <h3 style="margin:0 0 0.35rem;font-size:1rem;"><code>CBCT_Imaging_Analysis</code></h3>
+    <p style="font-size:0.85rem;margin:0 0 0.55rem;">Python toolkit for calculating NTCP and Schneider OED/EAR from daily MV-CBCT imaging dose in radiotherapy.</p>
+    <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+      <a class="doi-link" href="https://github.com/thanhtaiphys/CBCT_Imaging_Analysis" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      <a class="doi-link" href="/research/#lab-cbct">Lab 05</a>
+    </div>
+  </article>
+
+  <article class="physics-lab-card" data-sw-cat="clinical" style="margin:0;padding:0.95rem 1.1rem;">
+    <p class="lab-kicker" style="margin-bottom:0.25rem;">DOSE VERIFICATION QA · JKSUS 2023</p>
+    <h3 style="margin:0 0 0.35rem;font-size:1rem;"><code>1D Gamma Index Software</code></h3>
+    <p style="font-size:0.85rem;margin:0 0 0.55rem;">Published open-source radiotherapy dose verification tool implementing 1D Gamma Index analysis.</p>
+    <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+      <a class="doi-link" href="https://github.com/thanhtaiphys/An-open-Source-Software-for-Calculating-1D-Gamma-Index-in-Radiation-Therapy" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      <a class="doi-link" href="/research/#lab-gamma">Lab 03</a>
+    </div>
+  </article>
+
+  <article class="physics-lab-card" data-sw-cat="dosimetry" style="margin:0;padding:0.95rem 1.1rem;">
+    <p class="lab-kicker" style="margin-bottom:0.25rem;">RADIOBIOLOGY · RECTAL CANCER</p>
+    <h3 style="margin:0 0 0.35rem;font-size:1rem;"><code>TCP_Parameter_Study</code></h3>
+    <p style="font-size:0.85rem;margin:0 0 0.55rem;">Supplementary data and analysis scripts for 4D Tumor Control Probability (TCP) parameter-space modeling.</p>
+    <a class="doi-link" href="https://github.com/thanhtaiphys/TCP_Parameter_Study" target="_blank" rel="noopener">GitHub Repo ↗</a>
+  </article>
+
+  <article class="physics-lab-card" data-sw-cat="dosimetry" style="margin:0;padding:0.95rem 1.1rem;">
+    <p class="lab-kicker" style="margin-bottom:0.25rem;">MICRODOSIMETRY · TOPAS-nBio</p>
+    <h3 style="margin:0 0 0.35rem;font-size:1rem;"><code>DBSCAN_StepByStep_Analyzer</code></h3>
+    <p style="font-size:0.85rem;margin:0 0 0.55rem;">Phase-space clustering and step-by-step analyzer built for <code>TOPAS-nBio</code> Monte Carlo microdosimetry simulations.</p>
+    <a class="doi-link" href="https://github.com/thanhtaiphys/DBSCAN_StepByStep_Analyzer" target="_blank" rel="noopener">GitHub Repo ↗</a>
+  </article>
+
+  <article class="physics-lab-card" data-sw-cat="dosimetry" style="margin:0;padding:0.95rem 1.1rem;">
+    <p class="lab-kicker" style="margin-bottom:0.25rem;">MONTE CARLO PARSER · EGSnrc</p>
+    <h3 style="margin:0 0 0.35rem;font-size:1rem;"><code>3ddoseReading</code></h3>
+    <p style="font-size:0.85rem;margin:0 0 0.55rem;">Lightweight parser and visualization helper for reading <code>EGSnrc</code> / <code>DOSXYZnrc</code> <code>.3ddose</code> voxel dose matrices.</p>
+    <a class="doi-link" href="https://github.com/thanhtaiphys/3ddoseReading" target="_blank" rel="noopener">GitHub Repo ↗</a>
+  </article>
+
+  <article class="physics-lab-card" data-sw-cat="clinical" style="margin:0;padding:0.95rem 1.1rem;">
+    <p class="lab-kicker" style="margin-bottom:0.25rem;">LINAC TELEMETRY · ELEKTA iCOM</p>
+    <h3 style="margin:0 0 0.35rem;font-size:1rem;"><code>PyiCOM</code></h3>
+    <p style="font-size:0.85rem;margin:0 0 0.55rem;">Python implementation of the Elekta iCOM interface for research telemetry and delivery log analysis.</p>
+    <a class="doi-link" href="https://github.com/thanhtaiphys/PyiCOM" target="_blank" rel="noopener">GitHub Repo ↗</a>
+  </article>
+</div>
+
+<div class="research-note">
+  <strong>Explore the full academic profile:</strong> View <a href="/cv/">Curriculum Vitae</a> · <a href="/publications/">69 Publications</a> · <a href="/clinical-experience/">Clinical Practice</a> · <a href="/contact/">Collaborate</a>.
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var bar = document.getElementById('sw-filter-bar');
+  var grid = document.getElementById('sw-grid');
+  if (!bar || !grid) return;
+  var btns = bar.querySelectorAll('[data-sw-filter]');
+  var cards = grid.querySelectorAll('[data-sw-cat]');
+  btns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var f = btn.getAttribute('data-sw-filter');
+      btns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+      cards.forEach(function (c) {
+        c.style.display = (f === 'all' || c.getAttribute('data-sw-cat') === f) ? '' : 'none';
+      });
+    });
+  });
+});
+</script>

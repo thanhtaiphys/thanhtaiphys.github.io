@@ -56,7 +56,102 @@ My research is built on long-term, multi-institutional collaborations across Nor
 - Which computational and AI-assisted methods achieve clinical utility while remaining interpretable and leakage-free?
 - How can advanced radiotherapy technologies be commissioned, verified, and taught safely across diverse clinical settings?
 
-<div class="research-note"><strong>Open to collaboration.</strong> I welcome collaborative projects spanning radiation oncology physics, adaptive radiotherapy, Monte Carlo dosimetry, quantitative imaging, and multi-center validation. See the <a href="/publications/">complete 69-record bibliography</a> or <a href="/contact/">get in touch</a>.</div>
+<div class="research-note"><strong>Open to collaboration.</strong> I welcome collaborative projects spanning radiation oncology physics, adaptive radiotherapy, Monte Carlo dosimetry, quantitative imaging, and multi-center validation. See the <a href="/publications/">complete 69-record bibliography</a>, explore the <a href="/innovation/">Innovation &amp; Open-Source Software Hub</a>, or <a href="/contact/">get in touch</a>.</div>
+
+## Research Projects Dashboard
+
+<p>Verified portfolio of active funded collaborations and published open-source research programs. Use the filter below to browse by status.</p>
+
+<div class="lab-controls" role="group" aria-label="Filter research projects by status" id="rp-filter-bar" style="margin-bottom:1rem;">
+  <button type="button" class="lab-toggle is-active" data-rp-filter="all">All Programs (6)</button>
+  <button type="button" class="lab-toggle" data-rp-filter="active">Funded / Active Collaborations (2)</button>
+  <button type="button" class="lab-toggle" data-rp-filter="published">Published &amp; Open-Source (4)</button>
+</div>
+
+<div id="rp-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:1rem;margin-bottom:1.75rem;">
+  <article class="physics-lab-card" data-rp-status="active" style="margin:0;padding:1.05rem 1.15rem;">
+    <p class="lab-kicker" style="margin-bottom:0.35rem;">FUNDED COLLABORATION · UNIVERSITI SAINS MALAYSIA</p>
+    <h3 style="margin:0 0 0.45rem;font-size:1.05rem;">HYBIRT: Hybrid HDR Brachytherapy &amp; VMAT for Tongue Cancer</h3>
+    <p style="font-size:0.88rem;margin:0 0 0.6rem;"><strong>Role:</strong> Co-Investigator (listed funding: RM 290,000). Monte Carlo-based combined-modality dosimetry evaluating hybrid HDR brachytherapy and VMAT optimization.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:0.45rem;font-size:0.82rem;">
+      <a class="doi-link" href="/3d-brachy/">3D Brachy Studio →</a>
+      <a class="doi-link" href="/contact/">Collaborate</a>
+    </div>
+  </article>
+
+  <article class="physics-lab-card" data-rp-status="active" style="margin:0;padding:1.05rem 1.15rem;">
+    <p class="lab-kicker" style="margin-bottom:0.35rem;">INTERNATIONAL COLLABORATION · IPB INDONESIA (2026)</p>
+    <h3 style="margin:0 0 0.45rem;font-size:1.05rem;">Explainable AI &amp; Deep Learning for Mammographic Lesions</h3>
+    <p style="font-size:0.88rem;margin:0 0 0.6rem;"><strong>Role:</strong> International Collaborator (Riset Kemitraan Internasional, 2026). Leakage-aware deep learning and explainable AI benchmarking for early breast cancer detection.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:0.45rem;font-size:0.82rem;">
+      <a class="doi-link" href="/editorial-service/">AI Special Issue →</a>
+      <a class="doi-link" href="/contact/">Collaborate</a>
+    </div>
+  </article>
+
+  <article class="physics-lab-card" data-rp-status="published" style="margin:0;padding:1.05rem 1.15rem;">
+    <p class="lab-kicker" style="margin-bottom:0.35rem;">PUBLISHED PROGRAM · FRONTIERS IN ONCOLOGY 2025</p>
+    <h3 style="margin:0 0 0.45rem;font-size:1.05rem;">Pre-Treatment <sup>177</sup>Lu-PSMA-617 Voxel Dosimetry</h3>
+    <p style="font-size:0.88rem;margin:0 0 0.6rem;">22-min dynamic <sup>18</sup>F-DCFPyL PET/CT Logan graphical analysis (R² = 0.999973) + <code>egs_mird</code> Monte Carlo + Extended LQ BED (pilot cohort, n = 6, NCT04009174).</p>
+    <div style="display:flex;flex-wrap:wrap;gap:0.45rem;font-size:0.82rem;">
+      <a class="doi-link" href="/3d-rpt/">★ 3D RPT Studio</a>
+      <a class="doi-link" href="#lab-rpt">Lab 04 &amp; 3b1b</a>
+      <a class="doi-link" href="https://doi.org/10.3389/fonc.2025.1600821" target="_blank" rel="noopener">DOI ↗</a>
+    </div>
+  </article>
+
+  <article class="physics-lab-card" data-rp-status="published" style="margin:0;padding:1.05rem 1.15rem;">
+    <p class="lab-kicker" style="margin-bottom:0.35rem;">PUBLISHED PROGRAM · JACMP 2025 &amp; 2026</p>
+    <h3 style="margin:0 0 0.45rem;font-size:1.05rem;">Beyond TG-43: <code>egs_brachy</code> HDR Brachytherapy</h3>
+    <p style="font-size:0.88rem;margin:0 0 0.6rem;">Patient-specific heterogeneous DICOM-RT Monte Carlo validation vs. water-based TG-43 across Utrecht HDR cervical fractions and PRISMA systematic review (#9 Most-Downloaded).</p>
+    <div style="display:flex;flex-wrap:wrap;gap:0.45rem;font-size:0.82rem;">
+      <a class="doi-link" href="/3d-brachy/">★ 3D Brachy Studio</a>
+      <a class="doi-link" href="#lab-brachy">Lab 01 &amp; 3b1b</a>
+      <a class="doi-link" href="https://doi.org/10.1002/acm2.70144" target="_blank" rel="noopener">DOI ↗</a>
+    </div>
+  </article>
+
+  <article class="physics-lab-card" data-rp-status="published" style="margin:0;padding:1.05rem 1.15rem;">
+    <p class="lab-kicker" style="margin-bottom:0.35rem;">PUBLISHED &amp; OPEN-SOURCE · JACMP 2025</p>
+    <h3 style="margin:0 0 0.45rem;font-size:1.05rem;">Stratified Daily MV-CBCT Dose, ΔNTCP &amp; Schneider EAR</h3>
+    <p style="font-size:0.88rem;margin:0 0 0.6rem;">67 Varian Halcyon patients comparing 5 vs. 10 MU daily MV-CBCT across Breast, Pelvis &amp; Head-and-Neck with open-source Python NTCP/EAR toolkit.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:0.45rem;font-size:0.82rem;">
+      <a class="doi-link" href="#lab-cbct">Lab 05 &amp; 3b1b</a>
+      <a class="doi-link" href="https://github.com/thanhtaiphys/CBCT_Imaging_Analysis" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="doi-link" href="https://doi.org/10.1002/acm2.70414" target="_blank" rel="noopener">DOI ↗</a>
+    </div>
+  </article>
+
+  <article class="physics-lab-card" data-rp-status="published" style="margin:0;padding:1.05rem 1.15rem;">
+    <p class="lab-kicker" style="margin-bottom:0.35rem;">PUBLISHED &amp; OPEN-SOURCE · RPOR 2019 &amp; JKSUS 2023</p>
+    <h3 style="margin:0 0 0.45rem;font-size:1.05rem;">Small-Field MC Verification &amp; Open-Source QA Toolkits</h3>
+    <p style="font-size:0.88rem;margin:0 0 0.6rem;">EGSnrc small-field air-cavity LCPE validation (6 MV JO-IMRT) alongside published 1D Gamma Index QA software, <code>3ddoseReading</code>, <code>PyiCOM</code>, and workforce planning tools.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:0.45rem;font-size:0.82rem;">
+      <a class="doi-link" href="#lab-aircavity">Lab 02</a>
+      <a class="doi-link" href="#lab-gamma">Lab 03</a>
+      <a class="doi-link" href="/innovation/#software">All 8 Tools →</a>
+    </div>
+  </article>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var bar = document.getElementById('rp-filter-bar');
+  var grid = document.getElementById('rp-grid');
+  if (!bar || !grid) return;
+  var btns = bar.querySelectorAll('[data-rp-filter]');
+  var cards = grid.querySelectorAll('[data-rp-status]');
+  btns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var f = btn.getAttribute('data-rp-filter');
+      btns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+      cards.forEach(function (c) {
+        c.style.display = (f === 'all' || c.getAttribute('data-rp-status') === f) ? '' : 'none';
+      });
+    });
+  });
+});
+</script>
 
 ## Interactive Medical Physics Demonstrations
 
@@ -119,7 +214,7 @@ The three interactive 3D WebGL studios and five paper-backed demonstrations belo
   <div class="lab-controls" role="group" aria-label="Brachytherapy calculation formalism">
     <button type="button" class="lab-toggle is-active" data-brachy-mode="mc">egs_brachy Monte Carlo (DICOM-RT)</button>
     <button type="button" class="lab-toggle" data-brachy-mode="tg43">AAPM TG-43 (Homogeneous Water)</button>
-    <button type="button" id="brachy-play-btn" class="lab-play-btn">▶ Run Live <sup>192</sup>Ir MC</button>
+    <button type="button" id="brachy-play-btn" class="lab-play-btn">▶ Visualize <sup>192</sup>Ir Particle Tracks</button>
   </div>
   <div class="lab-controls" role="group" aria-label="Published patient cohort selector">
     <button type="button" class="lab-toggle is-active" data-brachy-cohort="median">Cohort Median (12 Fx)</button>
