@@ -174,6 +174,18 @@ The three interactive 3D WebGL studios and five paper-backed demonstrations belo
     <div class="lab-stat"><span class="lab-stat-label">1D Gamma Pass Rate (<span style="text-transform:none">γ</span> ≤ 1, ≥10% dose)</span><span id="gamma-pass-rate" class="lab-stat-val">—</span></div>
     <div class="lab-stat"><span class="lab-stat-label">Maximum <span style="text-transform:none">γ</span> Value</span><span id="gamma-max-val" class="lab-stat-val">—</span></div>
   </div>
+  <details class="manim-explainer" style="margin: 1rem 0 0.75rem; border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 12px; padding: 0.7rem 0.95rem; background: rgba(14, 165, 233, 0.06);">
+    <summary style="cursor: pointer; font-weight: 600; font-size: 0.92rem; color: var(--acad-accent, #0284c7); list-style: none; display: flex; align-items: center; gap: 0.5rem;">
+      <span>▶ Watch 33-sec Animated Math Explainer (Manim / 3b1b Style): The Geometry of the Gamma Index (3% / 2 mm)</span>
+    </summary>
+    <div style="margin-top: 0.75rem;">
+      <video controls playsinline preload="none" poster="/assets/media/gamma-index-explainer-poster.jpg" style="width: 100%; border-radius: 10px; display: block; background: #070d18; border: 1px solid rgba(148, 163, 184, 0.25);">
+        <source src="/assets/media/gamma-index-explainer.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+      </video>
+      <p style="margin: 0.5rem 0 0; font-size: 0.8rem; opacity: 0.82;">Animated geometric walkthrough of Low et al. (<em>Med. Phys.</em> 1998) &amp; AAPM TG-218 (3%/2 mm, 10% threshold): visualizing the acceptance ellipse and live numerical γ(r<sub>r</sub>) across steep penumbra, plateau, and dosimetric hotspot regions.</p>
+    </div>
+  </details>
   <p class="lab-footnote"><strong>Source algorithm:</strong> Duong et al., <em>J. King Saud Univ. – Science</em> 35(10), 102937 (2023) &amp; <a href="https://github.com/thanhtaiphys/An-open-Source-Software-for-Calculating-1D-Gamma-Index-in-Radiation-Therapy" target="_blank" rel="noopener">open-source 1D Gamma Index repository</a>.</p>
 </section>
 
