@@ -20,4 +20,4 @@ For publications and identity disambiguation, the publication name variants **Du
 
 ---
 
-**Independent Advisory, Training &amp; Research Collaboration (Vietnamese):** Hospitals, universities, and medical technology partners in Vietnam may review the dedicated Vietnamese overview at **[thanhtaiduong.com/tu-van/](/tu-van/)**.
+**Cố vấn Chuyên môn Độc lập, Đào tạo &amp; Hợp tác Nghiên cứu (Tiếng Việt):** Nếu Quý Bệnh viện, Trường Đại học hoặc Doanh nghiệp tại Việt Nam có nhu cầu tư vấn độc lập về Vật lý Y khoa, đào tạo đội ngũ xạ trị hoặc hợp tác nghiên cứu công bố quốc tế, vui lòng xem chi tiết tại **[thanhtaiduong.com/tu-van/](/tu-van/)**.
