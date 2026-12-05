@@ -129,6 +129,18 @@ The three interactive 3D WebGL studios and five paper-backed demonstrations belo
   </div>
   <canvas id="demo-brachy-canvas" class="lab-canvas" height="255"></canvas>
   <p id="demo-brachy-readout" class="lab-note"></p>
+  <details class="manim-explainer" style="margin: 1rem 0 0.75rem; border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 12px; padding: 0.7rem 0.95rem; background: rgba(14, 165, 233, 0.06);">
+    <summary style="cursor: pointer; font-weight: 600; font-size: 0.92rem; color: var(--acad-accent, #0284c7); list-style: none; display: flex; align-items: center; gap: 0.5rem;">
+      <span>▶ Watch Animated Math Explainer (Manim / 3b1b Style): Beyond TG-43 &amp; egs_brachy Monte Carlo</span>
+    </summary>
+    <div style="margin-top: 0.75rem;">
+      <video controls playsinline preload="none" poster="/assets/media/brachy-tg43-explainer-poster.jpg" style="width: 100%; border-radius: 10px; display: block; background: #070d18; border: 1px solid rgba(148, 163, 184, 0.25);">
+        <source src="/assets/media/brachy-tg43-explainer.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+      </video>
+      <p style="margin: 0.5rem 0 0; font-size: 0.8rem; opacity: 0.82;">Animated walkthrough of the AAPM TG-43U1 line-source formalism vs. heterogeneous <code>egs_brachy</code> Monte Carlo across 12 <sup>192</sup>Ir Utrecht HDR cervical fractions (<em>JACMP</em> 2025, e70144; reported alongside TG-43 per AAPM TG-186).</p>
+    </div>
+  </details>
   <p class="lab-footnote"><strong>Source data:</strong> Duong et al., <em>J. Appl. Clin. Med. Phys.</em> 26(7), e70144 (2025) — Tables 5–7 (12 <sup>192</sup>Ir HDR cervical cancer fractions, Utrecht applicator, Oncentra Brachy v4.3 vs. <code>egs_brachy</code> / <code>eb_gui</code>); Tran, Duong et al., <em>JACMP</em> 27, e70627 (2026).</p>
 </section>
 
@@ -147,6 +159,18 @@ The three interactive 3D WebGL studios and five paper-backed demonstrations belo
     <div class="lab-stat"><span class="lab-stat-label">Distal Interface Re-Buildup Peak</span><span id="air-rebuildup" class="lab-stat-val">—</span></div>
   </div>
   <p id="air-readout" class="lab-note"></p>
+  <details class="manim-explainer" style="margin: 1rem 0 0.75rem; border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 12px; padding: 0.7rem 0.95rem; background: rgba(14, 165, 233, 0.06);">
+    <summary style="cursor: pointer; font-weight: 600; font-size: 0.92rem; color: var(--acad-accent, #0284c7); list-style: none; display: flex; align-items: center; gap: 0.5rem;">
+      <span>▶ Watch Animated Math Explainer (Manim / 3b1b Style): Small-Field Air-Cavity LCPE &amp; Re-Buildup</span>
+    </summary>
+    <div style="margin-top: 0.75rem;">
+      <video controls playsinline preload="none" poster="/assets/media/aircavity-lcpe-explainer-poster.jpg" style="width: 100%; border-radius: 10px; display: block; background: #070d18; border: 1px solid rgba(148, 163, 184, 0.25);">
+        <source src="/assets/media/aircavity-lcpe-explainer.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+      </video>
+      <p style="margin: 0.5rem 0 0; font-size: 0.8rem; opacity: 0.82;">Animated walkthrough of Lateral Charged Particle Equilibrium (LCPE) loss across a 4 cm air cavity as JO-IMRT segment size shrinks from 5×5 to 1×1 cm² (<code>BEAMnrc/DOSXYZnrc</code> MC vs. Prowess Panther CCC, <em>RPOR</em> 2019).</p>
+    </div>
+  </details>
   <p class="lab-footnote"><strong>Source data:</strong> Duong et al., <em>Rep. Pract. Oncol. Radiother.</em> 24(1), 105–114 (2019), Figs. 7–8 — 6 MV Siemens Primus (6.04 MeV, 2×10<sup>9</sup> histories, <code>BEAMnrc/DOSXYZnrc</code>) vs. Prowess Panther CCC; 15 clinical nasopharyngeal JO-IMRT plans (49 segments/plan): gamma pass rates 93.3 ± 3.1% (3%/3 mm), 92.8 ± 3.2% (2%/2 mm), 92.4 ± 3.4% (1%/1 mm).</p>
 </section>
 
@@ -212,6 +236,18 @@ The three interactive 3D WebGL studios and five paper-backed demonstrations belo
     <div class="lab-stat"><span class="lab-stat-label">Normal Prostate</span><span id="rpt-prostate-dose" class="lab-stat-val">—</span></div>
     <div class="lab-stat"><span class="lab-stat-label">Bone Marrow (OAR)</span><span id="rpt-marrow-dose" class="lab-stat-val">—</span></div>
   </div>
+  <details class="manim-explainer" style="margin: 1rem 0 0.75rem; border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 12px; padding: 0.7rem 0.95rem; background: rgba(16, 185, 129, 0.06);">
+    <summary style="cursor: pointer; font-weight: 600; font-size: 0.92rem; color: var(--acad-accent, #059669); list-style: none; display: flex; align-items: center; gap: 0.5rem;">
+      <span>▶ Watch Animated Math Explainer (Manim / 3b1b Style): <sup>177</sup>Lu-PSMA Logan Plot &amp; BED Dosimetry</span>
+    </summary>
+    <div style="margin-top: 0.75rem;">
+      <video controls playsinline preload="none" poster="/assets/media/rpt-logan-explainer-poster.jpg" style="width: 100%; border-radius: 10px; display: block; background: #070d18; border: 1px solid rgba(148, 163, 184, 0.25);">
+        <source src="/assets/media/rpt-logan-explainer.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+      </video>
+      <p style="margin: 0.5rem 0 0; font-size: 0.8rem; opacity: 0.82;">Animated walkthrough of Logan Graphical Analysis (mean R² = 0.999973) and radionuclide BED (G ≈ 0.00928) showing why fixed 7.4 GBq yields widely varying patient doses (<em>Frontiers in Oncology</em> 2025; pilot framework, n = 6).</p>
+    </div>
+  </details>
   <p class="lab-footnote"><strong>Source model &amp; Table 1 parameters:</strong> Duong et al., <em>Frontiers in Oncology</em> 1600821 (2025) — <sup>18</sup>F-PSMA-1007 PET/CT Logan graphical analysis (mean R² = 0.999973) + <code>egs_mird</code> (Tumor 10.4 ± 4.9, Prostate 5.1 ± 0.7, Bone Marrow 1.0 ± 0.3 Gy/GBq; T<sub>1/2</sub> = 6.67 d, T<sub>rep</sub> = 1.5 h, T<sub>t</sub> = 33.5 d, α/β = 3 Gy).</p>
 </section>
 
