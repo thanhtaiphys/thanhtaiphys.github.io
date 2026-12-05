@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cố vấn Chuyên môn Độc lập, Đào tạo &amp; Nghiên cứu Vật lý Y khoa — TS. Dương Thanh Tài</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --surface-subtle: #f1f4f8;
+      --navy: #1b365d;
+      --navy-hover: #132847;
+      --gold: #9a6b2f;
+      --gold-soft: rgba(154, 107, 47, 0.11);
+      --heading: #0f172a;
+      --text: #273449;
+      --muted: #526071;
+      --border: #dde3ec;
+      --border-strong: #c6d0df;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow-hover: 0 8px 24px rgba(15, 23, 42, 0.09);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0.85rem 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .brand {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-decoration: none;
+    }
+    .topbar-links {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .topbar-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .topbar-links a:hover { color: var(--navy); }
+    .preview-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(154, 107, 47, 0.28);
+    }
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 2.4rem 1.4rem 4rem;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 10px;
+      padding: 2.2rem 2.3rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+    }
+    .kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 0 0 0.6rem;
+    }
+    h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.24;
+      color: var(--heading);
+      margin: 0 0 0.9rem;
+    }
+    .hero-lede {
+      font-size: 1rem;
+      color: var(--text);
+      margin: 0 0 1.25rem;
+      max-width: 820px;
+    }
+    .cred-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.45rem;
+    }
+    .cred-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--navy);
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.68rem 1.25rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.16s ease;
+    }
+    .btn-primary {
+      background: var(--navy);
+      color: #ffffff;
+      border: 1px solid var(--navy);
+    }
+    .btn-primary:hover { background: var(--navy-hover); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--navy);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-outline:hover { border-color: var(--navy); }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 2.4rem;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 8px;
+      padding: 1.05rem 1.1rem;
+      box-shadow: var(--shadow);
+    }
+    .stat-num {
+      display: block;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--heading);
+      line-height: 1.15;
+    }
+    .stat-lbl {
+      display: block;
+      margin-top: 0.3rem;
+      font-size: 0.79rem;
+      color: var(--muted);
+      line-height: 1.42;
+    }
+    section.block {
+      margin-bottom: 2.5rem;
+    }
+    h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.55rem;
+      color: var(--heading);
+      margin: 0.15rem 0 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .why-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 1.2rem 1.25rem;
+      box-shadow: var(--shadow);
+    }
+    .why-idx {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .why-card h3 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.1rem;
+      color: var(--heading);
+      margin: 0.25rem 0 0.45rem;
+    }
+    .why-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem;
+      margin-top: 1rem;
+    }
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 8px;
+      padding: 1.35rem 1.4rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .pillar-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+    .pillar-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.35rem;
+    }
+    .pillar-card h3 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.18rem;
+      color: var(--heading);
+      margin: 0 0 0.55rem;
+      line-height: 1.3;
+    }
+    .pillar-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+    .pillar-card ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+    .pillar-card li { margin-bottom: 0.32rem; }
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.05rem;
+      box-shadow: var(--shadow);
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .step-card h4 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1rem;
+      color: var(--heading);
+      margin: 0 0 0.3rem;
+    }
+    .step-card p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .compliance-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--navy);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      font-size: 0.86rem;
+      color: var(--text);
+      margin-bottom: 2rem;
+    }
+    .compliance-box strong { color: var(--heading); }
+    .contact-box {
+      background: var(--navy);
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 2rem 2.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+    .contact-box h2 {
+      color: #ffffff;
+      border: 0;
+      padding: 0;
+      margin: 0 0 0.4rem;
+    }
+    .contact-box p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      max-width: 560px;
+    }
+    .btn-gold {
+      background: #e5be76;
+      color: #0b1120;
+      border: 1px solid #e5be76;
+    }
+    .btn-gold:hover { background: #f0cf8c; }
+    .btn-ghost {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+    }
+    .btn-ghost:hover { border-color: #ffffff; }
+    @media (max-width: 860px) {
+      .stats-grid, .why-grid, .pillars-grid, .process-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero { padding: 1.5rem 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://thanhtaiduong.com/">Thanh-Tai Duong, Ph.D.</a>
+      <nav class="topbar-links">
+        <a href="https://thanhtaiduong.com/">Trang chính (EN)</a>
+        <a href="https://thanhtaiduong.com/research/">3D Studios &amp; Labs</a>
+        <a href="https://thanhtaiduong.com/publications/">69 Công bố</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="kicker">CỐ VẤN ĐỘC LẬP · ĐÀO TẠO THỰC CHIẾN · NGHIÊN CỨU KHOA HỌC</p>
+      <h1>Cố vấn Chuyên môn Độc lập, Đào tạo &amp; Hợp tác Nghiên cứu Vật lý Y khoa Chuẩn Quốc tế</h1>
+      <p class="hero-lede">
+        <strong>TS. Dương Thanh Tài</strong> — Chuyên gia Vật lý Y khoa Xạ trị hành nghề tại Hoa Kỳ (Giấy phép bang Iowa <code>RTH10115</code>, AMP Brachytherapy), đồng thời là <strong>Phó Tổng Biên tập (Associate Editor)</strong> tạp chí <em>Medical Physics</em> (AAPM/Wiley). Với hơn 15 năm kinh nghiệm lâm sàng và học thuật xuyên suốt Việt Nam, Canada và Hoa Kỳ, tôi đồng hành cùng các <strong>bệnh viện ung bướu, trung tâm xạ trị, trường đại học và doanh nghiệp thiết bị y tế</strong> nhằm chuẩn hóa an toàn bức xạ, đào tạo đội ngũ tại chỗ và phát triển nghiên cứu công bố quốc tế.
+      </p>
+      <div class="cred-row">
+        <span class="cred-pill">Iowa License RTH10115 (USA)</span>
+        <span class="cred-pill">AMP — Brachytherapy</span>
+        <span class="cred-pill">Triển khai Halcyon™ đầu tiên tại VN</span>
+        <span class="cred-pill">Associate Editor, Medical Physics</span>
+        <span class="cred-pill">Top 1.31% Monte Carlo (ScholarGPS)</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:thanhtaiphys@gmail.com?subject=Trao%20%C4%91%E1%BB%95i%20C%E1%BB%91%20v%E1%BA%A5n%20%2F%20%C4%90%C3%A0o%20t%E1%BA%A1o%20%2F%20Nghi%C3%AAn%20c%E1%BB%A9u%20V%E1%BA%ADt%20l%C3%BD%20Y%20khoa">Đặt lịch trao đổi chuyên môn</a>
+        <a class="btn btn-outline" href="https://thanhtaiduong.com/3d-vmat/" target="_blank" rel="noopener">Xem Demo 3D VMAT &amp; Labs ↗</a>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="Năng lực chuyên môn nổi bật">
+      <div class="stat-card">
+        <span class="stat-num">15+ Năm</span>
+        <span class="stat-lbl">Kinh nghiệm lâm sàng &amp; học thuật tại Việt Nam, Canada và Hoa Kỳ</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">Halcyon™ #1</span>
+        <span class="stat-lbl">Vai trò chủ chốt nghiệm thu &amp; vận hành hệ thống Halcyon đầu tiên tại Việt Nam</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">69 Công bố</span>
+        <span class="stat-lbl">Bài báo ISI/Scopus &amp; hội nghị; Top 1.31% thế giới về Monte Carlo (ScholarGPS 2024)</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">6 Vị trí Biên tập</span>
+        <span class="stat-lbl">Associate Editor <em>Medical Physics</em>, Editor <em>JRRAS</em> (Elsevier), Academic Editor <em>PLOS ONE</em></span>
+      </div>
+    </section>
+
+    <section class="block">
+      <p class="kicker">GIÁ TRỊ CỐT LÕI</p>
+      <h2>Tại sao Bệnh viện &amp; Doanh nghiệp cần Chuyên gia Cố vấn Độc lập?</h2>
+      <p style="font-size:0.93rem;color:var(--muted);margin-top:0;">
+        Một hệ thống xạ trị hiện đại có giá trị đầu tư hàng triệu USD, nhưng chất lượng điều trị không chỉ nằm ở phần cứng mà phụ thuộc quyết định vào <strong>độ chính xác của commissioning, hệ thống đảm bảo chất lượng (QA), năng lực đội ngũ Vật lý Y khoa và tư duy kiểm chứng khoa học</strong>.
+      </p>
+      <div class="why-grid">
+        <div class="why-card">
+          <span class="why-idx">01 · Độc lập &amp; Khách quan</span>
+          <h3>Đứng hoàn toàn về phía Bệnh viện &amp; Người bệnh</h3>
+          <p>Khác với kỹ sư của hãng thiết bị, chuyên gia cố vấn độc lập cung cấp góc nhìn thẩm định trung lập (<em>Independent Peer Review</em>) cho cấu hình thiết bị, số liệu beam modeling và quy trình vận hành an toàn.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-idx">02 · Chuẩn hóa Quốc tế</span>
+          <h3>Đưa tiêu chuẩn AAPM / IAEA vào thực tiễn Việt Nam</h3>
+          <p>Áp dụng trực tiếp quy trình lâm sàng đang vận hành tại Mỹ (TG-142, TG-119, TG-218, SBRT/SRS, Brachytherapy) theo cách thực tế, tối ưu chi phí và phù hợp hạ tầng bệnh viện tại Việt Nam.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-idx">03 · Bền vững lâu dài</span>
+          <h3>Chuyển giao Năng lực — Đào tạo — Nghiên cứu Q1/Q2</h3>
+          <p>Không chỉ giải quyết bài toán kỹ thuật trước mắt mà còn đào tạo đội ngũ Vật lý Y khoa tại chỗ làm chủ công nghệ, đồng thời chuyển hóa dữ liệu lâm sàng thành công trình công bố quốc tế uy tín.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <p class="kicker">PHẠM VI HỢP TÁC CHUYÊN MÔN</p>
+      <h2>Bốn Trụ cột Cố vấn, Đào tạo &amp; Nghiên cứu</h2>
+      <div class="pillars-grid">
+        <article class="pillar-card">
+          <span class="pillar-tag">TRỤ CỘT 01 · CỐ VẤN ĐỘC LẬP HỆ THỐNG</span>
+          <h3>Tư vấn Đầu tư, Lắp đặt &amp; Commissioning Máy Gia tốc</h3>
+          <p>Hỗ trợ các trung tâm xạ trị mới thành lập hoặc nâng cấp công nghệ đưa hệ thống vào vận hành an toàn, đúng tiến độ và đúng chuẩn quốc tế.</p>
+          <ul>
+            <li>Tư vấn cấu hình kỹ thuật máy gia tốc (<strong>Varian Halcyon™, TrueBeam, Elekta Versa HD</strong>), hệ thống lập kế hoạch (<strong>Eclipse, Monaco</strong>) và thiết bị đo QA.</li>
+            <li>Thẩm định độc lập số liệu chấp nhận máy (Acceptance) &amp; kiểm chuẩn mô hình chùm tia (Beam Modeling / Commissioning).</li>
+            <li>Tư vấn thiết kế luồng công việc lâm sàng (Workflow) và kiểm toán che chắn an toàn bức xạ.</li>
+          </ul>
+        </article>
+
+        <article class="pillar-card">
+          <span class="pillar-tag">TRỤ CỘT 02 · CHẤT LƯỢNG &amp; AN TOÀN LÂM SÀNG</span>
+          <h3>Xây dựng Hệ thống QA Chuẩn AAPM &amp; Kiểm toán Độc lập</h3>
+          <p>Giảm thiểu rủi ro sai số liều lượng và chuẩn hóa các kỹ thuật xạ trị cao cấp theo hướng dẫn mới nhất của Hội Vật lý Y khoa Hoa Kỳ (AAPM).</p>
+          <ul>
+            <li>Xây dựng bộ quy trình QA máy định kỳ (<strong>TG-142</strong>) và QA kế hoạch bệnh nhân (<strong>TG-119, TG-218</strong> trên ArcCHECK, MapCHECK2, Octavius 4D).</li>
+            <li>Tối ưu quy trình kỹ thuật cao: <strong>IMRT, VMAT, SBRT/SRS</strong>, xạ trị điều biến theo hình ảnh (IGRT/CBCT) và xạ trị áp sát <strong>HDR/LDR Brachytherapy</strong>.</li>
+            <li>Rà soát độc lập kế hoạch ca khó &amp; kiểm chứng liều bằng mô phỏng Monte Carlo.</li>
+          </ul>
+        </article>
+
+        <article class="pillar-card">
+          <span class="pillar-tag">TRỤ CỘT 03 · ĐÀO TẠO &amp; PHÁT TRIỂN NHÂN LỰC</span>
+          <h3>Đào tạo Thực chiến &amp; Cố vấn Đội ngũ Vật lý Y khoa</h3>
+          <p>Xây dựng năng lực tự chủ cho kỹ sư Vật lý Y khoa bệnh viện, giảng viên và học viên cao học thông qua các chương trình huấn luyện thực tiễn.</p>
+          <ul>
+            <li>Chương trình đào tạo trực tuyến (Online) &amp; Workshop chuyên sâu theo bài toán thực tế của từng khoa xạ trị.</li>
+            <li>Cố vấn nghề nghiệp &amp; chuyên môn (Mentoring — kinh nghiệm từ chương trình <strong>AAPM Mentorship Program</strong>) cho kỹ sư trẻ.</li>
+            <li>Giảng dạy thỉnh giảng chuyên đề cho các trường đại học: Vật lý Xạ trị, Mô phỏng Monte Carlo (EGSnrc/TOPAS), Liều lượng học Cá thể hóa.</li>
+          </ul>
+        </article>
+
+        <article class="pillar-card">
+          <span class="pillar-tag">TRỤ CỘT 04 · NGHIÊN CỨU &amp; DOANH NGHIỆP MEDTECH</span>
+          <h3>Hợp tác Nghiên cứu, Công bố Quốc tế &amp; Cố vấn MedTech</h3>
+          <p>Nâng tầm vị thế khoa học của bệnh viện, trường đại học và hỗ trợ thẩm định kỹ thuật cho các doanh nghiệp thiết bị y tế.</p>
+          <ul>
+            <li>Đồng thiết kế đề tài nghiên cứu ứng dụng: <strong>Monte Carlo (EGSnrc, egs_brachy, egs_mird, TOPAS)</strong>, <strong>Radiotheranostics (¹⁷⁷Lu-PSMA)</strong>, <strong>CBCT &amp; AI trong xạ trị</strong>.</li>
+            <li>Cố vấn chuẩn hóa phương pháp luận, phân tích dữ liệu và rà soát bản thảo tiền nộp bài theo chuẩn tạp chí <strong>Q1/Q2 (ISI/Scopus)</strong>.</li>
+            <li>Cố vấn chuyên môn độc lập, đánh giá sản phẩm và tổ chức hội thảo khoa học cho doanh nghiệp thiết bị y tế &amp; phần mềm xạ trị.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="block">
+      <p class="kicker">QUY TRÌNH HỢP TÁC</p>
+      <h2>Minh bạch, Chuyên nghiệp &amp; Hiệu quả trong 4 Bước</h2>
+      <div class="process-grid">
+        <div class="step-card">
+          <span class="step-num">1</span>
+          <h4>Trao đổi nhu cầu</h4>
+          <p>Họp trực tuyến 30 phút để nắm rõ mục tiêu lâm sàng, đào tạo hoặc nghiên cứu của đơn vị.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">2</span>
+          <h4>Đánh giá &amp; Đề xuất</h4>
+          <p>Xây dựng lộ trình, phạm vi công việc (SOW), sản phẩm bàn giao và tiến độ rõ ràng.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">3</span>
+          <h4>Triển khai &amp; Chuyển giao</h4>
+          <p>Thực hiện cố vấn độc lập, tập huấn trực tiếp/trực tuyến hoặc đồng hành nghiên cứu định kỳ.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">4</span>
+          <h4>Nghiệm thu &amp; Đồng hành</h4>
+          <p>Bàn giao báo cáo kỹ thuật/tài liệu chuẩn hóa và hỗ trợ rà soát định kỳ khi đơn vị cần.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="compliance-box">
+      <strong>Nguyên tắc Độc lập &amp; Chuẩn mực Nghề nghiệp:</strong> Mọi hoạt động cố vấn chuyên môn, đào tạo và hợp tác nghiên cứu đều được thực hiện trên tư cách cá nhân độc lập, tuân thủ nghiêm ngặt quy định đạo đức nghề nghiệp và tách biệt hoàn toàn với đơn vị công tác lâm sàng hiện tại tại Hoa Kỳ. Dịch vụ cố vấn &amp; kiểm toán từ xa đóng vai trò hỗ trợ nâng cao chất lượng và đào tạo, không thay thế trách nhiệm pháp lý của kỹ sư Vật lý Y khoa được cấp phép trực tiếp tại cơ sở khám chữa bệnh sở tại.
+    </div>
+
+    <section class="contact-box">
+      <div>
+        <h2>Bắt đầu Trao đổi Hợp tác Chuyên môn</h2>
+        <p>Quý Bệnh viện, Trường Đại học hoặc Doanh nghiệp quan tâm tới cố vấn độc lập, đào tạo đội ngũ Vật lý Y khoa hoặc hợp tác nghiên cứu quốc tế vui lòng gửi email mô tả ngắn gọn nhu cầu để sắp xếp buổi trao đổi trực tuyến.</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="mailto:thanhtaiphys@gmail.com?subject=Li%C3%AAn%20h%E1%BB%87%20C%E1%BB%91%20v%E1%BA%A5n%20%2F%20%C4%90%C3%A0o%20t%E1%BA%A1o%20%2F%20Nghi%C3%AAn%20c%E1%BB%A9u%20V%E1%BA%ADt%20l%C3%BD%20Y%20khoa">Gửi Email: thanhtaiphys@gmail.com</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/drduongthanhtai/" target="_blank" rel="noopener">Kết nối LinkedIn ↗</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

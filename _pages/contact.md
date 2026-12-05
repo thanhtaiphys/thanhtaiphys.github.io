@@ -17,3 +17,7 @@ I am happy to connect about collaborative research, clinical medical physics, st
 **Current affiliations:** Spencer Hospital · Western University · Nguyen Tat Thanh University
 
 For publications and identity disambiguation, the publication name variants **Duong Thanh Tai** and **Thanh Tai Duong** may also appear in indexed records.
+
+---
+
+**Independent Advisory, Training &amp; Research Collaboration (Vietnamese):** Hospitals, universities, and medical technology partners in Vietnam may review the dedicated Vietnamese overview at **[thanhtaiduong.com/tu-van/](/tu-van/)**.
