@@ -236,7 +236,7 @@ excerpt: "Academic profile of Thanh-Tai Duong, Ph.D., an Iowa-licensed therapeut
       </button>
       <button type="button" class="timeline-node" data-tl="2015" role="tab">
         <span class="timeline-year">2015–2019</span>
-        <span class="timeline-place">Ph.D. · ICTP · Japan</span>
+        <span class="timeline-place">Ph.D. · ICTP (Italy) · Japan</span>
       </button>
       <button type="button" class="timeline-node" data-tl="2020" role="tab">
         <span class="timeline-year">2019–2022</span>

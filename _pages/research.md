@@ -60,7 +60,7 @@ My research is built on long-term, multi-institutional collaborations across Nor
 
 ## Interactive Medical Physics Demonstrations
 
-The three interactive 3D WebGL studios and five paper-backed demonstrations below translate core equations and published findings from my peer-reviewed papers into hands-on visual explorations. *(Educational conceptual demonstrations of published methodology; not intended for clinical treatment planning.)*
+The three interactive 3D WebGL studios and five paper-backed demonstrations below translate core equations and published findings from my peer-reviewed papers into hands-on visual explorations. <strong>Disclaimer:</strong> <em>These interactive tools are intended for educational and research demonstration purposes only. They are not validated clinical dose calculation engines or treatment planning systems and must not be used for patient-specific clinical decisions.</em>
 
 <nav class="lab-jump-nav" aria-label="Jump to interactive laboratory">
   <a class="lab-jump-pill" href="#lab-3d-vmat">★ 3D VMAT Studio</a>
@@ -113,7 +113,7 @@ The three interactive 3D WebGL studios and five paper-backed demonstrations belo
 </section>
 
 <section id="lab-brachy" class="physics-lab-card" aria-label="Beyond TG-43 Brachytherapy Demo">
-  <p class="lab-kicker">INTERACTIVE LAB 01 · JACMP 2025 (e70144) &amp; JACMP 2026 (e70627)</p>
+  <p class="lab-kicker">INTERACTIVE LAB 01 · JACMP 2025 (e70144) &amp; JACMP 2026 (e70627) · PUBLISHED RESEARCH DATA &amp; PRECOMPUTED MC</p>
   <h3>Beyond TG-43: <code>egs_brachy</code> Monte Carlo vs. Water-Based HDR Brachytherapy</h3>
   <p class="lab-question">“How much can homogeneous-water TG-43 overestimate pelvic HDR brachytherapy dose compared to patient-specific Monte Carlo across patients and fractions?”</p>
   <div class="lab-controls" role="group" aria-label="Brachytherapy calculation formalism">
@@ -145,7 +145,7 @@ The three interactive 3D WebGL studios and five paper-backed demonstrations belo
 </section>
 
 <section id="lab-aircavity" class="physics-lab-card" aria-label="JO-IMRT Air-Cavity Small-Field Monte Carlo Demo">
-  <p class="lab-kicker">INTERACTIVE LAB 02 · REPORTS OF PRACTICAL ONCOLOGY &amp; RADIOTHERAPY 2019 (24:105–114)</p>
+  <p class="lab-kicker">INTERACTIVE LAB 02 · RPOR 2019 (24:105–114) · PRECOMPUTED MONTE CARLO &amp; PUBLISHED RESEARCH DATA</p>
   <h3>Small-Field Air-Cavity Dose Re-Buildup in Jaws-Only IMRT (EGSnrc vs. CCC)</h3>
   <p class="lab-question">“How strongly does a 4 cm head-and-neck air cavity perturb depth-dose curves as JO-IMRT segment size shrinks from 5×5 cm² to 1×1 cm²?”</p>
   <div class="lab-controls" role="group" aria-label="Field size selector">
@@ -175,7 +175,7 @@ The three interactive 3D WebGL studios and five paper-backed demonstrations belo
 </section>
 
 <section id="lab-gamma" class="physics-lab-card" aria-label="Interactive 1D Gamma Index QA Explorer">
-  <p class="lab-kicker">INTERACTIVE LAB 03 · J. KING SAUD UNIV. – SCIENCE 2023 (102937)</p>
+  <p class="lab-kicker">INTERACTIVE LAB 03 · J. KING SAUD UNIV. – SCIENCE 2023 (102937) · ANALYTICAL MODEL &amp; EDUCATIONAL SIMULATION</p>
   <h3>1D Gamma Index Radiotherapy QA Explorer</h3>
   <p class="lab-question">“How do Dose-Difference (DD) and Distance-to-Agreement (DTA) tolerances detect spatial shifts and output errors in a 6 MV beam profile?”</p>
   <div class="lab-controls" role="group" aria-label="Gamma criteria">
@@ -214,13 +214,13 @@ The three interactive 3D WebGL studios and five paper-backed demonstrations belo
 </section>
 
 <section id="lab-rpt" class="physics-lab-card" aria-label="Personalized 177Lu-PSMA Radiotheranostics Dosimetry Demo">
-  <p class="lab-kicker">INTERACTIVE LAB 04 · FRONTIERS IN ONCOLOGY 2025 (1600821)</p>
-  <h3>Personalized <sup>177</sup>Lu-PSMA-617 Radiotheranostics Dosimetry &amp; BED</h3>
-  <p class="lab-question">“Why does a fixed 7.4 GBq radioligand cycle produce widely different tumor absorbed doses and BEDs across prostate cancer patients?”</p>
+  <p class="lab-kicker">INTERACTIVE LAB 04 · FRONTIERS IN ONCOLOGY 2025 (1600821) · PUBLISHED RESEARCH DATA &amp; ANALYTICAL MODEL</p>
+  <h3>Personalized <sup>177</sup>Lu-PSMA-617 Predicted Dosimetry &amp; BED</h3>
+  <p class="lab-question">“Why does a fixed 7.4 GBq radioligand cycle produce widely different predicted tumor absorbed doses and BEDs across prostate cancer patients?”</p>
   <div class="lab-controls" role="group" aria-label="Patient tumor avidity profile">
-    <button type="button" class="lab-toggle" data-rpt-avidity="low">Low Avidity (5.5 Gy/GBq)</button>
-    <button type="button" class="lab-toggle is-active" data-rpt-avidity="mean">Cohort Mean (10.4 Gy/GBq)</button>
-    <button type="button" class="lab-toggle" data-rpt-avidity="high">High Avidity (15.3 Gy/GBq)</button>
+    <button type="button" class="lab-toggle" data-rpt-avidity="low">Low Avidity (Mean − 1 SD: 5.5 Gy/GBq)</button>
+    <button type="button" class="lab-toggle is-active" data-rpt-avidity="mean">Cohort Mean (10.4 Gy/GBq, n = 6)</button>
+    <button type="button" class="lab-toggle" data-rpt-avidity="high">High Avidity (Mean + 1 SD: 15.3 Gy/GBq)</button>
     <button type="button" id="rpt-play-btn" class="lab-play-btn">▶ Play 33.5-Day Kinetics</button>
   </div>
   <div class="lab-sliders">
@@ -231,10 +231,10 @@ The three interactive 3D WebGL studios and five paper-backed demonstrations belo
   </div>
   <canvas id="demo-rpt-canvas" class="lab-canvas" height="240"></canvas>
   <div class="lab-readout-grid">
-    <div class="lab-stat"><span class="lab-stat-label">Tumor Absorbed Dose</span><span id="rpt-tumor-dose" class="lab-stat-val">—</span></div>
-    <div class="lab-stat"><span class="lab-stat-label">Tumor BED (Eq. 10 &amp; 12)</span><span id="rpt-tumor-bed" class="lab-stat-val">—</span></div>
-    <div class="lab-stat"><span class="lab-stat-label">Normal Prostate</span><span id="rpt-prostate-dose" class="lab-stat-val">—</span></div>
-    <div class="lab-stat"><span class="lab-stat-label">Bone Marrow (OAR)</span><span id="rpt-marrow-dose" class="lab-stat-val">—</span></div>
+    <div class="lab-stat"><span class="lab-stat-label">Predicted Tumor Dose</span><span id="rpt-tumor-dose" class="lab-stat-val">—</span></div>
+    <div class="lab-stat"><span class="lab-stat-label">Predicted Tumor BED (Eq. 10 &amp; 12)</span><span id="rpt-tumor-bed" class="lab-stat-val">—</span></div>
+    <div class="lab-stat"><span class="lab-stat-label">Predicted Normal Prostate</span><span id="rpt-prostate-dose" class="lab-stat-val">—</span></div>
+    <div class="lab-stat"><span class="lab-stat-label">Est. Femoral Bone Marrow (OAR)</span><span id="rpt-marrow-dose" class="lab-stat-val">—</span></div>
   </div>
   <details class="manim-explainer" style="margin: 1rem 0 0.75rem; border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 12px; padding: 0.7rem 0.95rem; background: rgba(16, 185, 129, 0.06);">
     <summary style="cursor: pointer; font-weight: 600; font-size: 0.92rem; color: var(--acad-accent, #059669); list-style: none; display: flex; align-items: center; gap: 0.5rem;">
@@ -245,14 +245,14 @@ The three interactive 3D WebGL studios and five paper-backed demonstrations belo
         <source src="/assets/media/rpt-logan-explainer.mp4" type="video/mp4">
         Your browser does not support HTML5 video.
       </video>
-      <p style="margin: 0.5rem 0 0; font-size: 0.8rem; opacity: 0.82;">Animated walkthrough of Logan Graphical Analysis (mean R² = 0.999973) and radionuclide BED (G ≈ 0.00928) showing why fixed 7.4 GBq yields widely varying patient doses (<em>Frontiers in Oncology</em> 2025; pilot framework, n = 6).</p>
+      <p style="margin: 0.5rem 0 0; font-size: 0.8rem; opacity: 0.82;">Animated walkthrough of Logan Graphical Analysis (mean R² = 0.999973) and radionuclide BED (G ≈ 0.00928) showing why fixed 7.4 GBq yields widely varying predicted patient doses (<em>Frontiers in Oncology</em> 2025; pilot framework, n = 6).</p>
     </div>
   </details>
-  <p class="lab-footnote"><strong>Source model &amp; Table 1 parameters:</strong> Duong et al., <em>Frontiers in Oncology</em> 1600821 (2025) — <sup>18</sup>F-PSMA-1007 PET/CT Logan graphical analysis (mean R² = 0.999973) + <code>egs_mird</code> (Tumor 10.4 ± 4.9, Prostate 5.1 ± 0.7, Bone Marrow 1.0 ± 0.3 Gy/GBq; T<sub>1/2</sub> = 6.67 d, T<sub>rep</sub> = 1.5 h, T<sub>t</sub> = 33.5 d, α/β = 3 Gy).</p>
+  <p class="lab-footnote"><strong>Source model &amp; published parameters (Tables 1–7, Eq. 10 &amp; 12):</strong> Duong et al., <em>Frontiers in Oncology</em> 15:1600821 (2025) (<a href="https://doi.org/10.3389/fonc.2025.1600821" target="_blank" rel="noopener">DOI: 10.3389/fonc.2025.1600821</a>) — 22-min pre-treatment dynamic <sup>18</sup>F-DCFPyL PET/CT Logan graphical analysis (mean R² = 0.999973) + <code>egs_mird</code> predicted dosimetry (Tumor 10.4 ± 4.9 Gy/GBq [observed 6-patient range 6.9–19.8 Gy/GBq; presets illustrate Mean ± 1 SD], Normal Prostate 5.1 ± 0.7 Gy/GBq, Estimated Femoral Bone Marrow 1.0 ± 0.3 Gy/GBq; Table 1 BED constants: T<sub>1/2</sub> = 6.67 d, T<sub>rep</sub> = 1.5 h, T<sub>t</sub> = 33.5 d, α/β = 3 Gy). <em>Educational &amp; research demonstration only — predicted pre-treatment model estimates, not verified clinical treatment doses.</em></p>
 </section>
 
 <section id="lab-cbct" class="physics-lab-card" aria-label="Stratified Daily MV-CBCT Imaging Dose, NTCP and EAR Explorer">
-  <p class="lab-kicker">INTERACTIVE LAB 05 · JACMP 2025 (e70414) &amp; OPEN-SOURCE CBCT TOOLKIT</p>
+  <p class="lab-kicker">INTERACTIVE LAB 05 · JACMP 2025 (e70414) · PUBLISHED RESEARCH DATA &amp; ANALYTICAL MODEL</p>
   <h3>Stratified Daily MV-CBCT Imaging Dose, NTCP &amp; Secondary Cancer Risk (EAR)</h3>
   <p class="lab-question">“When does daily 10 MU High-Quality MV-CBCT on Varian Halcyon justify its cumulative imaging dose versus 5 MU Low-Dose across age and anatomical site?”</p>
   <div class="lab-controls" role="group" aria-label="Anatomical cohort selector">
