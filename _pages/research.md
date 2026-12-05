@@ -238,6 +238,18 @@ The three interactive 3D WebGL studios and five paper-backed demonstrations belo
     <div class="lab-stat"><span class="lab-stat-label">Stratified Guidance</span><span id="cbct-rec-stat" class="lab-stat-val" style="font-size:0.96rem;">—</span></div>
   </div>
   <p id="cbct-readout" class="lab-note"></p>
+  <details class="manim-explainer" style="margin: 1rem 0 0.75rem; border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 12px; padding: 0.7rem 0.95rem; background: rgba(14, 165, 233, 0.06);">
+    <summary style="cursor: pointer; font-weight: 600; font-size: 0.92rem; color: var(--acad-accent, #0284c7); list-style: none; display: flex; align-items: center; gap: 0.5rem;">
+      <span>▶ Watch 30-sec Animated Math Explainer (Manim / 3b1b Style): MV-CBCT Dose, ΔNTCP &amp; Schneider EAR</span>
+    </summary>
+    <div style="margin-top: 0.75rem;">
+      <video controls playsinline preload="none" poster="/assets/media/cbct-ear-explainer-poster.jpg" style="width: 100%; border-radius: 10px; display: block; background: #070d18; border: 1px solid rgba(148, 163, 184, 0.25);">
+        <source src="/assets/media/cbct-ear-explainer.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+      </video>
+      <p style="margin: 0.5rem 0 0; font-size: 0.8rem; opacity: 0.82;">Animated walkthrough of Tai et al. (<em>JACMP</em> 2025, e70414): 5 vs. 10 MU daily MV-CBCT cumulative OAR dose, Schneider plateau OED &amp; EAR equations, and age-stratified clinical guidance across 67 Varian Halcyon patients.</p>
+    </div>
+  </details>
   <p class="lab-footnote"><strong>Source data &amp; code:</strong> Tai et al., <em>J. Appl. Clin. Med. Phys.</em> 26, e70414 (2025) (<a href="https://doi.org/10.1002/acm2.70414" target="_blank" rel="noopener">DOI: 10.1002/acm2.70414</a>) — 67 Varian Halcyon patients (Eclipse v15.5 AAA, 5 vs. 10 MU daily MV-CBCT, logistic/LKB NTCP &amp; Schneider OED/EAR model, α′ = 0.085 Gy⁻¹); open-source Python scripts at <a href="https://github.com/thanhtaiphys/CBCT_Imaging_Analysis" target="_blank" rel="noopener">CBCT_Imaging_Analysis</a>. <em>(Theoretical model estimates; UNSCEAR 2012 notes ≥3× uncertainty in radiation carcinogenesis modeling.)</em></p>
 </section>
 
