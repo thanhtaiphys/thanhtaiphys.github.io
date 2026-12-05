@@ -385,7 +385,14 @@
       camera.position.set(5.4, 3.3, 6.2);
     }
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch (err) {
+      container.innerHTML = '<div role="alert" style="max-width:520px;margin:22vh auto;padding:24px;border-radius:14px;background:rgba(15,23,42,0.95);border:1px solid rgba(56,189,248,0.4);color:#f8fafc;font-family:system-ui,sans-serif;text-align:center;"><h2 style="margin:0 0 10px;font-size:18px;">WebGL 3D View Unavailable</h2><p style="margin:0 0 16px;font-size:14px;color:#cbd5e1;line-height:1.5;">Your browser or workstation has WebGL disabled. You can still explore all 5 interactive 2D Medical Physics Labs and 3b1b animated math explainers.</p><a href="/research/" style="display:inline-block;padding:8px 16px;border-radius:8px;background:#0ea5e9;color:#fff;text-decoration:none;font-weight:600;">Open Interactive Labs →</a></div>';
+      throw err;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -395,6 +402,7 @@
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
+    if (prefersReducedMotion) controls.autoRotate = false;
     controls.target.set(0, 0.08, 0);
     controls.minDistance = 2.6;
     controls.maxDistance = 14;

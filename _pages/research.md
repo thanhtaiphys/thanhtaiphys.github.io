@@ -289,4 +289,44 @@ The three interactive 3D WebGL studios and five paper-backed demonstrations belo
   <p class="lab-footnote"><strong>Source data &amp; code:</strong> Tai et al., <em>J. Appl. Clin. Med. Phys.</em> 26, e70414 (2025) (<a href="https://doi.org/10.1002/acm2.70414" target="_blank" rel="noopener">DOI: 10.1002/acm2.70414</a>) — 67 Varian Halcyon patients (Eclipse v15.5 AAA, 5 vs. 10 MU daily MV-CBCT, logistic/LKB NTCP &amp; Schneider OED/EAR model, α′ = 0.085 Gy⁻¹); open-source Python scripts at <a href="https://github.com/thanhtaiphys/CBCT_Imaging_Analysis" target="_blank" rel="noopener">CBCT_Imaging_Analysis</a>. <em>(Theoretical model estimates; UNSCEAR 2012 notes ≥3× uncertainty in radiation carcinogenesis modeling.)</em></p>
 </section>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Interactive Medical Physics 3D Studios & Dosimetry Labs — Thanh-Tai Duong, Ph.D.",
+  "url": "https://thanhtaiduong.com/research/",
+  "itemListElement": [
+    {
+      "@type": "SoftwareApplication",
+      "position": 1,
+      "name": "3D VMAT Linac & Volumetric Isodose Studio",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web Browser (WebGL)",
+      "isAccessibleForFree": true,
+      "url": "https://thanhtaiduong.com/3d-vmat/",
+      "author": { "@id": "https://thanhtaiduong.com/#person" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "position": 2,
+      "name": "Beyond TG-43: 3D egs_brachy HDR Brachytherapy Studio",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web Browser (WebGL)",
+      "isAccessibleForFree": true,
+      "url": "https://thanhtaiduong.com/3d-brachy/",
+      "author": { "@id": "https://thanhtaiduong.com/#person" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "position": 3,
+      "name": "3D Pre-Treatment 177Lu-PSMA-617 Voxel Dosimetry Studio",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web Browser (WebGL)",
+      "isAccessibleForFree": true,
+      "url": "https://thanhtaiduong.com/3d-rpt/",
+      "author": { "@id": "https://thanhtaiduong.com/#person" }
+    }
+  ]
+}
+</script>
 <script defer src="/assets/js/physics-demos.js"></script>

@@ -62,6 +62,19 @@ description: "Complete 69-record publication bibliography for Thanh-Tai Duong, P
       <p><em>{{ item.venue }}</em>, {{ item.year }}</p>
       <div class="pub-actions-row">
         {% if item.doi %}<a class="doi-link" href="https://doi.org/{{ item.doi }}" target="_blank" rel="noopener">DOI: {{ item.doi }} ↗</a>{% endif %}
+        {% if item.doi == "10.1002/acm2.70144" or item.doi == "10.1002/acm2.70627" %}
+          <a class="doi-link" href="/3d-brachy/" style="border-color:rgba(14,165,233,0.45);background:rgba(14,165,233,0.08);">★ 3D Brachy Studio</a>
+          <a class="doi-link" href="/research/#lab-brachy">Lab 01 &amp; 3b1b Video →</a>
+        {% elsif item.doi == "10.1016/j.rpor.2018.11.004" %}
+          <a class="doi-link" href="/research/#lab-aircavity" style="border-color:rgba(14,165,233,0.45);background:rgba(14,165,233,0.08);">Interactive Lab 02 &amp; 3b1b Video →</a>
+        {% elsif item.doi == "10.1016/j.jksus.2023.102937" %}
+          <a class="doi-link" href="/research/#lab-gamma" style="border-color:rgba(14,165,233,0.45);background:rgba(14,165,233,0.08);">Interactive Lab 03 &amp; 3b1b Video →</a>
+        {% elsif item.doi == "10.3389/fonc.2025.1600821" %}
+          <a class="doi-link" href="/3d-rpt/" style="border-color:rgba(16,185,129,0.45);background:rgba(16,185,129,0.08);">★ 3D ¹⁷⁷Lu-PSMA Studio</a>
+          <a class="doi-link" href="/research/#lab-rpt">Lab 04 &amp; 3b1b Video →</a>
+        {% elsif item.doi == "10.1002/acm2.70414" %}
+          <a class="doi-link" href="/research/#lab-cbct" style="border-color:rgba(14,165,233,0.45);background:rgba(14,165,233,0.08);">Interactive Lab 05 &amp; 3b1b Video →</a>
+        {% endif %}
         <button type="button" class="cite-btn" data-copy-cite>Copy Citation</button>
         <button type="button" class="cite-btn" data-copy-bib>Copy BibTeX</button>
       </div>
