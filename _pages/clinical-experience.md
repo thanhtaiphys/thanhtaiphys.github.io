@@ -6,7 +6,7 @@ author_profile: true
 description: "Clinical medical physics experience of Thanh-Tai Duong, Ph.D., in external-beam radiation therapy, treatment planning, brachytherapy, imaging, and quality assurance."
 ---
 
-<p class="cv-note"><strong>Licensure &amp; Authorization:</strong> Iowa Licensed Medical Physicist — Radiation Therapy (No. <code>RTH10115</code>, valid through April 30, 2027) and Authorized Medical Physicist for Brachytherapy (Iowa DHHS Materials License No. <code>0164-1-21-M1</code>).</p>
+<p class="cv-note"><strong>Licensure, Authorization &amp; Board Status:</strong> Iowa Licensed Medical Physicist — Radiation Therapy (No. <code>RTH10115</code>, valid through April 30, 2027) and Authorized Medical Physicist (AMP) for Brachytherapy under Iowa DHHS facility Materials License No. <code>0164-1-21-M1</code>. Not currently ABR-certified or board-eligible (planning to pursue ABR certification via the International Medical Physics Graduate [IMPG] Alternate Pathway).</p>
 
 ## Current U.S. Clinical Role
 

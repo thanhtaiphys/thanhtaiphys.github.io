@@ -24,7 +24,7 @@ Developing patient-specific voxel-wise dosimetry for targeted radioligand therap
 </figure>
 
 ### 2. Advanced Radiotherapy Physics, Monte Carlo &amp; Brachytherapy
-Evaluating Varian Halcyon O-ring workflows, Elekta Monaco/Agility beam modeling, IMRT/VMAT/SBRT plan quality, TG-142/TG-119 commissioning, and model-based dose-calculation algorithms (beyond TG-43) in HDR and LDR brachytherapy using `egs_brachy` Monte Carlo validation. In **ScholarGPS® 2024** prior-5-year global analytics, this body of work ranked in the **Top 1.31% worldwide in Monte Carlo method productivity** (#148 of 14,983 scholars; Top 7.95% overall) and **Top 9.81% in Radiation Therapy productivity** (99,398 scholars).
+Evaluating Varian Halcyon O-ring workflows, Elekta Monaco/Agility beam modeling, IMRT/VMAT/SBRT plan quality, TG-142 routine QA, TG-119/TG-218 IMRT/VMAT verification, and model-based dose-calculation algorithms (beyond TG-43) in HDR and LDR brachytherapy using `egs_brachy` Monte Carlo validation. In **ScholarGPS® 2024** prior-5-year global analytics, this body of work ranked in the **Top 1.31% worldwide in Monte Carlo method productivity** (#148 of 14,983 scholars; Top 7.95% overall) and **Top 9.81% in Radiation Therapy productivity** (99,398 scholars).
 
 ### 3. Quantitative Imaging, Adaptive Foundations &amp; AI
 Investigating CT-number-to-relative-electron-density calibration, stratified daily MV-CBCT normal-tissue risk modeling, radiomics, and leakage-aware benchmarking of deep-learning and hybrid quantum–classical models for medical image classification.
@@ -305,7 +305,7 @@ The three interactive 3D WebGL studios and five paper-backed demonstrations belo
       <p style="margin: 0.5rem 0 0; font-size: 0.8rem; opacity: 0.82;">Animated geometric walkthrough of Low et al. (<em>Med. Phys.</em> 1998) &amp; AAPM TG-218 (3%/2 mm, 10% threshold): visualizing the acceptance ellipse and live numerical γ(r<sub>r</sub>) across steep penumbra, plateau, and dosimetric hotspot regions.</p>
     </div>
   </details>
-  <p class="lab-footnote"><strong>Source algorithm:</strong> Duong et al., <em>J. King Saud Univ. – Science</em> 35(10), 102937 (2023) &amp; <a href="https://github.com/thanhtaiphys/An-open-Source-Software-for-Calculating-1D-Gamma-Index-in-Radiation-Therapy" target="_blank" rel="noopener">open-source 1D Gamma Index repository</a>.</p>
+  <p class="lab-footnote"><strong>Source algorithm:</strong> Duong et al., <em>J. King Saud Univ. – Science</em> 35(10), 102937 (2023) &amp; <a href="https://github.com/thanhtaiphys/An-open-Source-Software-for-Calculating-1D-Gamma-Index-in-Radiation-Therapy" target="_blank" rel="noopener">open-source 1D Gamma Index repository</a>. <em>Model assumptions: Global normalization (AAPM TG-218), 10% low-dose threshold, 0.2 mm spatial sampling grid with bounded DTA search window.</em></p>
 </section>
 
 <section id="lab-rpt" class="physics-lab-card" aria-label="Personalized 177Lu-PSMA Radiotheranostics Dosimetry Demo">
@@ -358,7 +358,7 @@ The three interactive 3D WebGL studios and five paper-backed demonstrations belo
   <div class="lab-sliders">
     <div class="lab-slider-field" style="grid-column: 1 / -1;">
       <label for="cbct-age"><span>Patient Age at Exposure (Schneider OED / EAR Stratification)</span><span id="cbct-age-val">35 yrs (&lt; 40 yrs · High Sensitivity)</span></label>
-      <input id="cbct-age" type="range" min="25" max="75" step="1" value="35">
+      <input id="cbct-age" type="range" min="25" max="65" step="1" value="35">
     </div>
   </div>
   <canvas id="demo-cbct-canvas" class="lab-canvas" height="265"></canvas>

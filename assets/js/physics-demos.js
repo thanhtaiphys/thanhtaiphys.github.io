@@ -142,28 +142,28 @@
         mode = btn.dataset.brachyMode;
         mcPlaying = false;
         mcProgress = 1;
-        if (playBtn) { playBtn.classList.remove('is-playing'); playBtn.innerHTML = '▶ Run Live <sup>192</sup>Ir MC'; }
-        modeBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        if (playBtn) { playBtn.classList.remove('is-playing'); playBtn.innerHTML = '▶ Visualize <sup>192</sup>Ir Particle Tracks'; }
+        modeBtns.forEach((b) => { b.classList.toggle('is-active', b === btn); b.setAttribute('aria-pressed', String(b === btn)); });
         updateReadout();
       });
     });
     cohortBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         cohortKey = btn.dataset.brachyCohort;
-        cohortBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        cohortBtns.forEach((b) => { b.classList.toggle('is-active', b === btn); b.setAttribute('aria-pressed', String(b === btn)); });
         updateReadout();
       });
     });
     if (playBtn) {
       playBtn.addEventListener('click', () => {
         mode = 'mc';
-        modeBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.brachyMode === 'mc'));
+        modeBtns.forEach((b) => { const act = b.dataset.brachyMode === 'mc'; b.classList.toggle('is-active', act); b.setAttribute('aria-pressed', String(act)); });
         updateReadout();
         mcPlaying = true;
         mcProgress = 0;
         mcStartTs = performance.now();
         playBtn.classList.add('is-playing');
-        playBtn.textContent = 'Running 10⁸ histories…';
+        playBtn.textContent = 'Animating precomputed MC…';
       });
     }
     updateReadout();
@@ -254,7 +254,7 @@
         mcProgress = Math.min(1, (performance.now() - mcStartTs) / 2400);
         if (mcProgress >= 1) {
           mcPlaying = false;
-          if (playBtn) { playBtn.classList.remove('is-playing'); playBtn.innerHTML = '↻ Replay <sup>192</sup>Ir MC'; }
+          if (playBtn) { playBtn.classList.remove('is-playing'); playBtn.innerHTML = '↻ Replay Precomputed MC'; }
         }
       }
       const easeMC = 1 - Math.pow(1 - mcProgress, 3);
@@ -267,7 +267,7 @@
       ctx.fillText(c.title, rx, 18);
       if (mcPlaying || (playBtn && playBtn.textContent.includes('Replay'))) {
         const expHist = 4 + 4 * easeMC;
-        const histLabel = expHist >= 7.98 ? '1.0×10⁸ histories · σ < 0.3%' : '10^' + expHist.toFixed(1) + ' histories…';
+        const histLabel = expHist >= 7.98 ? 'Precomputed 10⁸ histories · Type A < 2%' : 'Precomputed MC playback…';
         ctx.textAlign = 'right';
         ctx.fillStyle = p.gold;
         ctx.font = '700 9px Inter, sans-serif';
@@ -332,11 +332,12 @@
     let ddTol = 3; // %
     let dtaTol = 2; // mm (AAPM TG-218 default)
 
-    // Realistic 6 MV 10x10 cm2 lateral beam profile (error-function penumbra + slight horns)
-    const N = 121;
+    // Realistic 6 MV 10x10 cm2 lateral beam profile (dx = 0.2 mm per AAPM TG-218 grid guidance)
+    const N = 901;
     const xMin = -90, xMax = 90; // mm
+    const dx = (xMax - xMin) / (N - 1);
     const xs = [];
-    for (let i = 0; i < N; i++) xs.push(xMin + (i * (xMax - xMin)) / (N - 1));
+    for (let i = 0; i < N; i++) xs.push(xMin + i * dx);
 
     function erf(z) {
       const sign = z >= 0 ? 1 : -1;
@@ -375,6 +376,7 @@
       let evalCount = 0;
       let maxG = 0;
 
+      const searchWin = Math.ceil((3.5 * dtaTol) / dx);
       for (let i = 0; i < N; i++) {
         if (ref[i] < 10) {
           gammas.push(null);
@@ -382,9 +384,11 @@
         }
         evalCount++;
         let minG = Infinity;
-        for (let j = 0; j < N; j++) {
-          const dr = (xs[i] - xs[j]) / dtaTol;
-          const dd = (evalProf[i] - ref[j]) / ddTol;
+        const jStart = Math.max(0, i - searchWin);
+        const jEnd = Math.min(N - 1, i + searchWin);
+        for (let j = jStart; j <= jEnd; j++) {
+          const dr = (xs[j] - xs[i]) / dtaTol;
+          const dd = (evalProf[j] - ref[i]) / ddTol;
           const g = Math.sqrt(dr * dr + dd * dd);
           if (g < minG) minG = g;
         }
@@ -948,7 +952,7 @@
         // Anchor curves to published cohort mean EAR & age-stratified spread (<40: >15, 40-60: moderate, >60: <0.05)
         ear5At35: 9.2,
         ear10At35: 18.4,
-        maxEar: 28,
+        maxEar: 60,
         summary: 'In Breast radiotherapy (25 fx, Halcyon MV-CBCT), 10 MU doubles Lung_IPSI EAR (6.4±3.1 → 12.8±5.9 cases/10,000 PY) and Breast_CNTR EAR (5.9±2.7 → 11.2±4.8; p < 0.001). Patients <40 yrs exceed 15 cases/10,000 PY under 10 MU, strongly favoring 5 MU Low-Dose protocols.',
       },
       pelvis: {
@@ -965,7 +969,7 @@
         ntcpStat: '0.0018% → 0.0042%',
         ear5At35: 2.0,
         ear10At35: 4.1,
-        maxEar: 8,
+        maxEar: 15,
         summary: 'In Pelvic radiotherapy (28 fx), 10 MU significantly raises OAR doses (p < 0.001) and roughly doubles Rectum EAR (1.42±0.59 → 2.88±1.11) and Bladder EAR (1.26±0.51 → 2.63±1.03 cases/10,000 PY), while absolute NTCP stays <0.5%.',
       },
       hn: {
@@ -983,7 +987,7 @@
         ntcpStat: '0.0024% → 0.0067%',
         ear5At35: 1.9,
         ear10At35: 4.0,
-        maxEar: 8,
+        maxEar: 15,
         summary: 'In Head & Neck radiotherapy (35 fx), 10 MU elevates Parotid_L dose (26.98 → 28.33 Gy, p < 0.001) and doubles Parotid EAR (1.33±0.52 → 2.85±1.08), yet absolute NTCP (<0.01%) and overall EAR remain low—supporting 10 MU when setup precision requires high soft-tissue contrast.',
       },
     };
@@ -1148,14 +1152,14 @@
         ctx.stroke();
       });
 
-      // X-axis age labels
+      // X-axis age labels (25–65y respecting 5-yr minimum latency before attained age a = 70)
       ctx.fillStyle = p.muted;
       ctx.font = '500 8.5px Inter, sans-serif';
       ctx.textAlign = 'center';
-      [25, 40, 50, 60, 75].forEach((a) => {
+      [25, 35, 45, 55, 65].forEach((a) => {
         ctx.fillText(a + 'y', ageToPx(a), h - 16);
       });
-      ctx.fillText('Patient Age at Exposure (attained age a = 70)', rPadL + rPlotW / 2, h - 4);
+      ctx.fillText('Patient Age at Exposure (attained age a = 70 · illustrative age-scaling)', rPadL + rPlotW / 2, h - 4);
     }
 
     siteBtns.forEach((btn) => {

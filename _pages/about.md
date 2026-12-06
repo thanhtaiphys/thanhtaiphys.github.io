@@ -32,7 +32,8 @@ excerpt: "Academic profile of Thanh-Tai Duong, Ph.D., an Iowa-licensed therapeut
   <div class="hero-actions">
     <a class="btn btn--primary" href="/cv/">Curriculum Vitae</a>
     <a class="btn btn--inverse" href="/publications/">Publications (69)</a>
-    <a class="btn btn--inverse" href="/research/">Research Program</a>
+    <a class="btn btn--inverse" href="/innovation/">Innovation Platform</a>
+    <a class="btn btn--inverse" href="/contact/">Collaborate &amp; Contact</a>
   </div>
 </section>
 
@@ -222,38 +223,39 @@ excerpt: "Academic profile of Thanh-Tai Duong, Ph.D., an Iowa-licensed therapeut
       <span class="lab-mini-go">Launch interactive lab <span class="lab-mini-arrow">→</span></span>
     </a>
   </div>
+  <p style="margin-top:1rem;"><a class="btn btn--inverse" href="/innovation/">Explore Full Innovation Platform (3D Studios, 3b1b Explainers &amp; 8 Open-Source Toolkits) →</a></p>
   <script defer src="/assets/js/site-motion.js"></script>
 </section>
 
 <section class="academic-section" aria-label="Global career trajectory">
-  <p class="section-kicker">GLOBAL TRAJECTORY · 2009–2026</p>
+  <p class="section-kicker">GLOBAL TRAJECTORY · 2009–PRESENT</p>
   <h2>Across Three Continents in Medical Physics</h2>
   <div class="career-timeline">
     <div class="timeline-track" role="tablist" aria-label="Career milestones">
-      <button type="button" class="timeline-node" data-tl="2009" role="tab">
+      <button type="button" class="timeline-node" data-tl="2009" role="tab" aria-selected="false" aria-controls="timeline-detail">
         <span class="timeline-year">2009–2020</span>
         <span class="timeline-place">Dong Nai, Vietnam</span>
       </button>
-      <button type="button" class="timeline-node" data-tl="2015" role="tab">
+      <button type="button" class="timeline-node" data-tl="2015" role="tab" aria-selected="false" aria-controls="timeline-detail">
         <span class="timeline-year">2015–2019</span>
         <span class="timeline-place">Ph.D. · ICTP (Italy) · Japan</span>
       </button>
-      <button type="button" class="timeline-node" data-tl="2020" role="tab">
+      <button type="button" class="timeline-node" data-tl="2020" role="tab" aria-selected="false" aria-controls="timeline-detail">
         <span class="timeline-year">2019–2022</span>
         <span class="timeline-place">1st Halcyon &amp; Faculty</span>
       </button>
-      <button type="button" class="timeline-node" data-tl="2022" role="tab">
+      <button type="button" class="timeline-node" data-tl="2022" role="tab" aria-selected="false" aria-controls="timeline-detail">
         <span class="timeline-year">2022–2024</span>
         <span class="timeline-place">Western Univ., Canada</span>
       </button>
-      <button type="button" class="timeline-node is-active" data-tl="2025" role="tab">
-        <span class="timeline-year">2025–2026</span>
+      <button type="button" class="timeline-node is-active" data-tl="2025" role="tab" aria-selected="true" aria-controls="timeline-detail">
+        <span class="timeline-year">2025–Present</span>
         <span class="timeline-place">Iowa, United States</span>
       </button>
     </div>
-    <div id="timeline-detail" class="timeline-detail" aria-live="polite">
+    <div id="timeline-detail" class="timeline-detail" role="tabpanel" aria-live="polite">
       <h3>U.S. Clinical Practice, Editorial Leadership &amp; AAPM Mentorship (2025–Present)</h3>
-      <p>Iowa-licensed Therapeutic Medical Physicist (<code>RTH10115</code>, AMP Brachytherapy) with Jaeger Corporation at Spencer Hospital (Elekta Versa HD, Monaco/MOSAIQ/XVI, Varian TrueBeam). U.S. Permanent Resident (EB-1A), Associate Editor of <em>Medical Physics</em> &amp; <em>Radiation Physics and Chemistry</em>, Editor of <em>JRRAS</em>, Executive Guest Editor for <em>AI for Adaptive Radiotherapy</em>, and AAPM Mentorship Program Mentor.</p>
+      <p>Iowa-licensed Therapeutic Medical Physicist (<code>RTH10115</code>, AMP Brachytherapy) with Jaeger Corporation at Spencer Hospital (Elekta Versa HD, Monaco/MOSAIQ/XVI) with multi-vendor regional clinical exposure including Varian TrueBeam. U.S. Permanent Resident (EB-1A), Associate Editor of <em>Medical Physics</em> &amp; <em>Radiation Physics and Chemistry</em>, Editor of <em>JRRAS</em>, Executive Guest Editor for <em>AI for Adaptive Radiotherapy</em>, and AAPM Mentorship Program Mentor.</p>
     </div>
   </div>
 </section>
@@ -279,7 +281,7 @@ excerpt: "Academic profile of Thanh-Tai Duong, Ph.D., an Iowa-licensed therapeut
       },
       '2025': {
         title: 'U.S. Clinical Practice, Editorial Leadership & AAPM Mentorship (2025–Present)',
-        body: 'Iowa-licensed Therapeutic Medical Physicist (RTH10115, AMP Brachytherapy) with Jaeger Corporation at Spencer Hospital (Elekta Versa HD, Monaco/MOSAIQ/XVI, Varian TrueBeam). U.S. Permanent Resident (EB-1A), Associate Editor of Medical Physics & Radiation Physics and Chemistry, Editor of JRRAS, Executive Guest Editor for AI for Adaptive Radiotherapy, and AAPM Mentorship Program Mentor.'
+        body: 'Iowa-licensed Therapeutic Medical Physicist (RTH10115, AMP Brachytherapy) with Jaeger Corporation at Spencer Hospital (Elekta Versa HD, Monaco/MOSAIQ/XVI) with multi-vendor regional clinical exposure including Varian TrueBeam. U.S. Permanent Resident (EB-1A), Associate Editor of Medical Physics & Radiation Physics and Chemistry, Editor of JRRAS, Executive Guest Editor for AI for Adaptive Radiotherapy, and AAPM Mentorship Program Mentor.'
       }
     };
     const nodes = document.querySelectorAll('[data-tl]');
@@ -288,7 +290,11 @@ excerpt: "Academic profile of Thanh-Tai Duong, Ph.D., an Iowa-licensed therapeut
       btn.addEventListener('click', () => {
         const item = data[btn.dataset.tl];
         if (!item || !detail) return;
-        nodes.forEach((n) => n.classList.toggle('is-active', n === btn));
+        nodes.forEach((n) => {
+          const act = n === btn;
+          n.classList.toggle('is-active', act);
+          n.setAttribute('aria-selected', String(act));
+        });
         detail.innerHTML = '<h3>' + item.title + '</h3><p>' + item.body + '</p>';
       });
     });
@@ -344,15 +350,15 @@ excerpt: "Academic profile of Thanh-Tai Duong, Ph.D., an Iowa-licensed therapeut
   <h2>Clinical QA, Scientific Speaking &amp; Academic Milestones</h2>
   <div class="photo-gallery">
     <figure class="photo-card">
-      <img src="/images/aapm-2026-poster.jpg" alt="Dr. Thanh-Tai Duong presenting Monte Carlo LDR prostate brachytherapy poster at 2026 AAPM Spring Clinical Meeting in Orlando, FL">
+      <img src="/images/aapm-2026-poster.jpg" loading="lazy" decoding="async" alt="Dr. Thanh-Tai Duong presenting Monte Carlo LDR prostate brachytherapy poster at 2026 AAPM Spring Clinical Meeting in Orlando, FL">
       <figcaption><strong>2026 AAPM Spring Clinical Meeting</strong>Presenting Monte Carlo LDR prostate brachytherapy dosimetry research in Orlando, FL (Mar 2026).</figcaption>
     </figure>
     <figure class="photo-card">
-      <img src="/images/clinical-linac-qa.jpg" alt="Linear accelerator 3D water-tank dosimetry QA setup with medical physics colleagues">
+      <img src="/images/clinical-linac-qa.jpg" loading="lazy" decoding="async" alt="Linear accelerator 3D water-tank dosimetry QA setup with medical physics colleagues">
       <figcaption><strong>Clinical Linac Dosimetry QA</strong>Collaborative 3D water-phantom scanning setup under a clinical linear accelerator.</figcaption>
     </figure>
     <figure class="photo-card">
-      <img src="/images/talk-nghean-presentation.jpg" alt="Dr. Thanh-Tai Duong delivering an invited scientific conference presentation">
+      <img src="/images/talk-nghean-presentation.jpg" loading="lazy" decoding="async" alt="Dr. Thanh-Tai Duong delivering an invited scientific conference presentation">
       <figcaption><strong>Invited Conference Speaker</strong>Opening talk in the Nuclear Medicine &amp; Radiation Physics session (Aug 2026).</figcaption>
     </figure>
   </div>

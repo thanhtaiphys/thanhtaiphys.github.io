@@ -55,7 +55,7 @@ redirect_from:
 ## Core Clinical &amp; Technical Expertise
 
 - **Clinical Platforms:** Elekta Monaco, MOSAIQ, XVI; Varian Halcyon, Eclipse, ARIA, BrachyVision; Siemens Primus, Prowess Panther; Nucletron Oncentra
-- **Clinical Physics &amp; QA:** 3D-CRT, IMRT, VMAT, SBRT/SRS support, HDR/LDR brachytherapy, patient-specific QA (ArcCHECK, MapCHECK 2, Octavius 4D), monthly TG-142 &amp; TG-119 QA, independent dose verification
+- **Clinical Physics &amp; QA:** 3D-CRT, IMRT, VMAT, SBRT/SRS support, HDR/LDR brachytherapy, routine linac QA (AAPM TG-142/TG-198), IMRT/VMAT commissioning &amp; patient-specific QA (TG-119, TG-218; ArcCHECK, MapCHECK 2, Octavius 4D), and independent dose verification
 - **Computational &amp; Research:** Monte Carlo simulation (`EGSnrc`, `BEAMnrc`, `TOPAS`, `GAMOS`, `egs_brachy`, `egs_mird`), `Python`, `MATLAB`, dynamic PET/CT radiotheranostics dosimetry, deep learning &amp; radiomics
 
 ## Editorial &amp; Professional Service

@@ -115,7 +115,12 @@ In addition to professional mentorship through AAPM, I have supervised and mento
 {{ post.content }}
 {% endfor %}
 
+### Interactive Teaching Modules &amp; 3b1b Animated Math Explainers
+
+To support medical physics graduate students and clinical residents, I maintain an open-access [Medical Physics Innovation Platform](/innovation/) featuring **3 interactive 3D WebGL Studios** (VMAT, HDR Brachytherapy, and <sup>177</sup>Lu-PSMA Radiotheranostics) and **5 paper-backed interactive labs** paired with **3Blue1Brown-style ManimCE mathematical explainers** covering TG-43 vs. Monte Carlo brachytherapy, small-field LCPE, AAPM TG-218 Gamma QA, Logan Plot/BED dosimetry, and MV-CBCT EAR modeling.
+
 <p>
-  <a class="btn btn--primary" href="/publications/">Browse Full Publication List (69)</a>
+  <a class="btn btn--primary" href="/innovation/">Explore Interactive Labs &amp; 3b1b Explainers</a>
+  <a class="btn btn--inverse" href="/publications/">Browse Full Publication List (69)</a>
   <a class="btn btn--inverse" href="/files/01_Duong_CV.pdf">Download Current CV (PDF)</a>
 </p>

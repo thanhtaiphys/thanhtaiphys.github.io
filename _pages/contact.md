@@ -6,15 +6,18 @@ author_profile: true
 description: "Professional contact details and research profiles for Thanh-Tai Duong, Ph.D."
 ---
 
-I am happy to connect about collaborative research, clinical medical physics, student mentorship, and interdisciplinary projects in radiation therapy and medical imaging.
+I welcome inquiries across clinical practice, translational research, editorial leadership, and trainee mentorship.
 
-**Primary email:** [thanhtaiphys@gmail.com](mailto:thanhtaiphys@gmail.com)
+- **Clinical &amp; Academic Opportunities:** Iowa-licensed therapeutic medical physicist (`RTH10115`, AMP Brachytherapy; U.S. Permanent Resident, EB-1A). View [Curriculum Vitae](/cv/) · [Clinical Experience](/clinical-experience/) · [Email inquiry](mailto:thanhtaiphys@gmail.com?subject=Clinical%20or%20Academic%20Opportunity%20%E2%80%94%20Thanh-Tai%20Duong).
+- **Research Collaboration &amp; Open-Source Tools:** Monte Carlo dosimetry, Halcyon/VMAT QA, quantitative imaging, and <sup>177</sup>Lu-PSMA radiotheranostics. Email [tduong28@uwo.ca](mailto:tduong28@uwo.ca) or [thanhtaiphys@gmail.com](mailto:thanhtaiphys@gmail.com?subject=Research%20Collaboration%20Inquiry) · Explore [Research](/research/) &amp; [Innovation Platform](/innovation/).
+- **Editorial Service &amp; Special Issues:** Associate Editor (*Medical Physics*, *RPC*), Editor (*JRRAS*), and Executive Guest Editor for the *Radiation Physics and Chemistry* Special Issue on *AI for Adaptive Radiotherapy* (submissions Jan – Jun 2027). View [Editorial Service](/editorial-service/) · [Special Issue inquiry](mailto:thanhtaiphys@gmail.com?subject=Editorial%20%2F%20Special%20Issue%20Inquiry).
+- **Mentorship &amp; Invited Speaking:** AAPM Mentorship Program mentor and invited lecturer. View [Teaching &amp; Presentations](/teaching-presentations/) · [Mentorship / Speaking inquiry](mailto:thanhtaiphys@gmail.com?subject=Mentorship%20or%20Invited%20Talk%20Inquiry).
 
-**Research affiliation email:** [tduong28@uwo.ca](mailto:tduong28@uwo.ca)
+**Primary email:** [thanhtaiphys@gmail.com](mailto:thanhtaiphys@gmail.com) · **Research email:** [tduong28@uwo.ca](mailto:tduong28@uwo.ca)
 
-**Research profiles:** [Google Scholar](https://scholar.google.com/citations?hl=en&user=D_fwrx4AAAAJ) · [ORCID](https://orcid.org/0000-0001-7276-8105) · [Scopus](https://www.scopus.com/authid/detail.uri?authorId=57194330291) · [ResearchGate](https://www.researchgate.net/profile/Thanh-Tai-Duong) · [LinkedIn](https://www.linkedin.com/in/drduongthanhtai/) · [GitHub](https://github.com/thanhtaiphys)
+**Current affiliations:** Jaeger Corporation at Spencer Hospital (USA) · Western University (Canada) · Nguyen Tat Thanh University (Vietnam)
 
-**Current affiliations:** Spencer Hospital · Western University · Nguyen Tat Thanh University
+**Verified profiles:** [Google Scholar](https://scholar.google.com/citations?hl=en&user=D_fwrx4AAAAJ) · [ORCID](https://orcid.org/0000-0001-7276-8105) · [Scopus](https://www.scopus.com/authid/detail.uri?authorId=57194330291) · [ResearchGate](https://www.researchgate.net/profile/Thanh-Tai-Duong) · [LinkedIn](https://www.linkedin.com/in/drduongthanhtai/) · [GitHub](https://github.com/thanhtaiphys)
 
 For publications and identity disambiguation, the publication name variants **Duong Thanh Tai** and **Thanh Tai Duong** may also appear in indexed records.
 

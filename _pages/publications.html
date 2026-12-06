@@ -47,7 +47,8 @@ description: "Complete 69-record publication bibliography for Thanh-Tai Duong, P
   {% assign heading_index = forloop.index0 %}
   <section class="publication-group" data-publication-group data-group-type="{{ type }}">
   <h2 class="publication-heading">{{ publication_headings[heading_index] }}</h2>
-  {% for item in site.data.publications_full %}
+  {% assign sorted_pubs = site.data.publications_full | sort: "year" | reverse %}
+  {% for item in sorted_pubs %}
     {% if item.type != type %}
       {% continue %}
     {% endif %}
@@ -211,11 +212,14 @@ description: "Complete 69-record publication bibliography for Thanh-Tai Duong, P
       const doi = art.dataset.doi;
       const num = art.dataset.num;
       if (citeBtn) {
-        const str = 'Duong, T.-T. et al. (' + yr + '). ' + title + '. ' + venue + '.' + (doi ? ' https://doi.org/' + doi : '');
+        const str = 'Duong, T.-T. (see DOI for full author list) (' + yr + '). ' + title + '. ' + venue + '.' + (doi ? ' https://doi.org/' + doi : '');
         copyText(str, citeBtn, 'Copy Citation');
       } else if (bibBtn) {
-        const entryType = art.dataset.type === 'Proceedings paper' ? 'inproceedings' : 'article';
-        const bib = '@' + entryType + '{duong' + yr + '_rec' + num + ',\n  author  = {Duong, Thanh-Tai and others},\n  title   = {' + title + '},\n  journal = {' + venue + '},\n  year    = {' + yr + '}' + (doi ? ',\n  doi     = {' + doi + '}' : '') + '\n}';
+        const isProc = art.dataset.type === 'Proceedings paper';
+        const isAbs = art.dataset.type === 'Conference abstract';
+        const entryType = isProc ? 'inproceedings' : (isAbs ? 'misc' : 'article');
+        const venueField = isProc ? 'booktitle' : (isAbs ? 'howpublished' : 'journal');
+        const bib = '@' + entryType + '{duong' + yr + '_rec' + num + ',\n  author       = {Duong, Thanh-Tai and collaborators},\n  title        = {' + title + '},\n  ' + venueField + ' = {' + venue + '},\n  year         = {' + yr + '}' + (doi ? ',\n  doi          = {' + doi + '}' : '') + '\n}';
         copyText(bib, bibBtn, 'Copy BibTeX');
       }
     });

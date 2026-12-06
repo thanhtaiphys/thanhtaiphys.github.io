@@ -17,7 +17,7 @@ description: "Editorial appointments, special issue call for papers, peer review
 
 - **Associate Editor**, [*Medical Physics*](https://www.aapm.org/org/structure/default.asp?committee_code=MPBAE) (AAPM/Wiley, Q1) · Dec 2025 – Dec 2028
 - **Associate Editor**, [*Radiation Physics and Chemistry*](https://www.sciencedirect.com/journal/radiation-physics-and-chemistry/about/editorial-board) (Elsevier, Q2) · Aug 2025 – Aug 2028
-- **Editor**, *Journal of Radiation Research and Applied Sciences* (Elsevier) · Nov 2026 – Dec 2028
+- **Editor**, [*Journal of Radiation Research and Applied Sciences*](https://www.sciencedirect.com/journal/journal-of-radiation-research-and-applied-sciences/about/editorial-board) (Elsevier) · Nov 2026 – Dec 2028
 - **Editorial Board Member**, [*Biomedical Physics & Engineering Express*](https://publishingsupport.iopscience.iop.org/journals/biomedical-physics-engineering-express/editorial-board/) (IOP Publishing) · Mar 2026 – Present
 - **Physics Advisory Editor**, [*Medical Dosimetry*](https://www.sciencedirect.com/journal/medical-dosimetry/about/editorial-board) (Elsevier) · 2026 – Present
 - **Academic Editor**, [*PLOS ONE*](https://journals.plos.org/plosone/static/editorial-board) (PLOS) · Nov 2026 – Present
@@ -28,6 +28,8 @@ description: "Editorial appointments, special issue call for papers, peer review
 - **Executive Guest Editor**, [*Artificial Intelligence for Adaptive Radiotherapy: From Imaging and Dosimetry to Intelligent Radiation Physics*](https://www.sciencedirect.com/special-issue/338344/artificial-intelligence-for-adaptive-radiotherapy-from-imaging-and-dosimetry-to-intelligent-radiation-physics), *Radiation Physics and Chemistry* (Elsevier) · 2026 – Present *(submissions open January – June 2027)*
 
 ## Peer Review (26 Scientific Journals)
+
+<p class="cv-note"><em>Note:</em> Journal quartiles listed below reflect Scimago SJR / Clarivate JCR journal rankings at the time of editorial record compilation (2024–2025 editions) and may vary by indexing database and release year.</p>
 
 <ul class="journal-grid">
   <li><em>Medical Physics</em> (Q1)</li>
