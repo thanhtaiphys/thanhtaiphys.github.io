@@ -14,7 +14,7 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
 
 <nav class="lab-jump-nav" aria-label="Jump to innovation sections" style="margin-bottom:1.5rem;">
   <a class="lab-jump-pill" href="#studios-3d">★ 3D WebGL Studios (3)</a>
-  <a class="lab-jump-pill" href="#equipment-labs">Equipment &amp; Transport Labs (5)</a>
+  <a class="lab-jump-pill" href="#equipment-labs">Equipment, Imaging &amp; Transport Labs (6)</a>
   <a class="lab-jump-pill" href="#labs-2d">Paper-Backed Labs &amp; 3b1b Videos (5)</a>
   <a class="lab-jump-pill" href="#software">Open-Source Software &amp; GitHub (8)</a>
 </nav>
@@ -91,6 +91,13 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
     <h3 style="margin:0 0 0.4rem;font-size:1.04rem;">3D Monte Carlo Particle Transport</h3>
     <p style="font-size:0.86rem;margin:0 0 0.7rem;">Drag-to-orbit 3D Water/Lung/Bone phantom demonstrating 100 keV / 1.25 MeV / 6 MeV Photoelectric, Compton, Pair Production tracks &amp; emerging PDD buildup.</p>
     <a class="lab-play-btn" href="/mc-3d/" target="_blank" rel="noopener" style="text-decoration:none;">Launch 3D Monte Carlo ↗</a>
+  </article>
+
+  <article class="physics-lab-card" style="margin:0;padding:1.05rem 1.15rem;">
+    <p class="lab-kicker" style="margin-bottom:0.3rem;">MEDICAL IMAGING · ZERO-PHI SYNTHETIC PHANTOM</p>
+    <h3 style="margin:0 0 0.4rem;font-size:1.04rem;">Tri-Planar CT &amp; Isodose Overlay Viewer</h3>
+    <p style="font-size:0.86rem;margin:0 0 0.7rem;">Synchronized Axial, Sagittal &amp; Coronal views with Soft Tissue/Lung/Bone windowing, colorblind-safe Inferno dose wash, 95/80/50% contours &amp; live HU/Gy probe.</p>
+    <a class="lab-play-btn" href="/phantom-viewer/" target="_blank" rel="noopener" style="text-decoration:none;">Launch Phantom Viewer ↗</a>
   </article>
 </div>
 

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Tri-Planar Synthetic Phantom CT &amp; Isodose Overlay Viewer | Thanh-Tai Duong, Ph.D.</title>
+  <meta name="description" content="Interactive browser-based tri-planar (Axial, Sagittal, Coronal) synthetic thorax phantom CT and radiotherapy isodose overlay viewer with Hounsfield Unit and Gy voxel probing. Zero patient PHI.">
+  <link rel="canonical" href="https://thanhtaiduong.com/phantom-viewer/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tri-Planar Synthetic Phantom CT &amp; Isodose Overlay Viewer | ThanhTaiDuong.com">
+  <meta property="og:description" content="Explore synchronized Axial, Sagittal, and Coronal CT window/level presets, colorblind-safe Inferno isodose washes, and real-time HU/Gy voxel readouts on a 100% synthetic phantom (zero PHI).">
+  <meta property="og:url" content="https://thanhtaiduong.com/phantom-viewer/">
+  <meta property="og:image" content="https://thanhtaiduong.com/images/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Tri-Planar Synthetic Phantom CT & Isodose Overlay Viewer",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web Browser",
+    "url": "https://thanhtaiduong.com/phantom-viewer/",
+    "author": { "@type": "Person", "name": "Thanh-Tai Duong", "url": "https://thanhtaiduong.com/" },
+    "description": "Interactive tri-planar medical imaging and radiotherapy isodose overlay viewer using an analytical synthetic thorax phantom with zero patient PHI.",
+    "isAccessibleForFree": true
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #090e1a; --panel: #101829; --card: #152138; --border: #233352;
+      --text: #e8eef8; --muted: #9eb0cc; --accent: #38bdf8; --gold: #f59e0b; --emerald: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    header.topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 14px 20px; background: var(--panel); border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 700; font-size: 1.02rem; color: var(--text); text-decoration: none; }
+    .brand span { color: var(--accent); }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .badge {
+      font-size: 0.74rem; padding: 3px 9px; border-radius: 999px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--card); color: var(--accent); text-decoration: none;
+    }
+    .badge.warn { color: var(--gold); border-color: rgba(245,158,11,0.4); }
+    .badge.safe { color: var(--emerald); border-color: rgba(52,211,153,0.4); }
+    main.wrap { max-width: 1380px; margin: 0 auto; padding: 18px 20px 36px; }
+    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 16px; }
+    .ctrl { display: flex; flex-direction: column; gap: 4px; font-size: 0.83rem; color: var(--muted); min-width: 145px; flex: 1; }
+    .ctrl strong { color: var(--text); }
+    input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    select, button {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px 11px; font-size: 0.85rem; cursor: pointer;
+    }
+    button.primary { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: 600; }
+    .tri-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 960px) { .tri-grid { grid-template-columns: 1fr; } }
+    .view-card h2 { margin: 0 0 8px; font-size: 0.94rem; color: var(--accent); display: flex; justify-content: space-between; }
+    canvas.slice {
+      width: 100%; aspect-ratio: 1 / 1; display: block; border-radius: 10px;
+      background: #000; border: 1px solid var(--border); cursor: crosshair; image-rendering: pixelated;
+    }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
+    .metric { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+    .metric .k { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .metric .v { font-size: 1.12rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+    .legend-bar {
+      height: 10px; border-radius: 999px; margin-top: 6px;
+      background: linear-gradient(90deg, #000004 0%, #420a68 25%, #932667 50%, #dd513a 75%, #fca50a 92%, #fcffa4 100%);
+    }
+    .disclaimer {
+      margin-top: 16px; padding: 12px 14px; border-radius: 10px; font-size: 0.82rem;
+      background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.35); color: #fde68a;
+    }
+    .refs { margin-top: 10px; font-size: 0.8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/innovation/">&larr; Innovation Hub | <span>06. Tri-Planar Synthetic Phantom CT &amp; Isodose Viewer</span></a>
+  <div class="badges">
+    <a class="badge" href="/">About</a>
+    <a class="badge" href="/cv/">CV</a>
+    <span class="badge safe">Zero Patient PHI · Synthetic Phantom</span>
+    <span class="badge warn">Model Type: Educational Imaging + Analytical Dose Wash</span>
+  </div>
+</header>
+<main class="wrap">
+  <section class="panel controls" aria-label="Imaging and dose controls">
+    <label class="ctrl">CT Window / Level Preset:
+      <select id="wlPreset">
+        <option value="soft" selected>Soft Tissue (W:400 / L:40 HU)</option>
+        <option value="lung">Lung (W:1500 / L:-600 HU)</option>
+        <option value="bone">Bone (W:1800 / L:400 HU)</option>
+      </select>
+    </label>
+    <label class="ctrl">Dose Overlay Opacity: <strong id="opVal">55%</strong>
+      <input id="opSlider" type="range" min="0" max="100" value="55">
+    </label>
+    <label class="ctrl">Axial Slice (Z): <strong id="zVal">32 / 63</strong>
+      <input id="zSlider" type="range" min="0" max="63" value="32">
+    </label>
+    <label class="ctrl">Coronal (Y) / Sagittal (X): <strong id="xyVal">X:32, Y:32</strong>
+      <input id="xSlider" type="range" min="0" max="63" value="32">
+    </label>
+    <button id="contourBtn" class="primary">Isodose Contours: ON</button>
+  </section>
+
+  <div class="tri-grid">
+    <section class="panel view-card">
+      <h2><span>Axial (XY)</span><span id="axTag" style="color:var(--muted);font-weight:500">Z = 32</span></h2>
+      <canvas id="axCanvas" class="slice" width="256" height="256" aria-label="Axial synthetic CT and isodose slice"></canvas>
+    </section>
+    <section class="panel view-card">
+      <h2><span>Sagittal (YZ)</span><span id="sagTag" style="color:var(--muted);font-weight:500">X = 32</span></h2>
+      <canvas id="sagCanvas" class="slice" width="256" height="256" aria-label="Sagittal synthetic CT and isodose slice"></canvas>
+    </section>
+    <section class="panel view-card">
+      <h2><span>Coronal (XZ)</span><span id="corTag" style="color:var(--muted);font-weight:500">Y = 32</span></h2>
+      <canvas id="corCanvas" class="slice" width="256" height="256" aria-label="Coronal synthetic CT and isodose slice"></canvas>
+    </section>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="k">Crosshair Voxel</div><div class="v" id="mCoord">(32, 32, 32)</div></div>
+    <div class="metric"><div class="k">CT Intensity</div><div class="v" id="mHU">+45 HU</div></div>
+    <div class="metric"><div class="k">Planned Dose (60 Gy Rx)</div><div class="v" id="mDose" style="color:var(--gold)">58.4 Gy</div></div>
+    <div class="metric"><div class="k">Anatomical Structure</div><div class="v" id="mStruct">Right Lung PTV</div></div>
+    <div class="metric"><div class="k">Dose Scale (Inferno)</div><div class="legend-bar" title="0 Gy to 63 Gy Inferno perceptually uniform colormap"></div><div style="display:flex;justify-content:space-between;font-size:0.7rem;color:var(--muted);margin-top:3px"><span>0 Gy</span><span>30 Gy</span><span>60+ Gy</span></div></div>
+  </div>
+
+  <div class="disclaimer">
+    <strong>Zero-PHI &amp; Educational Disclaimer:</strong> This 64&times;64&times;64 volumetric dataset is generated 100% mathematically in your browser (synthetic anthropomorphic thorax phantom: air, lung parenchyma, vertebral bone, spinal cord, soft tissue, and a right-lung spherical PTV with an analytical 60 Gy conformal dose kernel). It contains ZERO patient data or DICOM PHI and is NOT a clinical DICOM viewer or TPS.
+  </div>
+  <div class="refs"><strong>References:</strong> ICRU Report 83 (Prescribing, Recording, and Reporting Photon-Beam IMRT); AAPM TG-263 (Standardizing Nomenclatures in Radiation Oncology); Perceptually Uniform Inferno Colormap (van der Walt &amp; Smith, Matplotlib).</div>
+</main>
+<script>
+const N = 64;
+const huVol = new Float32Array(N * N * N);
+const doseVol = new Float32Array(N * N * N);
+const structVol = new Uint8Array(N * N * N); // 0=Air, 1=SoftTissue, 2=Lung, 3=Bone, 4=SpinalCord, 5=PTV
+const STRUCT_NAMES = ['Outside Air', 'Soft Tissue', 'Lung Parenchyma', 'Vertebral Bone', 'Spinal Cord (OAR)', 'Right-Lung PTV'];
+
+// Generate 100% synthetic analytical thorax phantom + 60 Gy conformal VMAT-like dose distribution
+for (let z = 0; z < N; z++) {
+  for (let y = 0; y < N; y++) {
+    for (let x = 0; x < N; x++) {
+      const idx = z * N * N + y * N + x;
+      const dx = (x - 31.5) / 26, dy = (y - 31.5) / 20;
+      const inBody = (dx * dx + dy * dy) <= 1.0;
+      let hu = -1000, st = 0;
+      if (inBody) {
+        hu = 40; st = 1; // Soft tissue
+        // Left & right lungs
+        const ldx = (x - 42) / 9.5, ldy = (y - 31) / 12.5, ldz = (z - 32) / 22;
+        const rdx = (x - 21) / 9.5, rdy = (y - 31) / 12.5, rdz = (z - 32) / 22;
+        if ((ldx*ldx + ldy*ldy + ldz*ldz <= 1) || (rdx*rdx + rdy*rdy + rdz*rdz <= 1)) {
+          hu = -760; st = 2;
+        }
+        // Vertebral body + spinal cord
+        const vdx = (x - 31.5) / 4.2, vdy = (y - 42) / 4.2;
+        if (vdx*vdx + vdy*vdy <= 1.0) { hu = 680; st = 3; }
+        const cdx = (x - 31.5) / 2.0, cdy = (y - 45.5) / 2.0;
+        if (cdx*cdx + cdy*cdy <= 1.0) { hu = 35; st = 4; }
+        // Synthetic spherical Right-Lung PTV centered at (22, 30, 32)
+        const pdx = x - 22, pdy = y - 30, pdz = z - 32;
+        const pr = Math.sqrt(pdx*pdx + pdy*pdy + pdz*pdz);
+        if (pr <= 5.5) { hu = 45; st = 5; }
+        // Analytical conformal 60 Gy dose distribution with sharp gradient sparing spinal cord
+        const dPtv = 61.5 * Math.exp(-Math.pow(Math.max(0, pr - 4.2) / 6.8, 1.8));
+        const cordDist = Math.sqrt((x - 31.5)**2 + (y - 45.5)**2);
+        const cordSpare = cordDist < 6 ? (0.45 + 0.55 * (cordDist / 6)) : 1.0;
+        doseVol[idx] = Math.max(0, dPtv * cordSpare);
+      }
+      huVol[idx] = hu;
+      structVol[idx] = st;
+    }
+  }
+}
+
+const WL = { soft: [400, 40], lung: [1500, -600], bone: [1800, 400] };
+let cx = 22, cy = 30, cz = 32, wlKey = 'soft', opacity = 0.55, showContours = true;
+
+function infernoRGB(t) {
+  t = Math.max(0, Math.min(1, t));
+  const stops = [
+    [0.0, [0, 0, 4]], [0.25, [66, 10, 104]], [0.50, [147, 38, 103]],
+    [0.75, [221, 81, 58]], [0.92, [252, 165, 10]], [1.0, [252, 255, 164]]
+  ];
+  for (let i = 0; i < stops.length - 1; i++) {
+    const [t0, c0] = stops[i], [t1, c1] = stops[i + 1];
+    if (t >= t0 && t <= t1) {
+      const f = (t - t0) / (t1 - t0);
+      return [
+        Math.round(c0[0] + f * (c1[0] - c0[0])),
+        Math.round(c0[1] + f * (c1[1] - c0[1])),
+        Math.round(c0[2] + f * (c1[2] - c0[2]))
+      ];
+    }
+  }
+  return [252, 255, 164];
+}
+
+function renderSlice(canvas, plane) {
+  const ctx = canvas.getContext('2d');
+  const img = ctx.createImageData(N, N);
+  const [W, L] = WL[wlKey];
+  const lo = L - W / 2, hi = L + W / 2;
+
+  for (let v = 0; v < N; v++) {
+    for (let u = 0; u < N; u++) {
+      let x, y, z;
+      if (plane === 'ax') { x = u; y = v; z = cz; }
+      else if (plane === 'sag') { x = cx; y = u; z = N - 1 - v; }
+      else { x = u; y = cy; z = N - 1 - v; }
+      const idx = z * N * N + y * N + x;
+      const g = Math.max(0, Math.min(255, Math.round(((huVol[idx] - lo) / (hi - lo)) * 255)));
+      let r = g, gr = g, b = g;
+      const dose = doseVol[idx];
+      if (opacity > 0 && dose > 6.0) {
+        const [dr, dg, db] = infernoRGB(dose / 62.0);
+        const a = opacity * Math.min(1, (dose - 6.0) / 14.0);
+        r  = Math.round(r  * (1 - a) + dr * a);
+        gr = Math.round(gr * (1 - a) + dg * a);
+        b  = Math.round(b  * (1 - a) + db * a);
+      }
+      if (showContours) {
+        if (Math.abs(dose - 57.0) < 1.3) { r = 255; gr = 80; b = 80; }       // 95% (57 Gy)
+        else if (Math.abs(dose - 48.0) < 1.1) { r = 250; gr = 204; b = 21; } // 80% (48 Gy)
+        else if (Math.abs(dose - 30.0) < 1.0) { r = 56; gr = 189; b = 248; } // 50% (30 Gy)
+      }
+      const p = (v * N + u) * 4;
+      img.data[p] = r; img.data[p+1] = gr; img.data[p+2] = b; img.data[p+3] = 255;
+    }
+  }
+  const tmp = document.createElement('canvas');
+  tmp.width = N; tmp.height = N;
+  tmp.getContext('2d').putImageData(img, 0, 0);
+  ctx.imageSmoothingEnabled = false;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(tmp, 0, 0, canvas.width, canvas.height);
+
+  // Crosshair lines
+  const s = canvas.width / N;
+  let chX = 0, chY = 0;
+  if (plane === 'ax') { chX = (cx + 0.5) * s; chY = (cy + 0.5) * s; }
+  else if (plane === 'sag') { chX = (cy + 0.5) * s; chY = (N - 1 - cz + 0.5) * s; }
+  else { chX = (cx + 0.5) * s; chY = (N - 1 - cz + 0.5) * s; }
+  ctx.strokeStyle = 'rgba(56,189,248,0.85)'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(chX, 0); ctx.lineTo(chX, canvas.height); ctx.moveTo(0, chY); ctx.lineTo(canvas.width, chY); ctx.stroke();
+}
+
+function updateAll() {
+  renderSlice(document.getElementById('axCanvas'), 'ax');
+  renderSlice(document.getElementById('sagCanvas'), 'sag');
+  renderSlice(document.getElementById('corCanvas'), 'cor');
+  const idx = cz * N * N + cy * N + cx;
+  document.getElementById('zVal').textContent = `${cz} / 63`;
+  document.getElementById('xyVal').textContent = `X:${cx}, Y:${cy}`;
+  document.getElementById('axTag').textContent = `Z = ${cz}`;
+  document.getElementById('sagTag').textContent = `X = ${cx}`;
+  document.getElementById('corTag').textContent = `Y = ${cy}`;
+  document.getElementById('mCoord').textContent = `(${cx}, ${cy}, ${cz})`;
+  document.getElementById('mHU').textContent = `${huVol[idx] >= 0 ? '+' : ''}${Math.round(huVol[idx])} HU`;
+  document.getElementById('mDose').textContent = `${doseVol[idx].toFixed(1)} Gy`;
+  document.getElementById('mStruct').textContent = STRUCT_NAMES[structVol[idx]];
+}
+
+function bindClick(id, plane) {
+  const cv = document.getElementById(id);
+  cv.onclick = e => {
+    const r = cv.getBoundingClientRect();
+    const u = Math.max(0, Math.min(N - 1, Math.floor(((e.clientX - r.left) / r.width) * N)));
+    const v = Math.max(0, Math.min(N - 1, Math.floor(((e.clientY - r.top) / r.height) * N)));
+    if (plane === 'ax') { cx = u; cy = v; }
+    else if (plane === 'sag') { cy = u; cz = N - 1 - v; }
+    else { cx = u; cz = N - 1 - v; }
+    document.getElementById('zSlider').value = cz;
+    document.getElementById('xSlider').value = cx;
+    updateAll();
+  };
+}
+bindClick('axCanvas', 'ax'); bindClick('sagCanvas', 'sag'); bindClick('corCanvas', 'cor');
+
+document.getElementById('wlPreset').onchange = e => { wlKey = e.target.value; updateAll(); };
+document.getElementById('opSlider').oninput = e => { opacity = e.target.value / 100; document.getElementById('opVal').textContent = e.target.value + '%'; updateAll(); };
+document.getElementById('zSlider').oninput = e => { cz = +e.target.value; updateAll(); };
+document.getElementById('xSlider').oninput = e => { cx = +e.target.value; updateAll(); };
+document.getElementById('contourBtn').onclick = e => { showContours = !showContours; e.target.textContent = showContours ? 'Isodose Contours: ON' : 'Isodose Contours: OFF'; updateAll(); };
+
+document.getElementById('zSlider').value = cz;
+document.getElementById('xSlider').value = cx;
+updateAll();
+</script>
+</body>
+</html>
