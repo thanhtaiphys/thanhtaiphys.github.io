@@ -191,7 +191,7 @@ The three interactive 3D WebGL studios and five paper-backed demonstrations belo
   <div style="position:relative;width:100%;height:520px;border-radius:8px;overflow:hidden;border:1px solid var(--acad-border);background:#0b1220;">
     <iframe src="/3d-brachy/?embed=1" title="Interactive 3D HDR Brachytherapy Studio" loading="lazy" style="width:100%;height:100%;border:0;display:block;"></iframe>
   </div>
-  <p class="lab-footnote"><strong>Source data:</strong> Duong et al., <em>JACMP</em> 26(7), e70144 (2025), Tables 5–7 (12 <sup>192</sup>Ir Utrecht HDR cervical fractions, Oncentra TG-43 vs. <code>egs_brachy</code> MC: HR-CTV D<sub>90</sub> −7.9%, Bladder D<sub>2cc</sub> −3.9%, Rectum D<sub>2cc</sub> −3.6%, Sigmoid D<sub>2cc</sub> −4.2%) &amp; Tran, Duong et al., <em>JACMP</em> 27, e70627 (2026, #9 Most-Downloaded).</p>
+  <p class="lab-footnote"><strong>Source data:</strong> Duong et al., <em>JACMP</em> 26(7), e70144 (2025), Tables 5–7 (12 <sup>192</sup>Ir Utrecht HDR cervical fractions, Oncentra TG-43 vs. <code>egs_brachy</code> MC cohort medians: HR-CTV D<sub>90</sub> Δ +7.9%, Rectum D<sub>2cc</sub> Δ +3.6%, Bladder D<sub>2cc</sub> Δ +0.7%) &amp; Tran, Duong et al., <em>JACMP</em> 27, e70627 (2026, #9 Most-Downloaded).</p>
 </section>
 
 <section id="lab-3d-rpt" class="physics-lab-card" aria-label="Interactive 3D 177Lu-PSMA-617 Personalized Radiotheranostics Studio">

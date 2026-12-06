@@ -1082,11 +1082,11 @@
       ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(splitX + 2, 10); ctx.lineTo(splitX + 2, h - 10); ctx.stroke();
 
-      // ---- RIGHT PANEL: Age-Stratified EAR Trajectory (25–75 yrs) ----
+      // ---- RIGHT PANEL: Age-Stratified EAR Trajectory (25–65 yrs) ----
       const rPadL = splitX + 46, rPadR = 16, rPadT = 28, rPadB = 34;
       const rPlotW = Math.max(80, w - rPadL - rPadR);
       const rPlotH = h - rPadT - rPadB;
-      const ageToPx = (a) => rPadL + ((a - 25) / 50) * rPlotW;
+      const ageToPx = (a) => rPadL + ((a - 25) / 40) * rPlotW;
       const earToPy = (e) => rPadT + rPlotH - (Math.min(e, s.maxEar) / s.maxEar) * rPlotH;
 
       ctx.fillStyle = p.text;
@@ -1116,7 +1116,7 @@
 
       // 10 MU curve (solid gold)
       ctx.beginPath();
-      for (let a = 25; a <= 75; a += 1) {
+      for (let a = 25; a <= 65; a += 1) {
         const px = ageToPx(a), py = earToPy(earAtAge(s.ear10At35, a));
         a === 25 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
       }
@@ -1124,7 +1124,7 @@
 
       // 5 MU curve (dashed navy)
       ctx.beginPath();
-      for (let a = 25; a <= 75; a += 1) {
+      for (let a = 25; a <= 65; a += 1) {
         const px = ageToPx(a), py = earToPy(earAtAge(s.ear5At35, a));
         a === 25 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
       }
