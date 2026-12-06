@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>Dynamic 120-Leaf MLC &amp; VMAT 4D Delivery | ThanhTaiDuong.com</title>
+<style>
+:root {
+  --bg: #0b1120; --panel: #111a2e; --card: #16223b; --border: #243454;
+  --text: #e6edf7; --muted: #9fb0cc; --accent: #38bdf8; --gold: #f59e0b;
+  --emerald: #34d399; --rose: #fb7185; --violet: #a78bfa;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.5;
+}
+header.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 14px 20px; background: var(--panel); border-bottom: 1px solid var(--border);
+}
+.brand { font-weight: 700; font-size: 1.05rem; color: var(--text); text-decoration: none; }
+.brand span { color: var(--accent); }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.badge {
+  font-size: 0.74rem; padding: 3px 9px; border-radius: 999px; font-weight: 600;
+  border: 1px solid var(--border); background: var(--card); color: var(--accent);
+}
+.badge.warn { color: var(--gold); border-color: rgba(245,158,11,0.4); }
+main.wrap { max-width: 1360px; margin: 0 auto; padding: 18px 20px 36px; }
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 18px; }
+@media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+.panel {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px; overflow: hidden;
+}
+.panel h2 { margin: 0 0 10px; font-size: 1.02rem; color: var(--accent); }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 12px; }
+.ctrl { display: flex; flex-direction: column; gap: 4px; font-size: 0.84rem; color: var(--muted); min-width: 150px; flex: 1; }
+.ctrl strong { color: var(--text); }
+input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+select, button {
+  background: var(--card); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 7px 12px; font-size: 0.86rem; cursor: pointer;
+}
+button.primary { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: 600; }
+button:hover { filter: brightness(1.12); }
+canvas, svg.stage {
+  width: 100%; display: block; border-radius: 10px; background: #070d1a;
+  border: 1px solid var(--border);
+}
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 12px; }
+.metric { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+.metric .k { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.metric .v { font-size: 1.15rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+.disclaimer {
+  margin-top: 16px; padding: 12px 14px; border-radius: 10px; font-size: 0.82rem;
+  background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.35); color: #fde68a;
+}
+.refs { margin-top: 10px; font-size: 0.8rem; color: var(--muted); }
+.comp-btn {
+  display: block; width: 100%; text-align: left; margin-bottom: 6px; padding: 8px 10px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px; color: var(--text);
+}
+.comp-btn.active { border-color: var(--accent); background: rgba(56,189,248,0.14); }
+</style></head><body>
+<header class="topbar">
+  <a class="brand" href="/innovation/">&larr; Innovation Hub | <span>03. Dynamic MLC &amp; VMAT 4D Delivery</span></a>
+  <div class="badges"><a class="badge" href="/" style="text-decoration:none">About</a><a class="badge" href="/cv/" style="text-decoration:none">CV</a>
+    <span class="badge">Skill: radiotherapy-3d-simulation</span>
+    <span class="badge warn">Model Type: Conceptual Dynamic Simulation</span>
+  </div>
+</header>
+<main class="wrap">
+  <div class="controls panel">
+    <button id="playBtn" class="primary">Pause Arc</button>
+    <label class="ctrl">Gantry Angle: <strong id="gVal">0&deg;</strong>
+      <input id="gSlider" type="range" min="0" max="360" value="0">
+    </label>
+    <label class="ctrl">4D Respiratory Excursion: <strong id="rVal">12 mm</strong>
+      <input id="rSlider" type="range" min="0" max="20" value="12">
+    </label>
+    <label class="ctrl">Max Dose Rate: <strong id="dVal">600 MU/min</strong>
+      <input id="dSlider" type="range" min="200" max="1400" step="100" value="600">
+    </label>
+    <button id="gateBtn">4D Gating: OFF</button>
+  </div>
+  <div class="grid-2">
+    <section class="panel">
+      <h2>Synchronized Axial Gantry Projection &amp; Beam-On Geometry</h2>
+      <canvas id="vmatCanvas" width="760" height="440" aria-label="VMAT gantry and axial dose simulation"></canvas>
+    </section>
+    <section class="panel">
+      <h2>Live Beam's-Eye-View (BEV) Dynamic MLC Aperture</h2>
+      <canvas id="bevCanvas" width="460" height="440" aria-label="Dynamic 120-leaf MLC Beam Eye View"></canvas>
+    </section>
+  </div>
+  <div class="metrics">
+    <div class="metric"><div class="k">Beam Status</div><div class="v" id="mState">BEAM ON</div></div>
+    <div class="metric"><div class="k">Instant Dose Rate</div><div class="v" id="mDr">480 MU/min</div></div>
+    <div class="metric"><div class="k">Cumulative MU</div><div class="v" id="mMu">0.0 MU</div></div>
+    <div class="metric"><div class="k">Tumor Offset (SI)</div><div class="v" id="mOff">0.0 mm</div></div>
+  </div>
+  <div class="disclaimer">
+    <strong>Educational Disclaimer:</strong> Conceptual VMAT kinematics and respiratory gating demonstration illustrating simultaneous gantry rotation, MLC leaf shaping, and variable dose rate. NOT a clinical TPS or Monte Carlo dose engine.
+  </div>
+  <div class="refs"><strong>References:</strong> Otto K, <em>Med Phys</em> 2008;35(1):310-317; Keall PJ et al., AAPM TG-76 (Respiratory Motion), <em>Med Phys</em> 2006;33(10):3874-3900.</div>
+</main>
+<script>
+const vC = document.getElementById('vmatCanvas'), vCtx = vC.getContext('2d');
+const bC = document.getElementById('bevCanvas'),  bCtx = bC.getContext('2d');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let playing = !reducedMotion, gantry = 0, respAmp = 12, maxDr = 600, gated = false, simT = 0, cumMU = 0;
+if (reducedMotion) document.getElementById('playBtn').textContent = 'Play Arc';
+
+document.getElementById('playBtn').onclick = e => { playing = !playing; e.target.textContent = playing ? 'Pause Arc' : 'Play Arc'; };
+document.getElementById('gSlider').oninput = e => { gantry = +e.target.value; document.getElementById('gVal').textContent = gantry + '°'; };
+document.getElementById('rSlider').oninput = e => { respAmp = +e.target.value; document.getElementById('rVal').textContent = respAmp + ' mm'; };
+document.getElementById('dSlider').oninput = e => { maxDr = +e.target.value; document.getElementById('dVal').textContent = maxDr + ' MU/min'; };
+document.getElementById('gateBtn').onclick = e => { gated = !gated; e.target.textContent = gated ? '4D Gating: ON (End-Exhale)' : '4D Gating: OFF'; };
+
+function step() {
+  simT += 0.03;
+  const respPhase = Math.pow(0.5 * (1 - Math.cos(simT * 1.5)), 2); // asymmetric breathing [0..1]
+  const offsetMm = respAmp * respPhase;
+  const beamOn = !gated || respPhase <= 0.35;
+  const instDr = beamOn ? Math.round(maxDr * (0.45 + 0.55 * Math.abs(Math.sin(gantry * Math.PI / 180)))) : 0;
+  if (playing) {
+    if (beamOn) {
+      gantry = (gantry + 0.65) % 360;
+      cumMU += instDr * (1 / 3600);
+    }
+    document.getElementById('gSlider').value = Math.round(gantry);
+    document.getElementById('gVal').textContent = Math.round(gantry) + '°';
+  }
+  document.getElementById('mState').textContent = beamOn ? 'BEAM ON' : 'GATED HOLD';
+  document.getElementById('mState').style.color = beamOn ? '#34d399' : '#f59e0b';
+  document.getElementById('mDr').textContent = instDr + ' MU/min';
+  document.getElementById('mMu').textContent = cumMU.toFixed(1) + ' MU';
+  document.getElementById('mOff').textContent = offsetMm.toFixed(1) + ' mm';
+
+  // 1) Draw Axial VMAT + Rotating Gantry
+  vCtx.clearRect(0, 0, vC.width, vC.height);
+  const cx = 380, cy = 225, R = 175;
+  // Gantry ring
+  vCtx.strokeStyle = '#243454'; vCtx.lineWidth = 3;
+  vCtx.beginPath(); vCtx.arc(cx, cy, R, 0, Math.PI*2); vCtx.stroke();
+  // Patient torso phantom
+  vCtx.fillStyle = '#16223b'; vCtx.strokeStyle = '#475569'; vCtx.lineWidth = 2;
+  vCtx.beginPath(); vCtx.ellipse(cx, cy, 108, 76, 0, 0, Math.PI*2); vCtx.fill(); ctxStroke(vCtx);
+  // Spinal cord OAR
+  vCtx.fillStyle = '#38bdf8'; vCtx.beginPath(); vCtx.arc(cx, cy + 44, 11, 0, Math.PI*2); vCtx.fill();
+  // Target PTV (concave wrap around cord)
+  const rad = (gantry - 90) * Math.PI / 180;
+  const gx = cx + R * Math.cos(rad), gy = cy + R * Math.sin(rad);
+  if (beamOn) {
+    vCtx.fillStyle = 'rgba(250,204,21,0.22)';
+    vCtx.beginPath(); vCtx.moveTo(gx, gy);
+    vCtx.lineTo(cx + 38 * Math.cos(rad + 1.57), cy + 38 * Math.sin(rad + 1.57));
+    vCtx.lineTo(cx - 38 * Math.cos(rad + 1.57), cy - 38 * Math.sin(rad + 1.57));
+    vCtx.closePath(); vCtx.fill();
+  }
+  vCtx.fillStyle = 'rgba(251,113,133,0.65)';
+  vCtx.beginPath(); vCtx.arc(cx, cy - 8, 30, 0, Math.PI*2); vCtx.fill();
+  // Gantry head box
+  vCtx.save(); vCtx.translate(gx, gy); vCtx.rotate(rad + Math.PI/2);
+  vCtx.fillStyle = beamOn ? '#f59e0b' : '#64748b';
+  vCtx.fillRect(-22, -14, 44, 28);
+  vCtx.restore();
+  vCtx.fillStyle = '#cbd5e1'; vCtx.font = '12px system-ui';
+  vCtx.fillText('PTV (Target)', cx - 32, cy - 44);
+  vCtx.fillText('Cord (OAR)', cx + 16, cy + 48);
+
+  // 2) Draw BEV Dynamic 20-Pair Central MLC Bank
+  bCtx.clearRect(0, 0, bC.width, bC.height);
+  const bx = 230, by = 220 + offsetMm * 2.4;
+  // Target projection in BEV
+  bCtx.fillStyle = 'rgba(251,113,133,0.45)';
+  bCtx.beginPath(); bCtx.ellipse(bx, by, 68 + 18*Math.abs(Math.sin(rad)), 84, 0, 0, Math.PI*2); bCtx.fill();
+  // 20 opposing tungsten leaf pairs conforming dynamically
+  const nLeaves = 20, leafH = 16, startY = 60;
+  for (let i = 0; i < nLeaves; i++) {
+    const ly = startY + i * leafH;
+    const dy = (ly + leafH/2 - by) / 88;
+    const halfOpen = Math.abs(dy) < 1 ? (68 + 18*Math.abs(Math.sin(rad))) * Math.sqrt(1 - dy*dy) + 10 : 0;
+    bCtx.fillStyle = '#475569'; bCtx.strokeStyle = '#1e293b'; bCtx.lineWidth = 1;
+    bCtx.fillRect(20, ly, Math.max(20, bx - halfOpen - 20), leafH - 2);
+    bCtx.fillRect(bx + halfOpen, ly, Math.max(20, bC.width - 20 - (bx + halfOpen)), leafH - 2);
+  }
+  // Respiratory trace bar at bottom
+  bCtx.fillStyle = '#0f172a'; bCtx.fillRect(20, 392, 420, 32);
+  bCtx.fillStyle = beamOn ? '#34d399' : '#f59e0b';
+  bCtx.fillRect(24, 398, 412 * respPhase, 20);
+  bCtx.fillStyle = '#e2e8f0'; bCtx.font = '12px system-ui';
+  bCtx.fillText('4D Breathing Phase (Gate Window <= 35%)', 28, 386);
+  requestAnimationFrame(step);
+}
+function ctxStroke(c) { c.stroke(); }
+step();
+</script></body></html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>Interactive Exploded-View Medical LINAC Anatomy | ThanhTaiDuong.com</title>
+<style>
+:root {
+  --bg: #0b1120; --panel: #111a2e; --card: #16223b; --border: #243454;
+  --text: #e6edf7; --muted: #9fb0cc; --accent: #38bdf8; --gold: #f59e0b;
+  --emerald: #34d399; --rose: #fb7185; --violet: #a78bfa;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.5;
+}
+header.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 14px 20px; background: var(--panel); border-bottom: 1px solid var(--border);
+}
+.brand { font-weight: 700; font-size: 1.05rem; color: var(--text); text-decoration: none; }
+.brand span { color: var(--accent); }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.badge {
+  font-size: 0.74rem; padding: 3px 9px; border-radius: 999px; font-weight: 600;
+  border: 1px solid var(--border); background: var(--card); color: var(--accent);
+}
+.badge.warn { color: var(--gold); border-color: rgba(245,158,11,0.4); }
+main.wrap { max-width: 1360px; margin: 0 auto; padding: 18px 20px 36px; }
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 18px; }
+@media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+.panel {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px; overflow: hidden;
+}
+.panel h2 { margin: 0 0 10px; font-size: 1.02rem; color: var(--accent); }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 12px; }
+.ctrl { display: flex; flex-direction: column; gap: 4px; font-size: 0.84rem; color: var(--muted); min-width: 150px; flex: 1; }
+.ctrl strong { color: var(--text); }
+input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+select, button {
+  background: var(--card); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 7px 12px; font-size: 0.86rem; cursor: pointer;
+}
+button.primary { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: 600; }
+button:hover { filter: brightness(1.12); }
+canvas, svg.stage {
+  width: 100%; display: block; border-radius: 10px; background: #070d1a;
+  border: 1px solid var(--border);
+}
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 12px; }
+.metric { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+.metric .k { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.metric .v { font-size: 1.15rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+.disclaimer {
+  margin-top: 16px; padding: 12px 14px; border-radius: 10px; font-size: 0.82rem;
+  background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.35); color: #fde68a;
+}
+.refs { margin-top: 10px; font-size: 0.8rem; color: var(--muted); }
+.comp-btn {
+  display: block; width: 100%; text-align: left; margin-bottom: 6px; padding: 8px 10px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px; color: var(--text);
+}
+.comp-btn.active { border-color: var(--accent); background: rgba(56,189,248,0.14); }
+</style></head><body>
+<header class="topbar">
+  <a class="brand" href="/innovation/">&larr; Innovation Hub | <span>01. Exploded-View Medical LINAC Anatomy</span></a>
+  <div class="badges"><a class="badge" href="/" style="text-decoration:none">About</a><a class="badge" href="/cv/" style="text-decoration:none">CV</a>
+    <span class="badge">Skill: medical-equipment-anatomy</span>
+    <span class="badge warn">Model Type: Educational Technical Illustration</span>
+  </div>
+</header>
+<main class="wrap">
+  <div class="grid-2">
+    <section class="panel">
+      <h2>Generic C-Arm Medical LINAC Treatment Head (Exploded Cutaway)</h2>
+      <div class="controls">
+        <label class="ctrl">Explode Assembly: <strong id="explodeVal">35%</strong>
+          <input id="explodeSlider" type="range" min="0" max="100" value="35">
+        </label>
+        <label class="ctrl">Beam Operating Mode:
+          <select id="modeSelect">
+            <option value="6ff">6 MV Photon (Flattening Filter IN)</option>
+            <option value="6fff">6 MV FFF Photon (Flattening Filter OUT)</option>
+            <option value="9e">9 MeV Electron (Scattering Foil IN)</option>
+          </select>
+        </label>
+        <button id="toggleBeam" class="primary">Beam: ON</button>
+      </div>
+      <canvas id="linacCanvas" width="820" height="540" aria-label="Interactive exploded-view medical LINAC"></canvas>
+      <div class="metrics">
+        <div class="metric"><div class="k">Active Mode</div><div class="v" id="mMode">6 MV FF</div></div>
+        <div class="metric"><div class="k">Max Dose Rate</div><div class="v" id="mRate">600 MU/min</div></div>
+        <div class="metric"><div class="k">Beam Profile</div><div class="v" id="mProf">Flat (+/-2%)</div></div>
+        <div class="metric"><div class="k">Depth d_max (Water)</div><div class="v" id="mDmax">~1.5 cm</div></div>
+      </div>
+    </section>
+    <aside class="panel">
+      <h2>Component Physics &amp; QA Inspector</h2>
+      <p style="font-size:0.84rem;color:var(--muted);margin-top:0">Click any component below or on the diagram to inspect its material, physics role, and AAPM TG-142 QA relevance.</p>
+      <div id="compList"></div>
+      <div id="inspectorBox" style="margin-top:12px;padding:12px;background:var(--card);border:1px solid var(--border);border-radius:10px;font-size:0.86rem;"></div>
+    </aside>
+  </div>
+  <div class="disclaimer">
+    <strong>Educational Disclaimer:</strong> This interactive exploded-view schematic illustrates generic C-arm medical LINAC principles for physics education. It is NOT a proprietary manufacturer blueprint and MUST NOT be used for clinical maintenance, commissioning, or patient treatment planning.
+  </div>
+  <div class="refs"><strong>References:</strong> Podgorsak EB, <em>Radiation Oncology Physics: A Handbook for Teachers and Students</em> (IAEA, 2005); Klein EE et al., AAPM TG-142, <em>Med Phys</em> 2009;36(9):4197-4212; Khan FM &amp; Gibbons JP, <em>The Physics of Radiation Therapy</em>.</div>
+</main>
+<script>
+const COMPS = [
+  {id:'gun', name:'1. Electron Gun (Thermionic Cathode)', mat:'Tungsten filament / BaO cathode', y0:52, dy:-38, color:'#38bdf8',
+    role:'Injects pulsed ~20-50 keV electron bunches into the accelerating waveguide synchronized with RF microwave pulses.',
+    qa:'Cathode current stability affects pulse-to-pulse output and beam-on ramp.'},
+  {id:'wg', name:'2. Accelerating Waveguide (S-Band ~3 GHz)', mat:'OFHC Copper resonant cavities', y0:112, dy:-26, color:'#818cf8',
+    role:'Accelerates injected electrons to relativistic energies (6-18 MeV) using high-power RF microwaves from klystron/magnetron.',
+    qa:'Beam energy constancy checked monthly/annually via PDD(10) or TPR20/10 (AAPM TG-142).'},
+  {id:'mag', name:'3. 270 deg Achromatic Bending Magnet', mat:'Laminated steel electromagnet + vacuum flight tube', y0:176, dy:-12, color:'#c084fc',
+    role:'Focuses and bends the horizontal electron beam 270 deg downward onto the target while filtering energy spread.',
+    qa:'Steering coils and energy slit maintain beam symmetry (< 2%) across gantry angles.'},
+  {id:'tgt', name:'4. Bremsstrahlung Target & Flattening Filter / Foil', mat:'Tungsten/Copper target; Steel/Cu FF or Ta scattering foil', y0:244, dy:4, color:'#f59e0b',
+    role:'Converts high-energy electrons into forward-peaked bremsstrahlung photons; FF flattens profile (removed in FFF; replaced by scattering foil in electron mode).',
+    qa:'Carousel positioning interlock prevents catastrophic unflattened/target-out mismatch.'},
+  {id:'ic', name:'5. Dual Transmission Monitor Ion Chamber', mat:'Kapton / Al-coated electrodes (sealed or vented)', y0:312, dy:22, color:'#34d399',
+    role:'Independent Primary + Secondary chambers integrate charge to terminate delivery at prescribed Monitor Units (MU) and track flatness/symmetry.',
+    qa:'Daily output constancy (+/-3% TG-142) and annual TG-51 absolute calibration.'},
+  {id:'jaws', name:'6. Secondary Collimator Jaws (X & Y)', mat:'High-density Tungsten alloy (~7.8 cm thick)', y0:376, dy:40, color:'#94a3b8',
+    role:'Defines rectangular field apertures up to 40x40 cm at 100 cm SAD and reduces interleaf MLC transmission.',
+    qa:'Light/radiation field coincidence (+/-2 mm) and jaw position readout verification.'},
+  {id:'mlc', name:'7. 120-Leaf Dynamic Multileaf Collimator', mat:'Tungsten alloy leaves (5 mm central / 10 mm outer at iso)', y0:440, dy:58, color:'#fb7185',
+    role:'Shapes conformal and intensity-modulated apertures dynamically during IMRT/VMAT delivery.',
+    qa:'Picket fence leaf position accuracy (+/-1 mm) and leaf speed tests (TG-142).'}
+];
+let selected = 'tgt', explode = 0.35, mode = '6ff', beamOn = true, t = 0;
+const canvas = document.getElementById('linacCanvas'), ctx = canvas.getContext('2d');
+const listEl = document.getElementById('compList'), inspEl = document.getElementById('inspectorBox');
+
+function renderInspector() {
+  listEl.innerHTML = '';
+  COMPS.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'comp-btn' + (c.id === selected ? ' active' : '');
+    b.textContent = c.name;
+    b.onclick = () => { selected = c.id; renderInspector(); };
+    listEl.appendChild(b);
+  });
+  const c = COMPS.find(x => x.id === selected);
+  inspEl.innerHTML = `<div style="color:${c.color};font-weight:700;margin-bottom:6px">${c.name}</div>
+    <div><strong>Typical Material:</strong> ${c.mat}</div>
+    <div style="margin-top:6px"><strong>Physics Role:</strong> ${c.role}</div>
+    <div style="margin-top:6px"><strong>Clinical QA (TG-142):</strong> ${c.qa}</div>`;
+}
+renderInspector();
+
+document.getElementById('explodeSlider').oninput = e => {
+  explode = e.target.value / 100;
+  document.getElementById('explodeVal').textContent = e.target.value + '%';
+};
+document.getElementById('modeSelect').onchange = e => {
+  mode = e.target.value;
+  const map = {
+    '6ff':  ['6 MV FF',  '600 MU/min',  'Flat (+/-2%)',   '~1.5 cm'],
+    '6fff': ['6 MV FFF', '1400 MU/min', 'Forward-Peaked', '~1.5 cm'],
+    '9e':   ['9 MeV e-', '1000 MU/min', 'Scattered e-',   '~2.2 cm (R50~3.6cm)']
+  }[mode];
+  document.getElementById('mMode').textContent = map[0];
+  document.getElementById('mRate').textContent = map[1];
+  document.getElementById('mProf').textContent = map[2];
+  document.getElementById('mDmax').textContent = map[3];
+};
+document.getElementById('toggleBeam').onclick = e => {
+  beamOn = !beamOn;
+  e.target.textContent = beamOn ? 'Beam: ON' : 'Beam: PAUSED';
+};
+
+canvas.onclick = e => {
+  const r = canvas.getBoundingClientRect();
+  const y = (e.clientY - r.top) * (canvas.height / r.height);
+  let best = COMPS[0], bd = 999;
+  COMPS.forEach(c => {
+    const cy = c.y0 + c.dy * explode;
+    if (Math.abs(y - cy) < bd) { bd = Math.abs(y - cy); best = c; }
+  });
+  selected = best.id; renderInspector();
+};
+
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const cx = 310;
+  // Subtle technical grid
+  ctx.strokeStyle = 'rgba(56,189,248,0.06)'; ctx.lineWidth = 1;
+  for (let x = 0; x < canvas.width; x += 30) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,canvas.height); ctx.stroke(); }
+  for (let y = 0; y < canvas.height; y += 30) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(canvas.width,y); ctx.stroke(); }
+
+  // Beam cone when ON
+  if (beamOn) {
+    const tgtY = COMPS[3].y0 + COMPS[3].dy * explode;
+    const grad = ctx.createLinearGradient(cx, tgtY, cx, canvas.height);
+    if (mode === '9e') { grad.addColorStop(0, 'rgba(56,189,248,0.45)'); grad.addColorStop(1, 'rgba(56,189,248,0.08)'); }
+    else if (mode === '6fff') { grad.addColorStop(0, 'rgba(251,191,36,0.55)'); grad.addColorStop(1, 'rgba(251,191,36,0.08)'); }
+    else { grad.addColorStop(0, 'rgba(52,211,153,0.42)'); grad.addColorStop(1, 'rgba(52,211,153,0.06)'); }
+    ctx.fillStyle = grad;
+    ctx.beginPath(); ctx.moveTo(cx-6, tgtY); ctx.lineTo(cx+6, tgtY); ctx.lineTo(cx+95, canvas.height); ctx.lineTo(cx-95, canvas.height); ctx.closePath(); ctx.fill();
+    // Moving particles along beam axis
+    for (let i = 0; i < 18; i++) {
+      const p = ((t * 0.015 + i / 18) % 1);
+      const py = 50 + p * (canvas.height - 60);
+      const spread = py > tgtY ? (py - tgtY) * (mode === '6fff' ? 0.14 : 0.24) * Math.sin(i * 2.7) : 0;
+      ctx.fillStyle = py < tgtY ? '#38bdf8' : (mode === '9e' ? '#7dd3fc' : '#fde047');
+      ctx.beginPath(); ctx.arc(cx + spread, py, py < tgtY ? 3 : 2.3, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  // Draw each component with explode offset + callout leader line
+  COMPS.forEach((c, idx) => {
+    const y = c.y0 + c.dy * explode;
+    const isSel = c.id === selected;
+    ctx.save();
+    ctx.strokeStyle = isSel ? '#ffffff' : c.color;
+    ctx.lineWidth = isSel ? 2.5 : 1.5;
+    ctx.fillStyle = isSel ? 'rgba(56,189,248,0.22)' : 'rgba(22,34,59,0.9)';
+
+    if (c.id === 'gun') {
+      ctx.fillRect(cx - 55, y - 16, 110, 32); ctx.strokeRect(cx - 55, y - 16, 110, 32);
+    } else if (c.id === 'wg') {
+      for (let k = -2; k <= 2; k++) {
+        ctx.fillRect(cx - 75 + (k+2)*30, y - 15, 24, 30);
+        ctx.strokeRect(cx - 75 + (k+2)*30, y - 15, 24, 30);
+      }
+    } else if (c.id === 'mag') {
+      ctx.beginPath(); ctx.arc(cx, y, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    } else if (c.id === 'tgt') {
+      // Target is RETRACTED out of beam path in electron mode; only scattering foil stays in
+      if (mode !== '9e') {
+        ctx.fillRect(cx - 48, y - 14, 96, 10); ctx.strokeRect(cx - 48, y - 14, 96, 10);
+      } else {
+        ctx.strokeStyle = 'rgba(148,163,184,0.4)'; ctx.strokeRect(cx - 110, y - 14, 48, 10);
+      }
+      if (mode === '6ff') {
+        ctx.beginPath(); ctx.moveTo(cx, y - 2); ctx.lineTo(cx + 34, y + 18); ctx.lineTo(cx - 34, y + 18); ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (mode === '9e') {
+        ctx.fillStyle = '#38bdf8'; ctx.fillRect(cx - 36, y + 6, 72, 4);
+      }
+    } else if (c.id === 'ic') {
+      ctx.fillRect(cx - 64, y - 10, 128, 7); ctx.strokeRect(cx - 64, y - 10, 128, 7);
+      ctx.fillRect(cx - 64, y + 3, 128, 7); ctx.strokeRect(cx - 64, y + 3, 128, 7);
+    } else if (c.id === 'jaws') {
+      ctx.fillRect(cx - 115, y - 14, 72, 28); ctx.strokeRect(cx - 115, y - 14, 72, 28);
+      ctx.fillRect(cx + 43, y - 14, 72, 28); ctx.strokeRect(cx + 43, y - 14, 72, 28);
+    } else if (c.id === 'mlc') {
+      for (let i = 0; i < 6; i++) {
+        const wL = 42 + 16 * Math.sin(t * 0.02 + i);
+        const wR = 42 + 16 * Math.cos(t * 0.02 + i);
+        ctx.fillRect(cx - 115, y - 16 + i*5.5, wL, 4.5);
+        ctx.fillRect(cx + 115 - wR, y - 16 + i*5.5, wR, 4.5);
+      }
+      ctx.strokeRect(cx - 118, y - 18, 236, 36);
+    }
+
+    // Leader line + clean label on right
+    ctx.beginPath(); ctx.moveTo(cx + 125, y); ctx.lineTo(485, y);
+    ctx.strokeStyle = isSel ? '#38bdf8' : 'rgba(159,176,204,0.35)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = isSel ? '#ffffff' : '#cbd5e1';
+    ctx.font = (isSel ? 'bold ' : '') + '13px system-ui, sans-serif';
+    ctx.fillText(c.name, 494, y + 4);
+    ctx.restore();
+  });
+  if (beamOn) t++;
+  requestAnimationFrame(draw);
+}
+draw();
+</script></body></html>

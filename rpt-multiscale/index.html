@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>Multiscale Lu-177 vs Ac-225 Dosimetry | ThanhTaiDuong.com</title>
+<style>
+:root {
+  --bg: #0b1120; --panel: #111a2e; --card: #16223b; --border: #243454;
+  --text: #e6edf7; --muted: #9fb0cc; --accent: #38bdf8; --gold: #f59e0b;
+  --emerald: #34d399; --rose: #fb7185; --violet: #a78bfa;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.5;
+}
+header.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 14px 20px; background: var(--panel); border-bottom: 1px solid var(--border);
+}
+.brand { font-weight: 700; font-size: 1.05rem; color: var(--text); text-decoration: none; }
+.brand span { color: var(--accent); }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.badge {
+  font-size: 0.74rem; padding: 3px 9px; border-radius: 999px; font-weight: 600;
+  border: 1px solid var(--border); background: var(--card); color: var(--accent);
+}
+.badge.warn { color: var(--gold); border-color: rgba(245,158,11,0.4); }
+main.wrap { max-width: 1360px; margin: 0 auto; padding: 18px 20px 36px; }
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 18px; }
+@media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+.panel {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px; overflow: hidden;
+}
+.panel h2 { margin: 0 0 10px; font-size: 1.02rem; color: var(--accent); }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 12px; }
+.ctrl { display: flex; flex-direction: column; gap: 4px; font-size: 0.84rem; color: var(--muted); min-width: 150px; flex: 1; }
+.ctrl strong { color: var(--text); }
+input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+select, button {
+  background: var(--card); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 7px 12px; font-size: 0.86rem; cursor: pointer;
+}
+button.primary { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: 600; }
+button:hover { filter: brightness(1.12); }
+canvas, svg.stage {
+  width: 100%; display: block; border-radius: 10px; background: #070d1a;
+  border: 1px solid var(--border);
+}
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 12px; }
+.metric { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+.metric .k { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.metric .v { font-size: 1.15rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+.disclaimer {
+  margin-top: 16px; padding: 12px 14px; border-radius: 10px; font-size: 0.82rem;
+  background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.35); color: #fde68a;
+}
+.refs { margin-top: 10px; font-size: 0.8rem; color: var(--muted); }
+.comp-btn {
+  display: block; width: 100%; text-align: left; margin-bottom: 6px; padding: 8px 10px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px; color: var(--text);
+}
+.comp-btn.active { border-color: var(--accent); background: rgba(56,189,248,0.14); }
+</style></head><body>
+<header class="topbar">
+  <a class="brand" href="/innovation/">&larr; Innovation Hub | <span>04. Multiscale <sup>177</sup>Lu vs <sup>225</sup>Ac RPT Dosimetry</span></a>
+  <div class="badges"><a class="badge" href="/" style="text-decoration:none">About</a><a class="badge" href="/cv/" style="text-decoration:none">CV</a>
+    <span class="badge">Skill: radiopharm-mc-dosimetry</span>
+    <span class="badge warn">Model Type: Analytical MIRD TAC + Cellular Microdosimetry Illustration</span>
+  </div>
+</header>
+<main class="wrap">
+  <div class="controls panel">
+    <label class="ctrl">Radionuclide:
+      <select id="nucSel">
+        <option value="ac225">Ac-225 (4-Alpha Cascade, High LET)</option>
+        <option value="lu177">Lu-177 (Beta- Cross-Fire, Low LET)</option>
+      </select>
+    </label>
+    <label class="ctrl">Biological Clearance T_bio (h): <strong id="tbV">48 h</strong>
+      <input id="tbS" type="range" min="12" max="120" value="48">
+    </label>
+    <label class="ctrl">Organ Peak Uptake Scale A_0 (f_u=1, MBq): <strong id="a0V">100 MBq</strong>
+      <input id="a0S" type="range" min="10" max="500" step="10" value="100">
+    </label>
+    <button id="recoilBtn" class="primary">Recoil Daughter Redistribution: ON</button>
+  </div>
+  <div class="grid-2">
+    <section class="panel">
+      <h2>Cellular &amp; Subcellular Track Range (&mu;m Scale)</h2>
+      <canvas id="cellCanvas" width="760" height="400" aria-label="Cellular microdosimetry alpha vs beta tracks"></canvas>
+    </section>
+    <section class="panel">
+      <h2>Organ Time-Activity Curve A(t) &amp; Cumulated Activity &Atilde;</h2>
+      <canvas id="tacCanvas" width="520" height="400" aria-label="Bi-exponential MIRD time-activity curve"></canvas>
+    </section>
+  </div>
+  <div class="metrics">
+    <div class="metric"><div class="k">Physical T_1/2</div><div class="v" id="mThalf">9.92 d</div></div>
+    <div class="metric"><div class="k">Tissue Range</div><div class="v" id="mRange">47-85 &mu;m</div></div>
+    <div class="metric"><div class="k">Linear Energy Transfer</div><div class="v" id="mLet">~80-100 keV/&mu;m</div></div>
+    <div class="metric"><div class="k">Cumulated Activity &Atilde;</div><div class="v" id="mAtilde">0 MBq&middot;h</div></div>
+  </div>
+  <div class="disclaimer">
+    <strong>Educational Disclaimer:</strong> Analytical bi-exponential MIRD TAC integration and physical constants follow ICRP 107 / MIRD Pamphlet No. 21 &amp; 22. Cellular track visualization is conceptual (nuclear recoil ~0.1 um breaks chelate bonds; micron-scale daughter migration occurs via subsequent diffusion/washout) and NOT a clinical voxel-level S-value treatment planning engine.
+  </div>
+  <div class="refs"><strong>References:</strong> Bolch WE et al., MIRD Pamphlet No. 21, <em>J Nucl Med</em> 2009;50(3):477-484; Sgouros G et al., MIRD Pamphlet No. 22 (Alpha Radiopharmaceuticals), <em>J Nucl Med</em> 2010;51(2):311-328; ICRP Publication 107.</div>
+</main>
+<script>
+const cC = document.getElementById('cellCanvas'), cCtx = cC.getContext('2d');
+const tC = document.getElementById('tacCanvas'),  tCtx = tC.getContext('2d');
+let nuc = 'ac225', tBio = 48, a0 = 100, recoil = true, tick = 0;
+
+// Generate deterministic tumor cell cluster
+const cells = [];
+for (let r = 0; r < 5; r++) for (let col = 0; col < 8; col++) {
+  cells.push({ x: 115 + col*76 + (r%2)*32, y: 65 + r*68, rad: 25, targeted: (r===2 && col===3) || (r===1 && col===4) || (r===3 && col===4) });
+}
+
+function computeTAC() {
+  const tPhysH = nuc === 'ac225' ? 9.92 * 24 : 6.647 * 24;
+  const lamP = Math.LN2 / tPhysH;
+  const lamE1 = lamP + Math.LN2 / tBio;
+  const lamE2 = lamP + Math.LN2 / 4.0; // 4h uptake
+  const aTilde = a0 * (1 / lamE1 - 1 / lamE2);
+  document.getElementById('mThalf').textContent = nuc === 'ac225' ? '9.92 d' : '6.65 d';
+  document.getElementById('mRange').textContent = nuc === 'ac225' ? '47-85 µm (2-5 cells)' : '0.6-1.8 mm (cross-fire)';
+  document.getElementById('mLet').textContent   = nuc === 'ac225' ? '~80-100 keV/µm' : '~0.2 keV/µm';
+  document.getElementById('mAtilde').textContent = aTilde.toFixed(0) + ' MBq·h';
+
+  // Plot TAC
+  tCtx.clearRect(0, 0, tC.width, tC.height);
+  const ox = 56, oy = 340, pw = 430, ph = 290;
+  tCtx.strokeStyle = '#475569'; tCtx.lineWidth = 1.5;
+  tCtx.beginPath(); tCtx.moveTo(ox, 40); tCtx.lineTo(ox, oy); tCtx.lineTo(ox + pw, oy); tCtx.stroke();
+  tCtx.fillStyle = '#9fb0cc'; tCtx.font = '12px system-ui';
+  tCtx.fillText('Time post-injection (hours, 0-240 h)', ox + 110, 378);
+  tCtx.fillText('A(t) MBq', 8, 52);
+
+  tCtx.beginPath();
+  for (let i = 0; i <= 240; i += 2) {
+    const val = a0 * (Math.exp(-lamE1 * i) - Math.exp(-lamE2 * i));
+    const x = ox + (i / 240) * pw;
+    const y = oy - (val / a0) * ph;
+    if (i === 0) tCtx.moveTo(x, y); else tCtx.lineTo(x, y);
+  }
+  tCtx.strokeStyle = nuc === 'ac225' ? '#fb7185' : '#38bdf8'; tCtx.lineWidth = 3; tCtx.stroke();
+  tCtx.lineTo(ox + pw, oy); tCtx.lineTo(ox, oy); tCtx.closePath();
+  tCtx.fillStyle = nuc === 'ac225' ? 'rgba(251,113,133,0.16)' : 'rgba(56,189,248,0.16)'; tCtx.fill();
+  tCtx.fillStyle = '#e2e8f0'; tCtx.font = 'bold 13px system-ui';
+  tCtx.fillText('Integrated Area (Ã) = ' + aTilde.toFixed(1) + ' MBq·h', ox + 16, 70);
+}
+
+document.getElementById('nucSel').onchange = e => { nuc = e.target.value; computeTAC(); };
+document.getElementById('tbS').oninput = e => { tBio = +e.target.value; document.getElementById('tbV').textContent = tBio + ' h'; computeTAC(); };
+document.getElementById('a0S').oninput = e => { a0 = +e.target.value; document.getElementById('a0V').textContent = a0 + ' MBq'; computeTAC(); };
+document.getElementById('recoilBtn').onclick = e => { recoil = !recoil; e.target.textContent = recoil ? 'Recoil Daughter Redistribution: ON' : 'Recoil Daughter Redistribution: OFF'; };
+computeTAC();
+
+function drawCells() {
+  cCtx.clearRect(0, 0, cC.width, cC.height);
+  tick += 0.025;
+  // Scale bar (50 um)
+  cCtx.fillStyle = '#9fb0cc'; cCtx.fillRect(24, 368, 90, 4);
+  cCtx.font = '12px system-ui'; cCtx.fillText('Scale: ~50 µm (~2-3 cell diameters)', 24, 360);
+
+  cells.forEach(cell => {
+    cCtx.fillStyle = cell.targeted ? 'rgba(245,158,11,0.22)' : 'rgba(30,41,59,0.75)';
+    cCtx.strokeStyle = cell.targeted ? '#f59e0b' : '#334155'; cCtx.lineWidth = 1.6;
+    cCtx.beginPath(); cCtx.arc(cell.x, cell.y, cell.rad, 0, Math.PI*2); cCtx.fill(); cCtx.stroke();
+    // Nucleus
+    cCtx.fillStyle = 'rgba(167,139,250,0.45)';
+    cCtx.beginPath(); cCtx.arc(cell.x, cell.y, 9, 0, Math.PI*2); cCtx.fill();
+  });
+
+  // Emit tracks from targeted cells
+  cells.filter(c => c.targeted).forEach((src, idx) => {
+    if (nuc === 'ac225') {
+      // 4 short dense straight alpha tracks (Ac-225 -> Fr-221 -> At-217 -> Po-213)
+      for (let k = 0; k < 4; k++) {
+        const ang = k * 1.55 + idx * 0.9 + Math.sin(tick * 0.3) * 0.06;
+        const drift = (recoil && k > 0) ? 28 * k : 0;
+        const sx = src.x + Math.cos(ang + 1.2) * drift, sy = src.y + Math.sin(ang + 1.2) * drift;
+        const len = 68 + k * 12;
+        cCtx.strokeStyle = k === 0 ? '#fb7185' : '#f43f5e'; cCtx.lineWidth = 3.2;
+        cCtx.beginPath(); cCtx.moveTo(sx, sy); cCtx.lineTo(sx + Math.cos(ang)*len, sy + Math.sin(ang)*len); cCtx.stroke();
+      }
+    } else {
+      // Long tortuous low-LET beta- cross-fire tracks spanning entire field
+      for (let k = 0; k < 3; k++) {
+        cCtx.strokeStyle = 'rgba(56,189,248,0.85)'; cCtx.lineWidth = 1.6;
+        cCtx.beginPath(); let x = src.x, y = src.y; cCtx.moveTo(x, y);
+        let a = k * 2.1 + idx;
+        for (let s = 0; s < 16; s++) {
+          a += Math.sin(s * 1.7 + k + idx) * 0.45;
+          x += Math.cos(a) * 26; y += Math.sin(a) * 26;
+          cCtx.lineTo(x, y);
+        }
+        cCtx.stroke();
+      }
+    }
+  });
+  requestAnimationFrame(drawCells);
+}
+drawCells();
+</script></body></html>

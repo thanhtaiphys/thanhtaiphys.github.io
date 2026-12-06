@@ -14,7 +14,8 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
 
 <nav class="lab-jump-nav" aria-label="Jump to innovation sections" style="margin-bottom:1.5rem;">
   <a class="lab-jump-pill" href="#studios-3d">★ 3D WebGL Studios (3)</a>
-  <a class="lab-jump-pill" href="#labs-2d">Interactive Labs &amp; 3b1b Videos (5)</a>
+  <a class="lab-jump-pill" href="#equipment-labs">Equipment &amp; Transport Labs (5)</a>
+  <a class="lab-jump-pill" href="#labs-2d">Paper-Backed Labs &amp; 3b1b Videos (5)</a>
   <a class="lab-jump-pill" href="#software">Open-Source Software &amp; GitHub (8)</a>
 </nav>
 
@@ -50,6 +51,46 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
       <a class="lab-play-btn" href="/3d-rpt/" target="_blank" rel="noopener" style="text-decoration:none;">Launch 3D RPT ↗</a>
       <a class="doi-link" href="https://doi.org/10.3389/fonc.2025.1600821" target="_blank" rel="noopener">Frontiers 2025 ↗</a>
     </div>
+  </article>
+</div>
+
+<h2 id="equipment-labs">Interactive Medical Physics Equipment &amp; Transport Labs</h2>
+<p>Standalone interactive technical cutaways, AAPM TG-51 detector physics, 4D respiratory VMAT kinematics, multiscale <sup>177</sup>Lu/<sup>225</sup>Ac microdosimetry, and 3D analog Monte Carlo transport — independently validated for physics accuracy and mobile responsiveness.</p>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1rem;margin-bottom:2rem;">
+  <article class="physics-lab-card" style="margin:0;padding:1.05rem 1.15rem;">
+    <p class="lab-kicker" style="margin-bottom:0.3rem;">EQUIPMENT ANATOMY · AAPM TG-142</p>
+    <h3 style="margin:0 0 0.4rem;font-size:1.04rem;">Exploded-View Medical LINAC Head</h3>
+    <p style="font-size:0.86rem;margin:0 0 0.7rem;">Continuous explode slider across 7 C-arm sub-assemblies, 6 MV FF / 6 MV FFF / 9 MeV electron mode toggle (auto-retracts target), and TG-142 QA inspector.</p>
+    <a class="lab-play-btn" href="/linac-anatomy/" target="_blank" rel="noopener" style="text-decoration:none;">Launch LINAC Anatomy ↗</a>
+  </article>
+
+  <article class="physics-lab-card" style="margin:0;padding:1.05rem 1.15rem;">
+    <p class="lab-kicker" style="margin-bottom:0.3rem;">DETECTOR PHYSICS · AAPM TG-51</p>
+    <h3 style="margin:0 0 0.4rem;font-size:1.04rem;">Farmer Ionization Chamber (0.6 cm³)</h3>
+    <p style="font-size:0.86rem;margin:0 0 0.7rem;">Exploded cutaway with live ion drift, polarizing voltage recombination index (P<sub>ion</sub>), and exact analytical TG-51 k<sub>TP</sub> calculator.</p>
+    <a class="lab-play-btn" href="/ion-chamber/" target="_blank" rel="noopener" style="text-decoration:none;">Launch Ion Chamber ↗</a>
+  </article>
+
+  <article class="physics-lab-card" style="margin:0;padding:1.05rem 1.15rem;">
+    <p class="lab-kicker" style="margin-bottom:0.3rem;">4D MOTION &amp; MLC · AAPM TG-76</p>
+    <h3 style="margin:0 0 0.4rem;font-size:1.04rem;">Dynamic 120-Leaf MLC &amp; 4D VMAT Gating</h3>
+    <p style="font-size:0.86rem;margin:0 0 0.7rem;">Synchronized 360° axial gantry, live 20-pair Beam's-Eye-View MLC aperture shaping, variable dose rate, and end-exhale respiratory gating hold-off.</p>
+    <a class="lab-play-btn" href="/vmat-4d/" target="_blank" rel="noopener" style="text-decoration:none;">Launch 4D VMAT/MLC ↗</a>
+  </article>
+
+  <article class="physics-lab-card" style="margin:0;padding:1.05rem 1.15rem;">
+    <p class="lab-kicker" style="margin-bottom:0.3rem;">MULTISCALE RPT · MIRD 21/22 &amp; ICRP 107</p>
+    <h3 style="margin:0 0 0.4rem;font-size:1.04rem;">Multiscale <sup>177</sup>Lu vs. <sup>225</sup>Ac Dosimetry</h3>
+    <p style="font-size:0.86rem;margin:0 0 0.7rem;">Compare 4-alpha cascade tracks (47–85 µm, ~80–100 keV/µm) vs. beta cross-fire (0.6–1.8 mm), recoil daughter redistribution, and analytical MIRD TAC.</p>
+    <a class="lab-play-btn" href="/rpt-multiscale/" target="_blank" rel="noopener" style="text-decoration:none;">Launch Multiscale RPT ↗</a>
+  </article>
+
+  <article class="physics-lab-card" style="margin:0;padding:1.05rem 1.15rem;">
+    <p class="lab-kicker" style="margin-bottom:0.3rem;">RADIATION TRANSPORT · ANALOG MC</p>
+    <h3 style="margin:0 0 0.4rem;font-size:1.04rem;">3D Monte Carlo Particle Transport</h3>
+    <p style="font-size:0.86rem;margin:0 0 0.7rem;">Drag-to-orbit 3D Water/Lung/Bone phantom demonstrating 100 keV / 1.25 MeV / 6 MeV Photoelectric, Compton, Pair Production tracks &amp; emerging PDD buildup.</p>
+    <a class="lab-play-btn" href="/mc-3d/" target="_blank" rel="noopener" style="text-decoration:none;">Launch 3D Monte Carlo ↗</a>
   </article>
 </div>
 

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>Dynamic Farmer Ionization Chamber &amp; AAPM TG-51 | ThanhTaiDuong.com</title>
+<style>
+:root {
+  --bg: #0b1120; --panel: #111a2e; --card: #16223b; --border: #243454;
+  --text: #e6edf7; --muted: #9fb0cc; --accent: #38bdf8; --gold: #f59e0b;
+  --emerald: #34d399; --rose: #fb7185; --violet: #a78bfa;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.5;
+}
+header.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 14px 20px; background: var(--panel); border-bottom: 1px solid var(--border);
+}
+.brand { font-weight: 700; font-size: 1.05rem; color: var(--text); text-decoration: none; }
+.brand span { color: var(--accent); }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.badge {
+  font-size: 0.74rem; padding: 3px 9px; border-radius: 999px; font-weight: 600;
+  border: 1px solid var(--border); background: var(--card); color: var(--accent);
+}
+.badge.warn { color: var(--gold); border-color: rgba(245,158,11,0.4); }
+main.wrap { max-width: 1360px; margin: 0 auto; padding: 18px 20px 36px; }
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 18px; }
+@media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+.panel {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px; overflow: hidden;
+}
+.panel h2 { margin: 0 0 10px; font-size: 1.02rem; color: var(--accent); }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 12px; }
+.ctrl { display: flex; flex-direction: column; gap: 4px; font-size: 0.84rem; color: var(--muted); min-width: 150px; flex: 1; }
+.ctrl strong { color: var(--text); }
+input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+select, button {
+  background: var(--card); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 7px 12px; font-size: 0.86rem; cursor: pointer;
+}
+button.primary { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: 600; }
+button:hover { filter: brightness(1.12); }
+canvas, svg.stage {
+  width: 100%; display: block; border-radius: 10px; background: #070d1a;
+  border: 1px solid var(--border);
+}
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 12px; }
+.metric { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+.metric .k { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.metric .v { font-size: 1.15rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+.disclaimer {
+  margin-top: 16px; padding: 12px 14px; border-radius: 10px; font-size: 0.82rem;
+  background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.35); color: #fde68a;
+}
+.refs { margin-top: 10px; font-size: 0.8rem; color: var(--muted); }
+.comp-btn {
+  display: block; width: 100%; text-align: left; margin-bottom: 6px; padding: 8px 10px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px; color: var(--text);
+}
+.comp-btn.active { border-color: var(--accent); background: rgba(56,189,248,0.14); }
+</style></head><body>
+<header class="topbar">
+  <a class="brand" href="/innovation/">&larr; Innovation Hub | <span>02. Farmer Ionization Chamber &amp; TG-51</span></a>
+  <div class="badges"><a class="badge" href="/" style="text-decoration:none">About</a><a class="badge" href="/cv/" style="text-decoration:none">CV</a>
+    <span class="badge">Skill: medical-equipment-anatomy</span>
+    <span class="badge warn">Model Type: Educational Cutaway + Analytical TG-51 Formula</span>
+  </div>
+</header>
+<main class="wrap">
+  <div class="grid-2">
+    <section class="panel">
+      <h2>Cylindrical Farmer Chamber (0.6 cm&sup3; Nominal) — Ion Drift &amp; Recombination</h2>
+      <div class="controls">
+        <label class="ctrl">Explode Layers: <strong id="exV">25%</strong>
+          <input id="exS" type="range" min="0" max="100" value="25">
+        </label>
+        <label class="ctrl">Polarizing Voltage V_H: <strong id="vV">300 V</strong>
+          <input id="vS" type="range" min="50" max="400" step="10" value="300">
+        </label>
+        <label class="ctrl">Temp T (&deg;C): <strong id="tV">22.0 &deg;C</strong>
+          <input id="tS" type="range" min="15" max="30" step="0.5" value="22">
+        </label>
+        <label class="ctrl">Pressure P (kPa): <strong id="pV">101.33 kPa</strong>
+          <input id="pS" type="range" min="95" max="105" step="0.1" value="101.33">
+        </label>
+      </div>
+      <canvas id="icCanvas" width="820" height="430" aria-label="Dynamic Farmer ionization chamber simulation"></canvas>
+      <div class="metrics">
+        <div class="metric"><div class="k">k_TP (TG-51)</div><div class="v" id="mKtp">1.0000</div></div>
+        <div class="metric"><div class="k">P_ion (Pulsed Est.)</div><div class="v" id="mPion">1.0050</div></div>
+        <div class="metric"><div class="k">Collection Efficiency</div><div class="v" id="mEff">99.50%</div></div>
+        <div class="metric"><div class="k">Drift Velocity Index</div><div class="v" id="mDrift">1.00x</div></div>
+      </div>
+    </section>
+    <aside class="panel">
+      <h2>AAPM TG-51 Physics &amp; Chamber Layers</h2>
+      <div style="font-size:0.86rem;color:var(--muted)">
+        <p><strong style="color:var(--text)">1. Outer Thimble Wall (Graphite/PMMA):</strong> Conductive outer electrode (~0.055 g/cm&sup2;) maintaining charged-particle equilibrium and electric field boundary.</p>
+        <p><strong style="color:var(--text)">2. Sensitive Air Cavity (0.6 cm&sup3;):</strong> Vented to ambient air — therefore ion mass depends on temperature <em>T</em> and pressure <em>P</em> via <code>k_TP = [(273.15+T)/295.15] &times; [101.33/P]</code>.</p>
+        <p><strong style="color:var(--text)">3. Central Electrode (Aluminum, ~1 mm):</strong> Collects liberated electrons/ions under polarizing bias <em>V</em>. Lower voltage slows drift and increases ion recombination (<code>P_ion &gt; 1</code>).</p>
+        <p><strong style="color:var(--text)">4. Guard Ring &amp; Insulator:</strong> Intercepts stem/wall leakage currents so only cavity ionization reaches the electrometer.</p>
+      </div>
+    </aside>
+  </div>
+  <div class="disclaimer">
+    <strong>Educational Disclaimer:</strong> Analytical <code>k_TP</code> follows AAPM TG-51 (Almond et al., 1999). The pulsed recombination index <code>P_ion</code> shown is a pedagogical demonstration of voltage dependence; clinical TG-51 calibration requires measured two-voltage readings (<code>M_raw^H</code>, <code>M_raw^L</code>) on your calibrated electrometer.
+  </div>
+  <div class="refs"><strong>References:</strong> Almond PR et al., AAPM TG-51, <em>Med Phys</em> 1999;26(9):1847-1870; McEwen M et al., Addendum to TG-51, <em>Med Phys</em> 2014;41(4):041501.</div>
+</main>
+<script>
+const c = document.getElementById('icCanvas'), ctx = c.getContext('2d');
+let ex = 0.25, V = 300, T = 22.0, P = 101.33;
+const pairs = Array.from({length: 36}, () => ({
+  x: 150 + Math.random() * 440, y: 155 + Math.random() * 120, life: Math.random()
+}));
+
+function updateMetrics() {
+  const ktp = ((273.15 + T) / 295.15) * (101.33 / P);
+  // Pedagogical pulsed recombination model scaling ~ 1 / V
+  const pion = 1 + (1.5 / V);
+  const eff = 100 / pion;
+  document.getElementById('mKtp').textContent = ktp.toFixed(4);
+  document.getElementById('mPion').textContent = pion.toFixed(4);
+  document.getElementById('mEff').textContent = eff.toFixed(2) + '%';
+  document.getElementById('mDrift').textContent = (V / 300).toFixed(2) + 'x';
+}
+['exS','vS','tS','pS'].forEach(id => {
+  document.getElementById(id).oninput = () => {
+    ex = +document.getElementById('exS').value / 100;
+    V  = +document.getElementById('vS').value;
+    T  = +document.getElementById('tS').value;
+    P  = +document.getElementById('pS').value;
+    document.getElementById('exV').textContent = Math.round(ex*100) + '%';
+    document.getElementById('vV').textContent = V + ' V';
+    document.getElementById('tV').textContent = T.toFixed(1) + ' °C';
+    document.getElementById('pV').textContent = P.toFixed(2) + ' kPa';
+    updateMetrics();
+  };
+});
+updateMetrics();
+
+function draw() {
+  ctx.clearRect(0, 0, c.width, c.height);
+  const cy = 215, sep = ex * 52;
+  // Outer Graphite Thimble (Top & Bottom exploded halves)
+  ctx.fillStyle = '#334155'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(120, cy - 88 - sep, 500, 26, [18,18,0,0]); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.roundRect(120, cy + 62 + sep, 500, 26, [0,0,18,18]); ctx.fill(); ctx.stroke();
+  // Air cavity tint
+  ctx.fillStyle = 'rgba(56,189,248,0.08)';
+  ctx.fillRect(126, cy - 62, 488, 124);
+  // Guard Ring & Stem on right
+  ctx.fillStyle = '#f59e0b'; ctx.fillRect(620 + sep*0.6, cy - 58, 28, 116);
+  ctx.fillStyle = '#475569'; ctx.fillRect(648 + sep*0.6, cy - 32, 130, 64);
+  // Central Al Electrode
+  ctx.fillStyle = '#e2e8f0'; ctx.fillRect(150, cy - 7, 520, 14);
+
+  // Labels
+  ctx.fillStyle = '#cbd5e1'; ctx.font = '12px system-ui';
+  ctx.fillText('Graphite Thimble Wall (-V)', 135, cy - 95 - sep);
+  ctx.fillText('Sensitive Air Cavity (0.6 cm³, vented)', 135, cy - 42);
+  ctx.fillText('Central Al Electrode (+)', 160, cy + 28);
+  ctx.fillText('Guard Ring', 612 + sep*0.6, cy - 66);
+
+  // Animated electron (-) & positive ion (+) drift
+  const speed = 0.004 + (V / 400) * 0.022;
+  pairs.forEach(p => {
+    p.life += speed;
+    if (p.life >= 1) { p.life = 0; p.x = 150 + Math.random() * 440; p.y = cy + (Math.random() > 0.5 ? 24 : -24) * (0.6 + Math.random()); }
+    const dir = p.y < cy ? 1 : -1;
+    // Electron drifts toward central electrode (cy)
+    const ey = p.y + dir * p.life * Math.abs(p.y - cy) * 0.92;
+    // Positive ion drifts slower toward outer wall
+    const iy = p.y - dir * p.life * 28;
+    ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(p.x, ey, 3.2, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#fb7185'; ctx.beginPath(); ctx.arc(p.x + 5, iy, 3.6, 0, Math.PI*2); ctx.fill();
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+</script></body></html>

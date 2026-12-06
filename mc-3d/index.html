@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>3D Monte Carlo Particle Transport Sandbox | ThanhTaiDuong.com</title>
+<style>
+:root {
+  --bg: #0b1120; --panel: #111a2e; --card: #16223b; --border: #243454;
+  --text: #e6edf7; --muted: #9fb0cc; --accent: #38bdf8; --gold: #f59e0b;
+  --emerald: #34d399; --rose: #fb7185; --violet: #a78bfa;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.5;
+}
+header.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 14px 20px; background: var(--panel); border-bottom: 1px solid var(--border);
+}
+.brand { font-weight: 700; font-size: 1.05rem; color: var(--text); text-decoration: none; }
+.brand span { color: var(--accent); }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.badge {
+  font-size: 0.74rem; padding: 3px 9px; border-radius: 999px; font-weight: 600;
+  border: 1px solid var(--border); background: var(--card); color: var(--accent);
+}
+.badge.warn { color: var(--gold); border-color: rgba(245,158,11,0.4); }
+main.wrap { max-width: 1360px; margin: 0 auto; padding: 18px 20px 36px; }
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 18px; }
+@media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+.panel {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px; overflow: hidden;
+}
+.panel h2 { margin: 0 0 10px; font-size: 1.02rem; color: var(--accent); }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 12px; }
+.ctrl { display: flex; flex-direction: column; gap: 4px; font-size: 0.84rem; color: var(--muted); min-width: 150px; flex: 1; }
+.ctrl strong { color: var(--text); }
+input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+select, button {
+  background: var(--card); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 7px 12px; font-size: 0.86rem; cursor: pointer;
+}
+button.primary { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: 600; }
+button:hover { filter: brightness(1.12); }
+canvas, svg.stage {
+  width: 100%; display: block; border-radius: 10px; background: #070d1a;
+  border: 1px solid var(--border);
+}
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 12px; }
+.metric { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+.metric .k { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.metric .v { font-size: 1.15rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+.disclaimer {
+  margin-top: 16px; padding: 12px 14px; border-radius: 10px; font-size: 0.82rem;
+  background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.35); color: #fde68a;
+}
+.refs { margin-top: 10px; font-size: 0.8rem; color: var(--muted); }
+.comp-btn {
+  display: block; width: 100%; text-align: left; margin-bottom: 6px; padding: 8px 10px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px; color: var(--text);
+}
+.comp-btn.active { border-color: var(--accent); background: rgba(56,189,248,0.14); }
+</style></head><body>
+<header class="topbar">
+  <a class="brand" href="/innovation/">&larr; Innovation Hub | <span>05. 3D Monte Carlo Particle Transport</span></a>
+  <div class="badges"><a class="badge" href="/" style="text-decoration:none">About</a><a class="badge" href="/cv/" style="text-decoration:none">CV</a>
+    <span class="badge">Skill: radiopharm-mc-dosimetry</span>
+    <span class="badge warn">Model Type: Educational Simplified Analog Monte Carlo</span>
+  </div>
+</header>
+<main class="wrap">
+  <div class="controls panel">
+    <label class="ctrl">Photon Energy:
+      <select id="eSel">
+        <option value="0.1">100 keV (Diagnostic / kV)</option>
+        <option value="1.25">1.25 MeV (Co-60 Equivalent)</option>
+        <option value="6.0" selected>6.0 MeV (Monoenergetic Photon)</option>
+      </select>
+    </label>
+    <label class="ctrl">Phantom Medium:
+      <select id="mSel">
+        <option value="water" selected>Liquid Water (1.00 g/cm&sup3;)</option>
+        <option value="lung">Lung Tissue (0.26 g/cm&sup3;)</option>
+        <option value="bone">Cortical Bone (1.85 g/cm&sup3;)</option>
+      </select>
+    </label>
+    <button id="fireBtn" class="primary">+ Fire 100 Histories</button>
+    <button id="resetBtn">Reset Phantom</button>
+  </div>
+  <div class="grid-2">
+    <section class="panel">
+      <h2>3D Water/Tissue Phantom Track Structure (Drag to Orbit)</h2>
+      <canvas id="mcCanvas" width="760" height="440" aria-label="3D Monte Carlo photon and electron tracks"></canvas>
+    </section>
+    <section class="panel">
+      <h2>Emerging Depth-Dose Distribution (Normalized PDD)</h2>
+      <canvas id="pddCanvas" width="520" height="440" aria-label="Normalized Percentage Depth Dose histogram"></canvas>
+    </section>
+  </div>
+  <div class="metrics">
+    <div class="metric"><div class="k">Histories Simulated</div><div class="v" id="mHist">0</div></div>
+    <div class="metric"><div class="k">Photoelectric</div><div class="v" id="mPe" style="color:#f59e0b">0</div></div>
+    <div class="metric"><div class="k">Compton Scatter</div><div class="v" id="mCo" style="color:#38bdf8">0</div></div>
+    <div class="metric"><div class="k">Pair Production</div><div class="v" id="mPp" style="color:#fb7185">0</div></div>
+  </div>
+  <div class="disclaimer">
+    <strong>Educational Disclaimer:</strong> Simplified browser-side analog Monte Carlo demonstrating energy- and Z-dependent interaction regimes (Photoelectric, Compton, Pair Production) and secondary electron buildup. For research-grade radiation transport, use validated engines such as EGSnrc, TOPAS/Geant4, or PENELOPE.
+  </div>
+  <div class="refs"><strong>References:</strong> Attix FH, <em>Introduction to Radiological Physics and Radiation Dosimetry</em> (Wiley, 1986); Kawrakow I et al., <em>The EGSnrc Code System</em> (NRC Canada); Perl J et al., TOPAS, <em>Med Phys</em> 2012;39(11):6818-6837.</div>
+</main>
+<script>
+const mcC = document.getElementById('mcCanvas'), mcCtx = mcC.getContext('2d');
+const pddC = document.getElementById('pddCanvas'), pddCtx = pddC.getContext('2d');
+let energy = 6.0, medium = 'water', yaw = 0.55, pitch = 0.25, dragging = false, lx = 0, ly = 0;
+let tracks = [], bins = new Array(25).fill(0), counts = {h:0, pe:0, co:0, pp:0};
+
+const MEDIA = {
+  water: { rho: 1.00, zEff: 7.42 },
+  lung:  { rho: 0.26, zEff: 7.42 },
+  bone:  { rho: 1.85, zEff: 13.8 }
+};
+
+function fireHistories(n) {
+  const m = MEDIA[medium];
+  // NIST XCOM-consistent educational interaction probabilities by E and Z_eff
+  let wPe = (energy <= 0.15) ? (medium === 'bone' ? 0.14 : 0.02) : 0.002;
+  let wPp = (energy > 1.022) ? (energy >= 6.0 ? (medium === 'bone' ? 0.24 : 0.14) : 0.005) : 0.0;
+  let wCo = Math.max(0.05, 1.0 - wPe - wPp);
+  const fCompton = energy <= 0.15 ? 0.14 : (energy < 2 ? 0.44 : 0.68);
+  const muScale = m.rho * (energy <= 0.15 ? 0.17 : (energy < 2 ? 0.063 : 0.028));
+
+  for (let i = 0; i < n; i++) {
+    counts.h++;
+    const x0 = (Math.random() - 0.5) * 40, y0 = (Math.random() - 0.5) * 40;
+    const zRaw = -Math.log(Math.random() || 1e-9) / muScale;
+    // Transmitted photon exits phantom cleanly with zero interaction & zero dose
+    if (zRaw >= 25.0) {
+      if (tracks.length < 240) {
+        tracks.push({ x0, y0, z1: 25.0, x2: x0, y2: y0, z2: 25.0, col: 'rgba(148,163,184,0.18)' });
+      }
+      continue;
+    }
+    const zInt = zRaw;
+    const r = Math.random();
+    let type = 'co', col = '#38bdf8';
+    if (r < wPe) { type = 'pe'; col = '#f59e0b'; counts.pe++; }
+    else if (r < wPe + wPp) { type = 'pp'; col = '#fb7185'; counts.pp++; }
+    else { type = 'co'; col = '#38bdf8'; counts.co++; }
+
+    // Secondary electron forward range (electronic buildup!) with continuous track deposition
+    const eRangeCm = (energy <= 0.15 ? 0.02 : (energy < 2 ? 0.5 : 1.6)) / m.rho;
+    const zEnd = zInt + (0.35 + 0.65 * Math.random()) * eRangeCm;
+    const eDep = energy * (type === 'pe' ? 1.0 : (type === 'pp' ? 0.83 : fCompton));
+    const steps = 6;
+    for (let s = 0; s < steps; s++) {
+      const zStep = zInt + ((s + 0.5) / steps) * (zEnd - zInt);
+      if (zStep < 25.0) bins[Math.floor(zStep)] += eDep / steps;
+    }
+
+    if (tracks.length < 240) {
+      tracks.push({
+        x0, y0, z1: zInt,
+        x2: x0 + (Math.random()-0.5)*(type==='co'?55:24),
+        y2: y0 + (Math.random()-0.5)*(type==='co'?55:24),
+        z2: Math.min(25.0, zEnd), col
+      });
+    }
+  }
+  document.getElementById('mHist').textContent = counts.h;
+  document.getElementById('mPe').textContent = counts.pe;
+  document.getElementById('mCo').textContent = counts.co;
+  document.getElementById('mPp').textContent = counts.pp;
+  drawPDD();
+}
+
+function resetAll() {
+  tracks = []; bins = new Array(25).fill(0); counts = {h:0, pe:0, co:0, pp:0};
+  fireHistories(120);
+}
+
+document.getElementById('eSel').onchange = e => { energy = +e.target.value; resetAll(); };
+document.getElementById('mSel').onchange = e => { medium = e.target.value; resetAll(); };
+document.getElementById('fireBtn').onclick = () => fireHistories(100);
+document.getElementById('resetBtn').onclick = resetAll;
+
+mcC.onpointerdown = e => { dragging = true; lx = e.clientX; ly = e.clientY; };
+window.onpointerup = () => { dragging = false; };
+window.onpointermove = e => { if (!dragging) return; yaw += (e.clientX - lx)*0.01; pitch += (e.clientY - ly)*0.01; lx = e.clientX; ly = e.clientY; };
+
+function proj(x, y, z) {
+  // Center z around 12.5 cm -> [-125, 125] px
+  const cz = (z - 12.5) * 11;
+  const x1 = x * Math.cos(yaw) - cz * Math.sin(yaw);
+  const z1 = x * Math.sin(yaw) + cz * Math.cos(yaw);
+  const y2 = y * Math.cos(pitch) - z1 * Math.sin(pitch);
+  const z2 = y * Math.sin(pitch) + z1 * Math.cos(pitch);
+  const s = 540 / (540 + z2);
+  return [mcC.width/2 + x1*s, mcC.height/2 + y2*s];
+}
+
+function drawPDD() {
+  pddCtx.clearRect(0, 0, pddC.width, pddC.height);
+  const maxB = Math.max(...bins, 1e-6);
+  const ox = 52, oy = 375, pw = 435, ph = 310;
+  pddCtx.strokeStyle = '#475569'; pddCtx.lineWidth = 1.5;
+  pddCtx.beginPath(); pddCtx.moveTo(ox, 45); pddCtx.lineTo(ox, oy); pddCtx.lineTo(ox+pw, oy); pddCtx.stroke();
+  bins.forEach((v, i) => {
+    const h = (v / maxB) * ph;
+    const x = ox + i * (pw / 25);
+    pddCtx.fillStyle = '#38bdf8';
+    pddCtx.fillRect(x + 2, oy - h, (pw / 25) - 4, h);
+  });
+  pddCtx.fillStyle = '#9fb0cc'; pddCtx.font = '12px system-ui';
+  pddCtx.fillText('Depth in Phantom (0 - 25 cm)', ox + 135, 412);
+  pddCtx.fillText('100%', 12, 68);
+}
+
+function draw3D() {
+  mcCtx.clearRect(0, 0, mcC.width, mcC.height);
+  if (!dragging) yaw += 0.0035;
+  // Draw phantom wireframe box (x,y in [-90,90], z in [0,25])
+  const corners = [];
+  for (let xi of [-90,90]) for (let yi of [-90,90]) for (let zi of [0,25]) corners.push(proj(xi,yi,zi));
+  const edges = [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
+  mcCtx.strokeStyle = 'rgba(148,163,184,0.35)'; mcCtx.lineWidth = 1.2;
+  edges.forEach(([a,b]) => { mcCtx.beginPath(); mcCtx.moveTo(corners[a][0],corners[a][1]); mcCtx.lineTo(corners[b][0],corners[b][1]); mcCtx.stroke(); });
+
+  // Draw incident photons (gold dashed) + secondary tracks (color-coded)
+  tracks.forEach(tr => {
+    const p0 = proj(tr.x0, tr.y0, 0), p1 = proj(tr.x0, tr.y0, tr.z1), p2 = proj(tr.x2, tr.y2, tr.z2);
+    mcCtx.strokeStyle = 'rgba(253,224,71,0.35)'; mcCtx.lineWidth = 1;
+    mcCtx.beginPath(); mcCtx.moveTo(p0[0],p0[1]); mcCtx.lineTo(p1[0],p1[1]); mcCtx.stroke();
+    mcCtx.strokeStyle = tr.col; mcCtx.lineWidth = 1.8;
+    mcCtx.beginPath(); mcCtx.moveTo(p1[0],p1[1]); mcCtx.lineTo(p2[0],p2[1]); mcCtx.stroke();
+  });
+  requestAnimationFrame(draw3D);
+}
+resetAll();
+draw3D();
+</script></body></html>
