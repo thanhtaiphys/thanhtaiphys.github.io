@@ -656,6 +656,19 @@ html[data-theme="dark"] .skip-link {
   color: #0b1120 !important;
 }
 
+.greedy-nav #theme-toggle button {
+  position: static !important;
+  height: auto !important;
+  width: auto !important;
+  padding: 0.35rem 0.5rem !important;
+  margin: 0 !important;
+  background: transparent !important;
+  color: inherit !important;
+  border: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible,
