@@ -3,31 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3D HDR Brachytherapy (egs_brachy Beyond TG-43) — Thanh-Tai Duong, Ph.D.</title>
+  <link rel="icon" href="data:," />
+  <title>3D HDR Brachytherapy &amp; Pelvic Anatomy (egs_brachy Beyond TG-43) — Thanh-Tai Duong, Ph.D.</title>
+  <meta name="description" content="Interactive 3D female pelvic anatomy and Utrecht tandem-and-ovoids/interstitial 192Ir HDR brachytherapy studio comparing AAPM TG-43 vs egs_brachy Monte Carlo (JACMP 2025/2026)." />
+  <link rel="canonical" href="https://thanhtaiduong.com/3d-brachy/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="3D HDR Brachytherapy &amp; Pelvic Anatomy (Beyond TG-43) — ThanhTaiDuong.com" />
+  <meta property="og:description" content="Explore 3D uterus, cervix HR-CTV, bladder with Foley balloon, rectum with air pocket, sigmoid, bony pelvis, and Utrecht tandem-and-ovoids 192Ir HDR brachytherapy." />
+  <meta property="og:url" content="https://thanhtaiduong.com/3d-brachy/" />
+  <meta property="og:image" content="https://thanhtaiduong.com/images/og-image.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #0b1220;
-      --panel: rgba(15, 23, 42, 0.85);
+      --panel: rgba(15, 23, 42, 0.86);
       --border: rgba(148, 163, 184, 0.22);
       --text: #e2e8f0;
       --muted: #94a3b8;
       --navy: #7dd3fc;
       --gold: #e5be76;
-      --btn-bg: rgba(30, 41, 59, 0.78);
+      --btn-bg: rgba(30, 41, 59, 0.8);
       --btn-active: #7dd3fc;
       --btn-active-txt: #0b1120;
     }
     html[data-theme="light"] {
       --bg: #f4f6f9;
-      --panel: rgba(255, 255, 255, 0.89);
+      --panel: rgba(255, 255, 255, 0.91);
       --border: rgba(27, 54, 93, 0.16);
       --text: #1e293b;
       --muted: #526071;
       --navy: #1b365d;
       --gold: #9a6b2f;
-      --btn-bg: rgba(241, 245, 249, 0.92);
+      --btn-bg: rgba(241, 245, 249, 0.94);
       --btn-active: #1b365d;
       --btn-active-txt: #ffffff;
     }
@@ -41,6 +49,41 @@
       width: 100vw;
     }
     #canvas-wrap { position: fixed; inset: 0; }
+    #label-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+      overflow: hidden;
+    }
+    .anat-label {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      background: rgba(11, 18, 32, 0.84);
+      color: #f1f5f9;
+      border: 1px solid rgba(148, 163, 184, 0.38);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      transition: opacity 0.15s ease;
+    }
+    html[data-theme="light"] .anat-label {
+      background: rgba(255, 255, 255, 0.92);
+      color: #0f172a;
+      border-color: rgba(27, 54, 93, 0.25);
+    }
+    .anat-label .ldot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
     .hud-top {
       position: fixed;
       top: 16px;
@@ -51,45 +94,47 @@
       border: 1px solid var(--border);
       border-left: 3px solid var(--gold);
       border-radius: 10px;
-      padding: 12px 16px;
-      max-width: 430px;
+      padding: 12px 15px;
+      max-width: 420px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
     }
     .hud-kicker {
       font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.13em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--gold);
       margin-bottom: 3px;
     }
     .hud-title {
       font-family: 'Newsreader', Georgia, serif;
-      font-size: 19px;
+      font-size: 18.5px;
       font-weight: 700;
       line-height: 1.22;
       margin-bottom: 4px;
     }
     .hud-sub {
-      font-size: 11.5px;
+      font-size: 11.2px;
       color: var(--muted);
-      line-height: 1.45;
+      line-height: 1.44;
     }
     .hud-controls {
       position: fixed;
       top: 16px;
       right: 18px;
       z-index: 10;
-      width: 292px;
+      width: 298px;
+      max-height: calc(100vh - 115px);
+      overflow-y: auto;
       background: var(--panel);
       backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 13px 14px;
+      padding: 12px 14px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
     }
     .ctrl-label {
       font-size: 10px;
@@ -104,14 +149,14 @@
     .btn-row { display: flex; flex-wrap: wrap; gap: 5px; }
     button.pill {
       flex: 1;
-      min-width: 60px;
-      padding: 6px 7px;
+      min-width: 58px;
+      padding: 5.5px 7px;
       border-radius: 6px;
       border: 1px solid var(--border);
       background: var(--btn-bg);
       color: var(--text);
       font-family: inherit;
-      font-size: 11px;
+      font-size: 10.8px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -124,16 +169,21 @@
     }
     button.pill-gold { border-color: var(--gold); color: var(--gold); }
     button.pill-gold.is-active, button.pill-gold:hover { background: var(--gold); color: #0b1120; }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
     .toggles {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      font-size: 11px;
+      gap: 5px 6px;
+      font-size: 10.8px;
     }
-    .toggles label { display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--text); }
+    .toggles label { display: flex; align-items: center; gap: 5px; cursor: pointer; color: var(--text); }
     .hud-bottom {
       position: fixed;
-      bottom: 16px;
+      bottom: 14px;
       left: 18px;
       right: 18px;
       z-index: 10;
@@ -152,32 +202,33 @@
       backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 9px 12px;
+      padding: 8px 12px;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
     }
     .t-card { padding: 2px 10px; border-right: 1px solid var(--border); }
     .t-card:last-child { border-right: 0; }
     .t-k { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
-    .t-v { font-family: 'Newsreader', Georgia, serif; font-size: 17px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+    .t-v { font-family: 'Newsreader', Georgia, serif; font-size: 16.5px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
     .t-v.gold { color: var(--gold); }
     .t-sub { font-size: 9.5px; color: var(--muted); }
     .legend-box {
       pointer-events: auto;
       display: flex;
       align-items: center;
-      gap: 11px;
+      flex-wrap: wrap;
+      gap: 10px;
       background: var(--panel);
       backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 11px;
+      padding: 7px 11px;
+      font-size: 10.8px;
       color: var(--muted);
     }
-    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
     .hud-back {
       display: inline-block;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       font-size: 11px;
       font-weight: 600;
       color: var(--navy);
@@ -185,19 +236,20 @@
     }
     .hud-back:hover { text-decoration: underline; }
     body.is-embed .hud-top { display: none; }
-    body.is-embed .hud-controls { top: 10px; right: 10px; width: 250px; padding: 10px 11px; gap: 8px; }
+    body.is-embed .hud-controls { top: 10px; right: 10px; width: 255px; padding: 10px 11px; gap: 7px; }
     body.is-embed .hud-bottom { bottom: 10px; left: 10px; right: 10px; }
     body.is-embed .legend-box { display: none; }
-    @media (max-width: 560px) {
+    @media (max-width: 640px) {
       .hud-top { max-width: calc(100vw - 24px); left: 12px; top: 10px; padding: 9px 11px; }
-      .hud-title { font-size: 15px; }
+      .hud-title { font-size: 14.5px; }
       .hud-sub { display: none; }
-      body.is-embed .hud-controls { display: none !important; }
+      .hud-controls { display: none; }
       .telemetry-strip { flex-wrap: wrap; gap: 4px 6px; padding: 6px 8px; max-width: calc(100vw - 20px); }
       .t-card { padding: 2px 6px; border-right: 0; }
       .t-v { font-size: 13px; }
       .t-k, .t-sub { font-size: 8.2px; }
       .legend-box { display: none; }
+      .anat-label { font-size: 9px; padding: 2px 6px; }
     }
   </style>
   <script type="importmap">
@@ -211,17 +263,19 @@
 </head>
 <body>
   <div id="canvas-wrap"></div>
+  <div id="label-layer" aria-hidden="true"></div>
 
   <div class="hud-top">
     <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-      <a class="hud-back" href="/research/">← Research &amp; Labs</a>
+      <a class="hud-back" href="/innovation/">← Innovation Hub</a>
+      <a class="hud-back" href="/research/#lab-brachy">Lab 01</a>
       <a class="hud-back" href="/cv/">About / CV</a>
       <a class="hud-back" href="https://doi.org/10.1002/acm2.70144" target="_blank" rel="noopener">JACMP 2025 ↗</a>
     </div>
-    <div class="hud-kicker">3D BRACHYTHERAPY STUDIO · PUBLISHED RESEARCH DATA &amp; PRECOMPUTED MONTE CARLO RESULTS</div>
-    <div class="hud-title">Beyond TG-43: 3D <code>egs_brachy</code> HDR Brachytherapy</div>
-    <div class="hud-sub">Utrecht tandem-and-ovoids <sup>192</sup>Ir HDR cervical brachytherapy (<em>JACMP</em> 2025 e70144 &amp; 2026 e70627). Toggle between homogeneous water (TG-43) and precomputed DICOM-RT Monte Carlo (<code>egs_brachy</code>) cohort metrics across pelvic bone &amp; rectal air.</div>
-    <div style="margin-top:6px;padding-top:6px;border-top:1px solid rgba(148,163,184,0.22);font-size:10.5px;line-height:1.35;color:rgba(203,213,225,0.82);"><strong>Disclaimer:</strong> This interactive tool is intended for educational and research demonstration purposes only. It is not a validated clinical dose calculation engine or treatment planning system and must not be used for patient-specific clinical decisions.</div>
+    <div class="hud-kicker">3D PELVIC ANATOMY &amp; BRACHYTHERAPY · PUBLISHED DATA &amp; PRECOMPUTED MC</div>
+    <div class="hud-title">Beyond TG-43: 3D <code>egs_brachy</code> HDR Cervical Brachytherapy</div>
+    <div class="hud-sub">Anatomical female pelvis (uterus, cervix HR-CTV, bladder + Foley balloon, rectum + air pocket, sigmoid, bony pelvic ring) with Utrecht tandem-and-ovoids + interstitial needles (<em>JACMP</em> 2025 e70144 &amp; 2026 e70627).</div>
+    <div style="margin-top:6px;padding-top:6px;border-top:1px solid rgba(148,163,184,0.22);font-size:10.3px;line-height:1.35;color:rgba(203,213,225,0.84);"><strong>Disclaimer:</strong> Educational anatomical &amp; research demonstration based on published cohort metrics. Not a validated clinical TPS or DICOM treatment planning engine.</div>
   </div>
 
   <div class="hud-controls">
@@ -244,13 +298,21 @@
     </div>
 
     <div>
-      <div class="ctrl-label"><span>Camera View</span></div>
+      <div class="ctrl-label"><span>Anatomical View</span></div>
       <div class="btn-row">
         <button class="pill is-active" data-cam="iso">3D Iso</button>
-        <button class="pill" data-cam="coronal">Coronal</button>
         <button class="pill" data-cam="sagittal">Sagittal</button>
-        <button class="pill" data-cam="orbit">Auto-Orbit</button>
+        <button class="pill" data-cam="coronal">Coronal</button>
+        <button class="pill" data-cam="orbit">Orbit</button>
       </div>
+    </div>
+
+    <div>
+      <div class="ctrl-label">
+        <span>Anatomy Explode / Cutaway</span>
+        <span id="explode-val">0%</span>
+      </div>
+      <input id="explode-slider" type="range" min="0" max="100" value="0" aria-label="Explode pelvic anatomy layers" />
     </div>
 
     <div>
@@ -264,11 +326,15 @@
     </div>
 
     <div>
-      <div class="ctrl-label"><span>3D Layers &amp; Theme</span></div>
+      <div class="ctrl-label"><span>Anatomy, Applicator &amp; Dose Layers</span></div>
       <div class="toggles">
+        <label><input id="tog-uterus" type="checkbox" checked /> Uterus &amp; Vagina</label>
+        <label><input id="tog-oar" type="checkbox" checked /> Bladder/Rectum/Sig</label>
+        <label><input id="tog-bone" type="checkbox" checked /> Bony Pelvis</label>
+        <label><input id="tog-needles" type="checkbox" checked /> IC/IS Needles (4)</label>
         <label><input id="tog-iso" type="checkbox" checked /> 3D Pear Isodose</label>
-        <label><input id="tog-rays" type="checkbox" checked /> <sup>192</sup>Ir γ &amp; Scatter</label>
-        <label><input id="tog-oar" type="checkbox" checked /> Pelvic OARs &amp; Bone</label>
+        <label><input id="tog-rays" type="checkbox" checked /> <sup>192</sup>Ir γ Tracks</label>
+        <label><input id="tog-labels" type="checkbox" checked /> 3D Anatomy Labels</label>
         <label><input id="tog-theme" type="checkbox" /> Light Theme</label>
       </div>
     </div>
@@ -283,9 +349,11 @@
     </div>
     <div class="legend-box">
       <span><span class="dot" style="background:#ef4444;"></span><sup>192</sup>Ir Source</span>
+      <span><span class="dot" style="background:#f472b6;"></span>Uterus / Cervix</span>
       <span><span class="dot" style="background:#f59e0b;"></span>HR-CTV &amp; 100% Rx</span>
-      <span><span class="dot" style="background:#38bdf8;"></span>Bladder / Rectum / Sigmoid</span>
-      <span><span class="dot" style="background:#cbd5e1;"></span>Pelvic Bone (&gt;1.1 g/cm³)</span>
+      <span><span class="dot" style="background:#38bdf8;"></span>Bladder + Foley</span>
+      <span><span class="dot" style="background:#a78bfa;"></span>Rectum / Sigmoid</span>
+      <span><span class="dot" style="background:#e2e8f0;"></span>Pelvic Bone (&gt;1.1 g/cm³)</span>
     </div>
   </div>
 
@@ -298,10 +366,11 @@
     }
 
     const container = document.getElementById('canvas-wrap');
+    const labelLayer = document.getElementById('label-layer');
     const scene = new THREE.Scene();
 
-    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.set(4.1, 2.1, 4.9);
+    const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(4.5, 2.1, 5.2);
 
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let renderer;
@@ -314,111 +383,198 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.16;
     container.appendChild(renderer.domElement);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
-    if (prefersReducedMotion) controls.autoRotate = false;
-    controls.target.set(0, 0.15, 0);
-    controls.minDistance = 2.2;
-    controls.maxDistance = 12;
+    controls.target.set(0, 0.15, 0.05);
+    controls.minDistance = 2.4;
+    controls.maxDistance = 13.5;
 
-    // Lighting
-    scene.add(new THREE.AmbientLight(0xdbeafe, 0.85));
+    // Anatomical Studio 3-Point Lighting
+    scene.add(new THREE.AmbientLight(0xdbeafe, 0.88));
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
     keyLight.position.set(5, 7, 6);
     scene.add(keyLight);
-    const rimLight = new THREE.DirectionalLight(0x7dd3fc, 0.7);
+    const rimLight = new THREE.DirectionalLight(0x7dd3fc, 0.72);
     rimLight.position.set(-5, 3, -5);
     scene.add(rimLight);
-    const sourceLight = new THREE.PointLight(0xff4d4f, 2.2, 5.5);
+    const fillLight = new THREE.DirectionalLight(0xfde68a, 0.35);
+    fillLight.position.set(0, -4, 4);
+    scene.add(fillLight);
+    const sourceLight = new THREE.PointLight(0xff4d4f, 2.4, 5.5);
     scene.add(sourceLight);
 
-    const gridHelper = new THREE.GridHelper(10, 20, 0x334155, 0x1e293b);
-    gridHelper.position.y = -2.2;
+    const gridHelper = new THREE.GridHelper(11, 22, 0x334155, 0x1e293b);
+    gridHelper.position.y = -2.35;
     scene.add(gridHelper);
 
+    // Coordinate Convention: +Y Superior (cranial), +Z Anterior (bladder/pubis), -Z Posterior (rectum/sacrum), +/-X Left/Right
+
     // =========================================================================
-    // 1. UTRECHT TANDEM & OVOIDS APPLICATOR + 11 DWELL POSITIONS
+    // 1. REALISTIC UTRECHT APPLICATOR (TANDEM + FLANGE + OVOIDS + IC/IS NEEDLES)
     // =========================================================================
     const appGroup = new THREE.Group();
     scene.add(appGroup);
 
-    const metalMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.25, metalness: 0.78 });
-    const ovoidMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.35, metalness: 0.45 });
+    const titaniumMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.24, metalness: 0.82 });
+    const ovoidPpsMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.38, metalness: 0.35 });
+    const flangeMat   = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.35, metalness: 0.45 });
+    const needleMat   = new THREE.MeshStandardMaterial({ color: 0x34d399, roughness: 0.3, metalness: 0.65 });
+    const packingMat  = new THREE.MeshPhysicalMaterial({ color: 0xfef3c7, transparent: true, opacity: 0.28, roughness: 0.85, depthWrite: false });
 
-    // Curved intrauterine tandem (catheter curve going superior + slightly anterior)
+    // Curved 30-deg anteverted intrauterine tandem (distal shaft -> endocervical canal -> uterine fundus)
     const tandemCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0, -1.85, 0),
-      new THREE.Vector3(0, -0.75, 0.02),
-      new THREE.Vector3(0, 0.0, 0.08),
-      new THREE.Vector3(0, 0.78, 0.24),
-      new THREE.Vector3(0, 1.42, 0.44),
+      new THREE.Vector3(0, -2.05, -0.10),
+      new THREE.Vector3(0, -0.95, -0.02),
+      new THREE.Vector3(0, -0.12, 0.06),
+      new THREE.Vector3(0, 0.65, 0.26),
+      new THREE.Vector3(0, 1.32, 0.52),
     ]);
-    const tandemMesh = new THREE.Mesh(new THREE.TubeGeometry(tandemCurve, 44, 0.055, 16, false), metalMat);
-    appGroup.add(tandemMesh);
+    appGroup.add(new THREE.Mesh(new THREE.TubeGeometry(tandemCurve, 48, 0.048, 16, false), titaniumMat));
 
-    // Left & Right Utrecht Ovoids + stems
+    // Cervical Stopper / Flange seated at external cervical os
+    const flange = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.07, 20), flangeMat);
+    flange.position.set(0, -0.14, 0.06);
+    flange.rotation.x = 0.25;
+    appGroup.add(flange);
+
+    // Distal Locking Clamp / Bridge (outside introitus)
+    const clamp = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.16, 0.18), ovoidPpsMat);
+    clamp.position.set(0, -1.78, -0.08);
+    appGroup.add(clamp);
+
+    // Left & Right Utrecht Ovoids + stems + vaginal packing gauze cushions
     [-1, 1].forEach((side) => {
       const stemCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(side * 0.14, -1.85, -0.05),
-        new THREE.Vector3(side * 0.28, -0.95, -0.02),
-        new THREE.Vector3(side * 0.48, -0.32, 0.04),
+        new THREE.Vector3(side * 0.18, -2.05, -0.12),
+        new THREE.Vector3(side * 0.24, -1.10, -0.06),
+        new THREE.Vector3(side * 0.48, -0.28, 0.04),
       ]);
-      appGroup.add(new THREE.Mesh(new THREE.TubeGeometry(stemCurve, 24, 0.042, 12, false), metalMat));
+      appGroup.add(new THREE.Mesh(new THREE.TubeGeometry(stemCurve, 28, 0.036, 12, false), titaniumMat));
 
-      const ovoidGeo = new THREE.SphereGeometry(0.24, 24, 18);
-      ovoidGeo.scale(0.85, 1.25, 0.92);
-      const ovoid = new THREE.Mesh(ovoidGeo, ovoidMat);
-      ovoid.position.set(side * 0.52, -0.22, 0.06);
-      ovoid.rotation.z = -side * 0.18;
+      // Anatomical ovoid colpostat body (20-25 mm diameter scale)
+      const ovoidGeo = new THREE.CapsuleGeometry(0.17, 0.18, 12, 20);
+      const ovoid = new THREE.Mesh(ovoidGeo, ovoidPpsMat);
+      ovoid.position.set(side * 0.50, -0.22, 0.06);
+      ovoid.rotation.z = -side * 0.16;
+      ovoid.rotation.x = 0.22;
       appGroup.add(ovoid);
     });
 
-    // 11 authentic HDR dwell positions (7 along tandem + 2 in left ovoid + 2 in right ovoid)
+    // Posterior & Anterior Vaginal Gauze Packing (displaces rectum & bladder away from ovoids)
+    const packPost = new THREE.Mesh(new THREE.SphereGeometry(0.28, 18, 14), packingMat);
+    packPost.scale.set(1.5, 0.75, 0.65);
+    packPost.position.set(0, -0.42, -0.24);
+    appGroup.add(packPost);
+
+    // 4 Optional Utrecht Interstitial Parametrial Needles (passing through ovoid guide holes)
+    const needlesGroup = new THREE.Group();
+    appGroup.add(needlesGroup);
+    [
+      [-0.56, 0.16], [-0.56, -0.06],
+      [0.56, 0.16],  [0.56, -0.06]
+    ].forEach(([nx, nz]) => {
+      const nCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(nx * 0.65, -1.72, nz - 0.10),
+        new THREE.Vector3(nx, -0.22, nz + 0.04),
+        new THREE.Vector3(nx * 1.18, 0.62, nz + 0.18),
+      ]);
+      needlesGroup.add(new THREE.Mesh(new THREE.TubeGeometry(nCurve, 24, 0.016, 8, false), needleMat));
+    });
+
+    // 11 authentic HDR dwell positions (7 along tandem + 2 left ovoid + 2 right ovoid)
     const dwellPoints = [
-      tandemCurve.getPoint(0.96),
+      tandemCurve.getPoint(0.95),
       tandemCurve.getPoint(0.86),
-      tandemCurve.getPoint(0.76),
-      tandemCurve.getPoint(0.66),
-      tandemCurve.getPoint(0.56),
-      tandemCurve.getPoint(0.46),
-      tandemCurve.getPoint(0.38),
-      new THREE.Vector3(-0.52, -0.10, 0.06),
-      new THREE.Vector3(-0.52, -0.30, 0.06),
-      new THREE.Vector3(0.52, -0.10, 0.06),
-      new THREE.Vector3(0.52, -0.30, 0.06),
+      tandemCurve.getPoint(0.77),
+      tandemCurve.getPoint(0.68),
+      tandemCurve.getPoint(0.59),
+      tandemCurve.getPoint(0.50),
+      tandemCurve.getPoint(0.41),
+      new THREE.Vector3(-0.50, -0.14, 0.07),
+      new THREE.Vector3(-0.50, -0.30, 0.05),
+      new THREE.Vector3(0.50, -0.14, 0.07),
+      new THREE.Vector3(0.50, -0.30, 0.05),
     ];
 
-    const dwellMarkerMat = new THREE.MeshBasicMaterial({ color: 0xfca5a5, transparent: true, opacity: 0.65 });
+    const dwellMarkerMat = new THREE.MeshBasicMaterial({ color: 0xfca5a5, transparent: true, opacity: 0.72 });
     dwellPoints.forEach((pt) => {
-      const m = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 10), dwellMarkerMat);
+      const m = new THREE.Mesh(new THREE.SphereGeometry(0.03, 10, 10), dwellMarkerMat);
       m.position.copy(pt);
       appGroup.add(m);
     });
 
     // Active glowing 192Ir source capsule (3.5 mm active length)
     const irSource = new THREE.Mesh(
-      new THREE.CapsuleGeometry(0.045, 0.11, 8, 16),
+      new THREE.CapsuleGeometry(0.042, 0.10, 8, 16),
       new THREE.MeshBasicMaterial({ color: 0xff4d4f })
     );
     appGroup.add(irSource);
 
     // =========================================================================
-    // 2. 3D PELVIC ANATOMY (HR-CTV, BLADDER, RECTUM + AIR, SIGMOID, PELVIC BONE)
+    // 2. REALISTIC FEMALE PELVIC ANATOMY (UTERUS, CERVIX, VAGINA, BLADDER+FOLEY, RECTUM+AIR, SIGMOID, BONY PELVIS)
     // =========================================================================
-    const anatomyGroup = new THREE.Group();
-    scene.add(anatomyGroup);
+    const uterusGroup = new THREE.Group();
+    const oarGroup    = new THREE.Group();
+    const boneGroup   = new THREE.Group();
+    scene.add(uterusGroup, oarGroup, boneGroup);
 
-    // HR-CTV (Cervical Tumor wrapping tandem & ovoids)
-    const ctvGeo = new THREE.SphereGeometry(0.64, 32, 24);
+    // 2A. Anteverted Uterus (Pear-shaped fundus + corpus + cervix) via LatheGeometry
+    const utProfile = [
+      new THREE.Vector2(0.01, -0.36),
+      new THREE.Vector2(0.36, -0.34), // ectocervix
+      new THREE.Vector2(0.32, -0.05), // endocervix / isthmus
+      new THREE.Vector2(0.42, 0.35),  // uterine body
+      new THREE.Vector2(0.62, 0.88),  // fundus widest
+      new THREE.Vector2(0.54, 1.24),
+      new THREE.Vector2(0.28, 1.44),
+      new THREE.Vector2(0.01, 1.50),  // fundus apex
+    ];
+    const uterusGeo = new THREE.LatheGeometry(utProfile, 36);
+    uterusGeo.scale(1.08, 1.0, 0.74); // natural AP flattening of uterus
+    const uterusMat = new THREE.MeshPhysicalMaterial({
+      color: 0xf472b6,
+      emissive: 0x9d174d,
+      emissiveIntensity: 0.14,
+      transparent: true,
+      opacity: 0.24,
+      roughness: 0.35,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    const uterusMesh = new THREE.Mesh(uterusGeo, uterusMat);
+    uterusMesh.position.set(0, 0.16, 0.12);
+    uterusMesh.rotation.x = 0.32; // clinical anteversion matching tandem!
+    uterusGroup.add(uterusMesh);
+
+    // Vaginal Canal + Lateral Fornices housing the Utrecht ovoids
+    const vagProfile = [
+      new THREE.Vector2(0.30, -1.65),
+      new THREE.Vector2(0.34, -1.10),
+      new THREE.Vector2(0.46, -0.58),
+      new THREE.Vector2(0.76, -0.22), // expanded fornices around ovoids
+      new THREE.Vector2(0.54, -0.04),
+    ];
+    const vagGeo = new THREE.LatheGeometry(vagProfile, 32);
+    vagGeo.scale(1.05, 1.0, 0.68);
+    const vagMesh = new THREE.Mesh(
+      vagGeo,
+      new THREE.MeshPhysicalMaterial({ color: 0xf9a8d4, transparent: true, opacity: 0.15, roughness: 0.45, depthWrite: false, side: THREE.DoubleSide })
+    );
+    vagMesh.position.set(0, 0.0, -0.02);
+    vagMesh.rotation.x = 0.08;
+    uterusGroup.add(vagMesh);
+
+    // HR-CTV (Cervical Tumor Target wrapping tandem & fornices)
+    const ctvGeo = new THREE.SphereGeometry(0.56, 32, 24);
     const ctvPos = ctvGeo.attributes.position;
     for (let i = 0; i < ctvPos.count; i++) {
       const x = ctvPos.getX(i), y = ctvPos.getY(i), z = ctvPos.getZ(i);
-      const pear = y > 0 ? 1 - 0.34 * (y / 0.64) : 1 + 0.14 * (-y / 0.64);
-      ctvPos.setXYZ(i, x * pear * 1.12, y * 1.25, z * pear * 0.95);
+      const pear = y > 0 ? 1 - 0.30 * (y / 0.56) : 1 + 0.16 * (-y / 0.56);
+      ctvPos.setXYZ(i, x * pear * 1.18, y * 1.12, z * pear * 0.90);
     }
     ctvGeo.computeVertexNormals();
     const ctvMesh = new THREE.Mesh(
@@ -426,85 +582,159 @@
       new THREE.MeshPhysicalMaterial({
         color: 0xf59e0b,
         emissive: 0xd97706,
-        emissiveIntensity: 0.25,
+        emissiveIntensity: 0.28,
         transparent: true,
-        opacity: 0.26,
-        roughness: 0.3,
+        opacity: 0.28,
+        roughness: 0.28,
         depthWrite: false,
       })
     );
-    ctvMesh.position.set(0, 0.18, 0.12);
+    ctvMesh.position.set(0, 0.08, 0.10);
     scene.add(ctvMesh);
 
-    // Anterior Bladder (translucent cyan-blue)
+    // 2B. Anterior Urinary Bladder (Anatomic dome + trigone) + Foley Balloon (ICRU Bladder Point!) + Urethra
+    const bladderGroup = new THREE.Group();
+    oarGroup.add(bladderGroup);
+    const bladGeo = new THREE.SphereGeometry(0.62, 32, 24);
+    bladGeo.scale(1.18, 0.88, 0.86);
     const bladderMesh = new THREE.Mesh(
-      new THREE.SphereGeometry(0.56, 28, 20),
-      new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.22, roughness: 0.25, depthWrite: false })
+      bladGeo,
+      new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, emissive: 0x0369a1, emissiveIntensity: 0.15, transparent: true, opacity: 0.26, roughness: 0.22, depthWrite: false })
     );
-    bladderMesh.scale.set(1.15, 0.85, 0.9);
-    bladderMesh.position.set(0, 0.32, 1.08);
-    anatomyGroup.add(bladderMesh);
+    bladderMesh.position.set(0, 0.28, 1.12);
+    bladderGroup.add(bladderMesh);
 
-    // Posterior Rectum (translucent slate-blue cylinder) + Rectal Air Pocket (<0.604 g/cm3)
-    const rectumMesh = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.28, 0.25, 2.3, 24),
-      new THREE.MeshPhysicalMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.24, roughness: 0.35, depthWrite: false })
+    // Foley Catheter Balloon (7 cc contrast marker at bladder neck/trigone) + Urethral tube
+    const foleyBalloon = new THREE.Mesh(
+      new THREE.SphereGeometry(0.14, 18, 16),
+      new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xeab308, emissiveIntensity: 0.45, roughness: 0.2 })
     );
-    rectumMesh.position.set(0, -0.25, -0.78);
-    rectumMesh.rotation.x = 0.14;
-    anatomyGroup.add(rectumMesh);
+    foleyBalloon.position.set(0, -0.14, 0.86);
+    bladderGroup.add(foleyBalloon);
+    const urethraCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, -0.16, 0.86),
+      new THREE.Vector3(0, -0.78, 0.72),
+      new THREE.Vector3(0, -1.42, 0.56),
+    ]);
+    bladderGroup.add(new THREE.Mesh(
+      new THREE.TubeGeometry(urethraCurve, 20, 0.048, 12, false),
+      new THREE.MeshPhysicalMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.35, depthWrite: false })
+    ));
+
+    // 2C. Posterior Rectum (Anatomical S-curved ampulla following sacrum) + Low-Density Air Pocket
+    const rectumGroup = new THREE.Group();
+    oarGroup.add(rectumGroup);
+    const rectCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, -1.65, -0.68), // anal canal
+      new THREE.Vector3(0, -0.95, -0.76), // lower rectal ampulla
+      new THREE.Vector3(0, -0.18, -0.86), // mid rectum behind ovoids
+      new THREE.Vector3(0.02, 0.58, -0.92), // upper rectum following sacral hollow
+      new THREE.Vector3(0.08, 1.12, -0.78),
+    ]);
+    rectumGroup.add(new THREE.Mesh(
+      new THREE.TubeGeometry(rectCurve, 36, 0.27, 20, false),
+      new THREE.MeshPhysicalMaterial({ color: 0x818cf8, emissive: 0x3730a3, emissiveIntensity: 0.14, transparent: true, opacity: 0.28, roughness: 0.35, depthWrite: false })
+    ));
 
     const airPocketMat = new THREE.MeshStandardMaterial({
       color: 0x0f172a,
       emissive: 0x38bdf8,
-      emissiveIntensity: 0.35,
+      emissiveIntensity: 0.42,
       transparent: true,
-      opacity: 0.65,
+      opacity: 0.68,
       wireframe: true,
     });
-    const airPocket = new THREE.Mesh(new THREE.SphereGeometry(0.19, 16, 14), airPocketMat);
-    airPocket.scale.set(0.9, 1.6, 0.85);
-    airPocket.position.set(0, -0.18, -0.78);
-    anatomyGroup.add(airPocket);
+    const airPocket = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 14), airPocketMat);
+    airPocket.scale.set(0.88, 1.65, 0.82);
+    airPocket.position.set(0, -0.18, -0.86);
+    rectumGroup.add(airPocket);
 
-    // Superior-Posterior Sigmoid Colon
+    // 2D. Superior-Posterior Sigmoid Colon draping above uterine fundus
+    const sigGroup = new THREE.Group();
+    oarGroup.add(sigGroup);
     const sigCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0.05, 0.65, -0.72),
-      new THREE.Vector3(0.45, 1.05, -0.45),
-      new THREE.Vector3(0.18, 1.38, -0.12),
-      new THREE.Vector3(-0.35, 1.52, -0.35),
+      new THREE.Vector3(0.08, 1.08, -0.78),
+      new THREE.Vector3(0.54, 1.32, -0.38),
+      new THREE.Vector3(0.22, 1.64, 0.08),
+      new THREE.Vector3(-0.42, 1.72, -0.24),
+      new THREE.Vector3(-0.78, 1.48, -0.58),
     ]);
-    const sigMesh = new THREE.Mesh(
-      new THREE.TubeGeometry(sigCurve, 32, 0.18, 16, false),
-      new THREE.MeshPhysicalMaterial({ color: 0x818cf8, transparent: true, opacity: 0.26, roughness: 0.35, depthWrite: false })
-    );
-    anatomyGroup.add(sigMesh);
+    sigGroup.add(new THREE.Mesh(
+      new THREE.TubeGeometry(sigCurve, 36, 0.19, 16, false),
+      new THREE.MeshPhysicalMaterial({ color: 0xa78bfa, emissive: 0x5b21b6, emissiveIntensity: 0.14, transparent: true, opacity: 0.28, roughness: 0.35, depthWrite: false })
+    ));
 
-    // Bilateral Pelvic Cortical Bone Wings (>1.10 g/cm3 — highlighted in egs_brachy MC mode!)
+    // 2E. Complete Anatomical Bony Pelvis (>1.10 g/cm3 cortical bone — Sacrum, Pubic Symphysis, Iliac Wings, Femoral Heads)
     const boneMat = new THREE.MeshStandardMaterial({
       color: 0xe2e8f0,
       emissive: 0x94a3b8,
-      emissiveIntensity: 0.15,
+      emissiveIntensity: 0.14,
       transparent: true,
-      opacity: 0.36,
-      roughness: 0.4,
+      opacity: 0.42,
+      roughness: 0.48,
+      metalness: 0.08,
     });
-    const boneMeshes = [];
+
+    // Sacrum & Coccyx (curved posterior bony shield behind rectum)
+    const sacrumCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, 1.25, -1.28),
+      new THREE.Vector3(0, 0.45, -1.46),
+      new THREE.Vector3(0, -0.35, -1.42),
+      new THREE.Vector3(0, -0.95, -1.16),
+    ]);
+    const sacrumGeo = new THREE.TubeGeometry(sacrumCurve, 24, 0.36, 12, false);
+    sacrumGeo.scale(1.65, 1.0, 0.42);
+    const sacrumMesh = new THREE.Mesh(sacrumGeo, boneMat);
+    boneGroup.add(sacrumMesh);
+
+    // Anterior Pubic Symphysis & Rami (in front of bladder/urethra)
+    const pubisCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-1.15, -0.45, 0.88),
+      new THREE.Vector3(-0.45, -0.58, 1.56),
+      new THREE.Vector3(0, -0.55, 1.66),
+      new THREE.Vector3(0.45, -0.58, 1.56),
+      new THREE.Vector3(1.15, -0.45, 0.88),
+    ]);
+    const pubisMesh = new THREE.Mesh(new THREE.TubeGeometry(pubisCurve, 32, 0.14, 12, false), boneMat);
+    boneGroup.add(pubisMesh);
+
+    // Bilateral Iliac Wings (Pelvic Brim + Ilium) & Proximal Femoral Heads
+    const leftBoneGroup = new THREE.Group(), rightBoneGroup = new THREE.Group();
+    boneGroup.add(leftBoneGroup, rightBoneGroup);
     [-1, 1].forEach((side) => {
-      const wingGeo = new THREE.TorusGeometry(1.05, 0.22, 16, 36, Math.PI * 0.85);
-      const wing = new THREE.Mesh(wingGeo, boneMat);
-      wing.position.set(side * 1.15, 0.15, 0);
-      wing.rotation.y = side * 0.65;
-      wing.rotation.z = side * 0.45;
-      anatomyGroup.add(wing);
-      boneMeshes.push(wing);
+      const grp = side < 0 ? leftBoneGroup : rightBoneGroup;
+      // Pelvic brim / iliac crest arc connecting sacrum to pubis
+      const brimCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(side * 0.55, 0.95, -1.25),
+        new THREE.Vector3(side * 1.58, 0.85, -0.45),
+        new THREE.Vector3(side * 1.62, 0.15, 0.38),
+        new THREE.Vector3(side * 1.15, -0.45, 0.88),
+      ]);
+      grp.add(new THREE.Mesh(new THREE.TubeGeometry(brimCurve, 28, 0.22, 14, false), boneMat));
+
+      // Flared Iliac Wing plate
+      const wing = new THREE.Mesh(new THREE.SphereGeometry(0.76, 20, 16), boneMat);
+      wing.scale.set(0.28, 1.15, 0.92);
+      wing.position.set(side * 1.68, 0.92, -0.36);
+      wing.rotation.z = side * 0.38;
+      wing.rotation.y = side * 0.42;
+      grp.add(wing);
+
+      // Femoral Head + Neck seated in Acetabulum
+      const femHead = new THREE.Mesh(new THREE.SphereGeometry(0.32, 20, 16), boneMat);
+      femHead.position.set(side * 1.56, -0.68, 0.35);
+      grp.add(femHead);
+      const femShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 1.15, 14), boneMat);
+      femShaft.position.set(side * 1.88, -1.35, 0.32);
+      femShaft.rotation.z = side * 0.22;
+      grp.add(femShaft);
     });
 
     // =========================================================================
     // 3. 3D PEAR-SHAPED ISODOSE SHELLS (100% Rx, 75%, 50%) — TG-43 vs egs_brachy MC
     // =========================================================================
     const isodoseGroup = new THREE.Group();
-    isodoseGroup.position.set(0, 0.18, 0.12);
+    isodoseGroup.position.set(0, 0.14, 0.10);
     scene.add(isodoseGroup);
 
     function createPearIsodose(scaleBase, colorHex, opacity, wireframe) {
@@ -512,32 +742,24 @@
       const pos = geo.attributes.position;
       for (let i = 0; i < pos.count; i++) {
         const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
-        // Authentic Manchester / Utrecht pear-shaped HDR brachytherapy isodose
         const normY = y / scaleBase;
         const pearW = normY > 0 ? Math.max(0.55, 1 - 0.38 * normY) : 1 + 0.22 * (-normY);
-        pos.setXYZ(i, x * pearW * 1.15, y * 1.28, z * pearW * 0.92);
+        pos.setXYZ(i, x * pearW * 1.14, y * 1.26, z * pearW * 0.90);
       }
       geo.computeVertexNormals();
-      const mat = new THREE.MeshPhongMaterial({
-        color: colorHex,
-        emissive: colorHex,
-        emissiveIntensity: 0.35,
-        transparent: true,
-        opacity,
-        wireframe,
-        depthWrite: false,
-        side: THREE.DoubleSide,
-      });
-      return new THREE.Mesh(geo, mat);
+      return new THREE.Mesh(geo, new THREE.MeshPhongMaterial({
+        color: colorHex, emissive: colorHex, emissiveIntensity: 0.32,
+        transparent: true, opacity, wireframe, depthWrite: false, side: THREE.DoubleSide
+      }));
     }
-
-    const iso100 = createPearIsodose(0.76, 0xf59e0b, 0.26, false);
-    const iso75 = createPearIsodose(1.02, 0xfbbf24, 0.14, false);
-    const iso50 = createPearIsodose(1.32, 0x38bdf8, 0.20, true);
-    isodoseGroup.add(iso100, iso75, iso50);
+    isodoseGroup.add(
+      createPearIsodose(0.74, 0xf59e0b, 0.24, false),
+      createPearIsodose(1.00, 0xfbbf24, 0.12, false),
+      createPearIsodose(1.28, 0x38bdf8, 0.18, true)
+    );
 
     // =========================================================================
-    // 4. 3D 192Ir GAMMA RAYS & STOCHASTIC COMPTON SCATTER TRACKS
+    // 4. 3D 192Ir GAMMA RAYS & COMPTON SCATTER TRACKS
     // =========================================================================
     const raysGroup = new THREE.Group();
     scene.add(raysGroup);
@@ -549,10 +771,9 @@
       let cur = origin.clone();
       const segs = 3 + Math.floor(Math.random() * 3);
       for (let s = 0; s < segs; s++) {
-        const len = s === 0 ? 0.35 + Math.random() * 0.45 : 0.16 + Math.random() * 0.22;
+        const len = s === 0 ? 0.35 + Math.random() * 0.42 : 0.16 + Math.random() * 0.22;
         cur = cur.clone().addScaledVector(dir, len);
         pts.push(cur);
-        // Compton scattering deflection in pelvic tissue
         dir.add(new THREE.Vector3((Math.random() - 0.5) * 1.4, (Math.random() - 0.5) * 1.4, (Math.random() - 0.5) * 1.4)).normalize();
       }
       const geo = new THREE.BufferGeometry().setFromPoints(pts);
@@ -560,16 +781,34 @@
       const line = new THREE.Line(geo, mat);
       raysGroup.add(line);
       activeRays.push({ line, geo, mat, age: 0, maxAge: 32 + Math.floor(Math.random() * 18) });
-      if (activeRays.length > 36) {
+      if (activeRays.length > 34) {
         const old = activeRays.shift();
-        raysGroup.remove(old.line);
-        old.geo.dispose();
-        old.mat.dispose();
+        raysGroup.remove(old.line); old.geo.dispose(); old.mat.dispose();
       }
     }
 
     // =========================================================================
-    // 5. PUBLISHED JACMP 2025 (e70144) TABLES 5–7 COHORT DATA (SYNCED WITH LAB 01)
+    // 5. PROJECTED 3D ANATOMICAL CALLOUT LABELS
+    // =========================================================================
+    const LABELS = [
+      { text: 'Uterus (Fundus)',      color: '#f472b6', basePos: new THREE.Vector3(0.0, 1.38, 0.56),  getOffset: () => new THREE.Vector3(0, explodeFrac * 0.55, 0) },
+      { text: 'Cervix / HR-CTV',      color: '#f59e0b', basePos: new THREE.Vector3(-0.62, 0.25, 0.22), getOffset: () => new THREE.Vector3(0, 0, 0) },
+      { text: 'Bladder + Foley',      color: '#38bdf8', basePos: new THREE.Vector3(0.0, 0.38, 1.62),  getOffset: () => new THREE.Vector3(0, 0, explodeFrac * 1.15) },
+      { text: 'Rectum + Air Pocket',  color: '#818cf8', basePos: new THREE.Vector3(0.0, -0.35, -1.08), getOffset: () => new THREE.Vector3(0, 0, -explodeFrac * 0.95) },
+      { text: 'Sigmoid Colon',        color: '#a78bfa', basePos: new THREE.Vector3(0.45, 1.65, -0.25), getOffset: () => new THREE.Vector3(0, explodeFrac * 0.75, -explodeFrac * 0.45) },
+      { text: 'Sacrum & Pelvic Bone', color: '#e2e8f0', basePos: new THREE.Vector3(1.75, 0.95, -0.35), getOffset: () => new THREE.Vector3(explodeFrac * 1.1, 0, 0) },
+      { text: 'Utrecht Ovoids + Flange', color: '#94a3b8', basePos: new THREE.Vector3(0.68, -0.42, 0.14), getOffset: () => new THREE.Vector3(0, 0, 0) },
+    ];
+    const labelEls = LABELS.map((l) => {
+      const el = document.createElement('div');
+      el.className = 'anat-label';
+      el.innerHTML = `<span class="ldot" style="background:${l.color}"></span>${l.text}`;
+      labelLayer.appendChild(el);
+      return { el, ...l };
+    });
+
+    // =========================================================================
+    // 6. PUBLISHED JACMP 2025 (e70144) TABLES 5–7 COHORT DATA
     // =========================================================================
     const cohorts = {
       median: {
@@ -602,21 +841,14 @@
       },
     };
 
-    let currentMode = 'mc';
-    let currentCohort = 'median';
-    let targetScale = 0.91;
-    let currentScale = 0.91;
-    let stepping = true;
-    let autoOrbit = false;
-    let dwellIdx = 0;
-    let dwellTimer = 0;
-    let frameN = 0;
+    let currentMode = 'mc', currentCohort = 'median', targetScale = 0.91, currentScale = 0.91;
+    let stepping = !prefersReducedMotion, autoOrbit = false, showLabels = true;
+    let explodeFrac = 0, dwellIdx = 0, dwellTimer = 0, frameN = 0;
 
     function updateTelemetry() {
       const c = cohorts[currentCohort];
       const isMC = currentMode === 'mc';
       targetScale = isMC ? c.scaleMC : 1.0;
-
       document.getElementById('tel-ctv').textContent = isMC ? c.ctv.mc : c.ctv.tg43;
       document.getElementById('tel-ctv-sub').textContent = isMC ? c.ctv.diff : 'TG-43 homogeneous water';
       document.getElementById('tel-blad').textContent = isMC ? c.blad.mc : c.blad.tg43;
@@ -625,11 +857,26 @@
       document.getElementById('tel-rect-sub').textContent = isMC ? c.rect.diff : 'Oncentra TPS';
       document.getElementById('tel-sig').textContent = isMC ? c.sig.mc : c.sig.tg43;
       document.getElementById('tel-sig-sub').textContent = isMC ? c.sig.diff : 'Oncentra TPS';
-
-      // Highlight pelvic cortical bone & air pocket in MC mode; ghost them in TG-43 water mode
-      boneMat.opacity = isMC ? 0.38 : 0.08;
-      airPocketMat.opacity = isMC ? 0.68 : 0.10;
+      boneMat.opacity = isMC ? 0.44 : 0.12;
+      airPocketMat.opacity = isMC ? 0.72 : 0.12;
     }
+
+    function applyExplode() {
+      bladderGroup.position.set(0, 0, explodeFrac * 1.15);
+      rectumGroup.position.set(0, 0, -explodeFrac * 0.95);
+      sigGroup.position.set(0, explodeFrac * 0.75, -explodeFrac * 0.45);
+      uterusGroup.position.set(0, explodeFrac * 0.55, 0);
+      sacrumMesh.position.set(0, 0, -explodeFrac * 1.25);
+      pubisMesh.position.set(0, 0, explodeFrac * 1.25);
+      leftBoneGroup.position.set(-explodeFrac * 1.1, 0, 0);
+      rightBoneGroup.position.set(explodeFrac * 1.1, 0, 0);
+    }
+
+    document.getElementById('explode-slider').addEventListener('input', (e) => {
+      explodeFrac = e.target.value / 100;
+      document.getElementById('explode-val').textContent = e.target.value + '%';
+      applyExplode();
+    });
 
     document.querySelectorAll('[data-mode]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -652,24 +899,32 @@
         const c = btn.dataset.cam;
         document.querySelectorAll('[data-cam]').forEach((b) => b.classList.toggle('is-active', b === btn));
         autoOrbit = c === 'orbit';
-        if (c === 'iso') camera.position.set(4.1, 2.1, 4.9);
-        if (c === 'coronal') camera.position.set(0, 0.2, 6.2);
-        if (c === 'sagittal') camera.position.set(6.2, 0.2, 0.1);
-        controls.target.set(0, 0.15, 0);
+        if (c === 'iso') camera.position.set(4.5, 2.1, 5.2);
+        if (c === 'coronal') camera.position.set(0, 0.25, 6.8);
+        if (c === 'sagittal') camera.position.set(6.8, 0.25, 0.1);
+        controls.target.set(0, 0.15, 0.05);
         controls.update();
       });
     });
 
     const stepBtn = document.getElementById('step-btn');
+    if (prefersReducedMotion) stepBtn.innerHTML = '▶ Resume <sup>192</sup>Ir Stepping';
     stepBtn.addEventListener('click', () => {
       stepping = !stepping;
       stepBtn.classList.toggle('is-active', stepping);
       stepBtn.innerHTML = stepping ? '⏸ Pause <sup>192</sup>Ir Stepping' : '▶ Resume <sup>192</sup>Ir Stepping';
     });
 
+    document.getElementById('tog-uterus').addEventListener('change', (e) => { uterusGroup.visible = e.target.checked; });
+    document.getElementById('tog-oar').addEventListener('change', (e) => { oarGroup.visible = e.target.checked; });
+    document.getElementById('tog-bone').addEventListener('change', (e) => { boneGroup.visible = e.target.checked; });
+    document.getElementById('tog-needles').addEventListener('change', (e) => { needlesGroup.visible = e.target.checked; });
     document.getElementById('tog-iso').addEventListener('change', (e) => { isodoseGroup.visible = e.target.checked; });
     document.getElementById('tog-rays').addEventListener('change', (e) => { raysGroup.visible = e.target.checked; });
-    document.getElementById('tog-oar').addEventListener('change', (e) => { anatomyGroup.visible = e.target.checked; });
+    document.getElementById('tog-labels').addEventListener('change', (e) => {
+      showLabels = e.target.checked;
+      labelLayer.style.display = showLabels ? '' : 'none';
+    });
     document.getElementById('tog-theme').addEventListener('change', (e) => {
       document.documentElement.setAttribute('data-theme', e.target.checked ? 'light' : 'dark');
     });
@@ -680,27 +935,41 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
-    // =========================================================================
-    // 6. MAIN 60FPS ANIMATION LOOP
-    // =========================================================================
+    const tmpVec = new THREE.Vector3();
+    function updateLabels() {
+      if (!showLabels || document.body.classList.contains('is-embed')) {
+        labelLayer.style.display = 'none';
+        return;
+      }
+      labelLayer.style.display = '';
+      const w = window.innerWidth, h = window.innerHeight;
+      labelEls.forEach((item) => {
+        tmpVec.copy(item.basePos).add(item.getOffset()).project(camera);
+        if (tmpVec.z > 1) {
+          item.el.style.opacity = '0';
+        } else {
+          item.el.style.opacity = '1';
+          item.el.style.left = ((tmpVec.x * 0.5 + 0.5) * w) + 'px';
+          item.el.style.top  = ((-tmpVec.y * 0.5 + 0.5) * h) + 'px';
+        }
+      });
+    }
+
     function animate() {
       requestAnimationFrame(animate);
       frameN += 1;
-
       if (autoOrbit) {
         const t = performance.now() * 0.0003;
-        camera.position.x = Math.cos(t) * 5.6;
-        camera.position.z = Math.sin(t) * 5.6;
+        camera.position.x = Math.cos(t) * 6.0;
+        camera.position.z = Math.sin(t) * 6.0;
         camera.position.y = 2.0;
-        camera.lookAt(0, 0.15, 0);
+        camera.lookAt(0, 0.15, 0.05);
       }
       controls.update();
 
-      // Smoothly morph 3D pear isodose shells when toggling TG-43 <-> egs_brachy MC!
       currentScale += (targetScale - currentScale) * 0.08;
       isodoseGroup.scale.setScalar(currentScale);
 
-      // Step 192Ir source smoothly through the 11 Utrecht dwell positions
       if (stepping) {
         dwellTimer += 1;
         if (dwellTimer >= 42) {
@@ -709,28 +978,21 @@
           document.getElementById('dwell-readout').textContent = 'Dwell ' + (dwellIdx + 1) + ' / ' + dwellPoints.length;
         }
       }
-      const targetPos = dwellPoints[dwellIdx];
-      irSource.position.lerp(targetPos, 0.18);
+      irSource.position.lerp(dwellPoints[dwellIdx], 0.18);
       sourceLight.position.copy(irSource.position);
 
-      // Emit 192Ir gamma & Compton scatter tracks from active dwell position
-      if (frameN % 3 === 0) {
-        spawnGammaTrack(irSource.position);
-      }
-
+      if (frameN % 3 === 0) spawnGammaTrack(irSource.position);
       for (let i = activeRays.length - 1; i >= 0; i--) {
         const r = activeRays[i];
         r.age += 1;
         if (r.age >= r.maxAge) {
-          raysGroup.remove(r.line);
-          r.geo.dispose();
-          r.mat.dispose();
-          activeRays.splice(i, 1);
+          raysGroup.remove(r.line); r.geo.dispose(); r.mat.dispose(); activeRays.splice(i, 1);
         } else {
           r.mat.opacity = (1 - r.age / r.maxAge) * 0.85;
         }
       }
 
+      updateLabels();
       renderer.render(scene, camera);
     }
 
