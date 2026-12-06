@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>Interactive Research Atlas (2016-2026) | Thanh-Tai Duong, Ph.D.</title>
+<meta name="description" content="Visual interactive explorer of 66 peer-reviewed publications by Dr. Thanh-Tai Duong across 8 medical physics, Monte Carlo, radiopharmaceutical, proton shielding, fusion, and Quantum AI clusters.">
+<link rel="canonical" href="https://thanhtaiduong.com/research-atlas/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Interactive Research Atlas (2016-2026) | ThanhTaiDuong.com">
+<meta property="og:description" content="Visual interactive explorer of 66 peer-reviewed publications by Dr. Thanh-Tai Duong across 8 medical physics, Monte Carlo, radiopharmaceutical, proton shielding, fusion, and Quantum AI clusters.">
+<meta property="og:url" content="https://thanhtaiduong.com/research-atlas/">
+<meta property="og:image" content="https://thanhtaiduong.com/images/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Interactive Research Atlas (2016-2026)","applicationCategory":"EducationalApplication","operatingSystem":"Web Browser","url":"https://thanhtaiduong.com/research-atlas/","author":{"@type":"Person","name":"Thanh-Tai Duong","url":"https://thanhtaiduong.com/"},"description":"Visual interactive explorer of 66 peer-reviewed publications by Dr. Thanh-Tai Duong across 8 medical physics, Monte Carlo, radiopharmaceutical, proton shielding, fusion, and Quantum AI clusters.","isAccessibleForFree":true}</script>
+<style>
+:root {
+  --bg: #090e1a; --panel: #101829; --card: #152138; --border: #233352;
+  --text: #e8eef8; --muted: #9eb0cc; --accent: #38bdf8; --gold: #f59e0b;
+  --emerald: #34d399; --rose: #fb7185; --violet: #a78bfa;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+header.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 14px 20px; background: var(--panel); border-bottom: 1px solid var(--border);
+}
+.brand { font-weight: 700; font-size: 1.02rem; color: var(--text); text-decoration: none; }
+.brand span { color: var(--accent); }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.badge {
+  font-size: 0.74rem; padding: 3px 9px; border-radius: 999px; font-weight: 600;
+  border: 1px solid var(--border); background: var(--card); color: var(--accent); text-decoration: none;
+}
+.badge.warn { color: var(--gold); border-color: rgba(245,158,11,0.4); }
+.badge.pub  { color: var(--emerald); border-color: rgba(52,211,153,0.4); }
+main.wrap { max-width: 1360px; margin: 0 auto; padding: 18px 20px 36px; }
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr); gap: 18px; }
+@media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+.panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; overflow: hidden; }
+.panel h2 { margin: 0 0 10px; font-size: 1.0rem; color: var(--accent); }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
+.ctrl { display: flex; flex-direction: column; gap: 4px; font-size: 0.83rem; color: var(--muted); min-width: 150px; flex: 1; }
+.ctrl strong { color: var(--text); }
+input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+input[type=search], select, button {
+  background: var(--card); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 7px 11px; font-size: 0.85rem;
+}
+button { cursor: pointer; }
+button.primary { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: 600; }
+button.pill { border-radius: 999px; padding: 5px 11px; font-size: 0.78rem; }
+button.pill.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+canvas { width: 100%; display: block; border-radius: 10px; background: #070c17; border: 1px solid var(--border); }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-top: 12px; }
+.metric { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+.metric .k { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.metric .v { font-size: 1.12rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+.disclaimer {
+  margin-top: 16px; padding: 12px 14px; border-radius: 10px; font-size: 0.82rem;
+  background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.35); color: #fde68a;
+}
+.refs { margin-top: 10px; font-size: 0.8rem; color: var(--muted); }
+.refs a { color: var(--accent); }
+</style></head><body>
+<header class="topbar">
+  <a class="brand" href="/innovation/">&larr; Innovation Hub | <span>Interactive Research Atlas (2016&ndash;2026)</span></a>
+  <div class="badges">
+    <a class="badge" href="/">About</a><a class="badge" href="/publications/">All Publications</a><a class="badge" href="/cv/">CV</a>
+    <span class="badge pub">66 Archived Peer-Reviewed Papers</span>
+  </div>
+</header>
+<main class="wrap">
+  <section class="panel" style="margin-bottom:16px">
+    <h2>10-Year Publication Evolution (2016&ndash;2026) &amp; Thematic Filter</h2>
+    <canvas id="yearCanvas" width="1280" height="220" aria-label="Bar chart of publications per year from 2016 to 2026"></canvas>
+    <div class="controls" style="margin-top:12px;margin-bottom:0">
+      <input id="searchBox" type="search" placeholder="Search titles, keywords (e.g., Halcyon, PHITS, Quantum, TCP, egs_brachy)..." style="flex:1;min-width:240px">
+      <div id="clusterBar" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+    </div>
+  </section>
+  <div class="metrics" style="margin-top:0;margin-bottom:16px">
+    <div class="metric"><div class="k">Matching Papers</div><div class="v" id="mCount">66</div></div>
+    <div class="metric"><div class="k">Research Span</div><div class="v">2016 &ndash; 2026</div></div>
+    <div class="metric"><div class="k">Active Clusters</div><div class="v">8 Domains</div></div>
+    <div class="metric"><div class="k">Linked Interactive Labs</div><div class="v"><a href="/innovation/" style="color:var(--accent);text-decoration:none">14 Studios &amp; Labs &rarr;</a></div></div>
+  </div>
+  <section class="panel">
+    <h2>Filtered Publication Explorer</h2>
+    <div id="paperGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px"></div>
+  </section>
+  <div class="disclaimer"><strong>Bibliographic Note:</strong> This visual atlas indexes the 66 archived full-text manuscripts (2016&ndash;2026) in Dr. Thanh-Tai Duong's personal archive. For complete DOI links and BibTeX exports across all 69 records, visit <a href="/publications/" style="color:#fde68a">/publications/</a>.</div>
+</main>
+<script>
+const PAPERS = [{"id": 1, "year": 2016, "title": "Simulation of Linear Accelerator Using Monte Carlo Code EGSnrc (Abstract)", "cluster": "Monte Carlo & Jaws-Only IMRT"}, {"id": 2, "year": 2016, "title": "Quality Control of Jaws-Only IMRT Plans for Head-and-Neck Cancer (Abstract)", "cluster": "Monte Carlo & Jaws-Only IMRT"}, {"id": 3, "year": 2017, "title": "Application of 3D-Conformal Radiotherapy in Dong Nai General Hospital", "cluster": "Diagnostic Imaging & Radiation Protection"}, {"id": 4, "year": 2018, "title": "Method for Calculation Absolute Dose in Monte Carlo Simulation", "cluster": "Monte Carlo & Jaws-Only IMRT"}, {"id": 5, "year": 2018, "title": "Simulation of Linear Accelerator Using Monte Carlo Code EGSnrc", "cluster": "Monte Carlo & Jaws-Only IMRT"}, {"id": 6, "year": 2017, "title": "The Verification of the Monitor Unit Calculations", "cluster": "Diagnostic Imaging & Radiation Protection"}, {"id": 8, "year": 2017, "title": "Dose Distributions for Nasopharyngeal Carcinoma JO-IMRT vs 3D-CRT", "cluster": "Monte Carlo & Jaws-Only IMRT"}, {"id": 9, "year": 2017, "title": "Initial Experiences of Applying Jaws-Only IMRT in Dong Nai General Hospital", "cluster": "Monte Carlo & Jaws-Only IMRT"}, {"id": 10, "year": 2017, "title": "Method for Determination of Initial Electron Beam Parameters in LINAC", "cluster": "Diagnostic Imaging & Radiation Protection"}, {"id": 11, "year": 2017, "title": "Quality Assurance of Jaws-Only IMRT Plans for Head-and-Neck Cancer", "cluster": "Monte Carlo & Jaws-Only IMRT"}, {"id": 12, "year": 2018, "title": "Absorbed Dose Determination for High Energy Photon of Primus LINAC (TRS 398)", "cluster": "Diagnostic Imaging & Radiation Protection"}, {"id": 14, "year": 2018, "title": "Evaluation of Jaws-Only IMRT Treatment Plans Using Octavius 4D System", "cluster": "Monte Carlo & Jaws-Only IMRT"}, {"id": 15, "year": 2019, "title": "Verifying 3D-CRT Dose Distributions on Prowess Panther TPS with Monte Carlo", "cluster": "Monte Carlo & Jaws-Only IMRT"}, {"id": 17, "year": 2019, "title": "Dosimetric and Monte Carlo Verification of Jaws-Only IMRT Plans (CCC)", "cluster": "Monte Carlo & Jaws-Only IMRT"}, {"id": 18, "year": 2019, "title": "Application of Variance Reduction Techniques in EGSnrc Monte Carlo", "cluster": "Monte Carlo & Jaws-Only IMRT"}, {"id": 19, "year": 2019, "title": "Dosimetric Evaluation of Lung Treatment Plans on Prowess Panther Using MC", "cluster": "Diagnostic Imaging & Radiation Protection"}, {"id": 20, "year": 2020, "title": "Dosimetric Comparison of IMRT and Field-in-Field for Head-and-Neck Cancer", "cluster": "Diagnostic Imaging & Radiation Protection"}, {"id": 21, "year": 2020, "title": "Monte Carlo Evaluation of Air Cavity and Small Field Effects in JO-IMRT", "cluster": "Monte Carlo & Jaws-Only IMRT"}, {"id": 22, "year": 2021, "title": "Application of AAPM TG-119 to Evaluate JO-IMRT on Prowess Panther TPS", "cluster": "Monte Carlo & Jaws-Only IMRT"}, {"id": 23, "year": 2021, "title": "Artificial Neural Network in Neutron-Gamma Pulse Shape Discrimination EJ301", "cluster": "Quantum & AI Medical Imaging"}, {"id": 24, "year": 2021, "title": "Calculation of JO-IMRT Dose Distributions Based on AAPM TG-119 Using MC", "cluster": "Monte Carlo & Jaws-Only IMRT"}, {"id": 25, "year": 2021, "title": "Comparison of JO-IMRT Dose Distribution by SOURCE 8 and 20 in DOSXYZnrc", "cluster": "Monte Carlo & Jaws-Only IMRT"}, {"id": 26, "year": 2021, "title": "Elimination of Biological and Physical Artifacts in Abdomen and Brain CT", "cluster": "Diagnostic Imaging & Radiation Protection"}, {"id": 27, "year": 2021, "title": "Measurement of Neutron Dose Equivalent Inside and Outside LINAC Vault", "cluster": "Proton/Space Shielding, Cyclotron & Fusion"}, {"id": 28, "year": 2022, "title": "Dosimetric and Radiobiological Comparison of Head-and-Neck JO-IMRT vs 3D-CRT", "cluster": "Radiobiology & Clinical Planning"}, {"id": 29, "year": 2022, "title": "Determination of Fe and Tb Concentrations Using INAA Gamma-Gamma Coincidence", "cluster": "Proton/Space Shielding, Cyclotron & Fusion"}, {"id": 30, "year": 2022, "title": "Evaluation of Paediatric CT Imaging for Brain and Abdomen Procedures", "cluster": "Diagnostic Imaging & Radiation Protection"}, {"id": 31, "year": 2022, "title": "Effective Radiation Dose and Radiogenic Effect in Intravenous Urography", "cluster": "Diagnostic Imaging & Radiation Protection"}, {"id": 32, "year": 2023, "title": "Patients and Occupational Radiation Risk in Conventional and Interventional Radiology", "cluster": "Diagnostic Imaging & Radiation Protection"}, {"id": 33, "year": 2023, "title": "Assessment of Radiation Exposure in a Nuclear Medicine Department", "cluster": "Radiopharmaceutical & Microdosimetry"}, {"id": 34, "year": 2023, "title": "Design and Construction of a 12-Channel ECG Device on ADS1293 Platform", "cluster": "Diagnostic Imaging & Radiation Protection"}, {"id": 35, "year": 2023, "title": "Conventional vs Hypofractionated Breast Treatment Plans Using Halcyon", "cluster": "Halcyon, VMAT & Clinical QA"}, {"id": 36, "year": 2023, "title": "Open-Source Software for Calculating 1D Gamma Index in Radiation Therapy", "cluster": "Monte Carlo & Jaws-Only IMRT"}, {"id": 37, "year": 2024, "title": "User-Friendly Deep Learning Application for Accurate Lung Cancer Diagnosis", "cluster": "Quantum & AI Medical Imaging"}, {"id": 38, "year": 2024, "title": "Micro vs Clinical Scale Dosimetry of Alpha Particle Targeted Radionuclide Therapy", "cluster": "Radiopharmaceutical & Microdosimetry"}, {"id": 39, "year": 2024, "title": "Personalized Dosimetry for Targeted Radionuclide Therapy Dynamic PET MC", "cluster": "Radiopharmaceutical & Microdosimetry"}, {"id": 40, "year": 2024, "title": "Combining TRT with EBRT for Prostate Cancer Dosimetric and Radiobiological Study", "cluster": "Radiopharmaceutical & Microdosimetry"}, {"id": 41, "year": 2025, "title": "Examining Beam Matching in the Commissioning of a Halcyon Accelerator", "cluster": "Halcyon, VMAT & Clinical QA"}, {"id": 42, "year": 2025, "title": "Monte Carlo Simulation of Nanolayer Shielding for 1 MeV Photon and Neutron", "cluster": "Proton/Space Shielding, Cyclotron & Fusion"}, {"id": 43, "year": 2025, "title": "Optimizing IMRT for Stage II Nasopharyngeal Cancer 7-Field vs 9-Field", "cluster": "Diagnostic Imaging & Radiation Protection"}, {"id": 44, "year": 2025, "title": "Improving Radiotherapy Precision Through MLC Model Optimization for Monaco TPS", "cluster": "Halcyon, VMAT & Clinical QA"}, {"id": 45, "year": 2025, "title": "Evaluation of MLC Accuracy in Halcyon System Using Logfile Analysis", "cluster": "Halcyon, VMAT & Clinical QA"}, {"id": 46, "year": 2025, "title": "Dosimetric Analysis of Beam Number Variations in IMRT Using Halcyon", "cluster": "Halcyon, VMAT & Clinical QA"}, {"id": 47, "year": 2025, "title": "Scanning Protocol Influence on RED-CT Calibrations for Halcyon Linac", "cluster": "Halcyon, VMAT & Clinical QA"}, {"id": 48, "year": 2025, "title": "Comparative Dosimetric Evaluation of DCAT and VMAT for Lung SBRT", "cluster": "Halcyon, VMAT & Clinical QA"}, {"id": 49, "year": 2025, "title": "Dosimetric Validation of Elekta Synergy 6 MV and 10 MV Photon Beam Models in Monaco", "cluster": "Halcyon, VMAT & Clinical QA"}, {"id": 50, "year": 2025, "title": "Enhancing Patient Positioning Accuracy Evaluating Daily CBCT in Halcyon", "cluster": "Halcyon, VMAT & Clinical QA"}, {"id": 51, "year": 2025, "title": "Impact of Radiobiological Parameters on TCP in Rectal Cancer (Poisson LQ)", "cluster": "Radiobiology & Clinical Planning"}, {"id": 52, "year": 2025, "title": "Assessment of Proton Shielding Properties of Rare Earth Metal-Concrete Using PHITS", "cluster": "Proton/Space Shielding, Cyclotron & Fusion"}, {"id": 53, "year": 2025, "title": "Assessing Efficacy and Toxicity in Rectal Cancer Radiotherapy Two Regimens", "cluster": "Radiobiology & Clinical Planning"}, {"id": 54, "year": 2025, "title": "Application of VMAT for Craniospinal Irradiation Dosimetric Analysis", "cluster": "Radiobiology & Clinical Planning"}, {"id": 55, "year": 2025, "title": "Novel Validation of HDR Brachytherapy Dosimetry for Cervical Cancer Using egs_brachy", "cluster": "HDR Brachytherapy & egs_brachy"}, {"id": 56, "year": 2025, "title": "Proof-of-Concept Personalized Dosimetry for Targeted Radioligand Therapy PET-CT MC", "cluster": "Radiopharmaceutical & Microdosimetry"}, {"id": 57, "year": 2026, "title": "Quantum Convolutional Neural Network for MRI Brain Tumor Analysis Four-Qubit", "cluster": "Quantum & AI Medical Imaging"}, {"id": 58, "year": 2026, "title": "Occupational Exposure and Safety for Customs and Border Protection Personnel Saudi Arabia", "cluster": "Diagnostic Imaging & Radiation Protection"}, {"id": 59, "year": 2026, "title": "Evaluation of the Lawson Criterion for Aneutronic Proton-Boron-11 Fusion", "cluster": "Proton/Space Shielding, Cyclotron & Fusion"}, {"id": 60, "year": 2026, "title": "Hybrid Quantum-Classical CNNs for Multiclass Lung X-Ray Image Classification", "cluster": "Quantum & AI Medical Imaging"}, {"id": 61, "year": 2025, "title": "Hippocampal-Avoidance Whole-Brain Radiotherapy 3D-CRT IMRT VMAT", "cluster": "Radiobiology & Clinical Planning"}, {"id": 62, "year": 2025, "title": "From Standard to Stratified Modeling NTCP and EAR for Daily MV-CBCT", "cluster": "Radiobiology & Clinical Planning"}, {"id": 63, "year": 2026, "title": "Rectal Cancer Radiotherapy Planning in Vietnam Multi-Center Study", "cluster": "Radiobiology & Clinical Planning"}, {"id": 64, "year": 2026, "title": "Beyond TG-43 PRISMA Systematic Review on Model-Based Dose-Calculation in Brachytherapy", "cluster": "HDR Brachytherapy & egs_brachy"}, {"id": 65, "year": 2026, "title": "Optimization of Proton Radiation Shielding Using Multilayer Concrete-Iron-PE Barriers", "cluster": "Proton/Space Shielding, Cyclotron & Fusion"}, {"id": 66, "year": 2026, "title": "Multi-Layer Shielding Effectiveness Against High-Energy Protons in LEO Satellites", "cluster": "Proton/Space Shielding, Cyclotron & Fusion"}, {"id": 67, "year": 2026, "title": "Optimization of Proton Energy and Target Thickness for Cyclotron-Based 18F Production", "cluster": "Proton/Space Shielding, Cyclotron & Fusion"}, {"id": 68, "year": 2026, "title": "Clinical Applications of the Halcyon O-Ring Linear Accelerator Systematic Review", "cluster": "Halcyon, VMAT & Clinical QA"}, {"id": 69, "year": 2026, "title": "Does the Quantum Layer Help Hybrid Quantum-Classical Models for Brain Tumor MRI", "cluster": "Quantum & AI Medical Imaging"}];
+const LAB_LINKS = {
+  "Quantum & AI Medical Imaging": ["/quantum-ai/", "Open Quantum AI Lab"],
+  "Proton/Space Shielding, Cyclotron & Fusion": ["/proton-shielding/", "Open Shielding & 18F Lab"],
+  "Radiopharmaceutical & Microdosimetry": ["/rpt-multiscale/", "Open Multiscale RPT Lab"],
+  "HDR Brachytherapy & egs_brachy": ["/3d-brachy/", "Open 3D Brachy Studio"],
+  "Radiobiology & Clinical Planning": ["/radiobiology-tcp/", "Open Radiobiology TCP Lab"],
+  "Halcyon, VMAT & Clinical QA": ["/3d-vmat/", "Open 3D VMAT Studio"],
+  "Monte Carlo & Jaws-Only IMRT": ["/mc-3d/", "Open 3D Monte Carlo Lab"]
+};
+let activeCluster = "All", query = "";
+const clusters = ["All", ...Array.from(new Set(PAPERS.map(p => p.cluster))).sort()];
+const cBar = document.getElementById('clusterBar');
+
+function drawChart(list) {
+  const cv = document.getElementById('yearCanvas'), ctx = cv.getContext('2d');
+  ctx.clearRect(0,0,cv.width,cv.height);
+  const years = []; for (let y = 2016; y <= 2026; y++) years.push(y);
+  const counts = years.map(y => list.filter(p => p.year === y).length);
+  const maxC = Math.max(...counts, 1);
+  const ox = 46, oy = 182, pw = cv.width - 70, ph = 148, bw = pw / years.length;
+  ctx.strokeStyle = '#334155'; ctx.beginPath(); ctx.moveTo(ox, 22); ctx.lineTo(ox, oy); ctx.lineTo(ox+pw, oy); ctx.stroke();
+  years.forEach((y, i) => {
+    const h = (counts[i] / maxC) * ph;
+    const x = ox + i * bw + 12;
+    ctx.fillStyle = y >= 2025 ? '#34d399' : '#38bdf8';
+    ctx.fillRect(x, oy - h, bw - 24, h);
+    ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
+    if (counts[i] > 0) ctx.fillText(counts[i], x + (bw-24)/2, oy - h - 6);
+    ctx.fillStyle = '#9eb0cc'; ctx.font = '12px system-ui';
+    ctx.fillText(y, x + (bw-24)/2, oy + 18);
+  });
+}
+
+function render() {
+  cBar.innerHTML = '';
+  clusters.forEach(cl => {
+    const b = document.createElement('button');
+    b.className = 'pill' + (cl === activeCluster ? ' active' : '');
+    b.textContent = cl === 'All' ? `All (${PAPERS.length})` : cl;
+    b.onclick = () => { activeCluster = cl; render(); };
+    cBar.appendChild(b);
+  });
+  const q = query.trim().toLowerCase();
+  const filtered = PAPERS.filter(p => (activeCluster === 'All' || p.cluster === activeCluster) && (!q || p.title.toLowerCase().includes(q) || String(p.year).includes(q) || p.cluster.toLowerCase().includes(q)));
+  document.getElementById('mCount').textContent = filtered.length;
+  drawChart(filtered);
+  const grid = document.getElementById('paperGrid');
+  grid.innerHTML = filtered.slice().reverse().map(p => {
+    const link = LAB_LINKS[p.cluster];
+    const extra = (p.title.toLowerCase().includes('fusion')) ? ['/pb11-fusion/', 'Open p-11B Fusion Lab'] : link;
+    return `<article style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px">
+      <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--accent);font-weight:600;margin-bottom:4px">
+        <span>${p.cluster}</span><span>${p.year} &middot; #${p.id}</span>
+      </div>
+      <div style="font-size:0.9rem;font-weight:600;margin-bottom:8px">${p.title}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a href="/publications/" class="badge">View in Publications</a>
+        ${extra ? `<a href="${extra[0]}" class="badge pub">${extra[1]} &rarr;</a>` : ''}
+      </div>
+    </article>`;
+  }).join('');
+}
+document.getElementById('searchBox').oninput = e => { query = e.target.value; render(); };
+render();
+</script></body></html>

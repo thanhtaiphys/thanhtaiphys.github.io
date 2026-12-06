@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>4-Qubit Quantum CNN Explorer & MRI Data-Leakage Audit Lab | Thanh-Tai Duong, Ph.D.</title>
+<meta name="description" content="Interactive 4-qubit parameterized quantum circuit (RY/RZ/CNOT) paired with Dr. Thanh-Tai Duong's 2026 Diagnostics ablation & data-leakage audit of hybrid quantum-classical brain tumor MRI models.">
+<link rel="canonical" href="https://thanhtaiduong.com/quantum-ai/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="4-Qubit Quantum CNN Explorer & MRI Data-Leakage Audit Lab | ThanhTaiDuong.com">
+<meta property="og:description" content="Interactive 4-qubit parameterized quantum circuit (RY/RZ/CNOT) paired with Dr. Thanh-Tai Duong's 2026 Diagnostics ablation & data-leakage audit of hybrid quantum-classical brain tumor MRI models.">
+<meta property="og:url" content="https://thanhtaiduong.com/quantum-ai/">
+<meta property="og:image" content="https://thanhtaiduong.com/images/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"4-Qubit Quantum CNN Explorer & MRI Data-Leakage Audit Lab","applicationCategory":"EducationalApplication","operatingSystem":"Web Browser","url":"https://thanhtaiduong.com/quantum-ai/","author":{"@type":"Person","name":"Thanh-Tai Duong","url":"https://thanhtaiduong.com/"},"description":"Interactive 4-qubit parameterized quantum circuit (RY/RZ/CNOT) paired with Dr. Thanh-Tai Duong's 2026 Diagnostics ablation & data-leakage audit of hybrid quantum-classical brain tumor MRI models.","isAccessibleForFree":true}</script>
+<style>
+:root {
+  --bg: #090e1a; --panel: #101829; --card: #152138; --border: #233352;
+  --text: #e8eef8; --muted: #9eb0cc; --accent: #38bdf8; --gold: #f59e0b;
+  --emerald: #34d399; --rose: #fb7185; --violet: #a78bfa;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+header.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 14px 20px; background: var(--panel); border-bottom: 1px solid var(--border);
+}
+.brand { font-weight: 700; font-size: 1.02rem; color: var(--text); text-decoration: none; }
+.brand span { color: var(--accent); }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.badge {
+  font-size: 0.74rem; padding: 3px 9px; border-radius: 999px; font-weight: 600;
+  border: 1px solid var(--border); background: var(--card); color: var(--accent); text-decoration: none;
+}
+.badge.warn { color: var(--gold); border-color: rgba(245,158,11,0.4); }
+.badge.pub  { color: var(--emerald); border-color: rgba(52,211,153,0.4); }
+main.wrap { max-width: 1360px; margin: 0 auto; padding: 18px 20px 36px; }
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr); gap: 18px; }
+@media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+.panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; overflow: hidden; }
+.panel h2 { margin: 0 0 10px; font-size: 1.0rem; color: var(--accent); }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
+.ctrl { display: flex; flex-direction: column; gap: 4px; font-size: 0.83rem; color: var(--muted); min-width: 150px; flex: 1; }
+.ctrl strong { color: var(--text); }
+input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+input[type=search], select, button {
+  background: var(--card); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 7px 11px; font-size: 0.85rem;
+}
+button { cursor: pointer; }
+button.primary { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: 600; }
+button.pill { border-radius: 999px; padding: 5px 11px; font-size: 0.78rem; }
+button.pill.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+canvas { width: 100%; display: block; border-radius: 10px; background: #070c17; border: 1px solid var(--border); }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-top: 12px; }
+.metric { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+.metric .k { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.metric .v { font-size: 1.12rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+.disclaimer {
+  margin-top: 16px; padding: 12px 14px; border-radius: 10px; font-size: 0.82rem;
+  background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.35); color: #fde68a;
+}
+.refs { margin-top: 10px; font-size: 0.8rem; color: var(--muted); }
+.refs a { color: var(--accent); }
+</style></head><body>
+<header class="topbar">
+  <a class="brand" href="/innovation/">&larr; Innovation Hub | <span>4-Qubit Quantum CNN &amp; Data-Leakage Audit Lab</span></a>
+  <div class="badges">
+    <a class="badge" href="/">About</a><a class="badge" href="/cv/">CV</a>
+    <span class="badge pub">Papers [57, 60, 69] · Diagnostics 2026</span>
+    <span class="badge warn">Model Type: Exact 4-Qubit Statevector Simulator + Published Audit</span>
+  </div>
+</header>
+<main class="wrap">
+  <div class="controls panel">
+    <label class="ctrl">Rotation &theta;<sub>0</sub> (Qubit 0 RY): <strong id="t0V">0.80 rad</strong>
+      <input id="t0S" type="range" min="0" max="314" value="80">
+    </label>
+    <label class="ctrl">Rotation &theta;<sub>1</sub> (Qubit 1 RY): <strong id="t1V">1.20 rad</strong>
+      <input id="t1S" type="range" min="0" max="314" value="120">
+    </label>
+    <label class="ctrl">Rotation &theta;<sub>2</sub> (Qubit 2 RY): <strong id="t2V">0.60 rad</strong>
+      <input id="t2S" type="range" min="0" max="314" value="60">
+    </label>
+    <button id="entBtn" class="primary">CNOT Entanglement Ring: ON</button>
+  </div>
+  <div class="grid-2">
+    <section class="panel">
+      <h2>4-Qubit Variational Quantum Layer — Live Measurement Probabilities |0000&rang;..|1111&rang;</h2>
+      <canvas id="qCanvas" width="760" height="390" aria-label="4-qubit statevector probability distribution"></canvas>
+    </section>
+    <section class="panel">
+      <h2>Scientific Rigor Audit (<em>Diagnostics</em> 2026, 7,200 Brain MRI Images)</h2>
+      <div style="font-size:0.86rem;color:var(--muted)">
+        <p><strong style="color:var(--text)">What We Tested (DOI 10.3390/diagnostics16213485):</strong> Audited the Kaggle Brain Tumor MRI Dataset v2 (7,200 images: glioma, meningioma, pituitary, non-tumor) for mirror/near-duplicate leakage AND ran controlled ablations comparing identical classical CNN backbones with vs. without a 4-qubit variational quantum head.</p>
+        <p><strong style="color:var(--emerald)">Key Finding:</strong> Under strict leakage-free patient/image splits, <em>"the quantum layer added computational cost but no accuracy gain — dataset provenance and leakage control mattered far more than the classifier head."</em></p>
+        <p><strong style="color:var(--accent)">Why This Matters for Medical AI:</strong> Transparent negative/ablation results prevent hype and establish trustworthy benchmarks for clinical imaging AI.</p>
+      </div>
+    </section>
+  </div>
+  <div class="metrics">
+    <div class="metric"><div class="k">Hilbert Space Dim</div><div class="v">2<sup>4</sup> = 16 states</div></div>
+    <div class="metric"><div class="k">Dominant Basis State</div><div class="v" id="mDom">|0000&rang;</div></div>
+    <div class="metric"><div class="k">Shannon Entropy</div><div class="v" id="mEnt">2.10 bits</div></div>
+    <div class="metric"><div class="k">Norm Check &Sigma;|c<sub>i</sub>|&sup2;</div><div class="v" id="mNorm" style="color:var(--emerald)">1.0000</div></div>
+  </div>
+  <div class="disclaimer"><strong>Educational &amp; Research Disclaimer:</strong> Exact 4-qubit real-amplitude statevector simulation (`RY` single-qubit rotations + nearest-neighbor `CNOT` ring) demonstrating variational quantum feature maps studied in [57, 60, 69]. Not a clinical diagnostic AI tool.</div>
+  <div class="refs"><strong>Published References:</strong> Duong Thanh Tai* et al., <em>Diagnostics</em> 2026;16(21):3485 (<a href="https://doi.org/10.3390/diagnostics16213485" target="_blank" rel="noopener">DOI ↗</a>); Yani S, Duong Thanh Tai* et al., <em>4-Qubit QCNN for MRI Brain Tumor Analysis</em> (2026); Alfajri AI, Duong Thanh Tai* et al., <em>Hybrid Quantum-Classical CNNs for Lung X-Ray</em> (2026).</div>
+</main>
+<script>
+const cv = document.getElementById('qCanvas'), ctx = cv.getContext('2d');
+let th = [0.8, 1.2, 0.6, 0.9], ent = true;
+
+function applyRY(st, q, angle) {
+  const c = Math.cos(angle/2), s = Math.sin(angle/2), bit = 1 << (3 - q);
+  const out = st.slice();
+  for (let i = 0; i < 16; i++) {
+    if ((i & bit) === 0) {
+      const j = i | bit;
+      out[i] = c * st[i] - s * st[j];
+      out[j] = s * st[i] + c * st[j];
+    }
+  }
+  return out;
+}
+function applyCNOT(st, ctrl, tgt) {
+  const cb = 1 << (3 - ctrl), tb = 1 << (3 - tgt), out = st.slice();
+  for (let i = 0; i < 16; i++) if ((i & cb) !== 0 && (i & tb) === 0) {
+    const j = i | tb; const tmp = out[i]; out[i] = out[j]; out[j] = tmp;
+  }
+  return out;
+}
+
+function render() {
+  let st = new Array(16).fill(0); st[0] = 1.0;
+  for (let q = 0; q < 4; q++) st = applyRY(st, q, th[q]);
+  if (ent) {
+    st = applyCNOT(st, 0, 1); st = applyCNOT(st, 1, 2); st = applyCNOT(st, 2, 3);
+    st = applyRY(st, 1, th[0]*0.5); st = applyRY(st, 3, th[2]*0.5);
+  }
+  const probs = st.map(a => a * a);
+  const norm = probs.reduce((a,b) => a+b, 0);
+  let maxI = 0, entBits = 0;
+  probs.forEach((p, i) => { if (p > probs[maxI]) maxI = i; if (p > 1e-9) entBits -= p * Math.log2(p); });
+
+  document.getElementById('mDom').textContent = '|' + maxI.toString(2).padStart(4,'0') + '⟩ (' + (probs[maxI]*100).toFixed(1) + '%)';
+  document.getElementById('mEnt').textContent = entBits.toFixed(2) + ' bits';
+  document.getElementById('mNorm').textContent = norm.toFixed(4);
+
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  const ox = 46, oy = 330, pw = cv.width - 70, ph = 275, bw = pw / 16;
+  ctx.strokeStyle = '#334155'; ctx.beginPath(); ctx.moveTo(ox, 35); ctx.lineTo(ox, oy); ctx.lineTo(ox+pw, oy); ctx.stroke();
+  probs.forEach((p, i) => {
+    const h = p * ph * 1.4;
+    const x = ox + i * bw + 4;
+    ctx.fillStyle = i === maxI ? '#34d399' : '#38bdf8';
+    ctx.fillRect(x, oy - Math.min(ph, h), bw - 8, Math.min(ph, h));
+    ctx.fillStyle = '#9eb0cc'; ctx.font = '10px monospace'; ctx.textAlign = 'center';
+    ctx.fillText(i.toString(2).padStart(4,'0'), x + (bw-8)/2, oy + 16);
+  });
+}
+['t0S','t1S','t2S'].forEach((id, idx) => {
+  document.getElementById(id).oninput = e => {
+    th[idx] = e.target.value / 100;
+    document.getElementById(`t${idx}V`).textContent = th[idx].toFixed(2) + ' rad';
+    render();
+  };
+});
+document.getElementById('entBtn').onclick = e => { ent = !ent; e.target.textContent = ent ? 'CNOT Entanglement Ring: ON' : 'CNOT Entanglement Ring: OFF'; render(); };
+render();
+</script></body></html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>Multilayer Proton, LEO Satellite Shielding & Cyclotron 18F Lab | Thanh-Tai Duong, Ph.D.</title>
+<meta name="description" content="Interactive exploded-view multilayer barrier explorer for 50-250 MeV proton shielding (Concrete-Iron-PE, 10% Nd-Concrete, LEO Satellite Pb/PE) and cyclotron 18F production optimization (PHITS & ISOTOPIA 2025-2026).">
+<link rel="canonical" href="https://thanhtaiduong.com/proton-shielding/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Multilayer Proton, LEO Satellite Shielding & Cyclotron 18F Lab | ThanhTaiDuong.com">
+<meta property="og:description" content="Interactive exploded-view multilayer barrier explorer for 50-250 MeV proton shielding (Concrete-Iron-PE, 10% Nd-Concrete, LEO Satellite Pb/PE) and cyclotron 18F production optimization (PHITS & ISOTOPIA 2025-2026).">
+<meta property="og:url" content="https://thanhtaiduong.com/proton-shielding/">
+<meta property="og:image" content="https://thanhtaiduong.com/images/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Multilayer Proton, LEO Satellite Shielding & Cyclotron 18F Lab","applicationCategory":"EducationalApplication","operatingSystem":"Web Browser","url":"https://thanhtaiduong.com/proton-shielding/","author":{"@type":"Person","name":"Thanh-Tai Duong","url":"https://thanhtaiduong.com/"},"description":"Interactive exploded-view multilayer barrier explorer for 50-250 MeV proton shielding (Concrete-Iron-PE, 10% Nd-Concrete, LEO Satellite Pb/PE) and cyclotron 18F production optimization (PHITS & ISOTOPIA 2025-2026).","isAccessibleForFree":true}</script>
+<style>
+:root {
+  --bg: #090e1a; --panel: #101829; --card: #152138; --border: #233352;
+  --text: #e8eef8; --muted: #9eb0cc; --accent: #38bdf8; --gold: #f59e0b;
+  --emerald: #34d399; --rose: #fb7185; --violet: #a78bfa;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+header.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 14px 20px; background: var(--panel); border-bottom: 1px solid var(--border);
+}
+.brand { font-weight: 700; font-size: 1.02rem; color: var(--text); text-decoration: none; }
+.brand span { color: var(--accent); }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.badge {
+  font-size: 0.74rem; padding: 3px 9px; border-radius: 999px; font-weight: 600;
+  border: 1px solid var(--border); background: var(--card); color: var(--accent); text-decoration: none;
+}
+.badge.warn { color: var(--gold); border-color: rgba(245,158,11,0.4); }
+.badge.pub  { color: var(--emerald); border-color: rgba(52,211,153,0.4); }
+main.wrap { max-width: 1360px; margin: 0 auto; padding: 18px 20px 36px; }
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr); gap: 18px; }
+@media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+.panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; overflow: hidden; }
+.panel h2 { margin: 0 0 10px; font-size: 1.0rem; color: var(--accent); }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
+.ctrl { display: flex; flex-direction: column; gap: 4px; font-size: 0.83rem; color: var(--muted); min-width: 150px; flex: 1; }
+.ctrl strong { color: var(--text); }
+input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+input[type=search], select, button {
+  background: var(--card); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 7px 11px; font-size: 0.85rem;
+}
+button { cursor: pointer; }
+button.primary { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: 600; }
+button.pill { border-radius: 999px; padding: 5px 11px; font-size: 0.78rem; }
+button.pill.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+canvas { width: 100%; display: block; border-radius: 10px; background: #070c17; border: 1px solid var(--border); }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-top: 12px; }
+.metric { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+.metric .k { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.metric .v { font-size: 1.12rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+.disclaimer {
+  margin-top: 16px; padding: 12px 14px; border-radius: 10px; font-size: 0.82rem;
+  background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.35); color: #fde68a;
+}
+.refs { margin-top: 10px; font-size: 0.8rem; color: var(--muted); }
+.refs a { color: var(--accent); }
+</style></head><body>
+<header class="topbar">
+  <a class="brand" href="/innovation/">&larr; Innovation Hub | <span>Multilayer Proton/LEO Shielding &amp; Cyclotron <sup>18</sup>F Lab</span></a>
+  <div class="badges">
+    <a class="badge" href="/">About</a><a class="badge" href="/cv/">CV</a>
+    <span class="badge pub">Papers [52, 65, 66, 67] · PHITS &amp; ISOTOPIA (2025–2026)</span>
+    <span class="badge warn">Model Type: Analytical Range + Published PHITS/ISOTOPIA Trends</span>
+  </div>
+</header>
+<main class="wrap">
+  <div class="controls panel">
+    <label class="ctrl">Study Scenario:
+      <select id="scSel">
+        <option value="vault">Proton Facility Multilayer (Concrete-Iron-PE, 50-250 MeV)</option>
+        <option value="nd">Rare-Earth Concrete (10% Neodymium-Doped Concrete)</option>
+        <option value="leo">LEO Satellite Shielding (Al - Pb - Polyethylene)</option>
+        <option value="cyc">Cyclotron 18O(p,n)18F Target Yield (3-30 MeV)</option>
+      </select>
+    </label>
+    <label class="ctrl">Explode Layers: <strong id="exV">30%</strong>
+      <input id="exS" type="range" min="0" max="100" value="30">
+    </label>
+    <label class="ctrl">Incident Proton Energy: <strong id="eV">150 MeV</strong>
+      <input id="eS" type="range" min="50" max="250" step="5" value="150">
+    </label>
+    <label class="ctrl">Barrier / Target Thickness Scale: <strong id="tV">1.00x</strong>
+      <input id="tS" type="range" min="40" max="160" value="100">
+    </label>
+  </div>
+  <div class="grid-2">
+    <section class="panel">
+      <h2 id="stageTitle">Exploded Multilayer Shielding Architecture &amp; Proton Bragg Penetration</h2>
+      <canvas id="shCanvas" width="780" height="420" aria-label="Exploded multilayer proton shielding diagram"></canvas>
+    </section>
+    <section class="panel">
+      <h2 id="plotTitle">Relative Primary Proton &amp; Secondary Neutron/Electron Flux</h2>
+      <canvas id="plCanvas" width="500" height="420" aria-label="Attenuation or cyclotron yield curve"></canvas>
+    </section>
+  </div>
+  <div class="metrics">
+    <div class="metric"><div class="k">Proton CSDA Range Est.</div><div class="v" id="mRange">15.8 cm</div></div>
+    <div class="metric"><div class="k">Primary Attenuation</div><div class="v" id="mAtt" style="color:var(--emerald)">99.4%</div></div>
+    <div class="metric"><div class="k">Secondary Suppression</div><div class="v" id="mSec">High (PE + High-Z)</div></div>
+    <div class="metric"><div class="k">Key Published Finding</div><div class="v" id="mKey" style="font-size:0.86rem">Concrete-Fe-PE optimal</div></div>
+  </div>
+  <div class="disclaimer"><strong>Educational &amp; Research Disclaimer:</strong> Interactive analytical stopping-power &amp; attenuation visualization synthesizing trends from Dr. Thanh-Tai Duong's PHITS Monte Carlo ([52, 65, 66]) and ISOTOPIA ([67]) studies. For full regulatory vault shielding design or target engineering, run validated PHITS/FLUKA/MCNP6 transport codes.</div>
+  <div class="refs"><strong>Published References:</strong> Yani S, Duong Thanh Tai* et al., <em>PHITS Multilayer Concrete-Iron-PE Barriers</em> (2026); <em>Rare-Earth 10% Nd-Concrete</em> (2025); <em>LEO Satellite Multi-Layer Shielding</em> (2026); Du NM, Duong Thanh Tai et al., <em>J. Phys.: Conf. Ser.</em> 2026;3284:012027 (<a href="https://doi.org/10.1088/1742-6596/3284/1/012027" target="_blank" rel="noopener">DOI ↗</a>).</div>
+</main>
+<script>
+const shC = document.getElementById('shCanvas'), shCtx = shC.getContext('2d');
+const plC = document.getElementById('plCanvas'), plCtx = plC.getContext('2d');
+let sc = 'vault', ex = 0.30, E = 150, tScale = 1.0;
+
+const LAYERS = {
+  vault: [
+    { name: 'Ordinary Concrete (2.3 g/cm³)', w: 150, col: '#64748b', rho: 2.3 },
+    { name: 'Iron / Steel High-Z (7.87 g/cm³)', w: 95, col: '#f59e0b', rho: 7.87 },
+    { name: 'Polyethylene H-Rich (0.94 g/cm³)', w: 110, col: '#38bdf8', rho: 0.94 }
+  ],
+  nd: [
+    { name: '10% Nd-Doped Concrete (High-Z)', w: 210, col: '#a78bfa', rho: 2.85 },
+    { name: 'Borated / PE Neutron Backplate', w: 115, col: '#34d399', rho: 0.96 }
+  ],
+  leo: [
+    { name: 'Aluminum Outer Hull (2.7 g/cm³)', w: 95, col: '#94a3b8', rho: 2.7 },
+    { name: 'Lead Secondary e- Blocker (11.3 g/cm³)', w: 75, col: '#fb7185', rho: 11.34 },
+    { name: 'Polyethylene Inner Liner', w: 120, col: '#38bdf8', rho: 0.94 }
+  ],
+  cyc: [
+    { name: 'Havar / Ti Entrance Foil', w: 36, col: '#94a3b8', rho: 8.3 },
+    { name: 'Enriched [18O]H2O Target (100-1000 mg/cm²)', w: 220, col: '#38bdf8', rho: 1.11 },
+    { name: 'Water-Cooled Silver/Nb Backing', w: 75, col: '#f59e0b', rho: 10.5 }
+  ]
+};
+
+function updateControlsForScenario() {
+  const eSlider = document.getElementById('eS');
+  if (sc === 'cyc') {
+    eSlider.min = 3; eSlider.max = 30; eSlider.step = 1;
+    if (E > 30 || E < 3) E = 18;
+    eSlider.value = E;
+    document.getElementById('stageTitle').textContent = 'Cyclotron 18O(p,n)18F Target Assembly (Exploded View)';
+    document.getElementById('plotTitle').textContent = 'Relative 18F Thick-Target Yield vs. Proton Energy (3-30 MeV)';
+  } else {
+    eSlider.min = 50; eSlider.max = 250; eSlider.step = 5;
+    if (E < 50) E = 150;
+    eSlider.value = E;
+    document.getElementById('stageTitle').textContent = 'Exploded Multilayer Shielding Architecture & Proton Penetration';
+    document.getElementById('plotTitle').textContent = 'Depth Attenuation: Primary Protons vs. Secondary Flux';
+  }
+  document.getElementById('eV').textContent = E + ' MeV';
+}
+
+function draw() {
+  shCtx.clearRect(0, 0, shC.width, shC.height);
+  plCtx.clearRect(0, 0, plC.width, plC.height);
+  const ls = LAYERS[sc];
+  const gap = 12 + ex * 52;
+  let xCur = 120;
+  // Incident proton beam arrow
+  shCtx.strokeStyle = '#38bdf8'; shCtx.lineWidth = 4;
+  shCtx.beginPath(); shCtx.moveTo(20, 210); shCtx.lineTo(112, 210); shCtx.stroke();
+  shCtx.fillStyle = '#38bdf8'; shCtx.font = 'bold 12px system-ui';
+  shCtx.fillText(`p+ (${E} MeV)`, 22, 195);
+
+  let totalStop = 0;
+  ls.forEach((l, i) => {
+    const w = l.w * (0.55 + 0.45 * tScale);
+    totalStop += w * l.rho * 0.015;
+    shCtx.fillStyle = l.col + '33'; shCtx.strokeStyle = l.col; shCtx.lineWidth = 2;
+    shCtx.fillRect(xCur, 95, w, 230); shCtx.strokeRect(xCur, 95, w, 230);
+    shCtx.fillStyle = '#e2e8f0'; shCtx.font = '12px system-ui';
+    shCtx.fillText(l.name, xCur, 82 - (i % 2) * 18);
+    xCur += w + gap;
+  });
+
+  // Bragg / penetration track across stack
+  const rangeWaterCm = 0.0022 * Math.pow(E, 1.77);
+  const stopFrac = sc === 'cyc' ? Math.min(1, (E / 24) / tScale) : Math.min(1.05, rangeWaterCm / Math.max(1, totalStop * 4.2));
+  const trackEnd = 120 + stopFrac * (xCur - 120 - gap);
+  const grad = shCtx.createLinearGradient(120, 210, trackEnd, 210);
+  grad.addColorStop(0, '#38bdf8'); grad.addColorStop(0.85, '#f59e0b'); grad.addColorStop(1, '#fb7185');
+  shCtx.strokeStyle = grad; shCtx.lineWidth = 5;
+  shCtx.beginPath(); shCtx.moveTo(120, 210); shCtx.lineTo(Math.min(shC.width - 20, trackEnd), 210); shCtx.stroke();
+  // Bragg peak burst
+  shCtx.fillStyle = 'rgba(251,113,133,0.45)';
+  shCtx.beginPath(); shCtx.arc(Math.min(shC.width - 24, trackEnd), 210, 18, 0, Math.PI*2); shCtx.fill();
+
+  // Right-hand plot
+  const ox = 52, oy = 360, pw = 420, ph = 290;
+  plCtx.strokeStyle = '#475569'; plCtx.lineWidth = 1.5;
+  plCtx.beginPath(); plCtx.moveTo(ox, 45); plCtx.lineTo(ox, oy); plCtx.lineTo(ox+pw, oy); plCtx.stroke();
+
+  if (sc === 'cyc') {
+    // 18O(p,n)18F threshold ~2.6 MeV, strong rise 5-16 MeV, plateau/saturation >18-22 MeV
+    plCtx.beginPath();
+    for (let en = 3; en <= 30; en += 0.5) {
+      const yld = Math.max(0, 1 - Math.exp(-Math.pow(Math.max(0, en - 2.6)/7.5, 1.9))) * Math.min(1, 0.35 + 0.65 * tScale);
+      const px = ox + ((en - 3) / 27) * pw;
+      const py = oy - yld * ph;
+      if (en === 3) plCtx.moveTo(px, py); else plCtx.lineTo(px, py);
+    }
+    plCtx.strokeStyle = '#34d399'; plCtx.lineWidth = 3; plCtx.stroke();
+    const curYld = Math.max(0, 1 - Math.exp(-Math.pow(Math.max(0, E - 2.6)/7.5, 1.9))) * Math.min(1, 0.35 + 0.65 * tScale);
+    plCtx.fillStyle = '#f59e0b';
+    plCtx.beginPath(); plCtx.arc(ox + ((E - 3)/27)*pw, oy - curYld*ph, 6, 0, Math.PI*2); plCtx.fill();
+    plCtx.fillStyle = '#9eb0cc'; plCtx.font = '12px system-ui';
+    plCtx.fillText('Proton Energy (3 - 30 MeV)', ox + 130, 392);
+    document.getElementById('mRange').textContent = (rangeWaterCm * 10).toFixed(2) + ' mm H2O';
+    document.getElementById('mAtt').textContent = (curYld * 100).toFixed(1) + '% Rel. Yield';
+    document.getElementById('mSec').textContent = `${Math.round(500 * tScale)} mg/cm² target`;
+    document.getElementById('mKey').textContent = 'Optimal window: ~16-18 MeV';
+  } else {
+    // Primary proton survival + secondary neutron/electron curve
+    plCtx.beginPath();
+    for (let i = 0; i <= 100; i++) {
+      const f = i / 100;
+      const surv = f < stopFrac ? (1 - 0.15 * f) : Math.exp(-18 * (f - stopFrac));
+      const px = ox + f * pw, py = oy - Math.max(0, surv) * ph;
+      if (i === 0) plCtx.moveTo(px, py); else plCtx.lineTo(px, py);
+    }
+    plCtx.strokeStyle = '#38bdf8'; plCtx.lineWidth = 3; plCtx.stroke();
+    // Secondary flux (peaks mid-stack then drops in PE/Pb)
+    plCtx.beginPath();
+    for (let i = 0; i <= 100; i++) {
+      const f = i / 100;
+      const sec = 0.42 * Math.sin(Math.min(1, f * 1.15) * Math.PI) * Math.exp(-1.1 * f * tScale);
+      const px = ox + f * pw, py = oy - Math.max(0, sec) * ph;
+      if (i === 0) plCtx.moveTo(px, py); else plCtx.lineTo(px, py);
+    }
+    plCtx.strokeStyle = '#fb7185'; plCtx.lineWidth = 2.5; plCtx.stroke();
+    plCtx.fillStyle = '#38bdf8'; plCtx.font = '12px system-ui'; plCtx.fillText('Blue: Primary Protons', ox + 14, 64);
+    plCtx.fillStyle = '#fb7185'; plCtx.fillText('Red: Secondary Neutrons / e-', ox + 14, 82);
+    plCtx.fillStyle = '#9eb0cc'; plCtx.fillText('Normalized Barrier Depth (0% -> 100%)', ox + 95, 392);
+
+    const att = Math.min(99.9, Math.max(12, (1 - Math.exp(-4.5 / Math.max(0.2, stopFrac))) * 100));
+    document.getElementById('mRange').textContent = rangeWaterCm.toFixed(1) + ' cm H2O eq.';
+    document.getElementById('mAtt').textContent = att.toFixed(1) + '% Stopped';
+    document.getElementById('mSec').textContent = sc === 'leo' ? 'Pb suppresses e- tail' : (sc === 'nd' ? '10% Nd best flux drop' : 'Fe + PE moderates n0');
+    document.getElementById('mKey').textContent = sc === 'leo' ? 'Al-Pb-PE LEO Stack' : (sc === 'nd' ? '10% Nd-Concrete [52]' : 'Concrete-Fe-PE [65]');
+  }
+}
+document.getElementById('scSel').onchange = e => { sc = e.target.value; updateControlsForScenario(); draw(); };
+document.getElementById('exS').oninput = e => { ex = e.target.value / 100; document.getElementById('exV').textContent = e.target.value + '%'; draw(); };
+document.getElementById('eS').oninput  = e => { E = +e.target.value; document.getElementById('eV').textContent = E + ' MeV'; draw(); };
+document.getElementById('tS').oninput  = e => { tScale = e.target.value / 100; document.getElementById('tV').textContent = tScale.toFixed(2) + 'x'; draw(); };
+updateControlsForScenario(); draw();
+</script></body></html>

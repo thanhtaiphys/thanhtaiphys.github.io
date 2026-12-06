@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>Clinical Radiobiology Lab: Poisson-LQ TCP, EBRT+TRT & HA-WBRT | Thanh-Tai Duong, Ph.D.</title>
+<meta name="description" content="Interactive Poisson-LQ Tumor Control Probability (TCP) explorer for rectal cancer (Rad. Phys. Chem. 2025), combined EBRT+TRT prostate BED (J. Nucl. Med. 2024), and HA-WBRT 3D-CRT/IMRT/VMAT comparison (Cancers 2025).">
+<link rel="canonical" href="https://thanhtaiduong.com/radiobiology-tcp/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Clinical Radiobiology Lab: Poisson-LQ TCP, EBRT+TRT & HA-WBRT | ThanhTaiDuong.com">
+<meta property="og:description" content="Interactive Poisson-LQ Tumor Control Probability (TCP) explorer for rectal cancer (Rad. Phys. Chem. 2025), combined EBRT+TRT prostate BED (J. Nucl. Med. 2024), and HA-WBRT 3D-CRT/IMRT/VMAT comparison (Cancers 2025).">
+<meta property="og:url" content="https://thanhtaiduong.com/radiobiology-tcp/">
+<meta property="og:image" content="https://thanhtaiduong.com/images/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Clinical Radiobiology Lab: Poisson-LQ TCP, EBRT+TRT & HA-WBRT","applicationCategory":"EducationalApplication","operatingSystem":"Web Browser","url":"https://thanhtaiduong.com/radiobiology-tcp/","author":{"@type":"Person","name":"Thanh-Tai Duong","url":"https://thanhtaiduong.com/"},"description":"Interactive Poisson-LQ Tumor Control Probability (TCP) explorer for rectal cancer (Rad. Phys. Chem. 2025), combined EBRT+TRT prostate BED (J. Nucl. Med. 2024), and HA-WBRT 3D-CRT/IMRT/VMAT comparison (Cancers 2025).","isAccessibleForFree":true}</script>
+<style>
+:root {
+  --bg: #090e1a; --panel: #101829; --card: #152138; --border: #233352;
+  --text: #e8eef8; --muted: #9eb0cc; --accent: #38bdf8; --gold: #f59e0b;
+  --emerald: #34d399; --rose: #fb7185; --violet: #a78bfa;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+header.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 14px 20px; background: var(--panel); border-bottom: 1px solid var(--border);
+}
+.brand { font-weight: 700; font-size: 1.02rem; color: var(--text); text-decoration: none; }
+.brand span { color: var(--accent); }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.badge {
+  font-size: 0.74rem; padding: 3px 9px; border-radius: 999px; font-weight: 600;
+  border: 1px solid var(--border); background: var(--card); color: var(--accent); text-decoration: none;
+}
+.badge.warn { color: var(--gold); border-color: rgba(245,158,11,0.4); }
+.badge.pub  { color: var(--emerald); border-color: rgba(52,211,153,0.4); }
+main.wrap { max-width: 1360px; margin: 0 auto; padding: 18px 20px 36px; }
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr); gap: 18px; }
+@media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+.panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; overflow: hidden; }
+.panel h2 { margin: 0 0 10px; font-size: 1.0rem; color: var(--accent); }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
+.ctrl { display: flex; flex-direction: column; gap: 4px; font-size: 0.83rem; color: var(--muted); min-width: 150px; flex: 1; }
+.ctrl strong { color: var(--text); }
+input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+input[type=search], select, button {
+  background: var(--card); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 7px 11px; font-size: 0.85rem;
+}
+button { cursor: pointer; }
+button.primary { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: 600; }
+button.pill { border-radius: 999px; padding: 5px 11px; font-size: 0.78rem; }
+button.pill.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+canvas { width: 100%; display: block; border-radius: 10px; background: #070c17; border: 1px solid var(--border); }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-top: 12px; }
+.metric { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+.metric .k { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.metric .v { font-size: 1.12rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+.disclaimer {
+  margin-top: 16px; padding: 12px 14px; border-radius: 10px; font-size: 0.82rem;
+  background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.35); color: #fde68a;
+}
+.refs { margin-top: 10px; font-size: 0.8rem; color: var(--muted); }
+.refs a { color: var(--accent); }
+</style></head><body>
+<header class="topbar">
+  <a class="brand" href="/innovation/">&larr; Innovation Hub | <span>Clinical Radiobiology: Poisson-LQ TCP &amp; EBRT+TRT Lab</span></a>
+  <div class="badges">
+    <a class="badge" href="/">About</a><a class="badge" href="/cv/">CV</a>
+    <span class="badge pub">Papers [40, 51, 61] · 2024–2025</span>
+    <span class="badge warn">Model Type: Analytical Poisson-LQ Model + Published Comparisons</span>
+  </div>
+</header>
+<main class="wrap">
+  <div class="controls panel">
+    <label class="ctrl">Radiosensitivity &alpha; (Gy<sup>-1</sup>): <strong id="aV">0.30 Gy<sup>-1</sup></strong>
+      <input id="aS" type="range" min="15" max="45" value="30">
+    </label>
+    <label class="ctrl">Tumor &alpha;/&beta; Ratio (Gy): <strong id="abV">10.0 Gy</strong>
+      <input id="abS" type="range" min="15" max="150" value="100">
+    </label>
+    <label class="ctrl">Dose per Fraction d (Gy): <strong id="dV">2.0 Gy</strong>
+      <input id="dS" type="range" min="18" max="50" value="20">
+    </label>
+    <label class="ctrl">Combined TRT Boost EQD2 (Gy): <strong id="trtV">0 Gy</strong>
+      <input id="trtS" type="range" min="0" max="30" value="0">
+    </label>
+  </div>
+  <div class="grid-2">
+    <section class="panel">
+      <h2>Poisson-LQ Tumor Control Probability TCP(D) = exp(&minus;N<sub>0</sub> &middot; exp(&minus;&alpha;D(1 + d/(&alpha;/&beta;))))</h2>
+      <canvas id="tcpCanvas" width="760" height="390" aria-label="Poisson linear-quadratic TCP dose-response curve"></canvas>
+    </section>
+    <section class="panel">
+      <h2>Published Clinical Insights ([40, 51, 61])</h2>
+      <div style="font-size:0.86rem;color:var(--muted)">
+        <p><strong style="color:var(--accent)">1. Rectal Cancer TCP Sensitivity (<em>Rad. Phys. Chem.</em> 2025):</strong> Small shifts in <code>&alpha;</code> and clonogen density <code>N_0</code> dramatically shift <code>D_50</code> and steepness <code>&gamma;_50</code>; radiobiological modeling should always complement DVH indices.</p>
+        <p><strong style="color:var(--emerald)">2. Combined EBRT + TRT for Prostate DIL (<em>J. Nucl. Med.</em> 2024):</strong> Replacing an EBRT focal boost with <strong>1/4 of conventional standalone TRT activity</strong> achieves target BED synergy while evaluating femoral/organ sparing.</p>
+        <p><strong style="color:var(--gold)">3. HA-WBRT (<em>Cancers</em> 2025, 17:3744):</strong> Both IMRT and VMAT dramatically lower hippocampal dose vs. 3D-CRT while preserving whole-brain PTV coverage; VMAT optimizes delivery time, while IMRT remains feasible in resource-limited clinics.</p>
+      </div>
+    </section>
+  </div>
+  <div class="metrics">
+    <div class="metric"><div class="k">TCP at 50.4 Gy EBRT</div><div class="v" id="mTcp50">0%</div></div>
+    <div class="metric"><div class="k">Total BED (50.4 Gy + TRT)</div><div class="v" id="mBed">60.5 Gy</div></div>
+    <div class="metric"><div class="k">Equivalent EQD2</div><div class="v" id="mEqd2">50.4 Gy</div></div>
+    <div class="metric"><div class="k">Est. D<sub>50</sub> (50% Control)</div><div class="v" id="mD50">52.0 Gy</div></div>
+  </div>
+  <div class="disclaimer"><strong>Educational &amp; Research Disclaimer:</strong> Analytical Poisson Linear-Quadratic (LQ) radiobiological explorer for educational parameter sensitivity (<code>N_0 = 10^7</code> nominal clonogens). NOT validated for clinical prescription modification.</div>
+  <div class="refs"><strong>Published References:</strong> Duong Thanh Tai et al., <em>Radiat. Phys. Chem.</em> 2025 (<a href="https://doi.org/10.1016/j.radphyschem.2025.112741" target="_blank" rel="noopener">DOI ↗</a>); Duong TT et al., <em>J. Nucl. Med.</em> 2024;65(suppl 2):242528; Thach LB, Tai DT et al., <em>Cancers</em> 2025;17:3744 (<a href="https://doi.org/10.3390/cancers17233744" target="_blank" rel="noopener">DOI ↗</a>).</div>
+</main>
+<script>
+const cv = document.getElementById('tcpCanvas'), ctx = cv.getContext('2d');
+let alpha = 0.30, ab = 10.0, dFrac = 2.0, trtEqd2 = 0;
+const N0 = 1e7;
+
+function calcTCP(D) {
+  const bed = D * (1 + dFrac / ab) + trtEqd2 * (1 + 2 / ab);
+  const sf = Math.exp(-alpha * bed);
+  return Math.exp(-N0 * sf);
+}
+
+function draw() {
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  const ox = 56, oy = 335, pw = cv.width - 84, ph = 285;
+  ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(ox, 35); ctx.lineTo(ox, oy); ctx.lineTo(ox+pw, oy); ctx.stroke();
+
+  let d50 = '>90';
+  ctx.beginPath();
+  for (let D = 0; D <= 90; D += 0.5) {
+    const t = calcTCP(D);
+    if (d50 === '>90' && t >= 0.5) d50 = D.toFixed(1) + ' Gy';
+    const x = ox + (D / 90) * pw, y = oy - t * ph;
+    if (D === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3; ctx.stroke();
+
+  // Marker at 50.4 Gy standard rectal EBRT
+  const t50 = calcTCP(50.4);
+  const mx = ox + (50.4 / 90) * pw, my = oy - t50 * ph;
+  ctx.strokeStyle = 'rgba(245,158,11,0.6)'; ctx.setLineDash([4,4]);
+  ctx.beginPath(); ctx.moveTo(mx, oy); ctx.lineTo(mx, my); ctx.lineTo(ox, my); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(mx, my, 6, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#9eb0cc'; ctx.font = '12px system-ui';
+  ctx.fillText('Total EBRT Dose D (0 - 90 Gy)', ox + 240, 372);
+  ctx.fillText('100%', 14, 48); ctx.fillText('50%', 20, oy - ph/2 + 4);
+
+  const bedTot = 50.4 * (1 + dFrac / ab) + trtEqd2 * (1 + 2 / ab);
+  const eqd2 = bedTot / (1 + 2 / ab);
+  document.getElementById('mTcp50').textContent = (t50 * 100).toFixed(1) + '%';
+  document.getElementById('mBed').textContent = bedTot.toFixed(1) + ' Gy';
+  document.getElementById('mEqd2').textContent = eqd2.toFixed(1) + ' Gy';
+  document.getElementById('mD50').textContent = d50;
+}
+document.getElementById('aS').oninput   = e => { alpha = e.target.value / 100; document.getElementById('aV').innerHTML = alpha.toFixed(2) + ' Gy<sup>-1</sup>'; draw(); };
+document.getElementById('abS').oninput  = e => { ab = e.target.value / 10; document.getElementById('abV').textContent = ab.toFixed(1) + ' Gy'; draw(); };
+document.getElementById('dS').oninput   = e => { dFrac = e.target.value / 10; document.getElementById('dV').textContent = dFrac.toFixed(1) + ' Gy'; draw(); };
+document.getElementById('trtS').oninput = e => { trtEqd2 = +e.target.value; document.getElementById('trtV').textContent = trtEqd2 + ' Gy'; draw(); };
+draw();
+</script></body></html>

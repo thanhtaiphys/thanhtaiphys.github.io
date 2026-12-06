@@ -14,6 +14,7 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
 
 <nav class="lab-jump-nav" aria-label="Jump to innovation sections" style="margin-bottom:1.5rem;">
   <a class="lab-jump-pill" href="#studios-3d">★ 3D WebGL Studios (3)</a>
+  <a class="lab-jump-pill" href="#paper-labs-2026">Published Research Labs 2024–2026 (5)</a>
   <a class="lab-jump-pill" href="#equipment-labs">Equipment, Imaging &amp; Transport Labs (6)</a>
   <a class="lab-jump-pill" href="#labs-2d">Paper-Backed Labs &amp; 3b1b Videos (5)</a>
   <a class="lab-jump-pill" href="#software">Open-Source Software &amp; GitHub (8)</a>
@@ -51,6 +52,46 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
       <a class="lab-play-btn" href="/3d-rpt/" target="_blank" rel="noopener" style="text-decoration:none;">Launch 3D RPT ↗</a>
       <a class="doi-link" href="https://doi.org/10.3389/fonc.2025.1600821" target="_blank" rel="noopener">Frontiers 2025 ↗</a>
     </div>
+  </article>
+</div>
+
+<h2 id="paper-labs-2026">Interactive Published Research Showcase (2024–2026 Papers)</h2>
+<p>Interactive explorers built directly from Dr. Thanh-Tai Duong's 2016–2026 peer-reviewed archive — spanning Quantum AI medical imaging, PHITS multilayer proton &amp; LEO satellite shielding, cyclotron <sup>18</sup>F optimization, Poisson-LQ clinical radiobiology, and aneutronic p-<sup>11</sup>B fusion.</p>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1rem;margin-bottom:2rem;">
+  <article class="physics-lab-card" style="margin:0;padding:1.05rem 1.15rem;">
+    <p class="lab-kicker" style="margin-bottom:0.3rem;">RESEARCH ATLAS · 2016–2026 (66 ARCHIVED PAPERS)</p>
+    <h3 style="margin:0 0 0.4rem;font-size:1.04rem;">Interactive 10-Year Research Atlas</h3>
+    <p style="font-size:0.86rem;margin:0 0 0.7rem;">Explore all 66 archived peer-reviewed manuscripts across 8 thematic clusters with a live 2016–2026 publication timeline, keyword search, and direct Lab links.</p>
+    <a class="lab-play-btn" href="/research-atlas/" target="_blank" rel="noopener" style="text-decoration:none;">Launch Research Atlas ↗</a>
+  </article>
+
+  <article class="physics-lab-card" style="margin:0;padding:1.05rem 1.15rem;">
+    <p class="lab-kicker" style="margin-bottom:0.3rem;">PHITS &amp; ISOTOPIA · PAPERS [52, 65, 66, 67]</p>
+    <h3 style="margin:0 0 0.4rem;font-size:1.04rem;">Multilayer Proton, LEO Satellite &amp; <sup>18</sup>F Lab</h3>
+    <p style="font-size:0.86rem;margin:0 0 0.7rem;">Exploded-view Concrete–Iron–PE, 10% Nd-Concrete, and LEO Al–Pb–PE proton barriers (50–250 MeV) plus cyclotron <sup>18</sup>O(p,n)<sup>18</sup>F target optimization (3–30 MeV).</p>
+    <a class="lab-play-btn" href="/proton-shielding/" target="_blank" rel="noopener" style="text-decoration:none;">Launch Shielding &amp; 18F Lab ↗</a>
+  </article>
+
+  <article class="physics-lab-card" style="margin:0;padding:1.05rem 1.15rem;">
+    <p class="lab-kicker" style="margin-bottom:0.3rem;">QUANTUM MEDICAL AI · DIAGNOSTICS 2026 [57, 60, 69]</p>
+    <h3 style="margin:0 0 0.4rem;font-size:1.04rem;">4-Qubit QCNN &amp; Data-Leakage Audit Lab</h3>
+    <p style="font-size:0.86rem;margin:0 0 0.7rem;">Exact 4-qubit variational statevector simulator (RY/CNOT) paired with our 7,200-MRI brain tumor ablation &amp; data-leakage audit (DOI 10.3390/diagnostics16213485).</p>
+    <a class="lab-play-btn" href="/quantum-ai/" target="_blank" rel="noopener" style="text-decoration:none;">Launch Quantum AI Lab ↗</a>
+  </article>
+
+  <article class="physics-lab-card" style="margin:0;padding:1.05rem 1.15rem;">
+    <p class="lab-kicker" style="margin-bottom:0.3rem;">CLINICAL RADIOBIOLOGY · PAPERS [40, 51, 61]</p>
+    <h3 style="margin:0 0 0.4rem;font-size:1.04rem;">Poisson-LQ TCP, EBRT+TRT &amp; HA-WBRT Lab</h3>
+    <p style="font-size:0.86rem;margin:0 0 0.7rem;">Interactive rectal cancer Poisson-LQ TCP sensitivity (<em>Rad. Phys. Chem.</em> 2025), combined EBRT + 1/4-dose TRT BED (<em>JNM</em> 2024), and HA-WBRT (<em>Cancers</em> 2025).</p>
+    <a class="lab-play-btn" href="/radiobiology-tcp/" target="_blank" rel="noopener" style="text-decoration:none;">Launch Radiobiology Lab ↗</a>
+  </article>
+
+  <article class="physics-lab-card" style="margin:0;padding:1.05rem 1.15rem;">
+    <p class="lab-kicker" style="margin-bottom:0.3rem;">ANEUTRONIC FUSION · FRONT. NUCL. ENG. 2026 [59]</p>
+    <h3 style="margin:0 0 0.4rem;font-size:1.04rem;">p-<sup>11</sup>B Fusion Lawson Criterion Explorer</h3>
+    <p style="font-size:0.86rem;margin:0 0 0.7rem;">Explore ion temperature (75–500 keV) and T<sub>e</sub>/T<sub>i</sub> hot-ion power balance comparing fusion gain vs. bremsstrahlung losses (DOI 10.3389/fnuen.2026.1714531).</p>
+    <a class="lab-play-btn" href="/pb11-fusion/" target="_blank" rel="noopener" style="text-decoration:none;">Launch p-11B Fusion Lab ↗</a>
   </article>
 </div>
 

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>Aneutronic Proton-Boron-11 (p-11B) Fusion Lawson Criterion Explorer | Thanh-Tai Duong, Ph.D.</title>
+<meta name="description" content="Interactive plasma ion temperature (75-500 keV) and Te/Ti ratio explorer demonstrating fusion power vs bremsstrahlung losses from Dr. Thanh-Tai Duong's Frontiers in Nuclear Engineering (2026) paper.">
+<link rel="canonical" href="https://thanhtaiduong.com/pb11-fusion/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aneutronic Proton-Boron-11 (p-11B) Fusion Lawson Criterion Explorer | ThanhTaiDuong.com">
+<meta property="og:description" content="Interactive plasma ion temperature (75-500 keV) and Te/Ti ratio explorer demonstrating fusion power vs bremsstrahlung losses from Dr. Thanh-Tai Duong's Frontiers in Nuclear Engineering (2026) paper.">
+<meta property="og:url" content="https://thanhtaiduong.com/pb11-fusion/">
+<meta property="og:image" content="https://thanhtaiduong.com/images/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Aneutronic Proton-Boron-11 (p-11B) Fusion Lawson Criterion Explorer","applicationCategory":"EducationalApplication","operatingSystem":"Web Browser","url":"https://thanhtaiduong.com/pb11-fusion/","author":{"@type":"Person","name":"Thanh-Tai Duong","url":"https://thanhtaiduong.com/"},"description":"Interactive plasma ion temperature (75-500 keV) and Te/Ti ratio explorer demonstrating fusion power vs bremsstrahlung losses from Dr. Thanh-Tai Duong's Frontiers in Nuclear Engineering (2026) paper.","isAccessibleForFree":true}</script>
+<style>
+:root {
+  --bg: #090e1a; --panel: #101829; --card: #152138; --border: #233352;
+  --text: #e8eef8; --muted: #9eb0cc; --accent: #38bdf8; --gold: #f59e0b;
+  --emerald: #34d399; --rose: #fb7185; --violet: #a78bfa;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+header.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 14px 20px; background: var(--panel); border-bottom: 1px solid var(--border);
+}
+.brand { font-weight: 700; font-size: 1.02rem; color: var(--text); text-decoration: none; }
+.brand span { color: var(--accent); }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.badge {
+  font-size: 0.74rem; padding: 3px 9px; border-radius: 999px; font-weight: 600;
+  border: 1px solid var(--border); background: var(--card); color: var(--accent); text-decoration: none;
+}
+.badge.warn { color: var(--gold); border-color: rgba(245,158,11,0.4); }
+.badge.pub  { color: var(--emerald); border-color: rgba(52,211,153,0.4); }
+main.wrap { max-width: 1360px; margin: 0 auto; padding: 18px 20px 36px; }
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr); gap: 18px; }
+@media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+.panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; overflow: hidden; }
+.panel h2 { margin: 0 0 10px; font-size: 1.0rem; color: var(--accent); }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
+.ctrl { display: flex; flex-direction: column; gap: 4px; font-size: 0.83rem; color: var(--muted); min-width: 150px; flex: 1; }
+.ctrl strong { color: var(--text); }
+input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+input[type=search], select, button {
+  background: var(--card); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 7px 11px; font-size: 0.85rem;
+}
+button { cursor: pointer; }
+button.primary { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: 600; }
+button.pill { border-radius: 999px; padding: 5px 11px; font-size: 0.78rem; }
+button.pill.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+canvas { width: 100%; display: block; border-radius: 10px; background: #070c17; border: 1px solid var(--border); }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-top: 12px; }
+.metric { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+.metric .k { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.metric .v { font-size: 1.12rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+.disclaimer {
+  margin-top: 16px; padding: 12px 14px; border-radius: 10px; font-size: 0.82rem;
+  background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.35); color: #fde68a;
+}
+.refs { margin-top: 10px; font-size: 0.8rem; color: var(--muted); }
+.refs a { color: var(--accent); }
+</style></head><body>
+<header class="topbar">
+  <a class="brand" href="/innovation/">&larr; Innovation Hub | <span>Aneutronic p-<sup>11</sup>B Fusion Lawson Criterion Explorer</span></a>
+  <div class="badges">
+    <a class="badge" href="/">About</a><a class="badge" href="/cv/">CV</a>
+    <span class="badge pub">Frontiers in Nuclear Engineering · Feb 2026</span>
+    <span class="badge warn">Model Type: Analytical Plasma Power-Balance Model</span>
+  </div>
+</header>
+<main class="wrap">
+  <div class="controls panel">
+    <label class="ctrl">Ion Temperature T<sub>i</sub> (75&ndash;500 keV): <strong id="tiV">250 keV</strong>
+      <input id="tiS" type="range" min="75" max="500" step="5" value="250">
+    </label>
+    <label class="ctrl">Electron-to-Ion Ratio T<sub>e</sub>/T<sub>i</sub>: <strong id="rV">0.50 (Hot-Ion Mode)</strong>
+      <input id="rS" type="range" min="20" max="100" step="5" value="50">
+    </label>
+    <label class="ctrl">Boron Fuel Fraction &epsilon; = n<sub>B</sub>/n<sub>p</sub>: <strong id="epV">0.15</strong>
+      <input id="epS" type="range" min="5" max="35" value="15">
+    </label>
+  </div>
+  <div class="grid-2">
+    <section class="panel">
+      <h2>Fusion Power Density (P<sub>fus</sub>) vs. Bremsstrahlung Loss (P<sub>brem</sub>) Across 75&ndash;500 keV</h2>
+      <canvas id="fuCanvas" width="760" height="390" aria-label="p-11B fusion power vs bremsstrahlung loss chart"></canvas>
+    </section>
+    <section class="panel">
+      <h2>Core Physics Finding (DOI 10.3389/fnuen.2026.1714531)</h2>
+      <div style="font-size:0.86rem;color:var(--muted)">
+        <p><strong style="color:var(--text)">Reaction:</strong> <code>p + <sup>11</sup>B &rarr; 3 &alpha; + 8.7 MeV</code> (aneutronic — virtually zero neutron activation!).</p>
+        <p><strong style="color:var(--rose)">Thermal Equilibrium Barrier (T<sub>e</sub> = T<sub>i</sub>):</strong> Because boron has <code>Z = 5</code>, relativistic bremsstrahlung radiation (scaling with <code>Z<sub>eff</sub></code> and <code>T<sub>e</sub><sup>1/2</sup></code>) exceeds fusion power across 75&ndash;500 keV — making self-sustained thermal ignition unattainable at <code>T<sub>e</sub> = T<sub>i</sub></code>.</p>
+        <p><strong style="color:var(--emerald)">Hot-Ion Window (T<sub>e</sub> &lt; T<sub>i</sub>):</strong> Lowering <code>T<sub>e</sub>/T<sub>i</sub> &le; 0.5</code> suppresses bremsstrahlung enough for <code>P<sub>fus</sub> &gt; P<sub>brem</sub></code> near <code>T<sub>i</sub> ~ 200&ndash;350 keV</code>, opening a finite Lawson ignition window.</p>
+      </div>
+    </section>
+  </div>
+  <div class="metrics">
+    <div class="metric"><div class="k">Power Ratio P<sub>fus</sub> / P<sub>brem</sub></div><div class="v" id="mRatio">1.28x</div></div>
+    <div class="metric"><div class="k">Ignition Regime</div><div class="v" id="mStatus" style="color:var(--emerald)">Window Open</div></div>
+    <div class="metric"><div class="k">Electron Temp T<sub>e</sub></div><div class="v" id="mTe">125 keV</div></div>
+    <div class="metric"><div class="k">Effective Charge Z<sub>eff</sub></div><div class="v" id="mZeff">2.71</div></div>
+  </div>
+  <div class="disclaimer"><strong>Educational &amp; Research Disclaimer:</strong> Analytical reactivity &amp; relativistic bremsstrahlung power-balance visualization illustrating the physics trends established in Ahmad IM, Husin AD, Duong Thanh Tai* et al., <em>Frontiers in Nuclear Engineering</em> (2026). For exact tabulated cross-section integrals, consult the published paper.</div>
+  <div class="refs"><strong>Published Reference:</strong> Ahmad IM, Husin AD, Duong Thanh Tai*, Tamam N, Sulieman A, Yani S*. <em>Evaluation of the Lawson criterion for aneutronic proton-boron-11 fusion: effects of ion temperature and bremsstrahlung losses.</em> <em>Front. Nucl. Eng.</em> 2026 (<a href="https://doi.org/10.3389/fnuen.2026.1714531" target="_blank" rel="noopener">DOI: 10.3389/fnuen.2026.1714531 ↗</a>).</div>
+</main>
+<script>
+const cv = document.getElementById('fuCanvas'), ctx = cv.getContext('2d');
+let Ti = 250, ratio = 0.50, eps = 0.15;
+
+// Smooth analytical fit capturing p-11B <sigma*v> peak near 250-320 keV & relativistic bremsstrahlung scaling
+function powerBalance(T, r, ep) {
+  const Te = T * r;
+  const neFactor = 1 + 5 * ep;
+  const zEff = (1 + 25 * ep) / neFactor;
+  // Relative fusion reactivity shape peaking around 280 keV
+  const sigV = Math.exp(-Math.pow((Math.log(T / 285)) / 0.72, 2));
+  const pFus = 1.65 * (ep / Math.pow(1 + ep, 2)) * sigV * 4.5;
+  // Relativistic bremsstrahlung scaling ~ n_e * sum(n_i Z_i^2) * sqrt(Te) * (1 + relativistic term)
+  const pBrem = 0.048 * neFactor * (1 + 25 * ep) * Math.sqrt(Te / 100) * (1 + 0.0038 * Te);
+  return { pFus, pBrem, Te, zEff };
+}
+
+function draw() {
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  const ox = 56, oy = 335, pw = cv.width - 84, ph = 285;
+  ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(ox, 35); ctx.lineTo(ox, oy); ctx.lineTo(ox+pw, oy); ctx.stroke();
+
+  const pts = [];
+  let maxP = 0.1;
+  for (let T = 75; T <= 500; T += 5) {
+    const res = powerBalance(T, ratio, eps);
+    pts.push({ T, ...res });
+    maxP = Math.max(maxP, res.pFus, res.pBrem);
+  }
+  // Draw P_fus (emerald) and P_brem (rose)
+  ctx.beginPath();
+  pts.forEach((p, i) => { const x = ox + ((p.T - 75)/425)*pw, y = oy - (p.pFus/maxP)*ph; if (i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); });
+  ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3; ctx.stroke();
+
+  ctx.beginPath();
+  pts.forEach((p, i) => { const x = ox + ((p.T - 75)/425)*pw, y = oy - (p.pBrem/maxP)*ph; if (i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); });
+  ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 3; ctx.stroke();
+
+  // Current Ti vertical marker
+  const cur = powerBalance(Ti, ratio, eps);
+  const mx = ox + ((Ti - 75)/425)*pw;
+  ctx.strokeStyle = 'rgba(56,189,248,0.6)'; ctx.setLineDash([4,4]);
+  ctx.beginPath(); ctx.moveTo(mx, 35); ctx.lineTo(mx, oy); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = '#34d399'; ctx.font = '12px system-ui'; ctx.fillText('Green: Fusion Power (P_fus)', ox + 14, 56);
+  ctx.fillStyle = '#fb7185'; ctx.fillText('Red: Bremsstrahlung Loss (P_brem)', ox + 14, 74);
+  ctx.fillStyle = '#9eb0cc'; ctx.fillText('Ion Temperature T_i (75 - 500 keV)', ox + 225, 372);
+
+  const pr = cur.pFus / cur.pBrem;
+  document.getElementById('mRatio').textContent = pr.toFixed(2) + 'x';
+  document.getElementById('mStatus').textContent = pr > 1.0 ? 'Net Gain Window (P_fus > P_brem)' : 'Radiation Dominated (No Ignition)';
+  document.getElementById('mStatus').style.color = pr > 1.0 ? '#34d399' : '#fb7185';
+  document.getElementById('mTe').textContent = Math.round(cur.Te) + ' keV';
+  document.getElementById('mZeff').textContent = cur.zEff.toFixed(2);
+}
+document.getElementById('tiS').oninput = e => { Ti = +e.target.value; document.getElementById('tiV').textContent = Ti + ' keV'; draw(); };
+document.getElementById('rS').oninput  = e => { ratio = e.target.value / 100; document.getElementById('rV').textContent = ratio.toFixed(2) + (ratio >= 0.95 ? ' (Thermal Eq.)' : ' (Hot-Ion)'); draw(); };
+document.getElementById('epS').oninput = e => { eps = e.target.value / 100; document.getElementById('epV').textContent = eps.toFixed(2); draw(); };
+draw();
+</script></body></html>
