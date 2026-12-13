@@ -1,0 +1,62 @@
+name: PABWMT Weekly SEO & GEO Cloud Health Monitor
+
+on:
+  schedule:
+    # Every Monday at 13:00 UTC (7:00 AM America/Chicago CST / 8:00 AM CDT)
+    - cron: "0 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  seo-geo-cloud-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify Live Website, 8 AI Crawlers, Schema.org & Core Pages
+        run: |
+          python3 - <<'PY'
+          import json, re, sys, urllib.request
+
+          BASE = "https://thanhtaiduong.com"
+          CRAWLERS = [
+              ("OAI-SearchBot", "Mozilla/5.0 (compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot)"),
+              ("ChatGPT-User", "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot"),
+              ("Googlebot", "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"),
+              ("bingbot", "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)"),
+              ("PerplexityBot", "Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)"),
+              ("Perplexity-User", "Mozilla/5.0 (compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)"),
+              ("Claude-SearchBot", "Mozilla/5.0 (compatible; Claude-SearchBot/1.0; +https://claude.com/crawling)"),
+              ("Claude-User", "Mozilla/5.0 (compatible; Claude-User/1.0; +https://claude.com/crawling)"),
+          ]
+          PAGES = [
+              "/", "/research/", "/research/ai-adaptive-radiotherapy-physics/",
+              "/clinical-experience/", "/publications/", "/innovation/",
+              "/editorial-service/", "/teaching-presentations/", "/cv/",
+              "/contact/", "/tu-van/", "/tu-van/commissioning-qa-linac-halcyon-aapm/",
+              "/3d-vmat/", "/3d-brachy/", "/3d-rpt/", "/robots.txt", "/sitemap.xml",
+          ]
+
+          failures = []
+          for name, ua in CRAWLERS:
+              req = urllib.request.Request(BASE + "/", headers={"User-Agent": ua})
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  body = r.read().decode("utf-8", errors="replace")
+                  ok = (r.status == 200 and '"Person"' in body and '"ProfilePage"' in body and "G-VJ1JZE6ZYK" in body)
+                  print(f"CRAWLER {name}: HTTP {r.status} PASS={ok}")
+                  if not ok:
+                      failures.append(f"Crawler {name}")
+
+          for path in PAGES:
+              req = urllib.request.Request(BASE + path, headers={"User-Agent": "PABWMT-Cloud-Monitor/1.0"})
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  ok = (r.status == 200)
+                  print(f"PAGE {path}: HTTP {r.status}")
+                  if not ok:
+                      failures.append(f"Page {path} ({r.status})")
+
+          if failures:
+              print("CLOUD_HEALTH_FAIL:", failures)
+              sys.exit(1)
+          print("CLOUD_HEALTH_PASS: 8/8 AI Crawlers + 17/17 Core URLs OK")
+          PY
