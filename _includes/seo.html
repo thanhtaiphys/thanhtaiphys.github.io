@@ -67,22 +67,20 @@ with base_path so the result is always absolute.
   <link rel="canonical" href="{{ page.url | prepend: seo_url | replace: "/index.html", "/" }}">
 {% endif %}
 
-{% comment %} Twitter/X card tags are only emitted when the site configures a
-Twitter username (site.twitter.username), matching upstream behavior.
-{% endcomment %}
+{% comment %} Social Card (Twitter/X & rich preview fallback) always emitted for clean link previews {% endcomment %}
+{% if seo_image_abs %}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ seo_image_abs }}">
+{% else %}
+  <meta name="twitter:card" content="summary">
+{% endif %}
+<meta name="twitter:title" content="{{ seo_title }}">
+<meta name="twitter:description" content="{{ seo_description }}">
+{% if canonical_url %}
+  <meta name="twitter:url" content="{{ canonical_url }}">
+{% endif %}
 {% if site.twitter.username %}
   <meta name="twitter:site" content="@{{ site.twitter.username | replace: "@", "" }}">
-  <meta name="twitter:title" content="{{ page.title | default: site.title | markdownify | strip_html | strip_newlines | escape_once }}">
-  <meta name="twitter:description" content="{{ seo_description }}">
-  {% if canonical_url %}
-    <meta name="twitter:url" content="{{ canonical_url }}">
-  {% endif %}
-  {% if seo_image_abs %}
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="{{ seo_image_abs }}">
-  {% else %}
-    <meta name="twitter:card" content="summary">
-  {% endif %}
   {% if seo_author_twitter %}
     <meta name="twitter:creator" content="@{{ seo_author_twitter }}">
   {% endif %}
@@ -105,22 +103,7 @@ Twitter username (site.twitter.username), matching upstream behavior.
   <link rel="next" href="{{ paginator.next_page_path | prepend: seo_url }}">
 {% endif %}
 
-{% if site.social %}
-  <script type="application/ld+json">
-    {
-      "@context" : "https://schema.org",
-      "@type" : "{% if site.social.type %}{{ site.social.type }}{% else %}Person{% endif %}",
-      "name" : "{{ site.social.name | default: site.name }}",
-      "alternateName" : ["Thanh Tai Duong", "Duong Thanh Tai"],
-      "@id" : "{{ seo_url }}#person",
-      "url" : {{ seo_url | jsonify }},
-      "jobTitle" : "Therapeutic Medical Physicist, Researcher, and Lecturer",
-      "description" : {{ site.description | jsonify }},
-      "knowsAbout" : ["Radiation therapy physics", "Medical imaging", "Monte Carlo dosimetry", "Radiotheranostics"],
-      "sameAs" : {{ site.social.links | jsonify }}
-    }
-  </script>
-{% endif %}
+{% comment %} Authoritative unified Schema.org @graph (WebSite + Person + ProfilePage) is emitted once in _includes/head/custom.html to prevent duplicate Person/Organization blocks. {% endcomment %}
 
 {% if site.google_site_verification %}
   <meta name="google-site-verification" content="{{ site.google_site_verification }}" />
@@ -142,11 +125,11 @@ Twitter username (site.twitter.username), matching upstream behavior.
 {% if page.date %}
   <meta property="og:type" content="article">
 {% endif %}
-{% comment %} og:description comes from the page excerpt, or falls back to site.og_description; it is not emitted otherwise. {% endcomment %}
-{% if page.excerpt %}
-  <meta property="og:description" name="description" content="{{ seo_description }}">
+{% comment %} og:description uses property only (single meta name="description" is emitted above). {% endcomment %}
+{% if page.excerpt or page.description %}
+  <meta property="og:description" content="{{ seo_description }}">
 {% elsif site.og_description %}
-  <meta property="og:description" name="description" content="{{ site.og_description }}">
+  <meta property="og:description" content="{{ site.og_description }}">
 {% endif %}
 {% if seo_url %}
   <meta property="og:url" content="{{ page.url | prepend: seo_url | replace: "/index.html", "/" }}">
@@ -164,13 +147,4 @@ Twitter username (site.twitter.username), matching upstream behavior.
   {% endif %}
 {% endif %}
 
-{% if site.og_image %}
-  <script type="application/ld+json">
-    {
-      "@context": "http://schema.org",
-      "@type": "Organization",
-      "url": {{ seo_url | jsonify }},
-      "logo": {{ site.og_image | prepend: "/images/" | prepend: base_path | jsonify }}
-    }
-  </script>
-{% endif %}
+{% comment %} Legacy non-HTTPS Organization JSON-LD removed in favor of unified https://schema.org @graph in _includes/head/custom.html {% endcomment %}

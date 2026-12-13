@@ -24,44 +24,105 @@
 <link rel="icon" href="/images/favicon.ico"/>
 <meta name="theme-color" content="#1b365d"/>
 
-<!-- Structured Academic Identity (Schema.org Person JSON-LD) -->
+<!-- Reciprocal bilingual hreflang between English homepage and Vietnamese advisory page -->
+{% if page.url == "/" %}
+<link rel="alternate" hreflang="en" href="https://thanhtaiduong.com/" />
+<link rel="alternate" hreflang="vi" href="https://thanhtaiduong.com/tu-van/" />
+<link rel="alternate" hreflang="x-default" href="https://thanhtaiduong.com/" />
+{% endif %}
+
+<!-- Unified Authoritative Structured Academic Identity (Schema.org @graph: WebSite + Person + ProfilePage) -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Thanh-Tai Duong",
-  "alternateName": ["Thanh Tai Duong", "Duong Thanh Tai", "T. T. Duong"],
-  "honorificSuffix": "Ph.D.",
-  "jobTitle": "Therapeutic Medical Physicist & Researcher",
-  "url": "https://thanhtaiduong.com/",
-  "image": "https://thanhtaiduong.com/images/thanh-tai-duong-profile.png",
-  "email": "mailto:thanhtaiphys@gmail.com",
-  "worksFor": [
-    { "@type": "Organization", "name": "Jaeger Corporation — Spencer Hospital (Abben Cancer Center)" },
-    { "@type": "Organization", "name": "Robarts Research Institute, Western University" }
-  ],
-  "alumniOf": {
-    "@type": "CollegeOrUniversity",
-    "name": "Viet Nam National University Ho Chi Minh City – University of Science"
-  },
-  "knowsAbout": [
-    "Therapeutic Medical Physics",
-    "Radiation Oncology",
-    "Monte Carlo Dosimetry",
-    "EGSnrc",
-    "Radiotheranostics",
-    "Brachytherapy",
-    "Image-Guided Radiotherapy",
-    "Quantitative Medical Imaging",
-    "Adaptive Radiotherapy"
-  ],
-  "sameAs": [
-    "https://orcid.org/0000-0001-7276-8105",
-    "https://scholar.google.com/citations?hl=en&user=D_fwrx4AAAAJ",
-    "https://www.scopus.com/authid/detail.uri?authorId=57194330291",
-    "https://www.researchgate.net/profile/Thanh-Tai-Duong",
-    "https://www.linkedin.com/in/drduongthanhtai/",
-    "https://github.com/thanhtaiphys"
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://thanhtaiduong.com/#website",
+      "url": "https://thanhtaiduong.com/",
+      "name": "Thanh-Tai Duong, Ph.D.",
+      "description": "Academic portfolio, publications, editorial service, and interactive 3D medical physics labs of Thanh-Tai Duong, Ph.D.",
+      "inLanguage": ["en-US", "vi-VN"],
+      "publisher": { "@id": "https://thanhtaiduong.com/#person" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://thanhtaiduong.com/#person",
+      "name": "Thanh-Tai Duong",
+      "givenName": "Thanh-Tai",
+      "familyName": "Duong",
+      "alternateName": ["Thanh Tai Duong", "Duong Thanh Tai", "T. T. Duong", "TS. Dương Thanh Tài"],
+      "honorificSuffix": "Ph.D.",
+      "jobTitle": "Therapeutic Medical Physicist, Researcher, and Lecturer",
+      "description": "Iowa-licensed therapeutic medical physicist (RTH10115), Associate Editor of Medical Physics and Radiation Physics and Chemistry, and researcher in radiation oncology physics, Monte Carlo dosimetry, quantitative imaging, and radiotheranostics.",
+      "url": "https://thanhtaiduong.com/",
+      "mainEntityOfPage": "https://thanhtaiduong.com/",
+      "image": {
+        "@type": "ImageObject",
+        "@id": "https://thanhtaiduong.com/#portrait",
+        "url": "https://thanhtaiduong.com/images/thanh-tai-duong-profile.png",
+        "contentUrl": "https://thanhtaiduong.com/images/thanh-tai-duong-profile.png",
+        "width": 1254,
+        "height": 1254,
+        "caption": "Thanh-Tai Duong, Ph.D. — Therapeutic Medical Physicist"
+      },
+      "email": "mailto:thanhtaiphys@gmail.com",
+      "identifier": [
+        { "@type": "PropertyValue", "propertyID": "ORCID", "value": "0000-0001-7276-8105" },
+        { "@type": "PropertyValue", "propertyID": "Scopus Author ID", "value": "57194330291" },
+        { "@type": "PropertyValue", "propertyID": "Iowa Therapeutic Medical Physicist License", "value": "RTH10115" }
+      ],
+      "hasCredential": [
+        { "@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "Ph.D. in Atomic and Nuclear Physics (Medical Physics)" },
+        { "@type": "EducationalOccupationalCredential", "credentialCategory": "license", "name": "Iowa Licensed Therapeutic Medical Physicist (RTH10115)" },
+        { "@type": "EducationalOccupationalCredential", "credentialCategory": "certification", "name": "Authorized Medical Physicist (AMP) — Brachytherapy" }
+      ],
+      "worksFor": [
+        { "@type": "Organization", "name": "Jaeger Corporation — Spencer Hospital (Abben Cancer Center)", "url": "https://www.jaegercorporation.com/our-team/thanh-tai-duong" },
+        { "@type": "Organization", "name": "Robarts Research Institute, Western University" },
+        { "@type": "Organization", "name": "Department of Medical Physics, Nguyen Tat Thanh University" }
+      ],
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Viet Nam National University Ho Chi Minh City – University of Science"
+      },
+      "memberOf": [
+        { "@type": "Organization", "name": "American Association of Physicists in Medicine (AAPM)" },
+        { "@type": "Organization", "name": "Canadian Organization of Medical Physicists (COMP)" },
+        { "@type": "Organization", "name": "International Radiation Physics Society (IRPS)" },
+        { "@type": "Organization", "name": "Vietnam Association for Medical Physics (VSMP)" }
+      ],
+      "knowsAbout": [
+        "Therapeutic Medical Physics",
+        "Radiation Oncology Physics",
+        "Monte Carlo Dosimetry",
+        "EGSnrc and egs_brachy",
+        "Radiotheranostics (177Lu-PSMA-617 and 225Ac)",
+        "HDR and LDR Brachytherapy",
+        "Image-Guided Radiotherapy and MV-CBCT Dosimetry",
+        "Halcyon and Elekta LINAC Quality Assurance",
+        "Quantitative Medical Imaging",
+        "Adaptive Radiotherapy"
+      ],
+      "sameAs": [
+        "https://orcid.org/0000-0001-7276-8105",
+        "https://scholar.google.com/citations?hl=en&user=D_fwrx4AAAAJ",
+        "https://www.scopus.com/authid/detail.uri?authorId=57194330291",
+        "https://www.researchgate.net/profile/Thanh-Tai-Duong",
+        "https://www.linkedin.com/in/drduongthanhtai/",
+        "https://github.com/thanhtaiphys",
+        "https://www.jaegercorporation.com/our-team/thanh-tai-duong"
+      ]
+    }{% if page.url == "/" %},
+    {
+      "@type": "ProfilePage",
+      "@id": "https://thanhtaiduong.com/#profilepage",
+      "url": "https://thanhtaiduong.com/",
+      "name": "Thanh-Tai Duong, Ph.D. — Academic Profile & Medical Physics Research Portfolio",
+      "isPartOf": { "@id": "https://thanhtaiduong.com/#website" },
+      "mainEntity": { "@id": "https://thanhtaiduong.com/#person" },
+      "inLanguage": "en-US"
+    }{% endif %}
   ]
 }
 </script>
