@@ -56,7 +56,7 @@ My research is built on long-term, multi-institutional collaborations across Nor
 - Which computational and AI-assisted methods achieve clinical utility while remaining interpretable and leakage-free?
 - How can advanced radiotherapy technologies be commissioned, verified, and taught safely across diverse clinical settings?
 
-<div class="research-note"><strong>Open to collaboration.</strong> I welcome collaborative projects spanning radiation oncology physics, adaptive radiotherapy, Monte Carlo dosimetry, quantitative imaging, and multi-center validation. See the <a href="/publications/">complete 69-record bibliography</a>, explore the <a href="/innovation/">Innovation &amp; Open-Source Software Hub</a>, or <a href="/contact/">get in touch</a>.</div>
+<div class="research-note"><strong>Open to collaboration.</strong> I welcome collaborative projects spanning radiation oncology physics, adaptive radiotherapy, Monte Carlo dosimetry, quantitative imaging, and multi-center validation. See the <a href="/publications/">complete 69-record bibliography</a>, read the <a href="/research/ai-adaptive-radiotherapy-physics/">Adaptive Radiotherapy &amp; Quantitative Physics Synthesis</a> (<a href="/tu-van/commissioning-qa-linac-halcyon-aapm/">bản tiếng Việt về Commissioning &amp; QA Halcyon</a>), explore the <a href="/innovation/">Innovation &amp; Open-Source Software Hub</a>, or <a href="/contact/">get in touch</a>.</div>
 
 ## Research Projects Dashboard
 

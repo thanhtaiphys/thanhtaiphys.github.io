@@ -1,0 +1,102 @@
+---
+layout: single
+title: "AI & Quantitative Physics for Adaptive Radiotherapy"
+permalink: /research/ai-adaptive-radiotherapy-physics/
+author_profile: true
+description: "Peer-reviewed medical physics synthesis by Thanh-Tai Duong, Ph.D. (Executive Guest Editor, Radiation Physics and Chemistry 2027 Special Issue): Varian Halcyon O-ring workflows, stratified daily MV-CBCT NTCP/EAR (JACMP 2025 e70414), MLC logfile QA, and leakage-aware quantum-classical MRI benchmarking."
+---
+
+Online and offline **adaptive radiotherapy (ART)** promises tighter target margins and improved organ-at-risk (OAR) sparing by accounting for inter-fraction and intra-fraction anatomical changes. Translating rapid O-ring linear accelerators, daily cone-beam CT (CBCT), and machine-learning pipelines into safe routine clinical practice requires rigorous medical physics evidence—spanning beam commissioning, multi-leaf collimator (MLC) delivery fidelity, imaging-dose risk stratification, and leakage-free AI benchmarking.
+
+<div class="cfp-callout" role="region" aria-label="2027 Special Issue Call for Papers">
+  <p class="section-kicker">OPEN CALL FOR PAPERS · JANUARY 25 – JUNE 30, 2027 · RADIATION PHYSICS AND CHEMISTRY (ELSEVIER)</p>
+  <h3>Special Issue: Artificial Intelligence for Adaptive Radiotherapy</h3>
+  <p>As <strong>Executive Guest Editor</strong>—together with co-editors <strong>Prof. James C. L. Chow</strong> (University of Toronto) and <strong>Dr. Sébastien A. A. Gros</strong> (Loyola University Chicago)—I invite original research articles and comprehensive reviews on <em>Artificial Intelligence for Adaptive Radiotherapy: From Imaging and Dosimetry to Intelligent Radiation Physics</em>, spanning auto-segmentation, synthetic CT, online plan adaptation, independent dose verification, and clinical QA.</p>
+  <p><a class="btn btn--primary" href="https://www.sciencedirect.com/special-issue/338344/artificial-intelligence-for-adaptive-radiotherapy-from-imaging-and-dosimetry-to-intelligent-radiation-physics" target="_blank" rel="noopener">View Special Issue on ScienceDirect ↗</a> &nbsp; <a class="doi-link" href="/editorial-service/">Full Editorial Service →</a></p>
+</div>
+
+## Verified Publication Reference Matrix (Exact DOIs & Study Identifiers)
+
+To ensure unambiguous citation accuracy across clinical physics teams and scholarly databases, each peer-reviewed publication synthesized below is listed with its exact journal, article identifier, and DOI:
+
+| Pillar | Published Study | Journal & Year | Exact Identifier / DOI | Interactive Lab / Code |
+| :--- | :--- | :--- | :--- | :--- |
+| **O-Ring LINAC** | Clinical applications of the Halcyon O-ring linear accelerator in radiation therapy (systematic review) | *Physica Medica*, 150, 107206 (2026) | [`10.1016/j.ejmp.2026.107206`](https://doi.org/10.1016/j.ejmp.2026.107206) | [3D VMAT Studio](/3d-vmat/) · [LINAC Anatomy](/linac-anatomy/) |
+| **Daily CBCT Setup** | Enhancing patient positioning accuracy: Evaluating daily cone beam CT in the Halcyon system | *Jpn. J. Clin. Oncol.*, 55(8), 925–932 (2025) | [`10.1093/jjco/hyaf067`](https://doi.org/10.1093/jjco/hyaf067) | [4D Respiratory VMAT](/vmat-4d/) |
+| **Imaging Dose Risk** | From standard to stratified: Modeling NTCP and EAR to personalize daily MV-CBCT in radiotherapy *(n = 67 Halcyon patients)* | *JACMP*, 26, **e70414** (2025) | [`10.1002/acm2.70414`](https://doi.org/10.1002/acm2.70414) | [Lab 05](/research/#lab-cbct) · [`CBCT_Imaging_Analysis`](https://github.com/thanhtaiphys/CBCT_Imaging_Analysis) |
+| **MLC Delivery QA** | Evaluation of multi-leaf collimator accuracy in Halcyon system using logfile analysis | *Radiat. Phys. Chem.*, 236, 112741 (2025) | [`10.1016/j.radphyschem.2025.112741`](https://doi.org/10.1016/j.radphyschem.2025.112741) | [3D VMAT Studio](/3d-vmat/) |
+| **Commissioning** | Examining beam matching in the commissioning of a Halcyon accelerator | *Nucl. Sci. Eng.*, 199(2), 314–324 (2025) | [`10.1080/00295639.2024.2366733`](https://doi.org/10.1080/00295639.2024.2366733) | [Clinical Experience](/clinical-experience/) |
+| **CT Calibration** | Scanning protocol influence on relative electron density–CT number calibrations for a Halcyon linac | *Radiat. Phys. Chem.*, 236, 112760 (2025) | [`10.1016/j.radphyschem.2025.112760`](https://doi.org/10.1016/j.radphyschem.2025.112760) | [Phantom Viewer](/phantom-viewer/) |
+| **Leakage-Aware AI** | Does the Quantum Layer Help? A Leakage-Aware Benchmark of Hybrid Quantum–Classical Models for Brain Tumor MRI Classification | *Diagnostics*, 16(21), 3485 (2026) | [`10.3390/diagnostics16213485`](https://doi.org/10.3390/diagnostics16213485) | [Quantum AI Lab](/quantum-ai/) |
+
+---
+
+## 1. O-Ring LINAC Integration & Daily CBCT Precision
+
+Fast bore-based linear accelerators such as the Varian Halcyon™ O-ring system have accelerated high-throughput image-guided radiotherapy (IGRT) and established the mechanical and imaging foundation for Ethos™ online adaptation.
+
+- **Global Clinical Synthesis:** Our systematic review in *Physica Medica* (2026; [`10.1016/j.ejmp.2026.107206`](https://doi.org/10.1016/j.ejmp.2026.107206)) evaluated clinical efficacy, workflow efficiency, and daily imaging integration across global Halcyon implementations.
+- **Daily Setup Verification:** Retrospective analysis of daily CBCT positioning accuracy on Halcyon in the *Japanese Journal of Clinical Oncology* (2025; [`10.1093/jjco/hyaf067`](https://doi.org/10.1093/jjco/hyaf067)) quantified inter-fraction setup shifts across anatomical sites to guide clinical PTV margin evaluation.
+- **Hands-On 3D Comparison:** Explore O-ring vs. C-arm VMAT gantry dynamics, dynamic MLC modulation, and volumetric isodose sculpting in the [3D VMAT Radiotherapy Studio](/3d-vmat/) and inspect respiratory gating geometry in the [4D Respiratory Motion VMAT Lab](/vmat-4d/).
+
+## 2. Stratified Daily MV-CBCT Imaging Dose: ΔNTCP & Schneider EAR
+
+Daily imaging is indispensable for adaptive workflows, yet repeated megavoltage CBCT (MV-CBCT) exposure delivers cumulative concomitant dose to normal organs.
+
+- **Patient-Stratified Risk Framework (`JACMP 2025, 26: e70414`):** Across **67 Varian Halcyon patients** (Breast *n* = 30, Pelvis *n* = 17, Head-and-Neck *n* = 20), we compared 5 MU low-dose vs. 10 MU high-quality daily MV-CBCT protocols using logistic/LKB Normal Tissue Complication Probability (ΔNTCP) and age-stratified Schneider Excess Absolute Risk (EAR) modeling ([DOI: `10.1002/acm2.70414`](https://doi.org/10.1002/acm2.70414)). *(Note: this imaging-dose study is article `e70414`, distinct from our `egs_brachy` HDR cervical brachytherapy validation paper in `JACMP 2025, 26(7): e70144`.)*
+- **Open-Source Reproducibility:** All calculation scripts are publicly shared in [`thanhtaiphys/CBCT_Imaging_Analysis`](https://github.com/thanhtaiphys/CBCT_Imaging_Analysis) alongside our browser-based [Radiobiology TCP/NTCP Calculator](/radiobiology-tcp/) and [Interactive Lab 05](/research/#lab-cbct).
+
+## 3. Commissioning, CT-to-RED Calibration & MLC Logfile Fidelity
+
+Adaptive replanning is only as accurate as the underlying beam model, CT calibration curve, and mechanical delivery precision:
+
+- **MLC Logfile Verification:** Delivery logfile telemetry analysis on the dual-layer Halcyon MLC (*Radiation Physics and Chemistry*, 2025; [`10.1016/j.radphyschem.2025.112741`](https://doi.org/10.1016/j.radphyschem.2025.112741)) complements commissioning beam-matching benchmarks (*Nuclear Science and Engineering*, 2025; [`10.1080/00295639.2024.2366733`](https://doi.org/10.1080/00295639.2024.2366733)) and CT-number-to-relative-electron-density sensitivity studies ([`10.1016/j.radphyschem.2025.112760`](https://doi.org/10.1016/j.radphyschem.2025.112760)).
+- **Vietnamese Clinical QA Companion Guide:** For hospital medical physicists in Vietnam, see our companion guide [Tổng quan Commissioning & QA LINAC/Halcyon chuẩn AAPM](/tu-van/commissioning-qa-linac-halcyon-aapm/).
+
+## 4. Leakage-Aware AI & Hybrid Quantum–Classical Benchmarking
+
+As deep learning and hybrid quantum–classical models enter medical imaging, auto-segmentation, and synthetic CT workflows, strict prevention of train–test data leakage is essential to avoid inflated clinical performance claims.
+
+- **Leakage-Aware Benchmarking:** In *Diagnostics* (2026; [`10.3390/diagnostics16213485`](https://doi.org/10.3390/diagnostics16213485)), we benchmarked whether quantum layers provide genuine gains over classical baselines for brain tumor MRI classification under leakage-controlled splits, extending earlier multi-class MRI ([`10.1016/j.radphyschem.2025.113545`](https://doi.org/10.1016/j.radphyschem.2025.113545)) and lung X-ray studies ([`10.1016/j.jrras.2026.102165`](https://doi.org/10.1016/j.jrras.2026.102165)).
+- **Interactive Concept Lab:** Explore quantum–classical feature mapping in the [Quantum AI Medical Imaging Lab](/quantum-ai/).
+
+## Collaborate or Submit
+
+- **Complete 69-Record Bibliography:** [Publications](/publications/)
+- **All Research Programs & 3D Studios:** [Research](/research/) · [Innovation & Open-Source Hub](/innovation/)
+- **Research Collaboration & Special Issue Inquiries:** [Contact Dr. Thanh-Tai Duong](/contact/)
+
+<p class="cv-note"><em>Educational &amp; Research Disclaimer: This synthesis and its linked interactive browser simulations are provided solely for academic, research, and educational demonstration purposes. They are not validated clinical treatment planning systems and must not be used for patient-specific clinical decision-making.</em></p>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": "https://thanhtaiduong.com/research/ai-adaptive-radiotherapy-physics/#article",
+  "headline": "AI & Quantitative Physics for Adaptive Radiotherapy: From Daily CBCT & Halcyon Workflows to Leakage-Aware Clinical Validation",
+  "description": "Peer-reviewed medical physics synthesis by Thanh-Tai Duong, Ph.D., integrating Varian Halcyon O-ring systematic review (Physica Medica 2026), stratified daily MV-CBCT NTCP/EAR modeling (JACMP 2025 e70414), MLC logfile QA, and leakage-aware hybrid quantum-classical MRI benchmarking.",
+  "url": "https://thanhtaiduong.com/research/ai-adaptive-radiotherapy-physics/",
+  "inLanguage": "en-US",
+  "datePublished": "2026-12-13",
+  "dateModified": "2026-12-13",
+  "author": { "@id": "https://thanhtaiduong.com/#person" },
+  "publisher": { "@id": "https://thanhtaiduong.com/#person" },
+  "isPartOf": { "@id": "https://thanhtaiduong.com/#website" },
+  "about": [
+    "Adaptive Radiotherapy",
+    "Varian Halcyon O-Ring Linear Accelerator",
+    "Daily MV-CBCT NTCP and Excess Absolute Risk",
+    "Medical Physics Quality Assurance",
+    "Leakage-Aware Medical Imaging AI"
+  ],
+  "citation": [
+    "https://doi.org/10.1016/j.ejmp.2026.107206",
+    "https://doi.org/10.1093/jjco/hyaf067",
+    "https://doi.org/10.1002/acm2.70414",
+    "https://doi.org/10.1016/j.radphyschem.2025.112741",
+    "https://doi.org/10.1080/00295639.2024.2366733",
+    "https://doi.org/10.1016/j.radphyschem.2025.112760",
+    "https://doi.org/10.3390/diagnostics16213485"
+  ]
+}
+</script>
