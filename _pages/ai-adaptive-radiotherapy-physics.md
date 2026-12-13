@@ -19,6 +19,8 @@ Online and offline **adaptive radiotherapy (ART)** promises tighter target margi
 
 To ensure unambiguous citation accuracy across clinical physics teams and scholarly databases, each peer-reviewed publication synthesized below is listed with its exact journal, article identifier, and DOI:
 
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:1.25rem;" markdown="1">
+
 | Pillar | Published Study | Journal & Year | Exact Identifier / DOI | Interactive Lab / Code |
 | :--- | :--- | :--- | :--- | :--- |
 | **O-Ring LINAC** | Clinical applications of the Halcyon O-ring linear accelerator in radiation therapy (systematic review) | *Physica Medica*, 150, 107206 (2026) | [`10.1016/j.ejmp.2026.107206`](https://doi.org/10.1016/j.ejmp.2026.107206) | [3D VMAT Studio](/3d-vmat/) · [LINAC Anatomy](/linac-anatomy/) |
@@ -28,6 +30,8 @@ To ensure unambiguous citation accuracy across clinical physics teams and schola
 | **Commissioning** | Examining beam matching in the commissioning of a Halcyon accelerator | *Nucl. Sci. Eng.*, 199(2), 314–324 (2025) | [`10.1080/00295639.2024.2366733`](https://doi.org/10.1080/00295639.2024.2366733) | [Clinical Experience](/clinical-experience/) |
 | **CT Calibration** | Scanning protocol influence on relative electron density–CT number calibrations for a Halcyon linac | *Radiat. Phys. Chem.*, 236, 112760 (2025) | [`10.1016/j.radphyschem.2025.112760`](https://doi.org/10.1016/j.radphyschem.2025.112760) | [Phantom Viewer](/phantom-viewer/) |
 | **Leakage-Aware AI** | Does the Quantum Layer Help? A Leakage-Aware Benchmark of Hybrid Quantum–Classical Models for Brain Tumor MRI Classification | *Diagnostics*, 16(21), 3485 (2026) | [`10.3390/diagnostics16213485`](https://doi.org/10.3390/diagnostics16213485) | [Quantum AI Lab](/quantum-ai/) |
+
+</div>
 
 ---
 
