@@ -350,15 +350,15 @@ excerpt: "Academic profile of Thanh-Tai Duong, Ph.D., an Iowa-licensed therapeut
   <h2>Clinical QA, Scientific Speaking &amp; Academic Milestones</h2>
   <div class="photo-gallery">
     <figure class="photo-card">
-      <img src="/images/aapm-2026-poster.jpg" loading="lazy" decoding="async" alt="Dr. Thanh-Tai Duong presenting Monte Carlo LDR prostate brachytherapy poster at 2026 AAPM Spring Clinical Meeting in Orlando, FL">
+      <img src="/images/aapm-2026-poster.jpg" width="1000" height="750" loading="lazy" decoding="async" alt="Dr. Thanh-Tai Duong presenting Monte Carlo LDR prostate brachytherapy poster at 2026 AAPM Spring Clinical Meeting in Orlando, FL">
       <figcaption><strong>2026 AAPM Spring Clinical Meeting</strong>Presenting Monte Carlo LDR prostate brachytherapy dosimetry research in Orlando, FL (Mar 2026).</figcaption>
     </figure>
     <figure class="photo-card">
-      <img src="/images/clinical-linac-qa.jpg" loading="lazy" decoding="async" alt="Linear accelerator 3D water-tank dosimetry QA setup with medical physics colleagues">
+      <img src="/images/clinical-linac-qa.jpg" width="1400" height="1050" loading="lazy" decoding="async" alt="Linear accelerator 3D water-tank dosimetry QA setup with medical physics colleagues">
       <figcaption><strong>Clinical Linac Dosimetry QA</strong>Collaborative 3D water-phantom scanning setup under a clinical linear accelerator.</figcaption>
     </figure>
     <figure class="photo-card">
-      <img src="/images/talk-nghean-presentation.jpg" loading="lazy" decoding="async" alt="Dr. Thanh-Tai Duong delivering an invited scientific conference presentation">
+      <img src="/images/talk-nghean-presentation.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="Dr. Thanh-Tai Duong delivering an invited scientific conference presentation">
       <figcaption><strong>Invited Conference Speaker</strong>Opening talk in the Nuclear Medicine &amp; Radiation Physics session (Aug 2026).</figcaption>
     </figure>
   </div>
