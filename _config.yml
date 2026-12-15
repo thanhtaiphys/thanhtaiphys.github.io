@@ -200,6 +200,14 @@ exclude:
   - README
   - tmp
   - vendor
+  - files/paper1.pdf
+  - files/paper2.pdf
+  - files/paper3.pdf
+  - files/slides1.pdf
+  - files/slides2.pdf
+  - files/slides3.pdf
+  - files/bibtex1.bib
+  - talkmap
 keep_files:
   - .git
   - .svn
