@@ -2,6 +2,7 @@
 layout: archive
 title: "Sitemap"
 permalink: /sitemap/
+description: "Complete HTML sitemap directory of academic pages, research guides, peer-reviewed publications, talks, teaching resources, and interactive medical physics tools on thanhtaiduong.com."
 author_profile: true
 ---
 

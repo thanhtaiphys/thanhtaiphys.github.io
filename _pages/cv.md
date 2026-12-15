@@ -2,6 +2,7 @@
 layout: archive
 title: "Curriculum Vitae"
 permalink: /cv/
+description: "Curriculum Vitae of Thanh-Tai Duong, Ph.D. (Thanh Tai Duong) — Iowa-licensed Therapeutic Medical Physicist, Authorized Medical Physicist (AMP), Robarts Research Institute Research Associate, education, clinical appointments, and downloadable PDF CV."
 author_profile: true
 redirect_from:
   - /resume
