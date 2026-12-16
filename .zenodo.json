@@ -1,0 +1,48 @@
+{
+  "title": "Interactive 3D Medical Physics Simulation Labs & Open Academic Portfolio (thanhtaiduong.com)",
+  "description": "Suite of 15 zero-install, browser-based interactive 3D/2D WebGL and HTML5 Canvas medical physics simulations and research guides by Thanh-Tai Duong, Ph.D., covering Beyond TG-43 egs_brachy HDR cervical brachytherapy (JACMP 2025/2026), pre-treatment 177Lu-PSMA personalized voxel dosimetry (Frontiers in Oncology 2025), 3D VMAT delivery, LINAC exploded anatomy, Farmer ionization chamber (AAPM TG-51), multilayer proton shielding, and Poisson-LQ radiobiology. Educational synthetic-phantom models only (zero PHI). Live hub: https://thanhtaiduong.com/innovation/",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Duong, Thanh-Tai",
+      "affiliation": "Abben Cancer Center, Spencer Hospital (Jaeger Corporation), Iowa, USA; Robarts Research Institute, Western University, London, Canada; Nguyen Tat Thanh University, Ho Chi Minh City, Vietnam",
+      "orcid": "0000-0001-7276-8105"
+    }
+  ],
+  "keywords": [
+    "Medical Physics",
+    "Radiation Oncology",
+    "Monte Carlo Simulation",
+    "Brachytherapy",
+    "egs_brachy",
+    "177Lu-PSMA",
+    "Radiopharmaceutical Therapy",
+    "VMAT",
+    "WebGL",
+    "Medical Physics Education"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://thanhtaiduong.com/innovation/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://doi.org/10.1002/acm2.70144",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://doi.org/10.1002/acm2.70627",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://doi.org/10.3389/fonc.2025.1600821",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "access_right": "open",
+  "license": "mit"
+}
