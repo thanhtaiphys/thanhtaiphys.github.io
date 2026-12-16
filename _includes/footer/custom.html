@@ -1,6 +1,8 @@
 <!-- start custom footer snippets -->
 
-<!-- Support for MathJax -->
+<!-- Support for MathJax (conditional: loaded only on pages with math: true to prevent 219 KB unused JS) -->
+{% if page.math or page.mathjax %}
 <script id="MathJax-script" defer src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-mml-chtml.js"></script>
+{% endif %}
 
 <!-- end custom footer snippets -->

@@ -15,9 +15,24 @@ excerpt: "Academic profile of Thanh-Tai Duong, Ph.D., an Iowa-licensed therapeut
       <p class="hero-affiliations">Jaeger Corporation at Spencer Hospital (Iowa, USA) · Research Associate, Western University (Canada) · Lecturer, Nguyen Tat Thanh University (Vietnam)</p>
     </div>
     <figure class="hero-viz-wrap" aria-label="Interactive 3D Halcyon VMAT radiotherapy model">
-      <iframe id="hero-3d-iframe" src="/3d-vmat/?hero=1" title="Interactive 3D Halcyon VMAT Radiotherapy Model" style="width:260px;height:260px;border:0;border-radius:8px;display:block;background:#0b1220;"></iframe>
+      <iframe id="hero-3d-iframe" data-src="/3d-vmat/?hero=1" src="about:blank" loading="lazy" title="Interactive 3D Halcyon VMAT Radiotherapy Model" style="width:260px;height:260px;border:0;border-radius:8px;display:block;background:#0b1220;"></iframe>
       <figcaption class="hero-viz-caption">3D Halcyon™ VMAT · Drag to Rotate</figcaption>
       <a class="hero-viz-link" href="/3d-vmat/" target="_blank" rel="noopener">Open Full 3D Studio ↗</a>
+      <script>
+        (function(){
+          var loaded = false;
+          function loadHero3D(){
+            if (loaded) return;
+            loaded = true;
+            var f = document.getElementById('hero-3d-iframe');
+            if (f && f.dataset && f.dataset.src) f.src = f.dataset.src;
+          }
+          ['pointerdown','mousemove','touchstart','scroll','keydown'].forEach(function(ev){
+            window.addEventListener(ev, loadHero3D, { once: true, passive: true });
+          });
+          window.addEventListener('load', function(){ setTimeout(loadHero3D, 3500); }, { once: true });
+        })();
+      </script>
     </figure>
   </div>
   <p class="hero-lede">I am an Iowa-licensed therapeutic medical physicist with clinical, research, and university teaching experience spanning Vietnam, Canada, and the United States since 2009. My work connects routine clinical radiotherapy implementation with Monte Carlo dose verification, quantitative imaging, and personalized radiotheranostics.</p>

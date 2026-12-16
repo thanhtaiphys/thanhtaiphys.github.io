@@ -300,8 +300,18 @@
       }
     }
   </script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VJ1JZE6ZYK"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VJ1JZE6ZYK');</script>
+  <script>
+    if (window.location.search.indexOf('hero=1') === -1) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-VJ1JZE6ZYK';
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-VJ1JZE6ZYK');
+    }
+  </script>
 </head>
 <body>
   <div id="canvas-wrap"></div>
