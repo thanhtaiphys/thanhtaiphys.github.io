@@ -32,20 +32,34 @@ To ensure exact scholarly attribution (and distinguish our brachytherapy validat
 
 In Duong et al. (*Journal of Applied Clinical Medical Physics*, 26(7), **e70144**, 2025; [`10.1002/acm2.70144`](https://doi.org/10.1002/acm2.70144)), we validated **12 <sup>192</sup>Ir HDR cervical cancer treatment fractions** delivered with a Utrecht applicator, comparing clinical Oncentra Brachy v4.3 TG-43 plans against full patient-specific DICOM-RT heterogeneous Monte Carlo transport using **`egs_brachy`** (`EGSnrc`/`egs++`) via **`eb_gui`**:
 
-- **Target Volume (HR-CTV $D_{90}$):** Homogeneous-water TG-43 systematically overestimated HR-CTV $D_{90}$ relative to heterogeneous `egs_brachy` Monte Carlo by a cohort median of **+7.9%** (IQR: 6.4%–9.8%; range across fractions: 0.4%–10.4%).
-- **Organs at Risk (OARs):** Cohort median overestimations were **+3.6%** for Rectum $D_{2\text{cc}}$ and **+0.7%** for Bladder $D_{2\text{cc}}$ when tissue composition, bone attenuation, and rectal gas cavities were modeled explicitly.
+- **Target Volume (HR-CTV <i>D</i><sub>90</sub>):** Homogeneous-water TG-43 systematically overestimated HR-CTV <i>D</i><sub>90</sub> relative to heterogeneous `egs_brachy` Monte Carlo by a cohort median of **+7.9%** (IQR: 6.4%–9.8%; range across fractions: 0.4%–10.4%).
+- **Organs at Risk (OARs):** Cohort median overestimations were **+3.6%** for Rectum <i>D</i><sub>2cc</sub> and **+0.7%** for Bladder <i>D</i><sub>2cc</sub> when tissue composition, bone attenuation, and rectal gas cavities were modeled explicitly.
 - **TG-186 Clinical Reporting Principle:** Consistent with **AAPM TG-186**, model-based and Monte Carlo dose metrics are reported *alongside* conventional TG-43 prescriptions to preserve historical clinical outcome correlation while exposing heterogeneity-driven dosimetric deviations.
 
 ## 2. Systematic Synthesis of MBDCAs Across Clinical Sites (`JACMP 2026, e70627`)
 
 In Tran, Duong et al. (*JACMP*, 27, **e70627**, 2026; [`10.1002/acm2.70627`](https://doi.org/10.1002/acm2.70627)), our PRISMA-guided systematic review synthesized global clinical evidence comparing MBDCAs (including Acuros BV, ACE, and `egs_brachy` Monte Carlo) against TG-43 across gynecological, prostate, breast, skin, and head-and-neck brachytherapy:
 
-- **Where Heterogeneity Matters Most:** Magnitude of TG-43 deviation increases strongly at lower photon energies (e.g., <sup>125</sup>I, <sup>103</sup>Pd, electronic brachytherapy) where photoelectric cross sections scale steeply with atomic number ($Z^3$–$Z^4$), and in high-energy <sup>192</sup>Ir cases containing shielded applicators, bone interfaces, or air cavities.
+- **Where Heterogeneity Matters Most:** Magnitude of TG-43 deviation increases strongly at lower photon energies (e.g., <sup>125</sup>I, <sup>103</sup>Pd, electronic brachytherapy) where photoelectric cross sections scale steeply with atomic number (<i>Z</i><sup>3</sup>–<i>Z</i><sup>4</sup>), and in high-energy <sup>192</sup>Ir cases containing shielded applicators, bone interfaces, or air cavities.
 - **Clinical Commissioning Needs:** Safe clinical transition beyond TG-43 requires standardized CT-to-material assignment, independent Monte Carlo benchmarking, and transparent uncertainty reporting.
 
-## 3. Explore Related Research & Interactive Labs
+## 3. Frequently Asked Questions (Beyond TG-43 & `egs_brachy`)
 
-- **3D WebGL Brachytherapy Simulation:** [3D HDR Brachytherapy Studio (`/3d-brachy/`)](/3d-brachy/)
+<details open style="margin:0.75rem 0 1.15rem;padding:0.85rem 1.05rem;border:1px solid #d7e0ea;border-radius:8px;background:#f8fafc;">
+  <summary style="cursor:pointer;font-weight:600;color:#1b365d;">Key Clinical Physics Questions (AAPM TG-43 vs. TG-186 / Monte Carlo)</summary>
+  <div style="margin-top:0.65rem;font-size:0.92rem;line-height:1.6;">
+    <p><strong>Why does AAPM TG-43 overestimate HR-CTV <i>D</i><sub>90</sub> in cervical HDR brachytherapy?</strong><br>
+    TG-43 assumes an infinite homogeneous water medium and ignores attenuation by high-atomic-number applicator components, pelvic cortical bone, and tissue composition differences. In our 12-fraction Utrecht applicator validation (<em>JACMP</em> 2025, <code>10.1002/acm2.70144</code>), TG-43 overestimated HR-CTV <i>D</i><sub>90</sub> by a cohort median of +7.9% (IQR 6.4%–9.8%) compared with heterogeneous <code>egs_brachy</code> Monte Carlo.</p>
+    <p><strong>Should clinics replace TG-43 prescription doses directly with MBDCA or Monte Carlo doses?</strong><br>
+    No. Per AAPM TG-186 recommendations and our PRISMA systematic review (<em>JACMP</em> 2026, <code>10.1002/acm2.70627</code>), model-based dose-calculation algorithm (MBDCA) and Monte Carlo metrics should be reported alongside conventional TG-43 values during transition so historical clinical dose-response correlations remain intact.</p>
+    <p><strong>Where can trainees explore heterogeneous <sup>192</sup>Ir isodose contraction interactively?</strong><br>
+    Our open-access browser studio at <a href="/3d-brachy/"><code>thanhtaiduong.com/3d-brachy/</code></a> (archived under Zenodo DOI <a href="https://doi.org/10.5281/zenodo.25294923" target="_blank" rel="noopener"><code>10.5281/zenodo.25294923</code></a>) visualizes TG-43 vs. precomputed <code>egs_brachy</code> dose contraction in 3D with zero installation.</p>
+  </div>
+</details>
+
+## 4. Explore Related Research & Interactive Labs
+
+- **3D WebGL Brachytherapy Simulation:** [3D HDR Brachytherapy Studio (`/3d-brachy/`)](/3d-brachy/) · [Archival Zenodo DOI `10.5281/zenodo.25294923`](https://doi.org/10.5281/zenodo.25294923)
 - **3D Monte Carlo Particle Transport:** [3D Monte Carlo Lab (`/mc-3d/`)](/mc-3d/)
 - **Companion Research Guides:** [AI & Quantitative Physics for Adaptive Radiotherapy](/research/ai-adaptive-radiotherapy-physics/) · [Pre-Treatment ¹⁷⁷Lu-PSMA Voxel Dosimetry](/research/177lu-psma-personalized-voxel-dosimetry/) · [All 69 Publications](/publications/)
 
@@ -54,26 +68,68 @@ In Tran, Duong et al. (*JACMP*, 27, **e70627**, 2026; [`10.1002/acm2.70627`](htt
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "@id": "https://thanhtaiduong.com/research/beyond-tg43-egs-brachy-hdr/#article",
-  "headline": "Beyond TG-43: egs_brachy Monte Carlo & Model-Based Brachytherapy Dosimetry",
-  "description": "Peer-reviewed HDR brachytherapy dosimetry synthesis by Thanh-Tai Duong, Ph.D., synthesizing JACMP 2026 e70627 (PRISMA systematic review of MBDCAs) and JACMP 2025 e70144 (egs_brachy Monte Carlo validation in cervical cancer).",
-  "url": "https://thanhtaiduong.com/research/beyond-tg43-egs-brachy-hdr/",
-  "inLanguage": "en-US",
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
-  "author": { "@id": "https://thanhtaiduong.com/#person" },
-  "publisher": { "@id": "https://thanhtaiduong.com/#person" },
-  "isPartOf": { "@id": "https://thanhtaiduong.com/#website" },
-  "about": [
-    "Beyond TG-43 Brachytherapy",
-    "egs_brachy Monte Carlo Simulation",
-    "AAPM TG-186 Model-Based Dose Calculation Algorithms",
-    "HDR Cervical Cancer Brachytherapy Dosimetry"
-  ],
-  "citation": [
-    "https://doi.org/10.1002/acm2.70627",
-    "https://doi.org/10.1002/acm2.70144"
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://thanhtaiduong.com/research/beyond-tg43-egs-brachy-hdr/#article",
+      "headline": "Beyond TG-43: egs_brachy Monte Carlo & Model-Based Brachytherapy Dosimetry",
+      "description": "Peer-reviewed HDR brachytherapy dosimetry synthesis by Thanh-Tai Duong, Ph.D., synthesizing JACMP 2026 e70627 (PRISMA systematic review of MBDCAs) and JACMP 2025 e70144 (egs_brachy Monte Carlo validation in cervical cancer).",
+      "url": "https://thanhtaiduong.com/research/beyond-tg43-egs-brachy-hdr/",
+      "inLanguage": "en-US",
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-16",
+      "author": { "@id": "https://thanhtaiduong.com/#person" },
+      "publisher": { "@id": "https://thanhtaiduong.com/#person" },
+      "isPartOf": { "@id": "https://thanhtaiduong.com/#website" },
+      "about": [
+        "Beyond TG-43 Brachytherapy",
+        "egs_brachy Monte Carlo Simulation",
+        "AAPM TG-186 Model-Based Dose Calculation Algorithms",
+        "HDR Cervical Cancer Brachytherapy Dosimetry"
+      ],
+      "citation": [
+        "https://doi.org/10.1002/acm2.70627",
+        "https://doi.org/10.1002/acm2.70144",
+        "https://doi.org/10.5281/zenodo.25294923"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://thanhtaiduong.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Research", "item": "https://thanhtaiduong.com/research/" },
+        { "@type": "ListItem", "position": 3, "name": "Beyond TG-43 & egs_brachy HDR", "item": "https://thanhtaiduong.com/research/beyond-tg43-egs-brachy-hdr/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does AAPM TG-43 overestimate HR-CTV D90 in cervical HDR brachytherapy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "TG-43 assumes an infinite homogeneous water medium and ignores attenuation by high-atomic-number applicator components, pelvic cortical bone, and tissue composition differences. In our 12-fraction Utrecht applicator validation (JACMP 2025, DOI 10.1002/acm2.70144), TG-43 overestimated HR-CTV D90 by a cohort median of +7.9% (IQR 6.4%-9.8%) compared with heterogeneous egs_brachy Monte Carlo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should clinics replace TG-43 prescription doses directly with MBDCA or Monte Carlo doses?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Per AAPM TG-186 recommendations and our PRISMA systematic review (JACMP 2026, DOI 10.1002/acm2.70627), model-based dose-calculation algorithm (MBDCA) and Monte Carlo metrics should be reported alongside conventional TG-43 values during transition so historical clinical dose-response correlations remain intact."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can trainees explore heterogeneous Ir-192 isodose contraction interactively?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Our open-access browser studio at https://thanhtaiduong.com/3d-brachy/ (archived under Zenodo DOI 10.5281/zenodo.25294923) visualizes TG-43 vs. precomputed egs_brachy dose contraction in 3D with zero installation."
+          }
+        }
+      ]
+    }
   ]
 }
 </script>

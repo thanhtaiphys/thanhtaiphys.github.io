@@ -9,7 +9,8 @@ description: "Medical Physics Innovation Platform by Thanh-Tai Duong, Ph.D.: 3 i
 This hub brings together the **interactive 3D WebGL studios**, **paper-backed medical physics laboratories**, **3Blue1Brown-style animated mathematical explainers**, and **open-source software repositories** developed across my clinical and translational research.
 
 <div class="research-note" style="margin-bottom:1.25rem;">
-  <strong>Educational &amp; Research Scope Disclaimer:</strong> <em>All interactive studios, labs, videos, and open-source research scripts listed on this page are intended for educational and research demonstration purposes only. They are not validated clinical dose calculation engines or treatment planning systems and must not be used for patient-specific clinical decisions.</em>
+  <strong>Educational &amp; Research Scope Disclaimer:</strong> <em>All interactive studios, labs, videos, and open-source research scripts listed on this page are intended for educational and research demonstration purposes only. They are not validated clinical dose calculation engines or treatment planning systems and must not be used for patient-specific clinical decisions.</em><br>
+  <strong>Archival Zenodo Software DOIs (Citable):</strong> Interactive 3D Medical Physics Labs Suite (v2026.12): <a href="https://doi.org/10.5281/zenodo.25294923" target="_blank" rel="noopener"><code>10.5281/zenodo.25294923</code> ↗</a> · <code>CBCT_Imaging_Analysis</code> (JACMP 2025): <a href="https://doi.org/10.5281/zenodo.25294539" target="_blank" rel="noopener"><code>10.5281/zenodo.25294539</code> ↗</a>
 </div>
 
 <nav class="lab-jump-nav" aria-label="Jump to innovation sections" style="margin-bottom:1.5rem;">
@@ -212,6 +213,7 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
     <p style="font-size:0.85rem;margin:0 0 0.55rem;">Python toolkit for calculating NTCP and Schneider OED/EAR from daily MV-CBCT imaging dose in radiotherapy.</p>
     <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
       <a class="doi-link" href="https://github.com/thanhtaiphys/CBCT_Imaging_Analysis" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      <a class="doi-link" href="https://doi.org/10.5281/zenodo.25294539" target="_blank" rel="noopener">Zenodo DOI ↗</a>
       <a class="doi-link" href="/research/#lab-cbct">Lab 05</a>
     </div>
   </article>
@@ -258,6 +260,102 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
 <div class="research-note">
   <strong>Explore the full academic profile:</strong> View <a href="/cv/">Curriculum Vitae</a> · <a href="/publications/">69 Publications</a> · <a href="/clinical-experience/">Clinical Practice</a> · <a href="/contact/">Collaborate</a>.
 </div>
+
+<details style="margin:1.25rem 0;padding:0.9rem 1.1rem;border:1px solid #d7e0ea;border-radius:8px;background:#f8fafc;">
+  <summary style="cursor:pointer;font-weight:600;color:#1b365d;">Frequently Asked Questions — Open-Source Medical Physics Labs &amp; Archival Citation</summary>
+  <div style="margin-top:0.75rem;font-size:0.92rem;line-height:1.6;">
+    <p><strong>How can educators and researchers cite this interactive 3D medical physics laboratory suite?</strong><br>
+    The complete browser-based laboratory suite is archived on Zenodo under permanent DOI <a href="https://doi.org/10.5281/zenodo.25294923" target="_blank" rel="noopener"><code>10.5281/zenodo.25294923</code></a> (v2026.12, linked to ORCID <code>0000-0001-7276-8105</code>). The companion MV-CBCT NTCP/EAR Python toolkit is archived under DOI <a href="https://doi.org/10.5281/zenodo.25294539" target="_blank" rel="noopener"><code>10.5281/zenodo.25294539</code></a>.</p>
+    <p><strong>Do these browser-based simulations require installation, licenses, or patient data?</strong><br>
+    No. All 14 standalone interactive labs and 5 embedded calculators run 100% client-side in modern desktop and mobile browsers at zero cost, using exclusively analytical physics models, precomputed Monte Carlo datasets, or published anonymized cohort summary values (zero PHI).</p>
+    <p><strong>Which international medical physics standards and peer-reviewed studies underpin these labs?</strong><br>
+    Individual labs align with AAPM TG-43, TG-51, TG-142, TG-186, TG-218, IAEA TRS-398, and MIRD formalisms, directly linking to Dr. Thanh-Tai Duong's published studies in <em>JACMP</em> (2025/2026), <em>Frontiers in Oncology</em> (2025), <em>Physica Medica</em> (2026), <em>Radiation Physics and Chemistry</em> (2025/2026), and <em>Diagnostics</em> (2026).</p>
+  </div>
+</details>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://thanhtaiduong.com/innovation/#collection",
+      "url": "https://thanhtaiduong.com/innovation/",
+      "name": "Innovation & Scientific Tools — Interactive 3D Medical Physics Labs",
+      "description": "Open-access browser-based 3D WebGL studios, peer-reviewed medical physics laboratories, and open-source software repositories by Thanh-Tai Duong, Ph.D.",
+      "inLanguage": "en-US",
+      "author": { "@id": "https://thanhtaiduong.com/#person" },
+      "isPartOf": { "@id": "https://thanhtaiduong.com/#website" },
+      "mainEntity": { "@id": "https://thanhtaiduong.com/innovation/#software-suite" }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://thanhtaiduong.com/innovation/#software-suite",
+      "name": "Interactive 3D Medical Physics Educational Laboratories (ThanhTaiDuong.com)",
+      "version": "2026.12",
+      "identifier": "https://doi.org/10.5281/zenodo.25294923",
+      "sameAs": "https://zenodo.org/records/25294923",
+      "codeRepository": "https://github.com/thanhtaiphys/thanhtaiphys.github.io",
+      "programmingLanguage": ["JavaScript", "HTML5", "WebGL", "Three.js", "Python"],
+      "runtimePlatform": "Web Browser (Client-Side)",
+      "isAccessibleForFree": true,
+      "author": { "@id": "https://thanhtaiduong.com/#person" },
+      "hasPart": [
+        { "@type": "WebApplication", "name": "3D VMAT Radiotherapy Studio", "url": "https://thanhtaiduong.com/3d-vmat/" },
+        { "@type": "WebApplication", "name": "3D HDR Brachytherapy & Pelvic Anatomy (egs_brachy)", "url": "https://thanhtaiduong.com/3d-brachy/" },
+        { "@type": "WebApplication", "name": "3D 177Lu-PSMA-617 Personalized Radiotheranostics", "url": "https://thanhtaiduong.com/3d-rpt/" },
+        { "@type": "WebApplication", "name": "Interactive Exploded-View Medical LINAC Anatomy", "url": "https://thanhtaiduong.com/linac-anatomy/" },
+        { "@type": "WebApplication", "name": "Dynamic Farmer Ionization Chamber & AAPM TG-51", "url": "https://thanhtaiduong.com/ion-chamber/" },
+        { "@type": "WebApplication", "name": "3D Monte Carlo Particle Transport Sandbox", "url": "https://thanhtaiduong.com/mc-3d/" },
+        { "@type": "WebApplication", "name": "Aneutronic Proton-Boron-11 Fusion Lawson Criterion Lab", "url": "https://thanhtaiduong.com/pb11-fusion/" },
+        { "@type": "WebApplication", "name": "Tri-Planar Synthetic Phantom CT & Isodose Overlay Viewer", "url": "https://thanhtaiduong.com/phantom-viewer/" },
+        { "@type": "WebApplication", "name": "Multilayer Proton, LEO Satellite Shielding & Cyclotron 18F Lab", "url": "https://thanhtaiduong.com/proton-shielding/" },
+        { "@type": "WebApplication", "name": "4-Qubit Quantum CNN Explorer & MRI Data-Leakage Audit Lab", "url": "https://thanhtaiduong.com/quantum-ai/" },
+        { "@type": "WebApplication", "name": "Clinical Radiobiology Lab: Poisson-LQ TCP, EBRT+TRT & Hypofractionation", "url": "https://thanhtaiduong.com/radiobiology-tcp/" },
+        { "@type": "WebApplication", "name": "Interactive 10-Year Research Atlas (2016-2026)", "url": "https://thanhtaiduong.com/research-atlas/" },
+        { "@type": "WebApplication", "name": "Multiscale Lu-177 vs Ac-225 Dosimetry", "url": "https://thanhtaiduong.com/rpt-multiscale/" },
+        { "@type": "WebApplication", "name": "Dynamic 120-Leaf MLC & VMAT 4D Delivery", "url": "https://thanhtaiduong.com/vmat-4d/" }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://thanhtaiduong.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Innovation & Scientific Tools", "item": "https://thanhtaiduong.com/innovation/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How can educators and researchers cite this interactive 3D medical physics laboratory suite?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The complete browser-based laboratory suite is archived on Zenodo under permanent DOI 10.5281/zenodo.25294923 (v2026.12, linked to ORCID 0000-0001-7276-8105). The companion MV-CBCT NTCP/EAR Python toolkit is archived under DOI 10.5281/zenodo.25294539."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do these browser-based simulations require installation, licenses, or patient data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All 14 standalone interactive labs and 5 embedded calculators run 100% client-side in modern desktop and mobile browsers at zero cost, using exclusively analytical physics models, precomputed Monte Carlo datasets, or published anonymized cohort summary values (zero PHI)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which international medical physics standards and peer-reviewed studies underpin these labs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Individual labs align with AAPM TG-43, TG-51, TG-142, TG-186, TG-218, IAEA TRS-398, and MIRD formalisms, directly linking to Dr. Thanh-Tai Duong's published studies in JACMP (2025/2026), Frontiers in Oncology (2025), Physica Medica (2026), Radiation Physics and Chemistry (2025/2026), and Diagnostics (2026)."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {

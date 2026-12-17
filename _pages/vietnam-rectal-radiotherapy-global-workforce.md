@@ -38,7 +38,19 @@ Our multi-institutional study across radiation oncology centers in Vietnam (*Rad
 - **Cộng đồng Vật lý Y khoa Việt Nam (VMPC):** Do **TS. Dương Thanh Tài** sáng lập (*Chia sẻ tri thức – Kết nối cộng đồng*, [Nhóm Facebook VMPC ↗](https://www.facebook.com/groups/1811407539602719)), cung cấp chuỗi học liệu mở, mô phỏng 3D miễn phí trên `thanhtaiduong.com` (`/linac-anatomy/`, `/ion-chamber/`, `/3d-vmat/`, `/3d-brachy/`, `/3d-rpt/`) và kết nối cố vấn chuyên môn độc lập tại [trang Tư vấn (`/tu-van/`)](/tu-van/).
 - **Mentorship & Teaching:** Active **AAPM Mentorship Program Mentor** (2022–Present) and **Lecturer** at the Department of Medical Physics, Nguyen Tat Thanh University — see [Teaching & Presentations](/teaching-presentations/).
 
-## 3. Complete Research Cluster Hub
+## 3. Frequently Asked Questions (Multi-Center Planning, Radiobiology & VMPC)
+
+<details open style="margin:0.75rem 0 1.15rem;padding:0.85rem 1.05rem;border:1px solid #d7e0ea;border-radius:8px;background:#f8fafc;">
+  <summary style="cursor:pointer;font-weight:600;color:#1b365d;">Key Questions on Multi-Center Radiotherapy Quality &amp; Global Medical Physics Education</summary>
+  <div style="margin-top:0.65rem;font-size:0.92rem;line-height:1.6;">
+    <p><strong>Why pair physical DVH metrics with Poisson Linear-Quadratic TCP modeling in multi-center studies?</strong><br>
+    Physical dose-volume histograms alone do not capture sensitivity to biological parameters (<i>α/β</i>, clonogen density, repopulation). Combining DVH comparisons with Poisson-LQ TCP sensitivity analysis (<em>Radiation Physics and Chemistry</em> 2025–2026, <code>10.1016/j.radphyschem.2025.112902</code> and <code>10.1016/j.radphyschem.2026.113780</code>) reveals how inter-center planning variation translates into predicted tumor control.</p>
+    <p><strong>What is the Vietnamese Medical Physics Community (VMPC)?</strong><br>
+    Founded by Thanh-Tai Duong, Ph.D. (TS. Dương Thanh Tài), VMPC is an open educational community dedicated to medical physics knowledge sharing, international AAPM/IAEA QA literacy, and free interactive 3D browser simulations archived under Zenodo DOI <a href="https://doi.org/10.5281/zenodo.25294923" target="_blank" rel="noopener"><code>10.5281/zenodo.25294923</code></a>.</p>
+  </div>
+</details>
+
+## 4. Complete Research Cluster Hub
 
 - [AI & Quantitative Physics for Adaptive Radiotherapy](/research/ai-adaptive-radiotherapy-physics/)
 - [Beyond TG-43: `egs_brachy` HDR Brachytherapy](/research/beyond-tg43-egs-brachy-hdr/)
@@ -51,29 +63,63 @@ Our multi-institutional study across radiation oncology centers in Vietnam (*Rad
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "@id": "https://thanhtaiduong.com/research/vietnam-rectal-radiotherapy-global-workforce/#article",
-  "headline": "Multi-Center Radiotherapy Planning, Radiobiology & Global Medical Physics Education",
-  "description": "Bilingual research & education synthesis by Thanh-Tai Duong, Ph.D. (TS. Dương Thanh Tài): Vietnam multi-center rectal cancer planning (RPC 2026), Poisson LQ TCP modeling (RPC 2025), VMAT CSI & HA-WBRT, Global RT Workforce Planner, and VMPC community.",
-  "url": "https://thanhtaiduong.com/research/vietnam-rectal-radiotherapy-global-workforce/",
-  "inLanguage": ["en-US", "vi-VN"],
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
-  "author": { "@id": "https://thanhtaiduong.com/#person" },
-  "publisher": { "@id": "https://thanhtaiduong.com/#person" },
-  "isPartOf": { "@id": "https://thanhtaiduong.com/#website" },
-  "about": [
-    "Vietnam Multi-Center Rectal Cancer Radiotherapy Planning",
-    "Radiobiological TCP and NTCP Modeling",
-    "Global Radiotherapy Medical Physics Workforce Planning",
-    "Vietnamese Medical Physics Community VMPC Education"
-  ],
-  "citation": [
-    "https://doi.org/10.1016/j.radphyschem.2026.113780",
-    "https://doi.org/10.1016/j.radphyschem.2025.112902",
-    "https://doi.org/10.1515/oncologie-2025-0037",
-    "https://doi.org/10.1016/j.radphyschem.2025.112965",
-    "https://doi.org/10.3390/cancers17233744"
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://thanhtaiduong.com/research/vietnam-rectal-radiotherapy-global-workforce/#article",
+      "headline": "Multi-Center Radiotherapy Planning, Radiobiology & Global Medical Physics Education",
+      "description": "Bilingual research & education synthesis by Thanh-Tai Duong, Ph.D. (TS. Dương Thanh Tài): Vietnam multi-center rectal cancer planning (RPC 2026), Poisson LQ TCP modeling (RPC 2025), VMAT CSI & HA-WBRT, Global RT Workforce Planner, and VMPC community.",
+      "url": "https://thanhtaiduong.com/research/vietnam-rectal-radiotherapy-global-workforce/",
+      "inLanguage": ["en-US", "vi-VN"],
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-16",
+      "author": { "@id": "https://thanhtaiduong.com/#person" },
+      "publisher": { "@id": "https://thanhtaiduong.com/#person" },
+      "isPartOf": { "@id": "https://thanhtaiduong.com/#website" },
+      "about": [
+        "Vietnam Multi-Center Rectal Cancer Radiotherapy Planning",
+        "Radiobiological TCP and NTCP Modeling",
+        "Global Radiotherapy Medical Physics Workforce Planning",
+        "Vietnamese Medical Physics Community VMPC Education"
+      ],
+      "citation": [
+        "https://doi.org/10.1016/j.radphyschem.2026.113780",
+        "https://doi.org/10.1016/j.radphyschem.2025.112902",
+        "https://doi.org/10.1515/oncologie-2025-0037",
+        "https://doi.org/10.1016/j.radphyschem.2025.112965",
+        "https://doi.org/10.3390/cancers17233744",
+        "https://doi.org/10.5281/zenodo.25294923"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://thanhtaiduong.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Research", "item": "https://thanhtaiduong.com/research/" },
+        { "@type": "ListItem", "position": 3, "name": "Multi-Center Planning & Global Workforce", "item": "https://thanhtaiduong.com/research/vietnam-rectal-radiotherapy-global-workforce/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why pair physical DVH metrics with Poisson Linear-Quadratic TCP modeling in multi-center studies?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Physical dose-volume histograms alone do not capture sensitivity to biological parameters (alpha/beta ratio, clonogen density, repopulation). Combining DVH comparisons with Poisson-LQ TCP sensitivity analysis (Radiation Physics and Chemistry 2025-2026, DOIs 10.1016/j.radphyschem.2025.112902 and 10.1016/j.radphyschem.2026.113780) reveals how inter-center planning variation translates into predicted tumor control."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the Vietnamese Medical Physics Community (VMPC)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Founded by Thanh-Tai Duong, Ph.D., VMPC is an open educational community dedicated to medical physics knowledge sharing, international AAPM/IAEA QA literacy, and free interactive 3D browser simulations archived under Zenodo DOI 10.5281/zenodo.25294923."
+          }
+        }
+      ]
+    }
   ]
 }
 </script>

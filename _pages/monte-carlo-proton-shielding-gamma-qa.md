@@ -38,42 +38,98 @@ High-energy proton beams generate penetrating secondary neutrons whose attenuati
 - **Head-and-Neck Small-Field Perturbations (`RPOR 2019`):** Comparing full `EGSnrc`/`DOSXYZnrc` Monte Carlo against Collapsed Cone Convolution (CCC) across 1×1 to 5×5 cm² segments quantified dose re-buildup errors near 4 cm head-and-neck air cavities ([`10.1016/j.rpor.2018.11.004`](https://doi.org/10.1016/j.rpor.2018.11.004)) and standardized **AAPM TG-119** commissioning tests ([`10.1016/j.net.2021.07.005`](https://doi.org/10.1016/j.net.2021.07.005)).
 - **Reproducible Open-Source QA Software (`JKSUS 2023`):** To lower barriers for independent dose verification in resource-constrained clinics and teaching programs, we published open-source 1D Gamma Index software ([`10.1016/j.jksus.2023.102937`](https://doi.org/10.1016/j.jksus.2023.102937)) alongside our `EGSnrc` parser [`3ddoseReading`](https://github.com/thanhtaiphys/3ddoseReading) and browser-based [Interactive Gamma Lab 03](/research/#lab-gamma).
 
-## 3. Companion Research Guides
+## 3. Frequently Asked Questions (PHITS Proton Shielding & EGSnrc Dosimetry)
+
+<details open style="margin:0.75rem 0 1.15rem;padding:0.85rem 1.05rem;border:1px solid #d7e0ea;border-radius:8px;background:#f8fafc;">
+  <summary style="cursor:pointer;font-weight:600;color:#1b365d;">Key Monte Carlo Transport &amp; Shielding Physics Questions</summary>
+  <div style="margin-top:0.65rem;font-size:0.92rem;line-height:1.6;">
+    <p><strong>Why does layer order matter in multilayer proton radiation shielding?</strong><br>
+    High-energy protons produce penetrating secondary fast neutrons. As quantified in our PHITS Monte Carlo studies (<em>Radiation Physics and Chemistry</em> 2025–2026, <code>10.1016/j.radphyschem.2025.113422</code> and <code>10.1016/j.radphyschem.2026.114076</code>), combining high-Z iron/lead for inelastic neutron slowing with hydrogen-rich polyethylene and rare-earth concrete substantially improves secondary-radiation attenuation over single-material slabs.</p>
+    <p><strong>When is EGSnrc Monte Carlo preferred over analytic Collapsed Cone Convolution (CCC)?</strong><br>
+    In small-field beams (1×1 to 5×5 cm²) traversing low-density head-and-neck air cavities, lateral charged-particle disequilibrium (LCPE) causes analytic algorithms to misestimate dose re-buildup, which full <code>EGSnrc</code>/<code>DOSXYZnrc</code> transport resolves accurately (<em>RPOR</em> 2019, <code>10.1016/j.rpor.2018.11.004</code>; <em>NET</em> 2021, <code>10.1016/j.net.2021.07.005</code>).</p>
+    <p><strong>Where can researchers explore these Monte Carlo transport and shielding models online?</strong><br>
+    All browser-based tools—including <a href="/proton-shielding/">Multilayer Proton Shielding Lab</a>, <a href="/mc-3d/">3D Monte Carlo Particle Transport</a>, and <a href="/phantom-viewer/">Synthetic Phantom &amp; TG-218 Viewer</a>—are freely accessible and archived under Zenodo DOI <a href="https://doi.org/10.5281/zenodo.25294923" target="_blank" rel="noopener"><code>10.5281/zenodo.25294923</code></a>.</p>
+  </div>
+</details>
+
+## 4. Companion Research Guides
 
 - [Beyond TG-43: `egs_brachy` HDR Brachytherapy](/research/beyond-tg43-egs-brachy-hdr/)
 - [Pre-Treatment ¹⁷⁷Lu-PSMA Voxel Dosimetry](/research/177lu-psma-personalized-voxel-dosimetry/)
 - [Vietnam Multi-Center Radiotherapy & Global Workforce Education](/research/vietnam-rectal-radiotherapy-global-workforce/)
-- [Complete 69-Record Bibliography](/publications/)
+- [Complete 69-Record Bibliography](/publications/) · [Zenodo Software DOI `10.5281/zenodo.25294923`](https://doi.org/10.5281/zenodo.25294923)
 
 <p class="cv-note"><em>Educational &amp; Research Disclaimer: The Monte Carlo summaries, linked browser simulations, and open-source scripts are provided for academic research and educational training only; they are not clinically certified treatment planning or radiation protection licensing software.</em></p>
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "@id": "https://thanhtaiduong.com/research/monte-carlo-proton-shielding-gamma-qa/#article",
-  "headline": "Monte Carlo Transport, Proton Shielding & Open-Source Gamma Index QA",
-  "description": "Peer-reviewed Monte Carlo physics & radiotherapy QA synthesis by Thanh-Tai Duong, Ph.D.: PHITS multilayer proton shielding (RPC 2026), EGSnrc small-field air-cavity verification (RPOR 2019), AAPM TG-119, and open-source 1D Gamma Index software (JKSUS 2023).",
-  "url": "https://thanhtaiduong.com/research/monte-carlo-proton-shielding-gamma-qa/",
-  "inLanguage": "en-US",
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
-  "author": { "@id": "https://thanhtaiduong.com/#person" },
-  "publisher": { "@id": "https://thanhtaiduong.com/#person" },
-  "isPartOf": { "@id": "https://thanhtaiduong.com/#website" },
-  "about": [
-    "PHITS Monte Carlo Proton Radiation Shielding",
-    "EGSnrc Small-Field Air Cavity Dosimetry",
-    "Open-Source 1D Gamma Index QA Software",
-    "AAPM TG-119 and TG-218 Verification"
-  ],
-  "citation": [
-    "https://doi.org/10.1016/j.radphyschem.2025.113422",
-    "https://doi.org/10.1016/j.radphyschem.2026.114076",
-    "https://doi.org/10.1016/j.radphyschem.2025.112908",
-    "https://doi.org/10.1016/j.jksus.2023.102937",
-    "https://doi.org/10.1016/j.rpor.2018.11.004",
-    "https://doi.org/10.1016/j.net.2021.07.005"
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://thanhtaiduong.com/research/monte-carlo-proton-shielding-gamma-qa/#article",
+      "headline": "Monte Carlo Transport, Proton Shielding & Open-Source Gamma Index QA",
+      "description": "Peer-reviewed Monte Carlo physics & radiotherapy QA synthesis by Thanh-Tai Duong, Ph.D.: PHITS multilayer proton shielding (RPC 2026), EGSnrc small-field air-cavity verification (RPOR 2019), AAPM TG-119, and open-source 1D Gamma Index software (JKSUS 2023).",
+      "url": "https://thanhtaiduong.com/research/monte-carlo-proton-shielding-gamma-qa/",
+      "inLanguage": "en-US",
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-16",
+      "author": { "@id": "https://thanhtaiduong.com/#person" },
+      "publisher": { "@id": "https://thanhtaiduong.com/#person" },
+      "isPartOf": { "@id": "https://thanhtaiduong.com/#website" },
+      "about": [
+        "PHITS Monte Carlo Proton Radiation Shielding",
+        "EGSnrc Small-Field Air Cavity Dosimetry",
+        "Open-Source 1D Gamma Index QA Software",
+        "AAPM TG-119 and TG-218 Verification"
+      ],
+      "citation": [
+        "https://doi.org/10.1016/j.radphyschem.2025.113422",
+        "https://doi.org/10.1016/j.radphyschem.2026.114076",
+        "https://doi.org/10.1016/j.radphyschem.2025.112908",
+        "https://doi.org/10.1016/j.jksus.2023.102937",
+        "https://doi.org/10.1016/j.rpor.2018.11.004",
+        "https://doi.org/10.1016/j.net.2021.07.005",
+        "https://doi.org/10.5281/zenodo.25294923"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://thanhtaiduong.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Research", "item": "https://thanhtaiduong.com/research/" },
+        { "@type": "ListItem", "position": 3, "name": "Monte Carlo Shielding & QA", "item": "https://thanhtaiduong.com/research/monte-carlo-proton-shielding-gamma-qa/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does layer order matter in multilayer proton radiation shielding?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "High-energy protons produce penetrating secondary fast neutrons. As quantified in our PHITS Monte Carlo studies (Radiation Physics and Chemistry 2025-2026, DOIs 10.1016/j.radphyschem.2025.113422 and 10.1016/j.radphyschem.2026.114076), combining high-Z iron or lead for inelastic neutron slowing with hydrogen-rich polyethylene and rare-earth concrete substantially improves secondary-radiation attenuation over single-material slabs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When is EGSnrc Monte Carlo preferred over analytic Collapsed Cone Convolution (CCC)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In small-field beams (1x1 to 5x5 cm2) traversing low-density head-and-neck air cavities, lateral charged-particle disequilibrium (LCPE) causes analytic algorithms to misestimate dose re-buildup, which full EGSnrc/DOSXYZnrc transport resolves accurately (RPOR 2019, DOI 10.1016/j.rpor.2018.11.004; NET 2021, DOI 10.1016/j.net.2021.07.005)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can researchers explore these Monte Carlo transport and shielding models online?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "All browser-based tools including the Multilayer Proton Shielding Lab, 3D Monte Carlo Particle Transport, and Synthetic Phantom Viewer are freely accessible at https://thanhtaiduong.com/innovation/ and archived under Zenodo DOI 10.5281/zenodo.25294923."
+          }
+        }
+      ]
+    }
   ]
 }
 </script>

@@ -32,7 +32,7 @@ description: "Peer-reviewed radiopharmaceutical therapy dosimetry framework by T
 
 In Duong et al. (*Frontiers in Oncology*, 15:1600821, 2025; [`10.3389/fonc.2025.1600821`](https://doi.org/10.3389/fonc.2025.1600821)), conducted in collaboration with colleagues at **Robarts Research Institute / Western University**, **Lawson Health Research Institute**, and **Carleton University** (Canada), we evaluated a pilot cohort of **6 prostate cancer patients** from the IGPC-2 trial (`NCT04009174`):
 
-1. **22-Minute Dynamic <sup>18</sup>F-DCFPyL PET/CT:** Voxel-wise **Logan graphical analysis** yielded linear distribution volume (LDV) fits with mean $R^2 = 0.999973 \pm 0.000047$, coupling tissue binding kinetics with the iliac arterial input function (AIF) area under the curve.
+1. **22-Minute Dynamic <sup>18</sup>F-DCFPyL PET/CT:** Voxel-wise **Logan graphical analysis** yielded linear distribution volume (LDV) fits with mean <i>R</i><sup>2</sup> = 0.999973 ± 0.000047, coupling tissue binding kinetics with the iliac arterial input function (AIF) area under the curve.
 2. **Patient-Specific `egs_mird` Monte Carlo Voxel Dosimetry:** Translating time-integrated activity maps into full 3D voxel-level absorbed dose distributions for a simulated **7.4 GBq <sup>177</sup>Lu-PSMA-617** administration produced modeled **Tumor absorbed doses of 50.6–146.3 Gy**, **Extended Lea–Catcheside LQ BED of 59.1–230.4 Gy**, and **Femur Marrow doses of 5.3–11.0 Gy**.
 3. **Scope & Scientific Transparency:** As an explicit proof-of-concept investigation (*n* = 6), these findings demonstrate mathematical and computational feasibility for pre-treatment personalized dosimetry and uncertainty quantification rather than claiming established prospective clinical benefit.
 
@@ -40,35 +40,91 @@ In Duong et al. (*Frontiers in Oncology*, 15:1600821, 2025; [`10.3389/fonc.2025.
 
 For high-LET alpha emitters such as **<sup>225</sup>Ac** (where recoil daughter redistribution and sub-cellular energy deposition dominate biological response), macroscopic MIRD S-values alone are insufficient. Our open-source phase-space analyzer [`DBSCAN_StepByStep_Analyzer`](https://github.com/thanhtaiphys/DBSCAN_StepByStep_Analyzer) supports `TOPAS-nBio` microdosimetric DNA-damage clustering alongside our browser-based [Multiscale RPT Explorer (`/rpt-multiscale/`)](/rpt-multiscale/).
 
-## 3. Related Guides & Collaboration
+## 3. Frequently Asked Questions (Pre-Treatment ¹⁷⁷Lu-PSMA Voxel Dosimetry)
+
+<details open style="margin:0.75rem 0 1.15rem;padding:0.85rem 1.05rem;border:1px solid #d7e0ea;border-radius:8px;background:#f8fafc;">
+  <summary style="cursor:pointer;font-weight:600;color:#1b365d;">Key Radiotheranostics Physics Questions (Dynamic PET + egs_mird)</summary>
+  <div style="margin-top:0.65rem;font-size:0.92rem;line-height:1.6;">
+    <p><strong>How can a single 22-minute pre-treatment dynamic PET/CT scan predict ¹⁷⁷Lu-PSMA-617 absorbed dose?</strong><br>
+    Voxel-wise Logan graphical analysis of dynamic <sup>18</sup>F-DCFPyL PET/CT paired with an iliac arterial input function (AIF) yields linear distribution volume (LDV) maps (mean <i>R</i><sup>2</sup> = 0.999973 ± 0.000047 in <em>Frontiers in Oncology</em> 2025, <code>10.3389/fonc.2025.1600821</code>) that scale into time-integrated activity inputs for <code>egs_mird</code> Monte Carlo voxel transport prior to therapy administration.</p>
+    <p><strong>How wide was the predicted tumor absorbed-dose spread at a fixed 7.4 GBq cycle?</strong><br>
+    Across the 6-patient IGPC-2 pilot cohort (<code>NCT04009174</code>), modeled tumor absorbed doses spanned 50.6–146.3 Gy (Extended LQ BED 59.1–230.4 Gy) and modeled femur ROI surrogate doses spanned 5.3–11.0 Gy for the exact same 7.4 GBq administered activity, illustrating why patient-specific dosimetry matters.</p>
+    <p><strong>Is there an open interactive tool to inspect this workflow?</strong><br>
+    Yes. The browser-based <a href="/3d-rpt/">3D ¹⁷⁷Lu-PSMA Voxel Dosimetry Studio</a> (Zenodo DOI <a href="https://doi.org/10.5281/zenodo.25294923" target="_blank" rel="noopener"><code>10.5281/zenodo.25294923</code></a>) lets learners compare all 6 published cohort summary profiles and inspect the 3-stage Logan → <code>egs_mird</code> → LQ BED pipeline interactively.</p>
+  </div>
+</details>
+
+## 4. Related Guides & Collaboration
 
 - **Companion Research Guides:** [Beyond TG-43: `egs_brachy` HDR Brachytherapy](/research/beyond-tg43-egs-brachy-hdr/) · [AI & Quantitative Physics for Adaptive Radiotherapy](/research/ai-adaptive-radiotherapy-physics/) · [Monte Carlo Shielding & 1D Gamma QA](/research/monte-carlo-proton-shielding-gamma-qa/)
-- **Full Bibliography & Contact:** [All 69 Publications](/publications/) · [Contact Dr. Thanh-Tai Duong](/contact/)
+- **Full Bibliography & Contact:** [All 69 Publications](/publications/) · [Zenodo Software DOI `10.5281/zenodo.25294923`](https://doi.org/10.5281/zenodo.25294923) · [Contact Dr. Thanh-Tai Duong](/contact/)
 
 <p class="cv-note"><em>Educational &amp; Research Disclaimer: This research summary and linked interactive simulations represent modeled proof-of-concept dosimetry and educational demonstrations only; they are not validated clinical nuclear medicine dosimetry software and must not be used for patient-specific clinical prescribing.</em></p>
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "@id": "https://thanhtaiduong.com/research/177lu-psma-personalized-voxel-dosimetry/#article",
-  "headline": "Pre-Treatment 177Lu-PSMA Personalized Voxel Dosimetry & Radiotheranostics",
-  "description": "Peer-reviewed radiopharmaceutical therapy dosimetry synthesis by Thanh-Tai Duong, Ph.D. (Frontiers in Oncology 2025, 1600821; 2023 AAPM TACTIC #2 Phase 1): 22-min dynamic 18F-DCFPyL PET/CT Logan graphical analysis, egs_mird Monte Carlo voxel dosimetry, and Extended LQ BED.",
-  "url": "https://thanhtaiduong.com/research/177lu-psma-personalized-voxel-dosimetry/",
-  "inLanguage": "en-US",
-  "datePublished": "2026-12-14",
-  "dateModified": "2026-12-14",
-  "author": { "@id": "https://thanhtaiduong.com/#person" },
-  "publisher": { "@id": "https://thanhtaiduong.com/#person" },
-  "isPartOf": { "@id": "https://thanhtaiduong.com/#website" },
-  "about": [
-    "177Lu-PSMA-617 Personalized Voxel Dosimetry",
-    "Dynamic 18F-DCFPyL PET/CT Logan Graphical Analysis",
-    "egs_mird Monte Carlo Simulation",
-    "Radiopharmaceutical Therapy and Radiotheranostics"
-  ],
-  "citation": [
-    "https://doi.org/10.3389/fonc.2025.1600821"
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://thanhtaiduong.com/research/177lu-psma-personalized-voxel-dosimetry/#article",
+      "headline": "Pre-Treatment 177Lu-PSMA Personalized Voxel Dosimetry & Radiotheranostics",
+      "description": "Peer-reviewed radiopharmaceutical therapy dosimetry synthesis by Thanh-Tai Duong, Ph.D. (Frontiers in Oncology 2025, 1600821; 2023 AAPM TACTIC #2 Phase 1): 22-min dynamic 18F-DCFPyL PET/CT Logan graphical analysis, egs_mird Monte Carlo voxel dosimetry, and Extended LQ BED.",
+      "url": "https://thanhtaiduong.com/research/177lu-psma-personalized-voxel-dosimetry/",
+      "inLanguage": "en-US",
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-16",
+      "author": { "@id": "https://thanhtaiduong.com/#person" },
+      "publisher": { "@id": "https://thanhtaiduong.com/#person" },
+      "isPartOf": { "@id": "https://thanhtaiduong.com/#website" },
+      "about": [
+        "177Lu-PSMA-617 Personalized Voxel Dosimetry",
+        "Dynamic 18F-DCFPyL PET/CT Logan Graphical Analysis",
+        "egs_mird Monte Carlo Simulation",
+        "Radiopharmaceutical Therapy and Radiotheranostics"
+      ],
+      "citation": [
+        "https://doi.org/10.3389/fonc.2025.1600821",
+        "https://doi.org/10.5281/zenodo.25294923"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://thanhtaiduong.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Research", "item": "https://thanhtaiduong.com/research/" },
+        { "@type": "ListItem", "position": 3, "name": "177Lu-PSMA Personalized Voxel Dosimetry", "item": "https://thanhtaiduong.com/research/177lu-psma-personalized-voxel-dosimetry/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How can a single 22-minute pre-treatment dynamic PET/CT scan predict 177Lu-PSMA-617 absorbed dose?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Voxel-wise Logan graphical analysis of dynamic 18F-DCFPyL PET/CT paired with an iliac arterial input function (AIF) yields linear distribution volume (LDV) maps (mean R2 = 0.999973 +/- 0.000047 in Frontiers in Oncology 2025, DOI 10.3389/fonc.2025.1600821) that scale into time-integrated activity inputs for egs_mird Monte Carlo voxel transport prior to therapy administration."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How wide was the predicted tumor absorbed-dose spread at a fixed 7.4 GBq cycle?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Across the 6-patient IGPC-2 pilot cohort (NCT04009174), modeled tumor absorbed doses spanned 50.6-146.3 Gy (Extended LQ BED 59.1-230.4 Gy) and modeled femur ROI surrogate doses spanned 5.3-11.0 Gy for the exact same 7.4 GBq administered activity, illustrating why patient-specific dosimetry matters."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there an open interactive tool to inspect this workflow?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The browser-based 3D 177Lu-PSMA Voxel Dosimetry Studio at https://thanhtaiduong.com/3d-rpt/ (Zenodo DOI 10.5281/zenodo.25294923) lets learners compare all 6 published cohort summary profiles and inspect the 3-stage Logan to egs_mird to LQ BED pipeline interactively."
+          }
+        }
+      ]
+    }
   ]
 }
 </script>
