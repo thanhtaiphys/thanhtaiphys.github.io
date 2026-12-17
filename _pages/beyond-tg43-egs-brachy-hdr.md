@@ -67,7 +67,7 @@ In Tran, Duong et al. (*JACMP*, 27, **e70627**, 2026; [`10.1002/acm2.70627`](htt
 
 ## 4. Explore Related Research & Interactive Labs
 
-- **3D WebGL Brachytherapy Simulation:** [3D HDR Brachytherapy Studio (`/3d-brachy/`)](/3d-brachy/) · [Archival Zenodo DOI `10.5281/zenodo.25294923`](https://doi.org/10.5281/zenodo.25294923)
+- **3D WebGL Brachytherapy Simulation:** [3D HDR Brachytherapy Studio (`/3d-brachy/`)](/3d-brachy/) · [Interactive BED & EQD2 Calculator (EBRT + HDR GEC-ESTRO)](/bed-eqd2/) · [Archival Zenodo DOI `10.5281/zenodo.25294923`](https://doi.org/10.5281/zenodo.25294923)
 - **3D Monte Carlo Particle Transport:** [3D Monte Carlo Lab (`/mc-3d/`)](/mc-3d/)
 - **Companion Research Guides:** [AI & Quantitative Physics for Adaptive Radiotherapy](/research/ai-adaptive-radiotherapy-physics/) · [Pre-Treatment ¹⁷⁷Lu-PSMA Voxel Dosimetry](/research/177lu-psma-personalized-voxel-dosimetry/) · [All 69 Publications](/publications/)
 

@@ -10,7 +10,7 @@ description: "Bilingual research & global medical physics education synthesis by
 Improving cancer care equity worldwide requires more than advanced linear accelerators—it requires **multi-center dosimetric standardization**, quantitative **radiobiological plan evaluation (TCP/NTCP)**, sustainable **medical physics workforce planning**, and open-access training resources accessible to clinicians and trainees in both high-resource and emerging healthcare systems.
 
 <div class="research-note" style="margin:0.85rem 0 1.25rem;">
-  <strong>Open Planning &amp; Teaching Tools:</strong> Explore the <a href="/radiobiology-tcp/"><strong>Radiobiology TCP/NTCP/BED Calculator →</strong></a>, <a href="https://github.com/thanhtaiphys/rt-workforce-planner" target="_blank" rel="noopener"><strong>Global RT Workforce Planner (2025–2045) ↗</strong></a>, <a href="/research-atlas/"><strong>66-Paper Research Atlas →</strong></a>, and <a href="/tu-van/commissioning-qa-linac-halcyon-aapm/"><strong>Chuyên đề Tiếng Việt Commissioning &amp; QA →</strong></a>.
+  <strong>Open Planning &amp; Teaching Tools:</strong> Explore the <a href="/bed-eqd2/"><strong>BED &amp; EQD2 Calculator (EBRT + HDR) →</strong></a>, <a href="/radiobiology-tcp/"><strong>Radiobiology TCP/NTCP/BED Calculator →</strong></a>, <a href="https://github.com/thanhtaiphys/rt-workforce-planner" target="_blank" rel="noopener"><strong>Global RT Workforce Planner (2025–2045) ↗</strong></a>, <a href="/research-atlas/"><strong>66-Paper Research Atlas →</strong></a>, and <a href="/tu-van/commissioning-qa-linac-halcyon-aapm/"><strong>Chuyên đề Tiếng Việt Commissioning &amp; QA →</strong></a>.
 </div>
 
 <figure style="margin:0.9rem 0 1.25rem;">

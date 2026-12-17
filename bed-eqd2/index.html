@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="icon" href="/images/favicon.ico">
+  <title>BED &amp; EQD2 Calculator (EBRT + HDR Brachytherapy, GEC-ESTRO) | ThanhTaiDuong.com</title>
+  <meta name="description" content="Free educational Linear-Quadratic (LQ) BED and EQD2 calculator for EBRT, HDR brachytherapy combined modality (GEC-ESTRO), hypofractionation, and isoeffective dose conversion by Thanh-Tai Duong, Ph.D.">
+  <link rel="canonical" href="https://thanhtaiduong.com/bed-eqd2/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Interactive BED &amp; EQD2 Calculator (EBRT + HDR Brachytherapy) | ThanhTaiDuong.com">
+  <meta property="og:description" content="Exact analytical Linear-Quadratic BED, EQD2, combined EBRT + HDR brachytherapy summation (GEC-ESTRO), and isoeffective fractionation solver by Thanh-Tai Duong, Ph.D.">
+  <meta property="og:url" content="https://thanhtaiduong.com/bed-eqd2/">
+  <meta property="og:image" content="https://thanhtaiduong.com/images/labs/bed-eqd2-calculator-ebrt-hdr-brachytherapy.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Interactive BED & EQD2 Calculator (EBRT + HDR Brachytherapy, GEC-ESTRO)",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web Browser",
+    "url": "https://thanhtaiduong.com/bed-eqd2/",
+    "author": {
+      "@id": "https://thanhtaiduong.com/#person",
+      "@type": "Person",
+      "name": "Thanh-Tai Duong, Ph.D.",
+      "url": "https://thanhtaiduong.com/",
+      "sameAs": [
+        "https://orcid.org/0000-0001-7276-8105",
+        "https://openalex.org/A5063326025",
+        "https://www.semanticscholar.org/author/Thanh-Tai-Duong/2189581273"
+      ]
+    },
+    "description": "Free client-side Linear-Quadratic BED and EQD2 calculator supporting combined EBRT plus HDR brachytherapy summation per GEC-ESTRO conventions, OAR EQD2_3 tracking, and exact isoeffective fractionation conversion.",
+    "isAccessibleForFree": true,
+    "isPartOf": {
+      "@type": "SoftwareSourceCode",
+      "name": "Interactive 3D Medical Physics Educational Laboratories",
+      "url": "https://thanhtaiduong.com/innovation/",
+      "identifier": "https://doi.org/10.5281/zenodo.25294923"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How are BED and EQD2 calculated using the Linear-Quadratic (LQ) model?",
+        "acceptedAnswer": {
+          "text": "For a fractionation schedule delivering n fractions of physical dose d (Gy) with tissue alpha/beta ratio (Gy), Biologically Effective Dose is BED = n * d * (1 + d / (alpha/beta)), and Equivalent Dose in 2 Gy fractions is EQD2 = BED / (1 + 2 / (alpha/beta)) = n * d * ((d + alpha/beta) / (2 + alpha/beta))."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you sum EBRT and HDR brachytherapy doses in EQD2 under GEC-ESTRO recommendations?",
+        "acceptedAnswer": {
+          "text": "Under GEC-ESTRO guidelines for cervical cancer, external-beam radiotherapy (EBRT) and high-dose-rate (HDR) brachytherapy doses are converted independently into EQD2 using alpha/beta = 10 Gy for HR-CTV target volumes and alpha/beta = 3 Gy for late-responding organs at risk (bladder, rectum, sigmoid), then summed linearly: EQD2_total = EQD2_EBRT + EQD2_HDR."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are the limitations of the standard Linear-Quadratic model at very high doses per fraction?",
+        "acceptedAnswer": {
+          "text": "Above roughly 10-12 Gy per fraction (such as ultra-hypofractionated SBRT or single-fraction SRS), the standard LQ model may overestimate cell kill compared with linear-quadratic-linear (LQ-L) or universal survival curve models and does not capture vascular or immune mechanisms. All calculations on this page are strictly educational and must never replace clinical judgment."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b1120; --panel: #111a2e; --card: #16223b; --border: #243454;
+      --text: #e6edf7; --muted: #9fb0cc; --accent: #38bdf8; --gold: #f59e0b;
+      --emerald: #34d399; --rose: #fb7185; --violet: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5;
+    }
+    header.topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 14px 20px; background: var(--panel); border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 700; font-size: 1.05rem; color: var(--text); text-decoration: none; }
+    .brand span { color: var(--accent); }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .badge {
+      font-size: 0.74rem; padding: 3px 10px; border-radius: 999px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--card); color: var(--accent);
+    }
+    .badge.warn { color: var(--gold); border-color: rgba(245,158,11,0.4); }
+    main.wrap { max-width: 1320px; margin: 0 auto; padding: 18px 20px 38px; }
+    h1 { margin: 0 0 6px; font-size: 1.45rem; color: #f8fafc; }
+    .sub { margin: 0 0 14px; font-size: 0.92rem; color: var(--muted); }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .preset-btn {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px 12px; font-size: 0.82rem; cursor: pointer; font-weight: 500;
+    }
+    .preset-btn:hover, .preset-btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .grid-2 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px; }
+    .grid-2 > div { min-width: 0; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: minmax(0, 1fr); } }
+    .panel {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; margin-bottom: 16px; max-width: 100%; overflow: hidden;
+    }
+    .panel h2 { margin: 0 0 12px; font-size: 1.02rem; color: var(--accent); }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; color: var(--muted); }
+    .field label strong { color: var(--text); }
+    .field input {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 10px; font-size: 0.95rem; width: 100%;
+    }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+    .metric { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; }
+    .metric .k { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .metric .v { font-size: 1.32rem; font-weight: 700; color: #f8fafc; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .metric .s { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .metric.hl-blue { border-color: rgba(56,189,248,0.5); }
+    .metric.hl-blue .v { color: var(--accent); }
+    .metric.hl-green { border-color: rgba(52,211,153,0.45); }
+    .metric.hl-green .v { color: var(--emerald); }
+    .metric.hl-gold { border-color: rgba(245,158,11,0.45); }
+    .metric.hl-gold .v { color: var(--gold); }
+    .metric.hl-rose { border-color: rgba(251,113,133,0.45); }
+    .metric.hl-rose .v { color: var(--rose); }
+    canvas.chart {
+      width: 100%; height: 260px; display: block; border-radius: 10px;
+      background: #070d1a; border: 1px solid var(--border);
+    }
+    table.ref-tbl { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    table.ref-tbl th, table.ref-tbl td {
+      padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border);
+    }
+    table.ref-tbl th { color: var(--accent); font-weight: 600; background: var(--card); }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .caution-box {
+      display: none; margin-top: 10px; padding: 9px 12px; border-radius: 8px;
+      background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.45);
+      color: #fde68a; font-size: 0.82rem;
+    }
+    .disclaimer {
+      margin-top: 14px; padding: 11px 14px; border-radius: 10px; font-size: 0.82rem;
+      background: rgba(251,113,133,0.08); border: 1px solid rgba(251,113,133,0.35); color: #fecdd3;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.84rem; }
+    .nav-links a { color: var(--accent); text-decoration: none; }
+    .nav-links a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/innovation/">← <span>ThanhTaiDuong.com</span> · Medical Physics Labs</a>
+    <div class="badges">
+      <span class="badge">EXACT ANALYTICAL LQ MODEL</span>
+      <span class="badge">AAPM · GEC-ESTRO</span>
+      <span class="badge warn">EDUCATIONAL USE ONLY</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Interactive BED &amp; EQD2 Calculator (EBRT + HDR Brachytherapy)</h1>
+    <p class="sub">Exact Linear-Quadratic (LQ) Biologically Effective Dose (BED), Equivalent Dose in 2 Gy fractions (EQD2), combined EBRT + HDR brachytherapy summation (GEC-ESTRO), and isoeffective fractionation schedule solver.</p>
+
+    <div class="presets" role="group" aria-label="Clinical educational presets">
+      <button type="button" class="preset-btn active" data-preset="cervix">Cervix EBRT + HDR (GEC-ESTRO)</button>
+      <button type="button" class="preset-btn" data-preset="prostate">Prostate HypoFx (60 Gy / 20 fx)</button>
+      <button type="button" class="preset-btn" data-preset="breast">Breast START-B (40.05 Gy / 15 fx)</button>
+      <button type="button" class="preset-btn" data-preset="rectal-short">Rectal Short-Course (25 Gy / 5 fx)</button>
+      <button type="button" class="preset-btn" data-preset="rectal-long">Rectal Long-Course (50.4 Gy / 28 fx)</button>
+      <button type="button" class="preset-btn" data-preset="sbrt">Lung SBRT (54 Gy / 3 fx)</button>
+      <button type="button" class="preset-btn" data-preset="cord">Spine / Cord OAR (30 Gy / 10 fx)</button>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <section class="panel" aria-label="EBRT and HDR Brachytherapy inputs">
+          <h2>1. Phase A — External-Beam Radiotherapy (EBRT)</h2>
+          <div class="form-grid">
+            <div class="field">
+              <label for="ebrtDose"><strong>Total EBRT Dose (Gy)</strong></label>
+              <input id="ebrtDose" type="number" min="0" max="150" step="0.1" value="45.0">
+            </div>
+            <div class="field">
+              <label for="ebrtFx"><strong>EBRT Fractions (n₁)</strong></label>
+              <input id="ebrtFx" type="number" min="0" max="100" step="1" value="25">
+            </div>
+            <div class="field">
+              <label for="abTarget"><strong>Target α/β (Gy)</strong></label>
+              <input id="abTarget" type="number" min="0.5" max="30" step="0.5" value="10">
+            </div>
+            <div class="field">
+              <label for="abOar"><strong>Late OAR α/β (Gy)</strong></label>
+              <input id="abOar" type="number" min="0.5" max="20" step="0.5" value="3">
+            </div>
+          </div>
+
+          <h2 style="margin-top:16px;">2. Phase B — HDR Brachytherapy Boost (Set 0 for EBRT Only)</h2>
+          <div class="form-grid">
+            <div class="field">
+              <label for="hdrDose"><strong>Total HDR Dose (Gy)</strong></label>
+              <input id="hdrDose" type="number" min="0" max="100" step="0.1" value="28.0">
+            </div>
+            <div class="field">
+              <label for="hdrFx"><strong>HDR Fractions (n₂)</strong></label>
+              <input id="hdrFx" type="number" min="0" max="30" step="1" value="4">
+            </div>
+            <div class="field">
+              <label for="oarFrac"><strong>HDR OAR Fraction (%)</strong></label>
+              <input id="oarFrac" type="number" min="0" max="150" step="1" value="65">
+            </div>
+          </div>
+          <div id="highDoseWarn" class="caution-box">
+            <strong>High Dose-per-Fraction Notice (&gt;10 Gy/fx):</strong> Standard LQ modeling may overestimate biological effect at ultra-high fractional doses (SBRT/SRS). Interpret alongside LQ-L / USC literature.
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Isoeffective fractionation converter">
+          <h2>3. Isoeffective Schedule Converter (Exact Quadratic Solver)</h2>
+          <div class="form-grid">
+            <div class="field">
+              <label for="isoFx"><strong>Desired New Fractions (n<sub>new</sub>)</strong></label>
+              <input id="isoFx" type="number" min="1" max="60" step="1" value="20">
+            </div>
+            <div class="field">
+              <label for="isoAb"><strong>Converter α/β (Gy)</strong></label>
+              <input id="isoAb" type="number" min="0.5" max="30" step="0.5" value="10">
+            </div>
+          </div>
+          <div class="metrics">
+            <div class="metric hl-blue">
+              <div class="k">Isoeffective Dose / Fx</div>
+              <div class="v" id="outIsoDpf">—</div>
+              <div class="s">Exact LQ root matching Target BED</div>
+            </div>
+            <div class="metric hl-green">
+              <div class="k">Isoeffective Total Dose</div>
+              <div class="v" id="outIsoTot">—</div>
+              <div class="s" id="outIsoSub">For 20 fractions</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div>
+        <section class="panel" aria-label="Calculated BED and EQD2 outputs">
+          <h2>Combined Radiobiological Summary (Exact LQ)</h2>
+          <div class="metrics">
+            <div class="metric hl-blue">
+              <div class="k">Total Target EQD2</div>
+              <div class="v" id="outEqd2Target">—</div>
+              <div class="s" id="outEqd2TargetSub">EBRT + HDR</div>
+            </div>
+            <div class="metric hl-green">
+              <div class="k">Total Target BED</div>
+              <div class="v" id="outBedTarget">—</div>
+              <div class="s" id="outBedTargetSub">α/β = 10 Gy</div>
+            </div>
+            <div class="metric hl-gold">
+              <div class="k">Total Late OAR EQD2</div>
+              <div class="v" id="outEqd2Oar">—</div>
+              <div class="s" id="outEqd2OarSub">α/β = 3 Gy</div>
+            </div>
+            <div class="metric hl-rose">
+              <div class="k">Total Physical Dose</div>
+              <div class="v" id="outPhys">—</div>
+              <div class="s" id="outPhysSub">EBRT + HDR</div>
+            </div>
+          </div>
+
+          <h2 style="margin-top:16px;">Dose &amp; EQD2 Component Breakdown</h2>
+          <canvas id="eqd2Chart" class="chart" width="600" height="260" aria-label="Bar chart comparing Physical Dose, Target EQD2, Target BED, and OAR EQD2"></canvas>
+
+          <div class="table-wrap" style="margin-top:14px;">
+            <table class="ref-tbl">
+              <thead>
+                <tr><th>Phase</th><th>Schedule</th><th>d / fx</th><th>Target BED</th><th>Target EQD2</th><th>OAR EQD2</th></tr>
+              </thead>
+              <tbody id="phaseTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="panel" aria-label="Standard literature alpha/beta reference table">
+      <h2>Standard Radiobiology α/β Reference Ranges (Educational Summary)</h2>
+      <div class="table-wrap">
+        <table class="ref-tbl">
+          <thead>
+            <tr><th>Anatomical Site / Tissue</th><th>Representative α/β (Gy)</th><th>Common Reference Context</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Cervical HR-CTV / Early-Responding Tumors</strong></td><td>10.0 Gy</td><td>GEC-ESTRO EMBRACE-II (HR-CTV planning aim ≥ 85–90 Gy EQD2<sub>10</sub>)</td></tr>
+            <tr><td><strong>Prostate Adenocarcinoma</strong></td><td>1.5 – 3.0 Gy</td><td>Moderate &amp; ultra-hypofractionation trials (low α/β ratio)</td></tr>
+            <tr><td><strong>Breast Carcinoma</strong></td><td>3.5 – 4.0 Gy</td><td>START-B (40.05 Gy / 15 fx) &amp; FAST-Forward</td></tr>
+            <tr><td><strong>Rectal Adenocarcinoma</strong></td><td>5.0 – 10.0 Gy</td><td>Short-course (25 Gy/5 fx) vs. long-course (50.4 Gy/28 fx) — see <em>RPC</em> 2025/2026</td></tr>
+            <tr><td><strong>Late-Responding Pelvic OARs (Bladder, Rectum, Sigmoid)</strong></td><td>3.0 Gy</td><td>GEC-ESTRO OAR D<sub>2cc</sub> reporting (Rectum &lt; 65–75 Gy, Bladder &lt; 80–90 Gy EQD2<sub>3</sub>)</td></tr>
+            <tr><td><strong>Spinal Cord / Brainstem (Serial CNS OARs)</strong></td><td>2.0 Gy</td><td>QUANTEC / AAPM TG-101 late myelopathy modeling</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="disclaimer">
+      <strong>Non-Clinical Educational &amp; Research Disclaimer:</strong> This BED/EQD2 calculator implements standard analytical Linear-Quadratic equations strictly for medical physics education, training, and academic demonstration. It is not a cleared clinical treatment planning system or clinical decision-support medical device and must never be used alone to prescribe or approve patient radiotherapy treatments.
+    </div>
+
+    <details style="margin-top:16px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:12px 16px;font-size:0.88rem;color:var(--muted);">
+      <summary style="cursor:pointer;font-weight:600;color:var(--accent);">Physics Guide &amp; FAQ: Linear-Quadratic BED, EQD2 &amp; GEC-ESTRO Brachytherapy Summation</summary>
+      <div data-faq-parity="1" style="margin-top:10px;line-height:1.6;">
+        <p style="margin:0.4rem 0;"><strong style="color:var(--text);">How are BED and EQD2 calculated using the Linear-Quadratic (LQ) model?</strong><br>For a fractionation schedule delivering n fractions of physical dose d (Gy) with tissue alpha/beta ratio (Gy), Biologically Effective Dose is BED = n * d * (1 + d / (alpha/beta)), and Equivalent Dose in 2 Gy fractions is EQD2 = BED / (1 + 2 / (alpha/beta)) = n * d * ((d + alpha/beta) / (2 + alpha/beta)).</p>
+        <p style="margin:0.4rem 0;"><strong style="color:var(--text);">How do you sum EBRT and HDR brachytherapy doses in EQD2 under GEC-ESTRO recommendations?</strong><br>Under GEC-ESTRO guidelines for cervical cancer, external-beam radiotherapy (EBRT) and high-dose-rate (HDR) brachytherapy doses are converted independently into EQD2 using alpha/beta = 10 Gy for HR-CTV target volumes and alpha/beta = 3 Gy for late-responding organs at risk (bladder, rectum, sigmoid), then summed linearly: EQD2_total = EQD2_EBRT + EQD2_HDR.</p>
+        <p style="margin:0.4rem 0;"><strong style="color:var(--text);">What are the limitations of the standard Linear-Quadratic model at very high doses per fraction?</strong><br>Above roughly 10-12 Gy per fraction (such as ultra-hypofractionated SBRT or single-fraction SRS), the standard LQ model may overestimate cell kill compared with linear-quadratic-linear (LQ-L) or universal survival curve models and does not capture vascular or immune mechanisms. All calculations on this page are strictly educational and must never replace clinical judgment.</p>
+        <p style="margin:0.55rem 0 0;"><strong>Related Resources by Thanh-Tai Duong, Ph.D.:</strong>
+          <a href="/3d-brachy/" style="color:var(--accent);">3D egs_brachy HDR Studio</a> ·
+          <a href="/research/beyond-tg43-egs-brachy-hdr/" style="color:var(--accent);">Beyond TG-43 Guide (JACMP 2025/2026)</a> ·
+          <a href="/radiobiology-tcp/" style="color:var(--accent);">Radiobiology TCP/NTCP Lab</a> ·
+          <a href="/research/vietnam-rectal-radiotherapy-global-workforce/" style="color:var(--accent);">Rectal Cancer Fractionation &amp; TCP Guide</a> ·
+          <a href="/innovation/" style="color:var(--accent);">All Interactive Medical Physics Labs</a> (<a href="https://doi.org/10.5281/zenodo.25294923" target="_blank" rel="noopener" style="color:var(--accent);">Zenodo DOI 10.5281/zenodo.25294923</a>).
+        </p>
+      </div>
+    </details>
+  </main>
+
+  <script>
+    const PRESETS = {
+      cervix:       { ebrtDose: 45.0,  ebrtFx: 25, hdrDose: 28.0, hdrFx: 4, oarFrac: 65, abTarget: 10.0, abOar: 3.0, isoFx: 25 },
+      prostate:     { ebrtDose: 60.0,  ebrtFx: 20, hdrDose: 0.0,  hdrFx: 0, oarFrac: 0,  abTarget: 1.5,  abOar: 3.0, isoFx: 39 },
+      breast:       { ebrtDose: 40.05, ebrtFx: 15, hdrDose: 0.0,  hdrFx: 0, oarFrac: 0,  abTarget: 4.0,  abOar: 3.0, isoFx: 25 },
+      'rectal-short': { ebrtDose: 25.0, ebrtFx: 5, hdrDose: 0.0,  hdrFx: 0, oarFrac: 0,  abTarget: 10.0, abOar: 3.0, isoFx: 28 },
+      'rectal-long':  { ebrtDose: 50.4, ebrtFx: 28, hdrDose: 0.0, hdrFx: 0, oarFrac: 0,  abTarget: 10.0, abOar: 3.0, isoFx: 5 },
+      sbrt:         { ebrtDose: 54.0,  ebrtFx: 3,  hdrDose: 0.0,  hdrFx: 0, oarFrac: 0,  abTarget: 10.0, abOar: 3.0, isoFx: 5 },
+      cord:         { ebrtDose: 30.0,  ebrtFx: 10, hdrDose: 0.0,  hdrFx: 0, oarFrac: 0,  abTarget: 10.0, abOar: 2.0, isoFx: 15 }
+    };
+
+    const $ = id => document.getElementById(id);
+    const calcPhase = (D, n, ab) => {
+      if (D <= 0 || n <= 0 || ab <= 0) return { d: 0, bed: 0, eqd2: 0 };
+      const d = D / n;
+      const bed = D * (1 + d / ab);
+      const eqd2 = bed / (1 + 2 / ab);
+      return { d, bed, eqd2 };
+    };
+
+    function drawChart(phys, eqd2T, bedT, eqd2O) {
+      const c = $('eqd2Chart');
+      const ctx = c.getContext('2d');
+      const W = c.width, H = c.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const items = [
+        { label: 'Physical Dose', val: phys, color: '#fb7185' },
+        { label: 'Target EQD2', val: eqd2T, color: '#38bdf8' },
+        { label: 'Target BED', val: bedT, color: '#34d399' },
+        { label: 'Late OAR EQD2', val: eqd2O, color: '#f59e0b' }
+      ];
+      const maxV = Math.max(100, ...items.map(i => i.val)) * 1.15;
+      const padL = 48, padR = 20, padT = 26, padB = 42;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+
+      // Grid lines
+      ctx.strokeStyle = 'rgba(148,163,184,0.16)';
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '11px system-ui';
+      for (let k = 0; k <= 4; k++) {
+        const y = padT + plotH * (1 - k / 4);
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+        ctx.fillText(Math.round(maxV * k / 4) + ' Gy', 4, y + 4);
+      }
+
+      const barW = Math.min(84, plotW / items.length - 24);
+      const step = plotW / items.length;
+      items.forEach((it, idx) => {
+        const x = padL + idx * step + (step - barW) / 2;
+        const bh = Math.max(2, (it.val / maxV) * plotH);
+        const y = padT + plotH - bh;
+        ctx.fillStyle = it.color;
+        ctx.beginPath(); ctx.roundRect(x, y, barW, bh, [6, 6, 0, 0]); ctx.fill();
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 12px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText(it.val.toFixed(1) + ' Gy', x + barW / 2, y - 6);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '11px system-ui';
+        ctx.fillText(it.label, x + barW / 2, H - 16);
+      });
+      ctx.textAlign = 'left';
+    }
+
+    function update() {
+      const eD = Math.max(0, +$('ebrtDose').value || 0);
+      const eN = Math.max(0, Math.round(+$('ebrtFx').value || 0));
+      const hD = Math.max(0, +$('hdrDose').value || 0);
+      const hN = Math.max(0, Math.round(+$('hdrFx').value || 0));
+      const oarPct = Math.max(0, +$('oarFrac').value || 0) / 100;
+      const abT = Math.max(0.5, +$('abTarget').value || 10);
+      const abO = Math.max(0.5, +$('abOar').value || 3);
+
+      const eT = calcPhase(eD, eN, abT);
+      const hT = calcPhase(hD, hN, abT);
+      const eO = calcPhase(eD, eN, abO);
+      const hO = calcPhase(hD * oarPct, hN, abO);
+
+      const totPhys = eD + hD;
+      const totBedT = eT.bed + hT.bed;
+      const totEqd2T = eT.eqd2 + hT.eqd2;
+      const totEqd2O = eO.eqd2 + hO.eqd2;
+
+      $('outEqd2Target').textContent = totEqd2T.toFixed(2) + ' Gy';
+      $('outEqd2TargetSub').textContent = `EBRT ${eT.eqd2.toFixed(1)} + HDR ${hT.eqd2.toFixed(1)} Gy (α/β=${abT})`;
+      $('outBedTarget').textContent = totBedT.toFixed(2) + ' Gy';
+      $('outBedTargetSub').textContent = `EBRT ${eT.bed.toFixed(1)} + HDR ${hT.bed.toFixed(1)} Gy`;
+      $('outEqd2Oar').textContent = totEqd2O.toFixed(2) + ' Gy';
+      $('outEqd2OarSub').textContent = `EBRT ${eO.eqd2.toFixed(1)} + HDR(${Math.round(oarPct*100)}%) ${hO.eqd2.toFixed(1)} (α/β=${abO})`;
+      $('outPhys').textContent = totPhys.toFixed(2) + ' Gy';
+      $('outPhysSub').textContent = `${eD.toFixed(1)} Gy / ${eN} fx + ${hD.toFixed(1)} Gy / ${hN} fx`;
+
+      $('highDoseWarn').style.display = (eT.d > 10 || hT.d > 10) ? 'block' : 'none';
+
+      // Phase breakdown table
+      $('phaseTableBody').innerHTML = `
+        <tr><td><strong>EBRT</strong></td><td>${eD.toFixed(2)} Gy / ${eN} fx</td><td>${eT.d.toFixed(2)} Gy</td><td>${eT.bed.toFixed(2)} Gy</td><td>${eT.eqd2.toFixed(2)} Gy</td><td>${eO.eqd2.toFixed(2)} Gy</td></tr>
+        <tr><td><strong>HDR Boost</strong></td><td>${hD.toFixed(2)} Gy / ${hN} fx</td><td>${hT.d.toFixed(2)} Gy</td><td>${hT.bed.toFixed(2)} Gy</td><td>${hT.eqd2.toFixed(2)} Gy</td><td>${hO.eqd2.toFixed(2)} Gy</td></tr>
+        <tr style="background:rgba(56,189,248,0.08);"><td><strong>Combined Total</strong></td><td><strong>${totPhys.toFixed(2)} Gy</strong></td><td>—</td><td><strong>${totBedT.toFixed(2)} Gy</strong></td><td><strong>${totEqd2T.toFixed(2)} Gy</strong></td><td><strong>${totEqd2O.toFixed(2)} Gy</strong></td></tr>
+      `;
+
+      // Isoeffective quadratic solver: n_new * d * (1 + d/ab) = BED_for_isoAb
+      const nNew = Math.max(1, Math.round(+$('isoFx').value || 20));
+      const abIso = Math.max(0.5, +$('isoAb').value || abT);
+      const targetBedIso = totEqd2T * (1 + 2 / abIso);
+      const dNew = (-abIso + Math.sqrt(abIso * abIso + 4 * abIso * (targetBedIso / nNew))) / 2;
+      const totNew = dNew * nNew;
+      $('outIsoDpf').textContent = dNew.toFixed(2) + ' Gy / fx';
+      $('outIsoTot').textContent = totNew.toFixed(2) + ' Gy';
+      $('outIsoSub').textContent = `${nNew} fractions matching EQD2 = ${totEqd2T.toFixed(1)} Gy (α/β=${abIso})`;
+
+      drawChart(totPhys, totEqd2T, totBedT, totEqd2O);
+    }
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const p = PRESETS[btn.dataset.preset];
+        $('ebrtDose').value = p.ebrtDose;
+        $('ebrtFx').value = p.ebrtFx;
+        $('hdrDose').value = p.hdrDose;
+        $('hdrFx').value = p.hdrFx;
+        $('oarFrac').value = p.oarFrac;
+        $('abTarget').value = p.abTarget;
+        $('abOar').value = p.abOar;
+        $('isoFx').value = p.isoFx;
+        $('isoAb').value = p.abTarget;
+        update();
+      });
+    });
+    ['ebrtDose','ebrtFx','hdrDose','hdrFx','oarFrac','abTarget','abOar','isoFx','isoAb'].forEach(id => {
+      $(id).addEventListener('input', update);
+    });
+    update();
+  </script>
+</body>
+</html>

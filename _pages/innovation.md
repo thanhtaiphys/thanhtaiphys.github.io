@@ -258,6 +258,7 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
 </div>
 
 <div class="research-note">
+  <strong>New Standalone Tool:</strong> Launch our <a href="/bed-eqd2/"><strong>Interactive BED &amp; EQD2 Calculator (EBRT + HDR Brachytherapy, GEC-ESTRO) →</strong></a><br>
   <strong>Explore the full academic profile:</strong> View <a href="/cv/">Curriculum Vitae</a> · <a href="/publications/">69 Publications</a> · <a href="/clinical-experience/">Clinical Practice</a> · <a href="/contact/">Collaborate</a>.
 </div>
 
@@ -314,7 +315,8 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
         { "@type": "WebApplication", "name": "Clinical Radiobiology Lab: Poisson-LQ TCP, EBRT+TRT & Hypofractionation", "url": "https://thanhtaiduong.com/radiobiology-tcp/" },
         { "@type": "WebApplication", "name": "Interactive 10-Year Research Atlas (2016-2026)", "url": "https://thanhtaiduong.com/research-atlas/" },
         { "@type": "WebApplication", "name": "Multiscale Lu-177 vs Ac-225 Dosimetry", "url": "https://thanhtaiduong.com/rpt-multiscale/" },
-        { "@type": "WebApplication", "name": "Dynamic 120-Leaf MLC & VMAT 4D Delivery", "url": "https://thanhtaiduong.com/vmat-4d/" }
+        { "@type": "WebApplication", "name": "Dynamic 120-Leaf MLC & VMAT 4D Delivery", "url": "https://thanhtaiduong.com/vmat-4d/" },
+        { "@type": "WebApplication", "name": "Interactive BED & EQD2 Calculator (EBRT + HDR Brachytherapy)", "url": "https://thanhtaiduong.com/bed-eqd2/" }
       ]
     },
     {
