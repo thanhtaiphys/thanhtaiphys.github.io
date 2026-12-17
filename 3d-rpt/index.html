@@ -30,6 +30,30 @@
     "description": "Interactive 3D educational simulation of pre-treatment 177Lu-PSMA-617 voxel dosimetry from 22-minute dynamic 18F-DCFPyL PET/CT Logan LDV and egs_mird Monte Carlo."
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How can pre-treatment 18F-DCFPyL dynamic PET/CT predict 177Lu-PSMA-617 absorbed dose?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Using kinetic modeling of a 22-minute pre-treatment dynamic 18F-DCFPyL PET/CT scan and arterial input function (AIF), voxel-wise ligand distribution volume (LDV) estimates time-integrated activity (TIA) for 177Lu-PSMA-617 before therapy administration, followed by Monte Carlo voxel dosimetry (Duong et al., Frontiers in Oncology 2025, DOI: 10.3389/fonc.2025.1600821)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is personalized voxel dosimetry important in 177Lu-PSMA radiopharmaceutical therapy?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Fixed-activity 7.4 GBq administration produces wide inter-patient variability in tumor absorbed dose, biologically effective dose (BED), and organ-at-risk exposure (kidneys, salivary glands, red marrow). Personalized voxel dosimetry supports treatment optimization while respecting organ dose constraints."
+        }
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:wght@600;700&display=swap" rel="stylesheet">
   <style>
@@ -391,6 +415,14 @@
       <span><span class="dot" style="background:#ef4444;"></span>Common Iliac AIF</span>
       <span><span class="dot" style="background:#e2e8f0;"></span>Femur Bone Marrow</span>
     </div>
+    <details class="legend-box" style="max-width:520px;cursor:pointer;">
+      <summary style="font-weight:700;color:#fbbf24;list-style:none;">Physics Guide &amp; FAQ: <sup>177</sup>Lu-PSMA Voxel Dosimetry ▾</summary>
+      <div style="margin-top:8px;max-height:38vh;overflow-y:auto;line-height:1.55;font-size:12px;color:#cbd5e1;white-space:normal;">
+        <p style="margin:0 0 6px;"><strong>Pre-Treatment Personalized Radioligand Dosimetry:</strong> Rather than relying solely on multi-timepoint post-therapy SPECT/CT, a single 22-minute pre-treatment dynamic <sup>18</sup>F-DCFPyL PET/CT scan with an image-derived arterial input function (AIF) enables voxel-level estimation of <sup>177</sup>Lu-PSMA-617 time-integrated activity (TIA), absorbed dose, and biologically effective dose (BED) via Monte Carlo transport.</p>
+        <p style="margin:0 0 6px;"><strong>Peer-Reviewed Evidence:</strong> Duong et al., <em>Frontiers in Oncology</em> 2025 (<a href="https://doi.org/10.3389/fonc.2025.1600821" target="_blank" rel="noopener" style="color:#38bdf8;">10.3389/fonc.2025.1600821</a>). Educational synthetic-phantom visualization only (not for clinical prescription).</p>
+        <p style="margin:0;"><strong>Deep Guide:</strong> <a href="/research/177lu-psma-personalized-voxel-dosimetry/" style="color:#38bdf8;">Read the full <sup>177</sup>Lu-PSMA Personalized Voxel Dosimetry Guide →</a> · <a href="/rpt-multiscale/" style="color:#38bdf8;">Multiscale <sup>177</sup>Lu vs <sup>225</sup>Ac Lab</a></p>
+      </div>
+    </details>
   </div>
 
   <script type="module">

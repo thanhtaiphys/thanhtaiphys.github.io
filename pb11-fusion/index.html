@@ -10,6 +10,13 @@
 <meta property="og:image" content="https://thanhtaiduong.com/images/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Aneutronic Proton-Boron-11 (p-11B) Fusion Lawson Criterion Explorer","applicationCategory":"EducationalApplication","operatingSystem":"Web Browser","url":"https://thanhtaiduong.com/pb11-fusion/","author":{"@type":"Person","name":"Thanh-Tai Duong","url":"https://thanhtaiduong.com/"},"description":"Interactive plasma ion temperature (75-500 keV) and Te/Ti ratio explorer demonstrating fusion power vs bremsstrahlung losses from Dr. Thanh-Tai Duong's Frontiers in Nuclear Engineering (2026) paper.","isAccessibleForFree":true}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"Why is proton-boron-11 (p-11B) fusion called aneutronic?","acceptedAnswer":{"@type":"Answer","text":"The primary reaction p + 11B -> 3 alpha releases 8.7 MeV almost entirely as charged alpha particles rather than fast neutrons, dramatically reducing structural neutron activation and radiological shielding requirements compared with D-T fusion."}},
+  {"@type":"Question","name":"Why does thermal equilibrium (Te = Ti) prevent ignition in proton-boron-11 fusion?","acceptedAnswer":{"@type":"Answer","text":"Because boron has atomic number Z = 5, the plasma effective charge Zeff is elevated and relativistic bremsstrahlung radiation losses exceed p-11B fusion power across 75-500 keV whenever electron temperature equals ion temperature (Te = Ti)."}},
+  {"@type":"Question","name":"How does a hot-ion plasma regime (Te < Ti) open a Lawson ignition window for p-11B?","acceptedAnswer":{"@type":"Answer","text":"Maintaining non-thermal electron cooling with Te/Ti <= 0.5 reduces bremsstrahlung losses sufficiently that fusion power exceeds radiation loss near Ti around 200-350 keV, as analyzed in Ahmad, Husin, Duong Thanh Tai et al., Frontiers in Nuclear Engineering (2026), DOI 10.3389/fnuen.2026.1714531."}}
+]}
+</script>
 <style>
 :root {
   --bg: #090e1a; --panel: #101829; --card: #152138; --border: #233352;
@@ -104,6 +111,13 @@ canvas { width: 100%; display: block; border-radius: 10px; background: #070c17; 
   </div>
   <div class="disclaimer"><strong>Educational &amp; Research Disclaimer:</strong> Analytical reactivity &amp; relativistic bremsstrahlung power-balance visualization illustrating the physics trends established in Ahmad IM, Husin AD, Duong Thanh Tai* et al., <em>Frontiers in Nuclear Engineering</em> (2026). For exact tabulated cross-section integrals, consult the published paper.</div>
   <div class="refs"><strong>Published Reference:</strong> Ahmad IM, Husin AD, Duong Thanh Tai*, Tamam N, Sulieman A, Yani S*. <em>Evaluation of the Lawson criterion for aneutronic proton-boron-11 fusion: effects of ion temperature and bremsstrahlung losses.</em> <em>Front. Nucl. Eng.</em> 2026 (<a href="https://doi.org/10.3389/fnuen.2026.1714531" target="_blank" rel="noopener">DOI: 10.3389/fnuen.2026.1714531 ↗</a>).</div>
+  <details class="panel" style="margin-top:16px">
+    <summary style="cursor:pointer;font-weight:700;color:var(--accent)">Proton-Boron-11 (p-<sup>11</sup>B) Fusion Physics Overview &amp; Frequently Asked Questions</summary>
+    <div style="margin-top:12px;font-size:0.88rem;color:var(--muted);line-height:1.65">
+      <p><strong style="color:var(--text)">Power Balance &amp; Lawson Criterion in Aneutronic p-<sup>11</sup>B Plasma:</strong> The proton-boron-11 fusion reaction (<code>p + <sup>11</sup>B &rarr; 3&alpha; + 8.7 MeV</code>) is widely studied for clean nuclear energy and advanced radiation physics because its primary channel produces charged helium nuclei rather than high-energy 14.1 MeV neutrons. However, boron's nuclear charge (<code>Z = 5</code>) substantially increases electron density and relativistic bremsstrahlung losses. As demonstrated in our published <em>Frontiers in Nuclear Engineering</em> (2026) study, thermalized plasmas with <code>T<sub>e</sub> = T<sub>i</sub></code> remain radiation-dominated; achieving a positive ignition margin requires hot-ion operation (<code>T<sub>e</sub>/T<sub>i</sub> &le; 0.5</code>) near <code>T<sub>i</sub> &approx; 200&ndash;350 keV</code> alongside optimal boron fraction <code>&epsilon;</code>.</p>
+      <p><strong style="color:var(--text)">Related Nuclear &amp; Radiation Physics Labs:</strong> <a href="/proton-shielding/" style="color:var(--accent)">Multilayer Proton/LEO Shielding &amp; Cyclotron <sup>18</sup>F Lab</a> · <a href="/research/monte-carlo-proton-shielding-gamma-qa/" style="color:var(--accent)">Monte Carlo Transport &amp; Proton Shielding Guide</a> · <a href="/mc-3d/" style="color:var(--accent)">3D Monte Carlo Particle Transport</a> · <a href="/publications/" style="color:var(--accent)">Full Publication Archive</a>.</p>
+    </div>
+  </details>
 </main>
 <script>
 const cv = document.getElementById('fuCanvas'), ctx = cv.getContext('2d');

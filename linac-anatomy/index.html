@@ -10,6 +10,13 @@
 <meta property="og:image" content="https://thanhtaiduong.com/images/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Exploded-View Medical LINAC Head Anatomy","applicationCategory":"EducationalApplication","operatingSystem":"Web Browser","url":"https://thanhtaiduong.com/linac-anatomy/","author":{"@type":"Person","name":"Thanh-Tai Duong","url":"https://thanhtaiduong.com/"},"description":"Interactive exploded-view cutaway of a generic C-arm medical LINAC with 7 clickable sub-assemblies, 6 MV FF / 6 MV FFF / 9 MeV electron modes, and AAPM TG-142 QA inspector.","isAccessibleForFree":true}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"What are the main components of a medical linear accelerator (LINAC) treatment head?","acceptedAnswer":{"@type":"Answer","text":"A clinical C-arm medical LINAC treatment head contains the electron gun, accelerating waveguide, bending magnet, tungsten X-ray target, primary collimator, flattening filter (or flattening-filter-free mode), dual transmission monitor ionization chamber, secondary collimator jaws, and a 120-leaf multileaf collimator (MLC)."}},
+  {"@type":"Question","name":"What is the difference between flattened and flattening-filter-free (FFF) LINAC photon beams?","acceptedAnswer":{"@type":"Answer","text":"Flattened beams pass through a conical high-Z flattening filter to create a uniform cross-beam profile at depth, whereas FFF beams remove the filter to achieve substantially higher dose rates (often 1400–2400 MU/min), reduced head scatter, and softer off-axis energy spectra."}},
+  {"@type":"Question","name":"How do LINAC head components relate to AAPM TG-142 and TG-51 quality assurance?","acceptedAnswer":{"@type":"Answer","text":"Monitor ionization chamber constancy and symmetry/flatness are tracked daily and monthly under AAPM TG-142, MLC leaf position accuracy is verified for IMRT/VMAT delivery, and absolute beam output is calibrated in water using a Farmer chamber under AAPM TG-51."}}
+]}
+</script>
 <style>
 :root {
   --bg: #0b1120; --panel: #111a2e; --card: #16223b; --border: #243454;
@@ -115,6 +122,15 @@ canvas, svg.stage {
     <strong>Educational Disclaimer:</strong> This interactive exploded-view schematic illustrates generic C-arm medical LINAC principles for physics education. It is NOT a proprietary manufacturer blueprint and MUST NOT be used for clinical maintenance, commissioning, or patient treatment planning.
   </div>
   <div class="refs"><strong>References:</strong> Podgorsak EB, <em>Radiation Oncology Physics: A Handbook for Teachers and Students</em> (IAEA, 2005); Klein EE et al., AAPM TG-142, <em>Med Phys</em> 2009;36(9):4197-4212; Khan FM &amp; Gibbons JP, <em>The Physics of Radiation Therapy</em>.</div>
+  <details class="panel" style="margin-top:16px">
+    <summary style="cursor:pointer;font-weight:700;color:var(--accent)">Medical LINAC Components Overview &amp; Frequently Asked Questions (AAPM TG-142 / TG-51)</summary>
+    <div style="margin-top:12px;font-size:0.88rem;color:var(--muted);line-height:1.65">
+      <p><strong style="color:var(--text)">How Medical Linear Accelerator Parts Work Together:</strong> In a clinical megavoltage radiotherapy LINAC, pulsed electrons emitted by the thermionic electron gun are accelerated to 6&ndash;18 MeV inside an S-band RF accelerating waveguide, redirected by a 270&deg; achromatic bending magnet, and stopped in a high-Z tungsten target to produce bremsstrahlung X-ray photons. The photon beam is shaped sequentially by the primary collimator, an optional conical flattening filter (or scattering foil in electron mode), a dual transmission monitor ionization chamber that terminates delivery at the prescribed Monitor Units (MU), upper/lower secondary jaws, and a high-resolution multileaf collimator (MLC) for IMRT and VMAT intensity modulation.</p>
+      <p><strong style="color:var(--text)">Clinical QA &amp; Related Resources:</strong> Understanding LINAC parts is foundational for beam commissioning, daily/monthly mechanical and dosimetric checks under AAPM TG-142, and reference dosimetry under AAPM TG-51. Explore related tools and guides by Thanh-Tai Duong, Ph.D.: <a href="/ion-chamber/" style="color:var(--accent)">Farmer Ionization Chamber &amp; TG-51 Lab</a> · <a href="/3d-vmat/" style="color:var(--accent)">3D VMAT Halcyon &amp; Versa HD Studio</a> · <a href="/tu-van/commissioning-qa-linac-halcyon-aapm/" style="color:var(--accent)">LINAC &amp; Halcyon Commissioning/QA Guide</a> · <a href="/publications/" style="color:var(--accent)">69 Peer-Reviewed Publications</a>.</p>
+      <p><strong style="color:var(--text)">Q1: Why does a LINAC use a dual monitor ionization chamber?</strong><br>Two independent sealed transmission chambers continuously measure dose output, flatness, and symmetry in real time; if the primary chamber fails or drifts, the secondary chamber terminates the beam safely.</p>
+      <p><strong style="color:var(--text)">Q2: When is Flattening-Filter-Free (FFF) mode preferred clinically?</strong><br>FFF photon beams remove the conical flattening filter to deliver high dose rates and reduced out-of-field head scatter, making them widely used in stereotactic radiosurgery (SRS), SBRT, and Halcyon O-ring workflows.</p>
+    </div>
+  </details>
 </main>
 <script>
 const COMPS = [

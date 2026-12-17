@@ -30,6 +30,30 @@
     "description": "Interactive 3D female pelvic anatomy and Utrecht tandem-and-ovoids/interstitial 192Ir HDR brachytherapy studio comparing AAPM TG-43 vs egs_brachy Monte Carlo dosimetry."
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why move beyond AAPM TG-43 to egs_brachy Monte Carlo dosimetry in HDR brachytherapy?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "AAPM TG-43 assumes a homogeneous infinite water phantom and ignores tissue heterogeneities, applicator shielding, and finite patient boundaries. Model-based dose calculation algorithms (MBDCA) and egs_brachy Monte Carlo simulations per AAPM TG-186 explicitly transport Ir-192 photons through pelvic bone, air cavities, and tandem-and-ovoid applicators (Duong et al., JACMP 2025, DOI: 10.1002/acm2.70144; JACMP 2026, DOI: 10.1002/acm2.70627)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does egs_brachy compare with TG-43 for cervical cancer HR-CTV and OAR metrics?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In cervical HDR brachytherapy, accounting for tissue composition and applicator attenuation typically yields measurable differences in HR-CTV D90 and bladder, rectum, and sigmoid D2cc relative to water-only TG-43 calculations."
+        }
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:wght@600;700&display=swap" rel="stylesheet">
   <style>
@@ -375,6 +399,14 @@
       <span><span class="dot" style="background:#a78bfa;"></span>Rectum / Sigmoid</span>
       <span><span class="dot" style="background:#e2e8f0;"></span>Pelvic Bone (&gt;1.1 g/cm³)</span>
     </div>
+    <details class="legend-box" style="max-width:520px;cursor:pointer;">
+      <summary style="font-weight:700;color:#fbbf24;list-style:none;">Physics Guide &amp; FAQ: Beyond TG-43 (egs_brachy / TG-186) ▾</summary>
+      <div style="margin-top:8px;max-height:38vh;overflow-y:auto;line-height:1.55;font-size:12px;color:#cbd5e1;white-space:normal;">
+        <p style="margin:0 0 6px;"><strong>Beyond AAPM TG-43 in HDR Brachytherapy:</strong> Standard clinical brachytherapy planning relies on AAPM TG-43 superposition in homogeneous liquid water. Under AAPM TG-186, Monte Carlo transport (such as EGSnrc <code>egs_brachy</code>) models patient-specific CT tissue heterogeneities, high-Z applicator shielding, air/rectal gas pockets, and finite scatter geometry for <sup>192</sup>Ir HDR sources.</p>
+        <p style="margin:0 0 6px;"><strong>Peer-Reviewed Evidence:</strong> Duong et al., <em>JACMP</em> 2025 (<a href="https://doi.org/10.1002/acm2.70144" target="_blank" rel="noopener" style="color:#38bdf8;">10.1002/acm2.70144</a>) &amp; PRISMA systematic review on MBDCA in brachytherapy, <em>JACMP</em> 2026 (<a href="https://doi.org/10.1002/acm2.70627" target="_blank" rel="noopener" style="color:#38bdf8;">10.1002/acm2.70627</a>).</p>
+        <p style="margin:0;"><strong>Deep Guide:</strong> <a href="/research/beyond-tg43-egs-brachy-hdr/" style="color:#38bdf8;">Read the full Beyond TG-43 &amp; egs_brachy Research Guide →</a> · <a href="/innovation/" style="color:#38bdf8;">All 15 Interactive Labs</a></p>
+      </div>
+    </details>
   </div>
 
   <script type="module">
