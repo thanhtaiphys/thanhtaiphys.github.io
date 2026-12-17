@@ -152,5 +152,42 @@
   ]
 }
 </script>
+{% if page.collection == "publications" %}
+{% assign pub_doi = page.paperurl | remove: "https://doi.org/" | remove: "http://doi.org/" %}
+<meta name="citation_title" content="{{ page.title | escape }}">
+<meta name="citation_author" content="Duong, Thanh-Tai">
+{% if page.date %}<meta name="citation_publication_date" content="{{ page.date | date: '%Y/%m/%d' }}">{% endif %}
+{% if page.venue %}<meta name="citation_journal_title" content="{{ page.venue | escape }}">{% endif %}
+{% if page.paperurl contains "doi.org/" %}<meta name="citation_doi" content="{{ pub_doi | escape }}">{% endif %}
+<meta name="citation_public_url" content="https://thanhtaiduong.com{{ page.url }}">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://thanhtaiduong.com{{ page.url }}#article",
+      "headline": {{ page.title | jsonify }},
+      "name": {{ page.title | jsonify }},
+      "description": {{ page.excerpt | default: page.title | strip_html | jsonify }},
+      "url": "https://thanhtaiduong.com{{ page.url }}",
+      {% if page.paperurl %}"sameAs": {{ page.paperurl | jsonify }},{% endif %}
+      {% if page.date %}"datePublished": "{{ page.date | date: '%Y-%m-%d' }}",{% endif %}
+      {% if page.venue %}"isPartOf": { "@type": "Periodical", "name": {{ page.venue | jsonify }} },{% endif %}
+      "author": { "@id": "https://thanhtaiduong.com/#person" },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://thanhtaiduong.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Publications", "item": "https://thanhtaiduong.com/publications/" },
+        { "@type": "ListItem", "position": 3, "name": {{ page.title | jsonify }}, "item": "https://thanhtaiduong.com{{ page.url }}" }
+      ]
+    }
+  ]
+}
+</script>
+{% endif %}
 
 <!-- end custom head snippets -->
