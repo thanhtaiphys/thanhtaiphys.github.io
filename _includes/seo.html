@@ -27,7 +27,13 @@ Absolute URLs (containing "://") are used as-is; relative paths are resolved und
 with base_path so the result is always absolute.
 {% endcomment %}
 {% assign seo_image_abs = false %}
-{% if page.header.image %}
+{% if page.og_image %}
+  {% if page.og_image contains "://" %}
+    {% assign seo_image_abs = page.og_image %}
+  {% else %}
+    {% assign seo_image_abs = page.og_image | prepend: "/images/" | prepend: base_path %}
+  {% endif %}
+{% elsif page.header.image %}
   {% if page.header.image contains "://" %}
     {% assign seo_image_abs = page.header.image %}
   {% else %}
@@ -142,8 +148,12 @@ with base_path so the result is always absolute.
     <meta property="og:image:height" content="630">
   {% elsif seo_image_abs contains "thanh-tai-duong-profile.png" %}
     <meta property="og:image:type" content="image/png">
-    <meta property="og:image:width" content="1254">
-    <meta property="og:image:height" content="1254">
+    <meta property="og:image:width" content="600">
+    <meta property="og:image:height" content="600">
+  {% elsif seo_image_abs contains "/images/labs/" and seo_image_abs contains ".jpg" %}
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
   {% endif %}
 {% endif %}
 

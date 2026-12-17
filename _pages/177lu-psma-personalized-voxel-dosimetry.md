@@ -3,6 +3,7 @@ layout: single
 title: "Pre-Treatment 177Lu-PSMA Personalized Voxel Dosimetry & Radiotheranostics"
 permalink: /research/177lu-psma-personalized-voxel-dosimetry/
 author_profile: true
+og_image: "labs/3d-177lu-psma-voxel-dosimetry.jpg"
 description: "Peer-reviewed radiopharmaceutical therapy dosimetry framework by Thanh-Tai Duong, Ph.D. (Frontiers in Oncology 2025, 1600821; 2023 AAPM TACTIC #2 Phase 1 / Top 15): 22-minute dynamic 18F-DCFPyL PET/CT Logan graphical analysis, egs_mird Monte Carlo voxel dosimetry, and Extended LQ BED."
 ---
 
@@ -11,6 +12,13 @@ description: "Peer-reviewed radiopharmaceutical therapy dosimetry framework by T
 <div class="research-note" style="margin:0.85rem 0 1.25rem;">
   <strong>Interactive 3D &amp; Multiscale RPT Labs:</strong> Explore all 6 IGPC-2 patient cohorts in our <a href="/3d-rpt/"><strong>3D <sup>177</sup>Lu-PSMA Voxel Dosimetry Studio (WebGL) →</strong></a>, compare <sup>177</sup>Lu β⁻ vs. <sup>225</sup>Ac α-cascade microdosimetry in the <a href="/rpt-multiscale/"><strong>Multiscale RPT Explorer →</strong></a>, or view equations in <a href="/research/#lab-rpt"><strong>Interactive Lab 04 →</strong></a>.
 </div>
+
+<figure style="margin:0.9rem 0 1.25rem;">
+  <a href="/3d-rpt/">
+    <img src="/images/labs/3d-177lu-psma-voxel-dosimetry.webp" width="1200" height="675" loading="eager" alt="3D pre-treatment 177Lu-PSMA-617 personalized voxel dosimetry studio using 22-minute dynamic 18F-DCFPyL PET/CT Logan LDV and egs_mird Monte Carlo">
+  </a>
+  <figcaption style="font-size:0.86rem;color:#475569;margin-top:0.35rem;">Interactive <a href="/3d-rpt/">3D <sup>177</sup>Lu-PSMA-617 Radiotheranostics Studio</a> showing the 3-stage Logan LDV → <code>egs_mird</code> → Extended LQ BED pipeline across the 6 IGPC-2 pilot profiles (<em>Frontiers in Oncology</em> 2025, <code>10.3389/fonc.2025.1600821</code>).</figcaption>
+</figure>
 
 ## Verified Publication & Benchmark Reference Matrix
 
@@ -71,6 +79,7 @@ For high-LET alpha emitters such as **<sup>225</sup>Ac** (where recoil daughter 
       "headline": "Pre-Treatment 177Lu-PSMA Personalized Voxel Dosimetry & Radiotheranostics",
       "description": "Peer-reviewed radiopharmaceutical therapy dosimetry synthesis by Thanh-Tai Duong, Ph.D. (Frontiers in Oncology 2025, 1600821; 2023 AAPM TACTIC #2 Phase 1): 22-min dynamic 18F-DCFPyL PET/CT Logan graphical analysis, egs_mird Monte Carlo voxel dosimetry, and Extended LQ BED.",
       "url": "https://thanhtaiduong.com/research/177lu-psma-personalized-voxel-dosimetry/",
+      "image": "https://thanhtaiduong.com/images/labs/3d-177lu-psma-voxel-dosimetry.jpg",
       "inLanguage": "en-US",
       "datePublished": "2026-12-14",
       "dateModified": "2026-12-16",

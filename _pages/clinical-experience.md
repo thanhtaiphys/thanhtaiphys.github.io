@@ -74,3 +74,28 @@ description: "Clinical medical physics experience of Thanh-Tai Duong, Ph.D., in 
 - Monte Carlo verification for complex clinical geometries
 
 *All clinical experience on this site is described at the workflow and technical-methods level. No patient-identifying information or confidential clinical records are published here.*
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://thanhtaiduong.com/clinical-experience/#webpage",
+      "url": "https://thanhtaiduong.com/clinical-experience/",
+      "name": "Clinical Experience — Thanh-Tai Duong, Ph.D.",
+      "description": "15+ years of therapeutic medical physics clinical experience across Iowa (USA) and Vietnam: Varian Halcyon O-ring commissioning, Elekta Versa HD / Monaco / MOSAIQ, AAPM TG-51, TG-142, TG-218 QA, IMRT/VMAT/SBRT, and HDR brachytherapy.",
+      "inLanguage": "en-US",
+      "about": { "@id": "https://thanhtaiduong.com/#person" },
+      "isPartOf": { "@id": "https://thanhtaiduong.com/#website" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://thanhtaiduong.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Clinical Experience", "item": "https://thanhtaiduong.com/clinical-experience/" }
+      ]
+    }
+  ]
+}
+</script>

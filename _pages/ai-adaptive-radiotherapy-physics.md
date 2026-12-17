@@ -3,6 +3,7 @@ layout: single
 title: "AI & Quantitative Physics for Adaptive Radiotherapy"
 permalink: /research/ai-adaptive-radiotherapy-physics/
 author_profile: true
+og_image: "labs/3d-vmat-halcyon-adaptive-radiotherapy.jpg"
 description: "Peer-reviewed medical physics synthesis by Thanh-Tai Duong, Ph.D. (Executive Guest Editor, Radiation Physics and Chemistry 2027 Special Issue): Varian Halcyon O-ring workflows, stratified daily MV-CBCT NTCP/EAR (JACMP 2025 e70414), MLC logfile QA, and leakage-aware quantum-classical MRI benchmarking."
 ---
 
@@ -14,6 +15,13 @@ Online and offline **adaptive radiotherapy (ART)** promises tighter target margi
   <p>As <strong>Executive Guest Editor</strong>—together with co-editors <strong>Prof. James C. L. Chow</strong> (University of Toronto) and <strong>Dr. Sébastien A. A. Gros</strong> (Loyola University Chicago)—I invite original research articles and comprehensive reviews on <em>Artificial Intelligence for Adaptive Radiotherapy: From Imaging and Dosimetry to Intelligent Radiation Physics</em>, spanning auto-segmentation, synthetic CT, online plan adaptation, independent dose verification, and clinical QA.</p>
   <p><a class="btn btn--primary" href="https://www.sciencedirect.com/special-issue/338344/artificial-intelligence-for-adaptive-radiotherapy-from-imaging-and-dosimetry-to-intelligent-radiation-physics" target="_blank" rel="noopener">View Special Issue on ScienceDirect ↗</a> &nbsp; <a class="doi-link" href="/editorial-service/">Full Editorial Service →</a></p>
 </div>
+
+<figure style="margin:0.9rem 0 1.25rem;">
+  <a href="/3d-vmat/">
+    <img src="/images/labs/3d-vmat-halcyon-adaptive-radiotherapy.webp" width="1200" height="675" loading="eager" alt="3D VMAT radiotherapy studio comparing Varian Halcyon O-ring and Elekta C-arm linear accelerators with dynamic MLC and 3D isodose shells">
+  </a>
+  <figcaption style="font-size:0.86rem;color:#475569;margin-top:0.35rem;">Interactive <a href="/3d-vmat/">3D VMAT Radiotherapy Studio</a> comparing Varian Halcyon™ O-ring and C-arm delivery geometry with dynamic MLC modulation and volumetric isodose shells.</figcaption>
+</figure>
 
 ## Verified Publication Reference Matrix (Exact DOIs & Study Identifiers)
 
@@ -96,6 +104,7 @@ As deep learning and hybrid quantum–classical models enter medical imaging, au
       "headline": "AI & Quantitative Physics for Adaptive Radiotherapy: From Daily CBCT & Halcyon Workflows to Leakage-Aware Clinical Validation",
       "description": "Peer-reviewed medical physics synthesis by Thanh-Tai Duong, Ph.D., integrating Varian Halcyon O-ring systematic review (Physica Medica 2026), stratified daily MV-CBCT NTCP/EAR modeling (JACMP 2025 e70414), MLC logfile QA, and leakage-aware hybrid quantum-classical MRI benchmarking.",
       "url": "https://thanhtaiduong.com/research/ai-adaptive-radiotherapy-physics/",
+      "image": "https://thanhtaiduong.com/images/labs/3d-vmat-halcyon-adaptive-radiotherapy.jpg",
       "inLanguage": "en-US",
       "datePublished": "2026-12-13",
       "dateModified": "2026-12-16",

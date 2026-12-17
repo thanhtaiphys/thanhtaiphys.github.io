@@ -3,6 +3,7 @@ layout: single
 title: "Beyond TG-43: egs_brachy Monte Carlo & Model-Based Brachytherapy Dosimetry"
 permalink: /research/beyond-tg43-egs-brachy-hdr/
 author_profile: true
+og_image: "labs/3d-egs-brachy-hdr-cervical-dosimetry.jpg"
 description: "Peer-reviewed HDR brachytherapy dosimetry synthesis by Thanh-Tai Duong, Ph.D.: PRISMA systematic review of model-based dose-calculation algorithms (JACMP 2026 e70627, #9 Most-Downloaded) and egs_brachy Monte Carlo validation for cervical cancer (JACMP 2025 e70144)."
 ---
 
@@ -11,6 +12,13 @@ Conventional high-dose-rate (HDR) brachytherapy treatment planning relies on the
 <div class="research-note" style="margin:0.85rem 0 1.25rem;">
   <strong>Interactive 3D Studio &amp; Animated Explainer:</strong> Explore heterogeneous <sup>192</sup>Ir isodose contraction in real time inside our <a href="/3d-brachy/"><strong>3D HDR Brachytherapy Studio (WebGL) →</strong></a> or inspect patient cohort tables &amp; the Manim mathematical walkthrough in <a href="/research/#lab-brachy"><strong>Interactive Lab 01 →</strong></a>.
 </div>
+
+<figure style="margin:0.9rem 0 1.25rem;">
+  <a href="/3d-brachy/">
+    <img src="/images/labs/3d-egs-brachy-hdr-cervical-dosimetry.webp" width="1200" height="675" loading="eager" alt="3D HDR Brachytherapy egs_brachy Beyond TG-43 Monte Carlo simulation showing Utrecht applicator Ir-192 isodose contraction across pelvic bone and rectum">
+  </a>
+  <figcaption style="font-size:0.86rem;color:#475569;margin-top:0.35rem;">Interactive <a href="/3d-brachy/">3D HDR Brachytherapy Studio (egs_brachy Beyond TG-43)</a> illustrating heterogeneous <sup>192</sup>Ir dose contraction relative to AAPM TG-43 (JACMP 2025 <code>e70144</code> &amp; JACMP 2026 <code>e70627</code>).</figcaption>
+</figure>
 
 ## Verified Publication Reference Matrix (Exact DOIs & Study Identifiers)
 
@@ -75,6 +83,7 @@ In Tran, Duong et al. (*JACMP*, 27, **e70627**, 2026; [`10.1002/acm2.70627`](htt
       "headline": "Beyond TG-43: egs_brachy Monte Carlo & Model-Based Brachytherapy Dosimetry",
       "description": "Peer-reviewed HDR brachytherapy dosimetry synthesis by Thanh-Tai Duong, Ph.D., synthesizing JACMP 2026 e70627 (PRISMA systematic review of MBDCAs) and JACMP 2025 e70144 (egs_brachy Monte Carlo validation in cervical cancer).",
       "url": "https://thanhtaiduong.com/research/beyond-tg43-egs-brachy-hdr/",
+      "image": "https://thanhtaiduong.com/images/labs/3d-egs-brachy-hdr-cervical-dosimetry.jpg",
       "inLanguage": "en-US",
       "datePublished": "2026-12-14",
       "dateModified": "2026-12-16",

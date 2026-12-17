@@ -3,6 +3,7 @@ layout: single
 title: "Monte Carlo Transport, Proton Shielding & Open-Source Gamma Index QA"
 permalink: /research/monte-carlo-proton-shielding-gamma-qa/
 author_profile: true
+og_image: "labs/phits-multilayer-proton-shielding-mc.jpg"
 description: "Monte Carlo simulation & medical physics research portfolio by Thanh-Tai Duong, Ph.D. (ScholarGPS 2024 Top 1.31% worldwide in Monte Carlo methods, #148/14,983): EGSnrc, BEAMnrc, DOSXYZnrc, egs_brachy, egs_mird, PHITS multilayer proton shielding (RPC 2026), TOPAS, AAPM TG-119, and open-source 1D Gamma Index QA software."
 ---
 
@@ -11,6 +12,13 @@ description: "Monte Carlo simulation & medical physics research portfolio by Tha
 <div class="research-note" style="margin:0.85rem 0 1.25rem;">
   <strong>Interactive Labs &amp; Open Code:</strong> Explore <a href="/mc-3d/"><strong>3D Monte Carlo Particle Transport →</strong></a>, <a href="/proton-shielding/"><strong>Multilayer Proton Shielding Lab →</strong></a>, <a href="/phantom-viewer/"><strong>Synthetic Phantom &amp; TG-218 Gamma Viewer →</strong></a>, and <a href="/research/#lab-gamma"><strong>1D Gamma Index Lab 03 →</strong></a>.
 </div>
+
+<figure style="margin:0.9rem 0 1.25rem;">
+  <a href="/proton-shielding/">
+    <img src="/images/labs/phits-multilayer-proton-shielding-mc.webp" width="1200" height="675" loading="eager" alt="PHITS Monte Carlo multilayer concrete-iron-polyethylene and LEO satellite proton radiation shielding simulator">
+  </a>
+  <figcaption style="font-size:0.86rem;color:#475569;margin-top:0.35rem;">Interactive <a href="/proton-shielding/">Multilayer Proton, LEO Satellite Shielding &amp; Cyclotron <sup>18</sup>F Lab</a> linked to our PHITS Monte Carlo studies in <em>Radiation Physics and Chemistry</em> (2025–2026).</figcaption>
+</figure>
 
 ## Verified Publication & Open-Source Reference Matrix
 
@@ -71,6 +79,7 @@ High-energy proton beams generate penetrating secondary neutrons whose attenuati
       "headline": "Monte Carlo Transport, Proton Shielding & Open-Source Gamma Index QA",
       "description": "Peer-reviewed Monte Carlo physics & radiotherapy QA synthesis by Thanh-Tai Duong, Ph.D.: PHITS multilayer proton shielding (RPC 2026), EGSnrc small-field air-cavity verification (RPOR 2019), AAPM TG-119, and open-source 1D Gamma Index software (JKSUS 2023).",
       "url": "https://thanhtaiduong.com/research/monte-carlo-proton-shielding-gamma-qa/",
+      "image": "https://thanhtaiduong.com/images/labs/phits-multilayer-proton-shielding-mc.jpg",
       "inLanguage": "en-US",
       "datePublished": "2026-12-14",
       "dateModified": "2026-12-16",

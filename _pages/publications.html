@@ -9,7 +9,9 @@ description: "Complete 69-record bibliography of Thanh-Tai Duong, Ph.D. (Dương
 <p>This page presents the complete <strong>69-record bibliography</strong> currently represented in the CV, spanning peer-reviewed journal articles, conference abstracts, and proceedings papers. Click any year bar below or use the filters to explore, and copy formatted citations or BibTeX with one click.</p>
 
 <div class="research-note" style="margin:0.85rem 0 1.15rem;">
-  <strong>Featured Research Synthesis Guides (6 Deep Clusters):</strong>
+  <strong>Featured Research Synthesis Guides (8 Deep Clusters):</strong>
+  <a href="/research/monte-carlo-simulation-medical-physics-egsnrc-phits-topas/">Monte Carlo Simulation Expert Guide (EGSnrc / PHITS / TOPAS)</a> ·
+  <a href="/research/aapm-tg51-iaea-trs398-farmer-chamber-dosimetry/">AAPM TG-51 &amp; IAEA TRS-398 Farmer Chamber</a> ·
   <a href="/research/ai-adaptive-radiotherapy-physics/">Adaptive RT &amp; AI (Halcyon, MV-CBCT e70414, 2027 Special Issue)</a> ·
   <a href="/research/beyond-tg43-egs-brachy-hdr/">Beyond TG-43 &amp; <code>egs_brachy</code> HDR</a> ·
   <a href="/research/177lu-psma-personalized-voxel-dosimetry/">¹⁷⁷Lu-PSMA Personalized Voxel Dosimetry</a> ·
@@ -257,4 +259,29 @@ description: "Complete 69-record bibliography of Thanh-Tai Duong, Ph.D. (Dương
     typeSelect.addEventListener('change', updatePublications);
     updatePublications();
   });
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://thanhtaiduong.com/publications/#collection",
+      "url": "https://thanhtaiduong.com/publications/",
+      "name": "Publications (69+ Peer-Reviewed Records) — Thanh-Tai Duong, Ph.D.",
+      "description": "Complete 69-record medical physics bibliography of Thanh-Tai Duong, Ph.D. spanning Monte Carlo simulation (EGSnrc, egs_brachy, egs_mird, PHITS, TOPAS), Varian Halcyon O-ring, 177Lu-PSMA radiotheranostics, and AI.",
+      "inLanguage": "en-US",
+      "author": { "@id": "https://thanhtaiduong.com/#person" },
+      "isPartOf": { "@id": "https://thanhtaiduong.com/#website" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://thanhtaiduong.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Publications", "item": "https://thanhtaiduong.com/publications/" }
+      ]
+    }
+  ]
+}
 </script>

@@ -89,6 +89,30 @@ canvas { width: 100%; display: block; border-radius: 10px; background: #070c17; 
 .refs a { color: var(--accent); }
 </style>  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VJ1JZE6ZYK"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VJ1JZE6ZYK');</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does the Linear-Quadratic (LQ) model quantify Biologically Effective Dose (BED)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For conventional external-beam radiotherapy delivered in n fractions of dose d, BED = n * d * (1 + d / (alpha/beta)), enabling comparison of fractionation schedules across tissues with different alpha/beta ratios (typically ~10 Gy for early-responding tumors and ~3 Gy for late-responding normal organs)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why evaluate parameter sensitivity in Poisson-LQ Tumor Control Probability (TCP) modeling?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Small uncertainties in radiosensitivity alpha, alpha/beta ratio, and clonogen density produce steep shifts in predicted TCP, as quantified in our rectal cancer modeling study (Radiation Physics and Chemistry 2025, DOI 10.1016/j.radphyschem.2025.112902) and multi-center Vietnam planning study (DOI 10.1016/j.radphyschem.2026.113780)."
+      }
+    }
+  ]
+}
+</script>
 </head><body>
 <header class="topbar">
   <a class="brand" href="/innovation/">&larr; Innovation Hub | <h1 style="display:inline;font:inherit;margin:0;color:var(--accent)">Clinical Radiobiology: Poisson-LQ TCP &amp; EBRT+TRT Lab</h1></a>
@@ -135,6 +159,15 @@ canvas { width: 100%; display: block; border-radius: 10px; background: #070c17; 
   </div>
   <div class="disclaimer"><strong>Educational &amp; Research Disclaimer:</strong> Analytical Poisson Linear-Quadratic (LQ) radiobiological explorer for educational parameter sensitivity (<code>N_0 = 10^7</code> nominal clonogens). NOT validated for clinical prescription modification.</div>
   <div class="refs"><strong>Published References:</strong> Duong Thanh Tai et al., <em>Radiat. Phys. Chem.</em> 2025 (<a href="https://doi.org/10.1016/j.radphyschem.2025.112741" target="_blank" rel="noopener">DOI ↗</a>); Duong TT et al., <em>J. Nucl. Med.</em> 2024;65(suppl 2):242528; Thach LB, Tai DT et al., <em>Cancers</em> 2025;17:3744 (<a href="https://doi.org/10.3390/cancers17233744" target="_blank" rel="noopener">DOI ↗</a>).</div>
+
+<details style="margin-top:18px;background:var(--panel,#111a2e);border:1px solid var(--border,#243454);border-radius:12px;padding:12px 16px;font-size:0.88rem;color:var(--muted,#cbd5e1);">
+  <summary style="cursor:pointer;font-weight:600;color:var(--accent,#38bdf8);">Physics Guide &amp; FAQ: Clinical Radiobiology (Poisson-LQ TCP, NTCP &amp; BED)</summary>
+  <div data-faq-parity="1" style="margin-top:10px;line-height:1.6;">
+    <p style="margin:0.4rem 0;"><strong style="color:#f1f5f9;">How does the Linear-Quadratic (LQ) model quantify Biologically Effective Dose (BED)?</strong><br>For conventional external-beam radiotherapy delivered in n fractions of dose d, BED = n * d * (1 + d / (alpha/beta)), enabling comparison of fractionation schedules across tissues with different alpha/beta ratios (typically ~10 Gy for early-responding tumors and ~3 Gy for late-responding normal organs).</p>
+    <p style="margin:0.4rem 0;"><strong style="color:#f1f5f9;">Why evaluate parameter sensitivity in Poisson-LQ Tumor Control Probability (TCP) modeling?</strong><br>Small uncertainties in radiosensitivity alpha, alpha/beta ratio, and clonogen density produce steep shifts in predicted TCP, as quantified in our rectal cancer modeling study (Radiation Physics and Chemistry 2025, DOI 10.1016/j.radphyschem.2025.112902) and multi-center Vietnam planning study (DOI 10.1016/j.radphyschem.2026.113780).</p>
+    <p style="margin:0.55rem 0 0;"><strong>Related Resources by Thanh-Tai Duong, Ph.D.:</strong> <a href="/research/vietnam-rectal-radiotherapy-global-workforce/" style="color:#38bdf8;">Multi-Center Rectal RT &amp; TCP Guide</a> · <a href="/research/ai-adaptive-radiotherapy-physics/" style="color:#38bdf8;">MV-CBCT NTCP/EAR Guide</a> · <a href="/innovation/" style="color:#38bdf8;">All 14 Labs</a> · <a href="https://doi.org/10.5281/zenodo.25294923" target="_blank" rel="noopener" style="color:#38bdf8;">Zenodo DOI 10.5281/zenodo.25294923</a></p>
+  </div>
+</details>
 </main>
 <script>
 const cv = document.getElementById('tcpCanvas'), ctx = cv.getContext('2d');

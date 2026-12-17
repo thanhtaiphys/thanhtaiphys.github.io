@@ -17,10 +17,35 @@ I welcome inquiries across clinical practice, translational research, editorial 
 
 **Current affiliations:** Jaeger Corporation at Spencer Hospital (USA) · Western University (Canada) · Nguyen Tat Thanh University (Vietnam)
 
-**Verified profiles:** [Google Scholar](https://scholar.google.com/citations?hl=en&user=D_fwrx4AAAAJ) · [ORCID](https://orcid.org/0000-0001-7276-8105) · [Scopus](https://www.scopus.com/authid/detail.uri?authorId=57194330291) · [ResearchGate](https://www.researchgate.net/profile/Thanh-Tai-Duong) · [LinkedIn](https://www.linkedin.com/in/drduongthanhtai/) · [GitHub](https://github.com/thanhtaiphys)
+**Verified profiles:** [Google Scholar](https://scholar.google.com/citations?hl=en&user=D_fwrx4AAAAJ) · [ORCID](https://orcid.org/0000-0001-7276-8105) · [Scopus](https://www.scopus.com/authid/detail.uri?authorId=57194330291) · [Semantic Scholar](https://www.semanticscholar.org/author/Thanh-Tai-Duong/2189581273) · [OpenAlex](https://openalex.org/A5063326025) · [PubMed My Bibliography (.gov)](https://www.ncbi.nlm.nih.gov/myncbi/duong%20thanh.tai.1/bibliography/public/) · [ResearchGate](https://www.researchgate.net/profile/Thanh-Tai-Duong) · [LinkedIn](https://www.linkedin.com/in/drduongthanhtai/) · [GitHub](https://github.com/thanhtaiphys)
 
 For publications and identity disambiguation, the publication name variants **Duong Thanh Tai** and **Thanh Tai Duong** may also appear in indexed records.
 
 ---
 
 **Cố vấn Chuyên môn Độc lập, Đào tạo &amp; Hợp tác Nghiên cứu (Tiếng Việt):** Nếu Quý Bệnh viện, Trường Đại học hoặc Doanh nghiệp tại Việt Nam có nhu cầu tư vấn độc lập về Vật lý Y khoa, đào tạo đội ngũ xạ trị hoặc hợp tác nghiên cứu công bố quốc tế, vui lòng xem chi tiết tại **[thanhtaiduong.com/tu-van/](/tu-van/)**.
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "@id": "https://thanhtaiduong.com/contact/#contactpage",
+      "url": "https://thanhtaiduong.com/contact/",
+      "name": "Contact — Thanh-Tai Duong, Ph.D.",
+      "description": "Contact Thanh-Tai Duong, Ph.D. for academic collaboration, clinical medical physics, editorial service, Special Issue submissions, and mentorship.",
+      "inLanguage": ["en-US", "vi-VN"],
+      "mainEntity": { "@id": "https://thanhtaiduong.com/#person" },
+      "isPartOf": { "@id": "https://thanhtaiduong.com/#website" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://thanhtaiduong.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Contact", "item": "https://thanhtaiduong.com/contact/" }
+      ]
+    }
+  ]
+}
+</script>

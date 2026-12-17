@@ -99,6 +99,30 @@ canvas, svg.stage {
 .comp-btn.active { border-color: var(--accent); background: rgba(56,189,248,0.14); }
 </style>  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VJ1JZE6ZYK"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VJ1JZE6ZYK');</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which photon interaction dominates in clinical megavoltage radiotherapy beams?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Between roughly 100 keV and 10 MeV in water and soft tissue, Compton scattering dominates energy transfer, producing recoil electrons that deposit dose downstream and create the characteristic percentage depth dose (PDD) buildup region."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is Monte Carlo simulation considered the gold standard in medical physics dosimetry?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Monte Carlo codes such as EGSnrc, PHITS, and TOPAS sample individual photon and charged-particle histories directly from fundamental cross sections, accurately resolving lateral charged-particle disequilibrium (LCPE) near air cavities, bone interfaces, and brachytherapy applicators."
+      }
+    }
+  ]
+}
+</script>
 </head><body>
 <header class="topbar">
   <a class="brand" href="/innovation/">&larr; Innovation Hub | <h1 style="display:inline;font:inherit;margin:0;color:var(--accent)">05. 3D Monte Carlo Particle Transport</h1></a>
@@ -146,6 +170,15 @@ canvas, svg.stage {
     <strong>Educational Disclaimer:</strong> Simplified browser-side analog Monte Carlo demonstrating energy- and Z-dependent interaction regimes (Photoelectric, Compton, Pair Production) and secondary electron buildup. For research-grade radiation transport, use validated engines such as EGSnrc, TOPAS/Geant4, or PENELOPE.
   </div>
   <div class="refs"><strong>References:</strong> Attix FH, <em>Introduction to Radiological Physics and Radiation Dosimetry</em> (Wiley, 1986); Kawrakow I et al., <em>The EGSnrc Code System</em> (NRC Canada); Perl J et al., TOPAS, <em>Med Phys</em> 2012;39(11):6818-6837.</div>
+
+<details style="margin-top:18px;background:var(--panel,#111a2e);border:1px solid var(--border,#243454);border-radius:12px;padding:12px 16px;font-size:0.88rem;color:var(--muted,#cbd5e1);">
+  <summary style="cursor:pointer;font-weight:600;color:var(--accent,#38bdf8);">Physics Guide &amp; FAQ: 3D Monte Carlo Particle Transport (EGSnrc / PHITS)</summary>
+  <div data-faq-parity="1" style="margin-top:10px;line-height:1.6;">
+    <p style="margin:0.4rem 0;"><strong style="color:#f1f5f9;">Which photon interaction dominates in clinical megavoltage radiotherapy beams?</strong><br>Between roughly 100 keV and 10 MeV in water and soft tissue, Compton scattering dominates energy transfer, producing recoil electrons that deposit dose downstream and create the characteristic percentage depth dose (PDD) buildup region.</p>
+    <p style="margin:0.4rem 0;"><strong style="color:#f1f5f9;">Why is Monte Carlo simulation considered the gold standard in medical physics dosimetry?</strong><br>Monte Carlo codes such as EGSnrc, PHITS, and TOPAS sample individual photon and charged-particle histories directly from fundamental cross sections, accurately resolving lateral charged-particle disequilibrium (LCPE) near air cavities, bone interfaces, and brachytherapy applicators.</p>
+    <p style="margin:0.55rem 0 0;"><strong>Related Resources by Thanh-Tai Duong, Ph.D.:</strong> <a href="/research/monte-carlo-simulation-medical-physics-egsnrc-phits-topas/" style="color:#38bdf8;">Monte Carlo Simulation Expert Guide</a> · <a href="/research/monte-carlo-proton-shielding-gamma-qa/" style="color:#38bdf8;">MC Shielding &amp; QA</a> · <a href="/innovation/" style="color:#38bdf8;">All 14 Labs</a> · <a href="https://doi.org/10.5281/zenodo.25294923" target="_blank" rel="noopener" style="color:#38bdf8;">Zenodo DOI 10.5281/zenodo.25294923</a></p>
+  </div>
+</details>
 </main>
 <script>
 const mcC = document.getElementById('mcCanvas'), mcCtx = mcC.getContext('2d');

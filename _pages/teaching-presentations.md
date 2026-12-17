@@ -124,3 +124,28 @@ To support medical physics graduate students and clinical residents, I maintain 
   <a class="btn btn--inverse" href="/publications/">Browse Full Publication List (69)</a>
   <a class="btn btn--inverse" href="/files/01_Duong_CV.pdf">Download Current CV (PDF)</a>
 </p>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://thanhtaiduong.com/teaching-presentations/#webpage",
+      "url": "https://thanhtaiduong.com/teaching-presentations/",
+      "name": "Teaching, Mentoring & Conference Presentations — Thanh-Tai Duong, Ph.D.",
+      "description": "University medical physics lecturing, AAPM Mentorship Program, international conference presentations (AAPM, COMP, SNMMI), and open interactive 3D medical physics teaching laboratories.",
+      "inLanguage": "en-US",
+      "about": { "@id": "https://thanhtaiduong.com/#person" },
+      "isPartOf": { "@id": "https://thanhtaiduong.com/#website" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://thanhtaiduong.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Teaching & Presentations", "item": "https://thanhtaiduong.com/teaching-presentations/" }
+      ]
+    }
+  ]
+}
+</script>

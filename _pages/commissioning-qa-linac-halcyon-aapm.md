@@ -3,6 +3,7 @@ layout: single
 title: "Commissioning & QA Máy gia tốc LINAC và Hệ thống Halcyon chuẩn AAPM"
 permalink: /tu-van/commissioning-qa-linac-halcyon-aapm/
 author_profile: true
+og_image: "labs/exploded-medical-linac-head-anatomy.jpg"
 description: "Tổng quan khoa học bằng tiếng Việt của TS. Dương Thanh Tài (Thanh-Tai Duong, Ph.D.) về commissioning, đo liều tuyệt đối IAEA TRS-398 / AAPM TG-51, QA máy gia tốc TG-142, Gamma Index TG-218, phân tích logfile MLC và hệ thống Halcyon O-ring."
 ---
 
@@ -11,6 +12,13 @@ description: "Tổng quan khoa học bằng tiếng Việt của TS. Dương Tha
 Trong xạ trị hiện đại (**IMRT, VMAT, SBRT** và xạ trị thích ứng), độ chính xác hình học và liều lượng phụ thuộc trực tiếp vào hai giai đoạn nền tảng do **Nhà Vật lý Y khoa (Medical Physicist)** chủ trì: **nghiệm thu – cấu hình mô hình chùm tia (Commissioning)** và **đảm bảo chất lượng định kỳ – kiểm chứng từng kế hoạch bệnh nhân (Machine QA & Patient-Specific QA)**.
 
 Bài tổng quan này hệ thống hóa các chuẩn quốc tế **IAEA / AAPM** cốt lõi, đối chiếu bằng chứng khoa học đã công bố của **TS. Dương Thanh Tài** (*Thanh-Tai Duong, Ph.D.*) về hệ thống gia tốc **Varian Halcyon™ O-ring** và kết nối trực tiếp tới bộ phòng thí nghiệm mô phỏng miễn phí dành cho kỹ sư, giảng viên và sinh viên Vật lý Y khoa tại Việt Nam.
+
+<figure style="margin:0.9rem 0 1.25rem;">
+  <a href="/linac-anatomy/">
+    <img src="/images/labs/exploded-medical-linac-head-anatomy.webp" width="1200" height="675" loading="eager" alt="Mô phỏng giải phẫu 3D đầu máy gia tốc xạ trị LINAC: ống dẫn sóng, bia vonfram, phin lọc phẳng, buồng ion hóa giám sát và hệ thống lá MLC">
+  </a>
+  <figcaption style="font-size:0.86rem;color:#475569;margin-top:0.35rem;">Mô phỏng tương tác miễn phí <a href="/linac-anatomy/">Giải phẫu Đầu máy Gia tốc LINAC</a> kết hợp cùng <a href="/ion-chamber/">Buồng Ion hóa Farmer (AAPM TG-51 / IAEA TRS-398)</a> và <a href="/3d-vmat/">3D VMAT Halcyon O-Ring</a>.</figcaption>
+</figure>
 
 ---
 
@@ -80,6 +88,7 @@ Bạn có thể trực tiếp thực hành và minh họa các khái niệm vậ
       "headline": "Tổng quan Khoa học về Commissioning & Đảm bảo Chất lượng (QA) Máy gia tốc LINAC và Hệ thống Halcyon theo Chuẩn Quốc tế AAPM",
       "description": "Hướng dẫn khoa học bằng tiếng Việt của TS. Dương Thanh Tài về commissioning, IAEA TRS-398 / AAPM TG-51, TG-142, TG-218 Gamma Index, MLC logfile QA và hệ thống xạ trị Halcyon O-ring.",
       "url": "https://thanhtaiduong.com/tu-van/commissioning-qa-linac-halcyon-aapm/",
+      "image": "https://thanhtaiduong.com/images/labs/exploded-medical-linac-head-anatomy.jpg",
       "inLanguage": "vi-VN",
       "datePublished": "2026-12-13",
       "dateModified": "2026-12-16",

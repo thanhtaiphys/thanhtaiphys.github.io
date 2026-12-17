@@ -278,7 +278,9 @@
     body.is-embed .legend-box { display: none; }
     body.is-hero .hud-top,
     body.is-hero .hud-controls,
-    body.is-hero .hud-bottom { display: none !important; }
+    body.is-hero .hud-bottom,
+    body.is-hero .vmat-seo-faq,
+    body.is-embed .vmat-seo-faq { display: none !important; }
     .hero-mini-hud {
       display: none;
       position: fixed;
@@ -328,6 +330,30 @@
       gtag('config', 'G-VJ1JZE6ZYK');
     }
   </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does Volumetric Modulated Arc Therapy (VMAT) differ from static-gantry IMRT?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "VMAT simultaneously modulates gantry rotation speed, multi-leaf collimator (MLC) leaf positions, and dose rate continuously across one or more arcs, achieving conformal target coverage and organ-at-risk sparing with substantially shorter treatment delivery times than fixed-field IMRT."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What distinguishes the Varian Halcyon O-ring platform from a conventional C-arm LINAC?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Halcyon integrates a 6 MV flattening-filter-free (FFF) beam, a staggered dual-layer MLC, and fast bore-mounted daily CBCT inside an O-ring gantry, as synthesized in our systematic review (Physica Medica 2026, DOI 10.1016/j.ejmp.2026.107206) and MLC logfile study (Radiation Physics and Chemistry 2025, DOI 10.1016/j.radphyschem.2025.112741)."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
   <div id="canvas-wrap"></div>
@@ -1061,5 +1087,14 @@
     updateVisualsForArc(0);
     animate();
   </script>
+
+  <details class="vmat-seo-faq" style="position:fixed;left:16px;bottom:14px;z-index:25;max-width:460px;background:rgba(15,23,42,0.92);border:1px solid rgba(148,163,184,0.3);border-radius:10px;padding:8px 12px;font-size:12px;color:#cbd5e1;backdrop-filter:blur(8px);max-height:55vh;overflow-y:auto;">
+    <summary style="cursor:pointer;font-weight:600;color:#38bdf8;">Physics Guide &amp; FAQ: 3D VMAT Radiotherapy (Halcyon O-Ring vs. C-Arm)</summary>
+    <div data-faq-parity="1" style="margin-top:8px;line-height:1.55;">
+      <p style="margin:0.4rem 0;"><strong style="color:#f1f5f9;">How does Volumetric Modulated Arc Therapy (VMAT) differ from static-gantry IMRT?</strong><br>VMAT simultaneously modulates gantry rotation speed, multi-leaf collimator (MLC) leaf positions, and dose rate continuously across one or more arcs, achieving conformal target coverage and organ-at-risk sparing with substantially shorter treatment delivery times than fixed-field IMRT.</p>
+      <p style="margin:0.4rem 0;"><strong style="color:#f1f5f9;">What distinguishes the Varian Halcyon O-ring platform from a conventional C-arm LINAC?</strong><br>Halcyon integrates a 6 MV flattening-filter-free (FFF) beam, a staggered dual-layer MLC, and fast bore-mounted daily CBCT inside an O-ring gantry, as synthesized in our systematic review (Physica Medica 2026, DOI 10.1016/j.ejmp.2026.107206) and MLC logfile study (Radiation Physics and Chemistry 2025, DOI 10.1016/j.radphyschem.2025.112741).</p>
+      <p style="margin:0.5rem 0 0;"><strong>Related:</strong> <a href="/research/ai-adaptive-radiotherapy-physics/" style="color:#38bdf8;">Adaptive RT &amp; Halcyon Guide</a> · <a href="/tu-van/commissioning-qa-linac-halcyon-aapm/" style="color:#38bdf8;">Commissioning &amp; QA (VI)</a> · <a href="/innovation/" style="color:#38bdf8;">All 14 Labs</a> · <a href="https://doi.org/10.5281/zenodo.25294923" target="_blank" rel="noopener" style="color:#38bdf8;">Zenodo DOI 10.5281/zenodo.25294923</a></p>
+    </div>
+  </details>
 </body>
 </html>

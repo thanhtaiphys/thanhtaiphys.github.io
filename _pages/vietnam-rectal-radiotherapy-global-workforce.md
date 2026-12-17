@@ -3,6 +3,7 @@ layout: single
 title: "Multi-Center Radiotherapy Planning, Radiobiology & Global Medical Physics Education"
 permalink: /research/vietnam-rectal-radiotherapy-global-workforce/
 author_profile: true
+og_image: "labs/radiobiology-poisson-lq-tcp-ntcp-lab.jpg"
 description: "Bilingual research & global medical physics education synthesis by Thanh-Tai Duong, Ph.D. (TS. Dương Thanh Tài): Vietnam multi-center rectal cancer planning (RPC 2026), Poisson LQ TCP modeling (RPC 2025), VMAT CSI & HA-WBRT (Cancers 2025), Global RT Workforce Planner, and VMPC community."
 ---
 
@@ -11,6 +12,13 @@ Improving cancer care equity worldwide requires more than advanced linear accele
 <div class="research-note" style="margin:0.85rem 0 1.25rem;">
   <strong>Open Planning &amp; Teaching Tools:</strong> Explore the <a href="/radiobiology-tcp/"><strong>Radiobiology TCP/NTCP/BED Calculator →</strong></a>, <a href="https://github.com/thanhtaiphys/rt-workforce-planner" target="_blank" rel="noopener"><strong>Global RT Workforce Planner (2025–2045) ↗</strong></a>, <a href="/research-atlas/"><strong>66-Paper Research Atlas →</strong></a>, and <a href="/tu-van/commissioning-qa-linac-halcyon-aapm/"><strong>Chuyên đề Tiếng Việt Commissioning &amp; QA →</strong></a>.
 </div>
+
+<figure style="margin:0.9rem 0 1.25rem;">
+  <a href="/radiobiology-tcp/">
+    <img src="/images/labs/radiobiology-poisson-lq-tcp-ntcp-lab.webp" width="1200" height="675" loading="eager" alt="Clinical radiobiology calculator modeling Poisson linear-quadratic TCP, NTCP, BED, and hypofractionation sensitivity">
+  </a>
+  <figcaption style="font-size:0.86rem;color:#475569;margin-top:0.35rem;">Interactive <a href="/radiobiology-tcp/">Clinical Radiobiology Lab (Poisson-LQ TCP, NTCP &amp; Hypofractionation)</a> supporting our Vietnam multi-center rectal cancer planning and TCP parameter studies (<em>RPC</em> 2025–2026).</figcaption>
+</figure>
 
 ## Verified Multi-Center & Radiobiological Reference Matrix
 
@@ -70,6 +78,7 @@ Our multi-institutional study across radiation oncology centers in Vietnam (*Rad
       "headline": "Multi-Center Radiotherapy Planning, Radiobiology & Global Medical Physics Education",
       "description": "Bilingual research & education synthesis by Thanh-Tai Duong, Ph.D. (TS. Dương Thanh Tài): Vietnam multi-center rectal cancer planning (RPC 2026), Poisson LQ TCP modeling (RPC 2025), VMAT CSI & HA-WBRT, Global RT Workforce Planner, and VMPC community.",
       "url": "https://thanhtaiduong.com/research/vietnam-rectal-radiotherapy-global-workforce/",
+      "image": "https://thanhtaiduong.com/images/labs/radiobiology-poisson-lq-tcp-ntcp-lab.jpg",
       "inLanguage": ["en-US", "vi-VN"],
       "datePublished": "2026-12-14",
       "dateModified": "2026-12-16",
