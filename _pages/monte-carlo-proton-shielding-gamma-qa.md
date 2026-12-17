@@ -48,7 +48,7 @@ High-energy proton beams generate penetrating secondary neutrons whose attenuati
     <p><strong>When is EGSnrc Monte Carlo preferred over analytic Collapsed Cone Convolution (CCC)?</strong><br>
     In small-field beams (1×1 to 5×5 cm²) traversing low-density head-and-neck air cavities, lateral charged-particle disequilibrium (LCPE) causes analytic algorithms to misestimate dose re-buildup, which full <code>EGSnrc</code>/<code>DOSXYZnrc</code> transport resolves accurately (<em>RPOR</em> 2019, <code>10.1016/j.rpor.2018.11.004</code>; <em>NET</em> 2021, <code>10.1016/j.net.2021.07.005</code>).</p>
     <p><strong>Where can researchers explore these Monte Carlo transport and shielding models online?</strong><br>
-    All browser-based tools—including <a href="/proton-shielding/">Multilayer Proton Shielding Lab</a>, <a href="/mc-3d/">3D Monte Carlo Particle Transport</a>, and <a href="/phantom-viewer/">Synthetic Phantom &amp; TG-218 Viewer</a>—are freely accessible and archived under Zenodo DOI <a href="https://doi.org/10.5281/zenodo.25294923" target="_blank" rel="noopener"><code>10.5281/zenodo.25294923</code></a>.</p>
+    All browser-based tools—including <a href="/proton-shielding/">Multilayer Proton Shielding Lab</a>, <a href="/mc-3d/">3D Monte Carlo Particle Transport</a>, and <a href="/phantom-viewer/">Synthetic Phantom &amp; TG-218 Viewer</a>—are freely accessible at <a href="/innovation/"><code>https://thanhtaiduong.com/innovation/</code></a> and archived under Zenodo DOI <a href="https://doi.org/10.5281/zenodo.25294923" target="_blank" rel="noopener"><code>10.5281/zenodo.25294923</code></a>.</p>
   </div>
 </details>
 

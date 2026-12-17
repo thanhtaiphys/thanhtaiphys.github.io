@@ -19,7 +19,7 @@ Bài tổng quan này hệ thống hóa các chuẩn quốc tế **IAEA / AAPM**
 | Giai đoạn kỹ thuật | Chuẩn khuyến cáo quốc tế | Nội dung cốt lõi trong thực hành Vật lý Y khoa |
 | :--- | :--- | :--- |
 | **Đo liều tuyệt đối (Reference Dosimetry)** | **IAEA TRS-398** / **AAPM TG-51** | Hiệu chuẩn đầu ra chùm tia photon/electron bằng buồng ion hóa Farmer trong phantom nước chuẩn. |
-| **Nghiệm thu & Mô hình hóa TPS** | **AAPM TG-106** / **MPPGA 5.a** | Đo đạc PDD, beam profiles, output factors, hiệu chuẩn đường cong mật độ điện tử tương đối (**CT-to-RED**) và tinh chỉnh tham số lá MLC. |
+| **Nghiệm thu & Mô hình hóa TPS** | **AAPM TG-106** / **MPPG 5.a & 5.b** | Đo đạc PDD, beam profiles, output factors, hiệu chuẩn đường cong mật độ điện tử tương đối (**CT-to-RED**) và tinh chỉnh tham số lá MLC. |
 | **QA Máy gia tốc định kỳ** | **AAPM TG-142** | Kiểm tra hằng ngày, hằng tháng và hằng năm đối với cơ khí, hình ảnh IGRT/CBCT, độ phẳng/đối xứng và an toàn bức xạ. |
 | **Kiểm chuẩn IMRT / VMAT** | **AAPM TG-119** & **AAPM TG-218** | Đánh giá độ chính xác liều kế hoạch phức tạp bằng chỉ số **Gamma Index** (ví dụ tiêu chuẩn lâm sàng phổ biến 3%/2 mm hoặc 2%/2 mm) trên ArcCHECK, MapCHECK2, Octavius 4D. |
 
