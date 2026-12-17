@@ -2,7 +2,7 @@
 layout: archive
 title: "Curriculum Vitae"
 permalink: /cv/
-description: "Curriculum Vitae of Thanh-Tai Duong, Ph.D. (Thanh Tai Duong) — Iowa-licensed Therapeutic Medical Physicist, Authorized Medical Physicist (AMP), Robarts Research Institute Research Associate, education, clinical appointments, and downloadable PDF CV."
+description: "Curriculum Vitae of Thanh-Tai Duong, Ph.D. (Thanh Tai Duong) — Therapeutic Medical Physics & Monte Carlo Simulation Expert (ScholarGPS 2024 Top 1.31% worldwide), Iowa-licensed Medical Physicist (RTH10115), AMP Brachytherapy (0164-1-21-M1), Associate Editor of Medical Physics & RPC."
 author_profile: true
 redirect_from:
   - /resume
@@ -34,18 +34,18 @@ redirect_from:
 
 <div class="photo-gallery photo-gallery--two">
   <figure class="photo-card">
-    <img src="/images/phd-defense-2019.jpg" alt="Dr. Thanh-Tai Duong presenting his Ph.D. dissertation defense at VNU-HCMC University of Science">
+    <img src="/images/phd-defense-2019.jpg" width="1400" height="933" loading="lazy" alt="Dr. Thanh-Tai Duong presenting his Ph.D. dissertation defense at VNU-HCMC University of Science">
     <figcaption><strong>Ph.D. Dissertation Defense (Sep 2019)</strong>Defending doctoral research on Monte Carlo verification of jaws-only IMRT plans at VNU-HCMC University of Science.</figcaption>
   </figure>
   <figure class="photo-card photo-card--portrait">
-    <img src="/images/academic-phd-ceremony.jpg" alt="Dr. Thanh-Tai Duong receiving his Ph.D. diploma at VNU-HCMC University of Science">
+    <img src="/images/academic-phd-ceremony.jpg" width="889" height="1280" loading="lazy" alt="Dr. Thanh-Tai Duong receiving his Ph.D. diploma at VNU-HCMC University of Science">
     <figcaption><strong>Ph.D. Commencement Ceremony</strong>Receiving the doctoral diploma at Viet Nam National University–University of Science, Ho Chi Minh City.</figcaption>
   </figure>
 </div>
 
 ## Professional Appointments
 
-- **Therapeutic Medical Physicist**, Jaeger Corporation at Spencer Hospital, Spencer, Iowa, USA · Jan 2025 – Present *(primary clinical employment)*
+- **Therapeutic Medical Physicist**, Jaeger Corporation — clinical coverage at Spencer Hospital (Abben Cancer Center) and June E. Nylen Cancer Center, Iowa, USA · Jan 2025 – Present *(primary clinical employment)*
 - **Research Associate**, Robarts Research Institute, Western University, London, Canada · Oct 2024 – Present *(ongoing collaborative research affiliation)*
 - **Lecturer**, Department of Medical Physics, Nguyen Tat Thanh University, Ho Chi Minh City, Vietnam · Sep 2022 – Present *(ongoing academic affiliation)*
 - **Postdoctoral Associate**, Robarts Research Institute, Western University, London, Canada · May 2022 – Oct 2024
@@ -103,3 +103,29 @@ The complete online bibliography contains **69 scholarly records**. This CV page
 {% endfor %}</ul>
 
 <p><a class="btn btn--primary" href="/publications/">Browse Complete Bibliography (69 Records) →</a></p>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": "https://thanhtaiduong.com/cv/#profilepage",
+      "url": "https://thanhtaiduong.com/cv/",
+      "name": "Curriculum Vitae — Thanh-Tai Duong, Ph.D.",
+      "description": "Curriculum Vitae of Thanh-Tai Duong, Ph.D.: Therapeutic Medical Physics and Monte Carlo Simulation Expert (ScholarGPS 2024 Top 1.31% worldwide), Iowa-licensed Medical Physicist (RTH10115), AMP Brachytherapy (0164-1-21-M1), Associate Editor of Medical Physics and Radiation Physics and Chemistry.",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-16",
+      "isPartOf": { "@id": "https://thanhtaiduong.com/#website" },
+      "mainEntity": { "@id": "https://thanhtaiduong.com/#person" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://thanhtaiduong.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Curriculum Vitae", "item": "https://thanhtaiduong.com/cv/" }
+      ]
+    }
+  ]
+}
+</script>

@@ -74,11 +74,11 @@ description: "Editorial appointments, special issue call for papers, peer review
 
 <div class="photo-gallery photo-gallery--two">
   <figure class="photo-card photo-card--wide">
-    <img src="/images/media-dntv-2026-banner.jpg" alt="Dr. Thanh-Tai Duong featured as guest expert on Dong Nai Television (DN RTV) program Nuclear Energy and Everyday Life, August 2026">
+    <img src="/images/media-dntv-2026-banner.jpg" width="1400" height="787" loading="lazy" alt="Dr. Thanh-Tai Duong featured as guest expert on Dong Nai Television (DN RTV) program Nuclear Energy and Everyday Life, August 2026">
     <figcaption><strong>Dong Nai Television (DN RTV) — August 2026</strong>Featured guest expert on <em>“Nuclear Energy &amp; Everyday Life”</em> discussing modern radiotherapy, clinical quality assurance, and medical physics practice in the United States and Vietnam.</figcaption>
   </figure>
   <figure class="photo-card photo-card--wide">
-    <img src="/images/media-dntv-2026-interview.jpg" alt="Studio discussion on Dong Nai Television (DN RTV) regarding radiation oncology physics and cancer treatment safety">
+    <img src="/images/media-dntv-2026-interview.jpg" width="1400" height="787" loading="lazy" alt="Studio discussion on Dong Nai Television (DN RTV) regarding radiation oncology physics and cancer treatment safety">
     <figcaption><strong>Television Studio Discussion (30-min Broadcast)</strong>Public science outreach explaining radiation safety, precision treatment planning, and multidisciplinary cancer care.</figcaption>
   </figure>
 </div>
@@ -108,3 +108,29 @@ description: "Editorial appointments, special issue call for papers, peer review
     <span class="media-links"><a href="https://baodongnai.com.vn/xahoi/201611/nghe-ky-su-vat-ly-y-khoa-2754692" target="_blank" rel="noopener">[Vietnamese]</a> · <a href="https://drive.google.com/file/d/1S6y68gHDC6yN5b2licDnoQDtygnKkxL9/view?usp=sharing" target="_blank" rel="noopener">[English Translation]</a></span>
   </li>
 </ul>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://thanhtaiduong.com/editorial-service/#webpage",
+      "url": "https://thanhtaiduong.com/editorial-service/",
+      "name": "Editorial & Professional Service — Thanh-Tai Duong, Ph.D.",
+      "description": "Six international journal editorial appointments (Medical Physics, Radiation Physics and Chemistry, JRRAS, BPEX, Medical Dosimetry, PLOS ONE), two Special Issues, peer review across 26 journals, AAPM mentorship, and media outreach of Thanh-Tai Duong, Ph.D.",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-16",
+      "isPartOf": { "@id": "https://thanhtaiduong.com/#website" },
+      "about": { "@id": "https://thanhtaiduong.com/#person" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://thanhtaiduong.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Editorial & Professional Service", "item": "https://thanhtaiduong.com/editorial-service/" }
+      ]
+    }
+  ]
+}
+</script>
