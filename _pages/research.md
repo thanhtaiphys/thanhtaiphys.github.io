@@ -37,7 +37,7 @@ Developing transparent software and analysis pipelines to support reproducible v
 - **[`TCP_Parameter_Study`](https://github.com/thanhtaiphys/TCP_Parameter_Study)** — Supplementary data and code for 4D TCP parameter-space analysis in rectal cancer radiotherapy.
 - **[`DBSCAN_StepByStep_Analyzer`](https://github.com/thanhtaiphys/DBSCAN_StepByStep_Analyzer)** — Phase-space file analyzer for `TOPAS-nBio` microdosimetry simulations.
 - **[`1D Gamma Index Software`](https://github.com/thanhtaiphys/An-open-Source-Software-for-Calculating-1D-Gamma-Index-in-Radiation-Therapy)** — Published open-source radiotherapy dose verification tool ([*J. King Saud Univ. – Science*, 2023](https://doi.org/10.1016/j.jksus.2023.102937)).
-- **[`3ddoseReading`](https://github.com/thanhtaiphys/3ddoseReading)** (`EGSnrc` `.3ddose` parser) &amp; **[`PyiCOM`](https://github.com/thanhtaiphys/PyiCOM)** (Python implementation of the Elekta iCOM library).
+- **[`3ddoseReading`](https://github.com/thanhtaiphys/3ddoseReading)** (`EGSnrc` `.3ddose` parser &amp; CODATA 2022 energy calculator) &amp; **[`Biological-model-for-breast-cancer`](https://github.com/thanhtaiphys/Biological-model-for-breast-cancer)** (Python EQD2, BED, gEUD, TCP/NTCP &amp; Paddick CI toolkit).
 - **Applied Clinical &amp; Hardware Prototypes:** Deep Learning Lung Cancer Diagnosis Application ([*J. X-Ray Sci. Technol.*, 2024](https://doi.org/10.3233/XST-230255)) and 12-Channel ECG Device on ADS1293 ([*Electronics*, 2023](https://doi.org/10.3390/electronics12112389)).
 
 ## Funded Collaborations &amp; Research Grants
@@ -125,7 +125,7 @@ My research is built on long-term, multi-institutional collaborations across Nor
   <article class="physics-lab-card" data-rp-status="published" style="margin:0;padding:1.05rem 1.15rem;">
     <p class="lab-kicker" style="margin-bottom:0.35rem;">PUBLISHED &amp; OPEN-SOURCE · RPOR 2019 &amp; JKSUS 2023</p>
     <h3 style="margin:0 0 0.45rem;font-size:1.05rem;">Small-Field MC Verification &amp; Open-Source QA Toolkits</h3>
-    <p style="font-size:0.88rem;margin:0 0 0.6rem;">EGSnrc small-field air-cavity LCPE validation (6 MV JO-IMRT) alongside published 1D Gamma Index QA software, <code>3ddoseReading</code>, <code>PyiCOM</code>, and workforce planning tools.</p>
+    <p style="font-size:0.88rem;margin:0 0 0.6rem;">EGSnrc small-field air-cavity LCPE validation (6 MV JO-IMRT) alongside published 1D Gamma Index QA software, <code>3ddoseReading</code>, <code>radiobio-plan-eval</code>, and workforce planning tools.</p>
     <div style="display:flex;flex-wrap:wrap;gap:0.45rem;font-size:0.82rem;">
       <a class="doi-link" href="#lab-aircavity">Lab 02</a>
       <a class="doi-link" href="#lab-gamma">Lab 03</a>
