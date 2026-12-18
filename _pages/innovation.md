@@ -10,7 +10,7 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
 
 <div class="research-note" style="margin-bottom:1.25rem;">
   <strong>Educational &amp; Research Scope Disclaimer:</strong> <em>All interactive studios, labs, videos, and open-source research scripts listed on this page are intended for educational and research demonstration purposes only. They are not validated clinical dose calculation engines or treatment planning systems and must not be used for patient-specific clinical decisions.</em><br>
-  <strong>Archival Zenodo Software DOIs (Citable):</strong> Interactive 3D Medical Physics Labs Suite (v2026.12): <a href="https://doi.org/10.5281/zenodo.25294923" target="_blank" rel="noopener"><code>10.5281/zenodo.25294923</code> ↗</a> · <code>CBCT_Imaging_Analysis</code> (JACMP 2025): <a href="https://doi.org/10.5281/zenodo.25294539" target="_blank" rel="noopener"><code>10.5281/zenodo.25294539</code> ↗</a>
+  <strong>Archival Zenodo Software &amp; Dataset DOIs (5 Permanent Citable Records):</strong> 3D Labs Suite: <a href="https://doi.org/10.5281/zenodo.25294923" target="_blank" rel="noopener"><code>10.5281/zenodo.25294923</code> ↗</a> · <code>CBCT_Imaging_Analysis</code>: <a href="https://doi.org/10.5281/zenodo.25294539" target="_blank" rel="noopener"><code>10.5281/zenodo.25294539</code> ↗</a> · <code>rt-workforce-planner</code>: <a href="https://doi.org/10.5281/zenodo.25363513" target="_blank" rel="noopener"><code>10.5281/zenodo.25363513</code> ↗</a> · <code>astro-2026-mim-dose-constraints</code>: <a href="https://doi.org/10.5281/zenodo.25363515" target="_blank" rel="noopener"><code>10.5281/zenodo.25363515</code> ↗</a> · <code>1D Gamma</code>: <a href="https://doi.org/10.5281/zenodo.25294541" target="_blank" rel="noopener"><code>10.5281/zenodo.25294541</code> ↗</a>
 </div>
 
 <nav class="lab-jump-nav" aria-label="Jump to innovation sections" style="margin-bottom:1.5rem;">
@@ -188,29 +188,36 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
 
 <div class="lab-controls" role="group" aria-label="Filter open-source software by domain" id="sw-filter-bar" style="margin-bottom:1rem;">
   <button type="button" class="lab-toggle is-active" data-sw-filter="all">All Toolkits (8)</button>
-  <button type="button" class="lab-toggle" data-sw-filter="dosimetry">Dosimetry &amp; MC (4)</button>
-  <button type="button" class="lab-toggle" data-sw-filter="clinical">Clinical QA &amp; Planning (4)</button>
+  <button type="button" class="lab-toggle" data-sw-filter="dosimetry">Dosimetry &amp; MC (5)</button>
+  <button type="button" class="lab-toggle" data-sw-filter="clinical">Clinical QA &amp; Planning (3)</button>
 </div>
 
 <div id="sw-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0.95rem;margin-bottom:1.5rem;">
   <article class="physics-lab-card" data-sw-cat="clinical" style="margin:0;padding:0.95rem 1.1rem;">
-    <p class="lab-kicker" style="margin-bottom:0.25rem;">CLINICAL PLANNING · MIM 7.4.5</p>
+    <p class="lab-kicker" style="margin-bottom:0.25rem;">CLINICAL PLANNING · MIM 7.4.5 · CI VERIFIED</p>
     <h3 style="margin:0 0 0.35rem;font-size:1rem;"><code>astro-2026-mim-dose-constraints</code></h3>
-    <p style="font-size:0.85rem;margin:0 0 0.55rem;">Scenario-specific ASTRO 2026 Appendix E3 dose constraints templates structured for MIM 7.4.5.</p>
-    <a class="doi-link" href="https://github.com/thanhtaiphys/astro-2026-mim-dose-constraints" target="_blank" rel="noopener">GitHub Repo ↗</a>
+    <p style="font-size:0.85rem;margin:0 0 0.55rem;">42 scenario-specific ASTRO 2026 Appendix E3 DVH dose-constraint CSV templates (634 constraints) for MIM 7.4.5 with automated Python schema validator.</p>
+    <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+      <a class="doi-link" href="https://github.com/thanhtaiphys/astro-2026-mim-dose-constraints" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      <a class="doi-link" href="https://doi.org/10.5281/zenodo.25363515" target="_blank" rel="noopener">Zenodo DOI ↗</a>
+    </div>
   </article>
 
   <article class="physics-lab-card" data-sw-cat="clinical" style="margin:0;padding:0.95rem 1.1rem;">
-    <p class="lab-kicker" style="margin-bottom:0.25rem;">WORKFORCE &amp; STAFFING · IPEM 2017</p>
+    <p class="lab-kicker" style="margin-bottom:0.25rem;">WORKFORCE &amp; STAFFING · IPEM 2017 · CI VERIFIED</p>
     <h3 style="margin:0 0 0.35rem;font-size:1rem;"><code>rt-workforce-planner</code></h3>
     <p style="font-size:0.85rem;margin:0 0 0.55rem;">Interactive Global Radiotherapy Equipment &amp; Medical Physics Workforce Planner (2025–2045) and IPEM 2017 Hospital Staffing Calculator.</p>
-    <a class="doi-link" href="https://github.com/thanhtaiphys/rt-workforce-planner" target="_blank" rel="noopener">GitHub Repo ↗</a>
+    <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+      <a class="doi-link" href="https://thanhtaiduong.com/rt-workforce-planner/" target="_blank" rel="noopener">Live App ↗</a>
+      <a class="doi-link" href="https://github.com/thanhtaiphys/rt-workforce-planner" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      <a class="doi-link" href="https://doi.org/10.5281/zenodo.25363513" target="_blank" rel="noopener">Zenodo DOI ↗</a>
+    </div>
   </article>
 
   <article class="physics-lab-card" data-sw-cat="dosimetry" style="margin:0;padding:0.95rem 1.1rem;">
-    <p class="lab-kicker" style="margin-bottom:0.25rem;">IMAGING DOSE &amp; RISK · JACMP 2025</p>
+    <p class="lab-kicker" style="margin-bottom:0.25rem;">IMAGING DOSE &amp; RISK · JACMP 2025 · CI VERIFIED</p>
     <h3 style="margin:0 0 0.35rem;font-size:1rem;"><code>CBCT_Imaging_Analysis</code></h3>
-    <p style="font-size:0.85rem;margin:0 0 0.55rem;">Python toolkit for calculating NTCP and Schneider OED/EAR from daily MV-CBCT imaging dose in radiotherapy.</p>
+    <p style="font-size:0.85rem;margin:0 0 0.55rem;">Vectorized Python toolkit for calculating NTCP (Logistic/LKB) and Schneider OED/EAR from daily MV-CBCT imaging dose in radiotherapy.</p>
     <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
       <a class="doi-link" href="https://github.com/thanhtaiphys/CBCT_Imaging_Analysis" target="_blank" rel="noopener">GitHub Repo ↗</a>
       <a class="doi-link" href="https://doi.org/10.5281/zenodo.25294539" target="_blank" rel="noopener">Zenodo DOI ↗</a>
@@ -219,41 +226,45 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
   </article>
 
   <article class="physics-lab-card" data-sw-cat="clinical" style="margin:0;padding:0.95rem 1.1rem;">
-    <p class="lab-kicker" style="margin-bottom:0.25rem;">DOSE VERIFICATION QA · JKSUS 2023</p>
+    <p class="lab-kicker" style="margin-bottom:0.25rem;">DOSE VERIFICATION QA · JKSUS 2023 · CI VERIFIED</p>
     <h3 style="margin:0 0 0.35rem;font-size:1rem;"><code>1D Gamma Index Software</code></h3>
-    <p style="font-size:0.85rem;margin:0 0 0.55rem;">Published open-source radiotherapy dose verification tool implementing 1D Gamma Index analysis.</p>
+    <p style="font-size:0.85rem;margin:0 0 0.55rem;">Archival MATLAB GUI plus vectorized Python AAPM TG-218 / Low (1998) companion toolkit for 1D Gamma Index dose verification.</p>
     <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
       <a class="doi-link" href="https://github.com/thanhtaiphys/An-open-Source-Software-for-Calculating-1D-Gamma-Index-in-Radiation-Therapy" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      <a class="doi-link" href="https://doi.org/10.5281/zenodo.25294541" target="_blank" rel="noopener">Zenodo DOI ↗</a>
       <a class="doi-link" href="/research/#lab-gamma">Lab 03</a>
     </div>
   </article>
 
   <article class="physics-lab-card" data-sw-cat="dosimetry" style="margin:0;padding:0.95rem 1.1rem;">
-    <p class="lab-kicker" style="margin-bottom:0.25rem;">RADIOBIOLOGY · RECTAL CANCER</p>
+    <p class="lab-kicker" style="margin-bottom:0.25rem;">RADIOBIOLOGY · EQD2 / TCP / NTCP · CI VERIFIED</p>
+    <h3 style="margin:0 0 0.35rem;font-size:1rem;"><code>Biological-model-for-breast-cancer</code></h3>
+    <p style="font-size:0.85rem;margin:0 0 0.55rem;">Self-contained Python radiobiological plan evaluation package (<code>radiobio-plan-eval</code>: EQD2, BED, gEUD, Empirical TCP, LKB NTCP, Paddick CI, ICRU-83 HI).</p>
+    <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+      <a class="doi-link" href="https://github.com/thanhtaiphys/Biological-model-for-breast-cancer" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      <a class="doi-link" href="/bed-eqd2/">BED/EQD2 Lab</a>
+    </div>
+  </article>
+
+  <article class="physics-lab-card" data-sw-cat="dosimetry" style="margin:0;padding:0.95rem 1.1rem;">
+    <p class="lab-kicker" style="margin-bottom:0.25rem;">RADIOBIOLOGY · RECTAL CANCER · RPC 2025</p>
     <h3 style="margin:0 0 0.35rem;font-size:1rem;"><code>TCP_Parameter_Study</code></h3>
     <p style="font-size:0.85rem;margin:0 0 0.55rem;">Supplementary data and analysis scripts for 4D Tumor Control Probability (TCP) parameter-space modeling.</p>
     <a class="doi-link" href="https://github.com/thanhtaiphys/TCP_Parameter_Study" target="_blank" rel="noopener">GitHub Repo ↗</a>
   </article>
 
   <article class="physics-lab-card" data-sw-cat="dosimetry" style="margin:0;padding:0.95rem 1.1rem;">
-    <p class="lab-kicker" style="margin-bottom:0.25rem;">MICRODOSIMETRY · TOPAS-nBio</p>
+    <p class="lab-kicker" style="margin-bottom:0.25rem;">MICRODOSIMETRY · TOPAS-nBio · CI VERIFIED</p>
     <h3 style="margin:0 0 0.35rem;font-size:1rem;"><code>DBSCAN_StepByStep_Analyzer</code></h3>
-    <p style="font-size:0.85rem;margin:0 0 0.55rem;">Phase-space clustering and step-by-step analyzer built for <code>TOPAS-nBio</code> Monte Carlo microdosimetry simulations.</p>
+    <p style="font-size:0.85rem;margin:0 0 0.55rem;">Python CLI &amp; GUI phase-space clustering and step-by-step DNA damage analyzer for <code>TOPAS-nBio</code> Monte Carlo microdosimetry simulations.</p>
     <a class="doi-link" href="https://github.com/thanhtaiphys/DBSCAN_StepByStep_Analyzer" target="_blank" rel="noopener">GitHub Repo ↗</a>
   </article>
 
   <article class="physics-lab-card" data-sw-cat="dosimetry" style="margin:0;padding:0.95rem 1.1rem;">
-    <p class="lab-kicker" style="margin-bottom:0.25rem;">MONTE CARLO PARSER · EGSnrc</p>
+    <p class="lab-kicker" style="margin-bottom:0.25rem;">MONTE CARLO PARSER · EGSnrc · CI VERIFIED</p>
     <h3 style="margin:0 0 0.35rem;font-size:1rem;"><code>3ddoseReading</code></h3>
-    <p style="font-size:0.85rem;margin:0 0 0.55rem;">Lightweight parser and visualization helper for reading <code>EGSnrc</code> / <code>DOSXYZnrc</code> <code>.3ddose</code> voxel dose matrices.</p>
+    <p style="font-size:0.85rem;margin:0 0 0.55rem;">CODATA 2022–verified Python parser, energy deposition calculator, and 2D/1D orthogonal slice visualizer for <code>EGSnrc</code> / <code>DOSXYZnrc</code> <code>.3ddose</code> dose matrices.</p>
     <a class="doi-link" href="https://github.com/thanhtaiphys/3ddoseReading" target="_blank" rel="noopener">GitHub Repo ↗</a>
-  </article>
-
-  <article class="physics-lab-card" data-sw-cat="clinical" style="margin:0;padding:0.95rem 1.1rem;">
-    <p class="lab-kicker" style="margin-bottom:0.25rem;">LINAC TELEMETRY · ELEKTA iCOM</p>
-    <h3 style="margin:0 0 0.35rem;font-size:1rem;"><code>PyiCOM</code></h3>
-    <p style="font-size:0.85rem;margin:0 0 0.55rem;">Python implementation of the Elekta iCOM interface for research telemetry and delivery log analysis.</p>
-    <a class="doi-link" href="https://github.com/thanhtaiphys/PyiCOM" target="_blank" rel="noopener">GitHub Repo ↗</a>
   </article>
 </div>
 
@@ -316,8 +327,28 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
         { "@type": "WebApplication", "name": "Interactive 10-Year Research Atlas (2016-2026)", "url": "https://thanhtaiduong.com/research-atlas/" },
         { "@type": "WebApplication", "name": "Multiscale Lu-177 vs Ac-225 Dosimetry", "url": "https://thanhtaiduong.com/rpt-multiscale/" },
         { "@type": "WebApplication", "name": "Dynamic 120-Leaf MLC & VMAT 4D Delivery", "url": "https://thanhtaiduong.com/vmat-4d/" },
-        { "@type": "WebApplication", "name": "Interactive BED & EQD2 Calculator (EBRT + HDR Brachytherapy)", "url": "https://thanhtaiduong.com/bed-eqd2/" }
+        { "@type": "WebApplication", "name": "Interactive BED & EQD2 Calculator (EBRT + HDR Brachytherapy)", "url": "https://thanhtaiduong.com/bed-eqd2/" },
+        { "@type": "WebApplication", "name": "Global Radiotherapy Equipment & Medical Physics Workforce Planner (2025-2045)", "url": "https://thanhtaiduong.com/rt-workforce-planner/", "identifier": "https://doi.org/10.5281/zenodo.25363513" }
       ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://thanhtaiduong.com/innovation/#cbct-analysis",
+      "name": "CBCT_Imaging_Analysis",
+      "codeRepository": "https://github.com/thanhtaiphys/CBCT_Imaging_Analysis",
+      "identifier": "https://doi.org/10.5281/zenodo.25294539",
+      "programmingLanguage": "Python",
+      "license": "https://opensource.org/licenses/MIT",
+      "author": { "@id": "https://thanhtaiduong.com/#person" }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://thanhtaiduong.com/innovation/#astro-2026-mim",
+      "name": "ASTRO 2026 DVH Dose Constraints for MIM 7.4.5 (42 Templates)",
+      "url": "https://github.com/thanhtaiphys/astro-2026-mim-dose-constraints",
+      "identifier": "https://doi.org/10.5281/zenodo.25363515",
+      "license": "https://opensource.org/licenses/MIT",
+      "creator": { "@id": "https://thanhtaiduong.com/#person" }
     },
     {
       "@type": "BreadcrumbList",

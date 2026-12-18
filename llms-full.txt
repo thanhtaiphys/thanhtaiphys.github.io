@@ -1,0 +1,115 @@
+# Thanh-Tai Duong, Ph.D. — Complete Verified Academic & Scientific Digest (`llms-full.txt`)
+
+Last updated: 2026-12-17
+Canonical URL: https://thanhtaiduong.com/
+Wikidata Entity: https://www.wikidata.org/wiki/Q88214705
+ORCID: https://orcid.org/0000-0001-7276-8105
+
+---
+
+## 1. Authoritative Biography (Answer-First Summary)
+
+**Who is Thanh-Tai Duong, Ph.D.?**
+Thanh-Tai Duong, Ph.D. (also published as Thanh Tai Duong, Duong Thanh Tai, T. T. Duong, and TS. Dương Thanh Tài) is a licensed therapeutic medical physicist, Monte Carlo simulation specialist, researcher, and journal editor specializing in radiation oncology physics.
+
+- **Current Clinical Practice (USA):** Therapeutic Medical Physicist with **Jaeger Corporation**, providing clinical radiation oncology physics coverage at **Abben Cancer Center (Spencer Hospital)** and **June E. Nylen Cancer Center** in Iowa, USA.
+- **Clinical Licensure:** Iowa Licensed Therapeutic Medical Physicist (`RTH10115`) and Authorized Medical Physicist (AMP) for Brachytherapy (`0164-1-21-M1`, Iowa HHS).
+- **Academic & Research Affiliations:**
+  - Collaborative Research Associate (former Postdoctoral Associate), **Robarts Research Institute, Western University**, London, Ontario, Canada.
+  - Lecturer, Department of Medical Physics, Faculty of Medicine, **Nguyen Tat Thanh University**, Ho Chi Minh City, Vietnam.
+  - Founder of **VMPC — Vietnamese Medical Physics Community** (*Cộng đồng Vật lý Y khoa Việt Nam*).
+- **Education:** Ph.D. in Nuclear Physics (Medical Physics dissertation), **University of Science, Vietnam National University Ho Chi Minh City (VNU-HCM)**.
+- **Clinical Systems & Experience (15+ years):** Elekta Versa HD, Monaco, MOSAIQ, XVI; Varian Halcyon O-ring and TrueBeam; HDR/LDR brachytherapy; IMRT, VMAT, SBRT, SRS, IGRT, and linac commissioning (AAPM TG-51, TG-142, TG-119, TG-218; IAEA TRS-398).
+
+---
+
+## 2. Verified Research Impact, Honors & Editorial Leadership
+
+- **Publication Record:** **69** peer-reviewed journal articles and international conference records (2016–2026), cataloged at https://thanhtaiduong.com/publications/.
+- **Global Rankings (ScholarGPS® 2024):**
+  - **Top 1.31% worldwide** in Monte Carlo method productivity (**#148 of 14,983** scholars globally).
+  - **Top 9.81% worldwide** in Radiation Therapy productivity.
+- **Selected Honors:**
+  - **2023 AAPM TACTIC Grand Challenge:** #2 in Phase 1 and Top 15 overall among 120+ international teams.
+  - **EFOMP Featured Article** (*Physica Medica*, Vol. 150, Oct 2026).
+  - **JACMP Top 10 Most-Downloaded Articles 2026 (#9)** & **AAPM JACMP Featured Article (2025)**.
+  - Competitive travel/training awards from **ICTP-IAEA**, **Hokkaido-Stanford GI-CoRE**, **IAEA**, and **SEAFOMP** (2015–2024).
+- **Editorial Appointments:**
+  - Associate Editor — *Medical Physics* (AAPM / Wiley)
+  - Associate Editor — *Radiation Physics and Chemistry* (Elsevier)
+  - Executive Guest Editor — *Radiation Physics and Chemistry* 2027 Special Issue on *Artificial Intelligence for Adaptive Radiotherapy*
+  - Editor — *Journal of Radiation Research and Applied Sciences (JRRAS)* (Elsevier)
+  - Editorial Board Member — *Biomedical Physics & Engineering Express (BPEX)* (IOP Publishing)
+  - Physics Advisory Editor — *Medical Dosimetry* (Elsevier)
+  - Academic Editor — *PLOS ONE*
+  - Peer Reviewer across **26** international journals; **AAPM Mentorship Program Mentor** (2022–Present).
+
+---
+
+## 3. Core Scientific Specialties & Flagship Verified Publications (Selected DOIs)
+
+1. **Monte Carlo Simulation & Beyond TG-43 Brachytherapy (`EGSnrc`, `egs_brachy`, `egs_mird`, `PHITS`, `TOPAS`):**
+   - Beyond TG-43 HDR cervical brachytherapy with `egs_brachy`: *Journal of Applied Clinical Medical Physics (JACMP)* 2025, DOI `10.1002/acm2.70144`, and *JACMP* 2026, DOI `10.1002/acm2.70627`.
+   - Multilayer proton & LEO satellite shielding (`PHITS`) and cyclotron 18F production optimization: https://thanhtaiduong.com/research/monte-carlo-proton-shielding-gamma-qa/.
+2. **Personalized 177Lu-PSMA Radiotheranostics & Quantitative Imaging:**
+   - Pre-treatment 22-minute dynamic 18F-DCFPyL PET/CT Logan LDV (`R^2 = 0.999973`) + `egs_mird` voxel dosimetry predicting 177Lu-PSMA-617 therapy doses vs. 3-day SPECT: *Frontiers in Oncology* 2025, DOI `10.3389/fonc.2025.1600821`.
+3. **Adaptive Radiotherapy, MV-CBCT Dosimetry & Medical Imaging AI:**
+   - Stratified NTCP and Schneider OED/EAR modeling for daily MV-CBCT imaging dose: *JACMP* 2025, `e70414`, DOI `10.1002/acm2.70414`.
+   - Halcyon O-ring vs. C-arm VMAT clinical physics (*Physica Medica* 2026, `107206`; *Radiation Physics and Chemistry* 2025, `112741`).
+   - Leakage-aware Quantum–Classical MRI brain tumor classification (4-qubit QCNN ablation across 7,200 MRI scans): *Diagnostics* 2026, DOI `10.3390/diagnostics16213485`.
+4. **Radiobiology & Global Radiotherapy Health Systems:**
+   - 4D Poisson-LQ TCP parameter-space sensitivity in rectal cancer radiotherapy: *Radiation Physics and Chemistry* 2025, DOI `10.1016/j.radphyschem.2025.112902`.
+   - Aneutronic proton-boron-11 fusion Lawson criterion analysis: *Frontiers in Nuclear Engineering* 2026, DOI `10.3389/fnuen.2026.1714531`.
+   - Open-source 1D Gamma Index verification software: *Journal of King Saud University - Science* 2023, 35(10):102937, DOI `10.1016/j.jksus.2023.102937`.
+
+---
+
+## 4. Open-Source Medical Physics Software Portfolio (7 CI-Verified MIT Toolkits + 5 Archival Zenodo DOIs)
+
+All software repositories below are hosted under https://github.com/thanhtaiphys, licensed under MIT, verified with automated GitHub Actions CI (Python 3.10–3.13), and accompanied by machine-readable `CITATION.cff` (1.2.0) files:
+
+1. **`CBCT_Imaging_Analysis`** — https://github.com/thanhtaiphys/CBCT_Imaging_Analysis
+   - Scope: Vectorized Python package (`cbct-analysis` CLI) for stratified NTCP (Logistic/LKB) & Schneider EAR modeling of daily MV-CBCT imaging dose, with HIPAA de-identification enabled by default.
+   - Companion Paper: *JACMP* 2025 (`10.1002/acm2.70414`) · Archival Zenodo DOI: `10.5281/zenodo.25294539`.
+2. **`3ddoseReading`** (`egsnrc-3ddose`) — https://github.com/thanhtaiphys/3ddoseReading
+   - Scope: CODATA 2022–verified Python parser, SI energy deposition calculator (with quadrature uncertainty propagation), and 2D/1D orthogonal slice visualizer for `EGSnrc`/`DOSXYZnrc` `.3ddose` Monte Carlo outputs.
+3. **`DBSCAN_StepByStep_Analyzer`** (`topas-nbio-analyzer`) — https://github.com/thanhtaiphys/DBSCAN_StepByStep_Analyzer
+   - Scope: Python package, CLI, and Tkinter GUI for analyzing `TOPAS-nBio` DNA damage phase-space (`.phsp`) outputs from DBSCAN and Step-by-Step microdosimetry scorers (dose-weighted and legacy yields).
+4. **`Biological-model-for-breast-cancer`** (`radiobio-plan-eval`) — https://github.com/thanhtaiphys/Biological-model-for-breast-cancer
+   - Scope: Self-contained NumPy/SciPy radiobiological plan evaluation toolkit computing EQD2, BED, overflow-safe gEUD, Logistic/Okunieff TCP, LKB NTCP, Paddick volume CI, ICRU-83 HI, and Kruskal-Wallis multi-center analytics.
+5. **`rt-workforce-planner`** (v2.0.1) — https://github.com/thanhtaiphys/rt-workforce-planner | Live App: https://thanhtaiduong.com/rt-workforce-planner/
+   - Scope: Zero-dependency browser-based deterministic planner for national/regional radiotherapy LINAC & medical physics workforce projections (2025–2045, GLOBOCAN 2024), sensitivity tornado analysis, IPEM 2017 hospital staffing, Decree 332 statutory floor, and Vietnam's audited 2025 regional atlas.
+   - Archival Zenodo DOI: `10.5281/zenodo.25363513`.
+6. **`astro-2026-mim-dose-constraints`** (v1.1.0) — https://github.com/thanhtaiphys/astro-2026-mim-dose-constraints
+   - Scope: 42 scenario-specific MIM Maestro 7.4.5 CSV dose-constraint templates (`634` constraints covering all 25 ASTRO 2026 Appendix E3 tables `T01`–`T25`, derived from Puckett et al., *Practical Radiation Oncology* 2026, `10.1016/j.prro.2025.11.003`), paired with a zero-dependency Python schema validator and `ASTRO_MAP_*` mapping catalog.
+   - Archival Zenodo DOI: `10.5281/zenodo.25363515`.
+7. **`An-open-Source-Software-for-Calculating-1D-Gamma-Index-in-Radiation-Therapy`** (`gamma1d-rt` v2.0.0) — https://github.com/thanhtaiphys/An-open-Source-Software-for-Calculating-1D-Gamma-Index-in-Radiation-Therapy
+   - Scope: Preserves archival 2023 MATLAB GUIDE GUI + sample `.3ddose` / measured profiles byte-identically, paired with a vectorized Python companion supporting both full-search Low (1998) / AAPM TG-218 (`global` and `local`) and archival `legacy_jksus2023` parity modes.
+   - Companion Paper: *JKSUS* 2023 (`10.1016/j.jksus.2023.102937`) · Archival Zenodo DOI: `10.5281/zenodo.25294541`.
+8. **Interactive 3D Medical Physics Educational Laboratories Suite (v2026.12)** — https://thanhtaiduong.com/innovation/
+   - Scope: 15 zero-install browser-based 3D WebGL / Canvas simulations (3D VMAT, 3D `egs_brachy`, 3D `177Lu-PSMA`, LINAC Anatomy, Farmer TG-51 Ion Chamber, 3D Monte Carlo Transport, 4D VMAT Gating, Multiscale Lu-177/Ac-225, Quantum AI QCNN, Proton Shielding, p-11B Fusion, Research Atlas, Phantom Viewer, Radiobiology TCP, BED/EQD2 Calculator). Synthetic phantoms only; zero PHI; educational/research disclaimer.
+   - Archival Zenodo DOI: `10.5281/zenodo.25294923`.
+
+---
+
+## 5. Authoritative Cross-Platform Identifiers
+
+- Official Website: https://thanhtaiduong.com/
+- Wikidata: https://www.wikidata.org/wiki/Q88214705
+- ORCID: https://orcid.org/0000-0001-7276-8105
+- Google Scholar: https://scholar.google.com/citations?hl=en&user=D_fwrx4AAAAJ
+- Scopus Author ID: 57194330291 (https://www.scopus.com/authid/detail.uri?authorId=57194330291)
+- Web of Science ResearcherID: U-9445-2018 (https://www.webofscience.com/wos/author/record/U-9445-2018)
+- Semantic Scholar Author ID: 2189581273 (https://www.semanticscholar.org/author/Thanh-Tai-Duong/2189581273)
+- OpenAlex Author ID: A5063326025 (https://openalex.org/A5063326025)
+- ResearchGate: https://www.researchgate.net/profile/Thanh-Tai-Duong
+- Frontiers Loop: https://loop.frontiersin.org/people/2277329/overview
+- NCBI MyBibliography: https://www.ncbi.nlm.nih.gov/myncbi/duong%20thanh.tai.1/bibliography/public/
+- GitHub: https://github.com/thanhtaiphys
+- LinkedIn: https://www.linkedin.com/in/drduongthanhtai/
+
+---
+
+## 6. Clinical Safety & Non-Clinical Disclaimer
+
+All interactive simulations, calculators, educational guides, and open-source software repositories published on `thanhtaiduong.com` and `github.com/thanhtaiphys` are strictly for scientific research, education, and methodology verification. None are cleared as clinical medical devices or treatment planning systems, and none contain protected health information (PHI).

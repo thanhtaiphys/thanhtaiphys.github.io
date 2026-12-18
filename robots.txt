@@ -1,7 +1,40 @@
 ---
 layout: null
 ---
+# Explicit AI Search, Citation & Academic Indexing Allowances (Public Portfolio)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
 User-agent: *
 Allow: /
 
 Sitemap: {{ site.url }}{{ site.baseurl }}/sitemap.xml
+# AI-Readable Curated Directory: {{ site.url }}{{ site.baseurl }}/llms.txt
+# Full Verified Academic Digest: {{ site.url }}{{ site.baseurl }}/llms-full.txt
