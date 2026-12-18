@@ -68,14 +68,14 @@ Thanh-Tai Duong, Ph.D. (also published as Thanh Tai Duong, Duong Thanh Tai, T. T
 
 All software repositories below are hosted under https://github.com/thanhtaiphys, licensed under MIT, verified with automated GitHub Actions CI (Python 3.10–3.13), and accompanied by machine-readable `CITATION.cff` (1.2.0) files:
 
-1. **`CBCT_Imaging_Analysis`** — https://github.com/thanhtaiphys/CBCT_Imaging_Analysis
+1. **`CBCT_Imaging_Analysis`** (`pip install cbct-imaging-analysis`, https://pypi.org/project/cbct-imaging-analysis/) — https://github.com/thanhtaiphys/CBCT_Imaging_Analysis
    - Scope: Vectorized Python package (`cbct-analysis` CLI) for stratified NTCP (Logistic/LKB) & Schneider EAR modeling of daily MV-CBCT imaging dose, with HIPAA de-identification enabled by default.
    - Companion Paper: *JACMP* 2025 (`10.1002/acm2.70414`) · Archival Zenodo DOI: `10.5281/zenodo.25294539`.
-2. **`3ddoseReading`** (`egsnrc-3ddose`) — https://github.com/thanhtaiphys/3ddoseReading
+2. **`3ddoseReading`** (`pip install egsnrc-3ddose`, https://pypi.org/project/egsnrc-3ddose/) — https://github.com/thanhtaiphys/3ddoseReading
    - Scope: CODATA 2022–verified Python parser, SI energy deposition calculator (with quadrature uncertainty propagation), and 2D/1D orthogonal slice visualizer for `EGSnrc`/`DOSXYZnrc` `.3ddose` Monte Carlo outputs.
-3. **`DBSCAN_StepByStep_Analyzer`** (`topas-nbio-analyzer`) — https://github.com/thanhtaiphys/DBSCAN_StepByStep_Analyzer
+3. **`DBSCAN_StepByStep_Analyzer`** (`pip install topas-nbio-analyzer`, https://pypi.org/project/topas-nbio-analyzer/) — https://github.com/thanhtaiphys/DBSCAN_StepByStep_Analyzer
    - Scope: Python package, CLI, and Tkinter GUI for analyzing `TOPAS-nBio` DNA damage phase-space (`.phsp`) outputs from DBSCAN and Step-by-Step microdosimetry scorers (dose-weighted and legacy yields).
-4. **`Biological-model-for-breast-cancer`** (`radiobio-plan-eval`) — https://github.com/thanhtaiphys/Biological-model-for-breast-cancer
+4. **`Biological-model-for-breast-cancer`** (`pip install radiobio-plan-eval`, https://pypi.org/project/radiobio-plan-eval/) — https://github.com/thanhtaiphys/Biological-model-for-breast-cancer
    - Scope: Self-contained NumPy/SciPy radiobiological plan evaluation toolkit computing EQD2, BED, overflow-safe gEUD, Logistic/Okunieff TCP, LKB NTCP, Paddick volume CI, ICRU-83 HI, and Kruskal-Wallis multi-center analytics.
 5. **`rt-workforce-planner`** (v2.0.1) — https://github.com/thanhtaiphys/rt-workforce-planner | Live App: https://thanhtaiduong.com/rt-workforce-planner/
    - Scope: Zero-dependency browser-based deterministic planner for national/regional radiotherapy LINAC & medical physics workforce projections (2025–2045, GLOBOCAN 2024), sensitivity tornado analysis, IPEM 2017 hospital staffing, Decree 332 statutory floor, and Vietnam's audited 2025 regional atlas.

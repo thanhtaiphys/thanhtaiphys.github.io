@@ -72,10 +72,10 @@ To improve reproducibility across the global medical physics community, our comp
 
 | Package / Repository | Scientific Capability | Verification & Archival Links |
 | :--- | :--- | :--- |
-| **`egsnrc-3ddose`** (`3ddoseReading`) | Multi-line `float64` `.3ddose` parser, CODATA 2022 SI energy deposition (J / keV / MeV) + quadrature $\sigma$, non-uniform & heterogeneous voxel support, 300 DPI orthogonal slices | [GitHub](https://github.com/thanhtaiphys/3ddoseReading) · MIT · CI Verified |
-| **`topas-nbio-analyzer`** (`DBSCAN_StepByStep_Analyzer`) | Headless CLI + Tkinter GUI for `TOPAS-nBio` DNA-damage `.phsp` scorers (DBSCAN cluster stats, dose-weighted & mean DSB/SSB yields) | [GitHub](https://github.com/thanhtaiphys/DBSCAN_StepByStep_Analyzer) · MIT · CI Verified |
-| **`cbct-imaging-analysis`** (`CBCT_Imaging_Analysis`) | Vectorized Logistic/LKB NTCP and Schneider OED/EAR modeling for daily MV-CBCT dose (*JACMP* 2025 `10.1002/acm2.70414`) with HIPAA de-identification | [GitHub](https://github.com/thanhtaiphys/CBCT_Imaging_Analysis) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25294539) |
-| **`radiobio-plan-eval`** (`Biological-model-for-breast-cancer`) | Self-contained EQD2, BED, overflow-safe gEUD, Empirical TCP, LKB NTCP, Paddick CI & ICRU-83 HI evaluator | [GitHub](https://github.com/thanhtaiphys/Biological-model-for-breast-cancer) · MIT · CI Verified |
+| **`egsnrc-3ddose`** (`pip install egsnrc-3ddose`) | Multi-line `float64` `.3ddose` parser, CODATA 2022 SI energy deposition (J / keV / MeV) + quadrature $\sigma$, non-uniform & heterogeneous voxel support, 300 DPI orthogonal slices | [PyPI](https://pypi.org/project/egsnrc-3ddose/) · [GitHub](https://github.com/thanhtaiphys/3ddoseReading) · MIT · CI Verified |
+| **`topas-nbio-analyzer`** (`pip install topas-nbio-analyzer`) | Headless CLI + Tkinter GUI for `TOPAS-nBio` DNA-damage `.phsp` scorers (DBSCAN cluster stats, dose-weighted & mean DSB/SSB yields) | [PyPI](https://pypi.org/project/topas-nbio-analyzer/) · [GitHub](https://github.com/thanhtaiphys/DBSCAN_StepByStep_Analyzer) · MIT · CI Verified |
+| **`cbct-imaging-analysis`** (`pip install cbct-imaging-analysis`) | Vectorized Logistic/LKB NTCP and Schneider OED/EAR modeling for daily MV-CBCT dose (*JACMP* 2025 `10.1002/acm2.70414`) with HIPAA de-identification | [PyPI](https://pypi.org/project/cbct-imaging-analysis/) · [GitHub](https://github.com/thanhtaiphys/CBCT_Imaging_Analysis) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25294539) |
+| **`radiobio-plan-eval`** (`pip install radiobio-plan-eval`) | Self-contained EQD2, BED, overflow-safe gEUD, Empirical TCP, LKB NTCP, Paddick CI & ICRU-83 HI evaluator | [PyPI](https://pypi.org/project/radiobio-plan-eval/) · [GitHub](https://github.com/thanhtaiphys/Biological-model-for-breast-cancer) · MIT · CI Verified |
 | **`gamma1d-rt`** (`1D Gamma Index Software`) | Archival 2023 MATLAB GUI (*JKSUS* 2023 `10.1016/j.jksus.2023.102937`) + vectorized Python Low (1998) / AAPM TG-218 1D Gamma evaluator for `.3ddose` vs. measured profiles | [GitHub](https://github.com/thanhtaiphys/An-open-Source-Software-for-Calculating-1D-Gamma-Index-in-Radiation-Therapy) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25294541) |
 
 </div>
@@ -177,6 +177,7 @@ print(f"Total deposited energy: {result.total_energy_mev:.6e} +/- {result.total_
       "@type": "SoftwareSourceCode",
       "@id": "https://thanhtaiduong.com/research/monte-carlo-simulation-medical-physics-egsnrc-phits-topas/#egsnrc-3ddose",
       "name": "egsnrc-3ddose",
+      "url": "https://pypi.org/project/egsnrc-3ddose/",
       "codeRepository": "https://github.com/thanhtaiphys/3ddoseReading",
       "programmingLanguage": "Python",
       "license": "https://opensource.org/licenses/MIT",
@@ -186,6 +187,7 @@ print(f"Total deposited energy: {result.total_energy_mev:.6e} +/- {result.total_
       "@type": "SoftwareSourceCode",
       "@id": "https://thanhtaiduong.com/research/monte-carlo-simulation-medical-physics-egsnrc-phits-topas/#topas-nbio-analyzer",
       "name": "topas-nbio-analyzer",
+      "url": "https://pypi.org/project/topas-nbio-analyzer/",
       "codeRepository": "https://github.com/thanhtaiphys/DBSCAN_StepByStep_Analyzer",
       "programmingLanguage": "Python",
       "license": "https://opensource.org/licenses/MIT",

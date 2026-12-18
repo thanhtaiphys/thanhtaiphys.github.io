@@ -219,6 +219,7 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
     <h3 style="margin:0 0 0.35rem;font-size:1rem;"><code>CBCT_Imaging_Analysis</code></h3>
     <p style="font-size:0.85rem;margin:0 0 0.55rem;">Vectorized Python toolkit for calculating NTCP (Logistic/LKB) and Schneider OED/EAR from daily MV-CBCT imaging dose in radiotherapy.</p>
     <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+      <a class="doi-link" href="https://pypi.org/project/cbct-imaging-analysis/" target="_blank" rel="noopener">PyPI ↗</a>
       <a class="doi-link" href="https://github.com/thanhtaiphys/CBCT_Imaging_Analysis" target="_blank" rel="noopener">GitHub Repo ↗</a>
       <a class="doi-link" href="https://doi.org/10.5281/zenodo.25294539" target="_blank" rel="noopener">Zenodo DOI ↗</a>
       <a class="doi-link" href="/research/#lab-cbct">Lab 05</a>
@@ -241,6 +242,7 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
     <h3 style="margin:0 0 0.35rem;font-size:1rem;"><code>Biological-model-for-breast-cancer</code></h3>
     <p style="font-size:0.85rem;margin:0 0 0.55rem;">Self-contained Python radiobiological plan evaluation package (<code>radiobio-plan-eval</code>: EQD2, BED, gEUD, Empirical TCP, LKB NTCP, Paddick CI, ICRU-83 HI).</p>
     <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+      <a class="doi-link" href="https://pypi.org/project/radiobio-plan-eval/" target="_blank" rel="noopener">PyPI ↗</a>
       <a class="doi-link" href="https://github.com/thanhtaiphys/Biological-model-for-breast-cancer" target="_blank" rel="noopener">GitHub Repo ↗</a>
       <a class="doi-link" href="/bed-eqd2/">BED/EQD2 Lab</a>
     </div>
@@ -257,14 +259,20 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
     <p class="lab-kicker" style="margin-bottom:0.25rem;">MICRODOSIMETRY · TOPAS-nBio · CI VERIFIED</p>
     <h3 style="margin:0 0 0.35rem;font-size:1rem;"><code>DBSCAN_StepByStep_Analyzer</code></h3>
     <p style="font-size:0.85rem;margin:0 0 0.55rem;">Python CLI &amp; GUI phase-space clustering and step-by-step DNA damage analyzer for <code>TOPAS-nBio</code> Monte Carlo microdosimetry simulations.</p>
-    <a class="doi-link" href="https://github.com/thanhtaiphys/DBSCAN_StepByStep_Analyzer" target="_blank" rel="noopener">GitHub Repo ↗</a>
+    <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+      <a class="doi-link" href="https://pypi.org/project/topas-nbio-analyzer/" target="_blank" rel="noopener">PyPI ↗</a>
+      <a class="doi-link" href="https://github.com/thanhtaiphys/DBSCAN_StepByStep_Analyzer" target="_blank" rel="noopener">GitHub Repo ↗</a>
+    </div>
   </article>
 
   <article class="physics-lab-card" data-sw-cat="dosimetry" style="margin:0;padding:0.95rem 1.1rem;">
     <p class="lab-kicker" style="margin-bottom:0.25rem;">MONTE CARLO PARSER · EGSnrc · CI VERIFIED</p>
     <h3 style="margin:0 0 0.35rem;font-size:1rem;"><code>3ddoseReading</code></h3>
     <p style="font-size:0.85rem;margin:0 0 0.55rem;">CODATA 2022–verified Python parser, energy deposition calculator, and 2D/1D orthogonal slice visualizer for <code>EGSnrc</code> / <code>DOSXYZnrc</code> <code>.3ddose</code> dose matrices.</p>
-    <a class="doi-link" href="https://github.com/thanhtaiphys/3ddoseReading" target="_blank" rel="noopener">GitHub Repo ↗</a>
+    <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+      <a class="doi-link" href="https://pypi.org/project/egsnrc-3ddose/" target="_blank" rel="noopener">PyPI ↗</a>
+      <a class="doi-link" href="https://github.com/thanhtaiphys/3ddoseReading" target="_blank" rel="noopener">GitHub Repo ↗</a>
+    </div>
   </article>
 </div>
 
