@@ -2,8 +2,8 @@
 permalink: /
 title: ""
 author_profile: true
-description: "Academic profile of Thanh-Tai Duong, Ph.D. (also published as Thanh Tai Duong / Duong Thanh Tai), an Iowa-licensed therapeutic medical physicist and researcher in radiation therapy, quantitative imaging, Monte Carlo dosimetry, and radiotheranostics."
-excerpt: "Academic profile of Thanh-Tai Duong, Ph.D., an Iowa-licensed therapeutic medical physicist and researcher in radiation therapy, quantitative imaging, Monte Carlo dosimetry, and radiotheranostics."
+description: "Thanh-Tai Duong, Ph.D.: Iowa-licensed medical physicist, U.S. Permanent Resident (EB-1A), Monte Carlo dosimetry & Associate Editor of Medical Physics."
+excerpt: "Thanh-Tai Duong, Ph.D.: Iowa-licensed therapeutic medical physicist, U.S. Permanent Resident (EB-1A), Monte Carlo dosimetry specialist & Associate Editor."
 ---
 
 <section class="profile-hero">
@@ -238,7 +238,7 @@ excerpt: "Academic profile of Thanh-Tai Duong, Ph.D., an Iowa-licensed therapeut
       <span class="lab-mini-go">Launch interactive lab <span class="lab-mini-arrow">→</span></span>
     </a>
   </div>
-  <p style="margin-top:1rem;"><a class="btn btn--inverse" href="/innovation/">Explore Full Innovation Platform (3D Studios, 3b1b Explainers &amp; 8 Open-Source Toolkits) →</a></p>
+  <p style="margin-top:1rem;"><a class="btn btn--inverse" href="/innovation/">Explore Full Innovation Platform (3D Studios, Interactive Calculators &amp; 7 Open-Source Toolkits) →</a></p>
   <script defer src="/assets/js/site-motion.js"></script>
 </section>
 
@@ -270,7 +270,7 @@ excerpt: "Academic profile of Thanh-Tai Duong, Ph.D., an Iowa-licensed therapeut
     </div>
     <div id="timeline-detail" class="timeline-detail" role="tabpanel" aria-live="polite">
       <h3>U.S. Clinical Practice, Editorial Leadership &amp; AAPM Mentorship (2025–Present)</h3>
-      <p>Iowa-licensed Therapeutic Medical Physicist (<code>RTH10115</code>, AMP Brachytherapy) with Jaeger Corporation at Spencer Hospital (Elekta Versa HD, Monaco/MOSAIQ/XVI) with multi-vendor regional clinical exposure including Varian TrueBeam. U.S. Permanent Resident (EB-1A), Associate Editor of <em>Medical Physics</em> &amp; <em>Radiation Physics and Chemistry</em>, Editor of <em>JRRAS</em>, Executive Guest Editor for <em>AI for Adaptive Radiotherapy</em>, and AAPM Mentorship Program Mentor.</p>
+      <p>Iowa-licensed Therapeutic Medical Physicist (<code>RTH10115</code>, AMP Brachytherapy) with Jaeger Corporation at Spencer Hospital (Elekta Versa HD, Monaco/MOSAIQ/XVI) with multi-vendor regional clinical exposure including Varian TrueBeam. Associate Editor of <em>Medical Physics</em> &amp; <em>Radiation Physics and Chemistry</em>, Editor of <em>JRRAS</em>, Executive Guest Editor for <em>AI for Adaptive Radiotherapy</em>, and AAPM Mentorship Program Mentor.</p>
     </div>
   </div>
 </section>
@@ -296,7 +296,7 @@ excerpt: "Academic profile of Thanh-Tai Duong, Ph.D., an Iowa-licensed therapeut
       },
       '2025': {
         title: 'U.S. Clinical Practice, Editorial Leadership & AAPM Mentorship (2025–Present)',
-        body: 'Iowa-licensed Therapeutic Medical Physicist (RTH10115, AMP Brachytherapy) with Jaeger Corporation at Spencer Hospital (Elekta Versa HD, Monaco/MOSAIQ/XVI) with multi-vendor regional clinical exposure including Varian TrueBeam. U.S. Permanent Resident (EB-1A), Associate Editor of Medical Physics & Radiation Physics and Chemistry, Editor of JRRAS, Executive Guest Editor for AI for Adaptive Radiotherapy, and AAPM Mentorship Program Mentor.'
+        body: 'Iowa-licensed Therapeutic Medical Physicist (RTH10115, AMP Brachytherapy) with Jaeger Corporation at Spencer Hospital (Elekta Versa HD, Monaco/MOSAIQ/XVI) with multi-vendor regional clinical exposure including Varian TrueBeam. Associate Editor of Medical Physics & Radiation Physics and Chemistry, Editor of JRRAS, Executive Guest Editor for AI for Adaptive Radiotherapy, and AAPM Mentorship Program Mentor.'
       }
     };
     const nodes = document.querySelectorAll('[data-tl]');

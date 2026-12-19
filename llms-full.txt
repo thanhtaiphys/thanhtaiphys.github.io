@@ -1,6 +1,6 @@
 # Thanh-Tai Duong, Ph.D. — Complete Verified Academic & Scientific Digest (`llms-full.txt`)
 
-Last updated: 2026-12-17
+Last updated: 2026-12-19
 Canonical URL: https://thanhtaiduong.com/
 Wikidata Entity: https://www.wikidata.org/wiki/Q88214705
 ORCID: https://orcid.org/0000-0001-7276-8105
@@ -14,6 +14,8 @@ Thanh-Tai Duong, Ph.D. (also published as Thanh Tai Duong, Duong Thanh Tai, T. T
 
 - **Current Clinical Practice (USA):** Therapeutic Medical Physicist with **Jaeger Corporation**, providing clinical radiation oncology physics coverage at **Abben Cancer Center (Spencer Hospital)** and **June E. Nylen Cancer Center** in Iowa, USA.
 - **Clinical Licensure:** Iowa Licensed Therapeutic Medical Physicist (`RTH10115`) and Authorized Medical Physicist (AMP) for Brachytherapy (`0164-1-21-M1`, Iowa HHS).
+- **U.S. Work Authorization:** U.S. Lawful Permanent Resident (EB-1A Extraordinary Ability; no employer sponsorship required).
+- **ABR Certification Pathway:** Not currently ABR-certified or ABR board-eligible; planning to pursue ABR certification through the International Medical Physics Graduate (IMPG) Alternate Pathway.
 - **Academic & Research Affiliations:**
   - Collaborative Research Associate (former Postdoctoral Associate), **Robarts Research Institute, Western University**, London, Ontario, Canada.
   - Lecturer, Department of Medical Physics, Faculty of Medicine, **Nguyen Tat Thanh University**, Ho Chi Minh City, Vietnam.
@@ -66,7 +68,7 @@ Thanh-Tai Duong, Ph.D. (also published as Thanh Tai Duong, Duong Thanh Tai, T. T
 
 ## 4. Open-Source Medical Physics Software Portfolio (6 CI-Verified MIT Toolkits + Archival Zenodo DOIs)
 
-All software repositories below are hosted under https://github.com/thanhtaiphys, licensed under MIT, verified with automated GitHub Actions CI (Python 3.10–3.13), and accompanied by machine-readable `CITATION.cff` (1.2.0) files:
+All software repositories below are hosted under https://github.com/thanhtaiphys, licensed under MIT, verified with automated GitHub Actions CI (Python 3.10–3.13 for Python packages), and accompanied by machine-readable `CITATION.cff` (1.2.0) files:
 
 1. **`CBCT_Imaging_Analysis`** (`pip install cbct-imaging-analysis`, https://pypi.org/project/cbct-imaging-analysis/) — https://github.com/thanhtaiphys/CBCT_Imaging_Analysis
    - Scope: Vectorized Python package (`cbct-analysis` CLI) for stratified NTCP (Logistic/LKB) & Schneider EAR modeling of daily MV-CBCT imaging dose, with HIPAA de-identification enabled by default.
@@ -86,6 +88,11 @@ All software repositories below are hosted under https://github.com/thanhtaiphys
 7. **Interactive 3D Medical Physics Educational Laboratories Suite (v2026.12)** — https://thanhtaiduong.com/innovation/
    - Scope: 15 zero-install browser-based 3D WebGL / Canvas simulations (3D VMAT, 3D `egs_brachy`, 3D `177Lu-PSMA`, LINAC Anatomy, Farmer TG-51 Ion Chamber, 3D Monte Carlo Transport, 4D VMAT Gating, Multiscale Lu-177/Ac-225, Quantum AI QCNN, Proton Shielding, p-11B Fusion, Research Atlas, Phantom Viewer, Radiobiology TCP, BED/EQD2 Calculator). Synthetic phantoms only; zero PHI; educational/research disclaimer.
    - Archival Zenodo DOI: `10.5281/zenodo.25294923`.
+8. **Interactive Educational Protocol Calculators (Client-Side Web Workbenches, Not Medical Devices):**
+   - AAPM TG-142 vs. MPPG 8.b & TG-198 LINAC QA Tolerances: https://thanhtaiduong.com/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/
+   - AAPM TG-51 vs. IAEA TRS-398 Photon Dosimetry Workbench: https://thanhtaiduong.com/research/aapm-tg51-iaea-trs398-dosimetry-workbench/
+   - Brachytherapy & Radiotheranostics Decay, Air-Kerma & MIRD Calculator: https://thanhtaiduong.com/research/brachytherapy-radiotheranostics-decay-calculator/
+   - BED, EQD2, EBRT+HDR Boost & RCR Gap Compensation Calculator: https://thanhtaiduong.com/research/bed-eqd2-gap-compensation-radiobiology-calculator/
 
 ---
 

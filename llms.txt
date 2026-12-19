@@ -1,13 +1,13 @@
 # Thanh-Tai Duong, Ph.D.
 
-> Official academic portfolio, 69-record publication archive, 15 browser-based 3D medical physics laboratories, and 6 CI-verified MIT open-source research toolkits by Thanh-Tai Duong, Ph.D. (Thanh Tai Duong · TS. Dương Thanh Tài) — Iowa-licensed Therapeutic Medical Physicist (RTH10115), AMP Brachytherapy (0164-1-21-M1), Associate Editor of *Medical Physics* & *Radiation Physics and Chemistry*, and ScholarGPS 2024 Top 1.31% worldwide in Monte Carlo simulation productivity.
+> Official academic portfolio, 69-record publication archive, 15 browser-based 3D & interactive medical physics laboratories, 4 interactive educational calculators, and 6 CI-verified MIT open-source research toolkits by Thanh-Tai Duong, Ph.D. (Thanh Tai Duong · TS. Dương Thanh Tài) — Iowa-licensed Therapeutic Medical Physicist (RTH10115), AMP Brachytherapy (0164-1-21-M1), U.S. Permanent Resident (EB-1A), Associate Editor of *Medical Physics* & *Radiation Physics and Chemistry*, and ScholarGPS 2024 Top 1.31% worldwide in Monte Carlo simulation productivity.
 
 - Full single-request academic digest: https://thanhtaiduong.com/llms-full.txt
 - XML Sitemap: https://thanhtaiduong.com/sitemap.xml
 
 ## Core Identity & Academic Dossier
 - [Home & Executive Academic Profile](https://thanhtaiduong.com/): Biography, clinical appointments (Jaeger Corporation / Spencer Hospital & June E. Nylen Cancer Center, Iowa, USA; Robarts Research Institute, Western University, Canada; Nguyen Tat Thanh University, Vietnam), honors, and research pillars.
-- [Curriculum Vitae & Licenses](https://thanhtaiduong.com/cv/): Full clinical licensure (Iowa RTH10115; AMP 0164-1-21-M1), education (Ph.D., VNU-HCM University of Science), awards, and professional memberships (AAPM, COMP, EFOMP, IRPS, VSMP).
+- [Curriculum Vitae & Licenses](https://thanhtaiduong.com/cv/): Full clinical licensure (Iowa RTH10115; AMP 0164-1-21-M1), U.S. Lawful Permanent Resident (EB-1A; no employer sponsorship required), education (Ph.D., VNU-HCM University of Science), awards, and professional memberships (AAPM, COMP, EFOMP, IRPS, VSMP, VPS).
 - [Complete Bibliography (69 Peer-Reviewed & Conference Records)](https://thanhtaiduong.com/publications/): Full publication list with verified DOIs spanning 2016–2026.
 - [Clinical Medical Physics Experience](https://thanhtaiduong.com/clinical-experience/): 15+ years across Elekta Versa HD / Monaco / MOSAIQ / XVI, Varian Halcyon & TrueBeam, HDR/LDR brachytherapy, SBRT/SRS, and commissioning.
 - [Editorial Leadership & Peer Review](https://thanhtaiduong.com/editorial-service/): Associate Editor (*Medical Physics*, *Radiation Physics and Chemistry*), Editor (*JRRAS*), Editorial Board (*BPEX*), Physics Advisory Editor (*Medical Dosimetry*), Academic Editor (*PLOS ONE*), Executive Guest Editor (RPC 2027 Special Issue on AI for Adaptive Radiotherapy).
@@ -55,3 +55,4 @@
 - Frontiers Loop: https://loop.frontiersin.org/people/2277329/overview
 - GitHub: https://github.com/thanhtaiphys
 - LinkedIn: https://www.linkedin.com/in/drduongthanhtai/
+- NCBI MyBibliography (.gov): https://www.ncbi.nlm.nih.gov/myncbi/duong%20thanh.tai.1/bibliography/public/

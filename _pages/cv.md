@@ -2,7 +2,7 @@
 layout: archive
 title: "Curriculum Vitae"
 permalink: /cv/
-description: "Curriculum Vitae of Thanh-Tai Duong, Ph.D. (Thanh Tai Duong) — Therapeutic Medical Physics & Monte Carlo Simulation Expert (ScholarGPS 2024 Top 1.31% worldwide), Iowa-licensed Medical Physicist (RTH10115), AMP Brachytherapy (0164-1-21-M1), Associate Editor of Medical Physics & RPC."
+description: "CV of Thanh-Tai Duong, Ph.D.: Iowa-licensed medical physicist (RTH10115, AMP), U.S. Permanent Resident (EB-1A; no sponsorship), Monte Carlo & RT editor."
 author_profile: true
 redirect_from:
   - /resume
@@ -19,7 +19,7 @@ redirect_from:
 
 - **Iowa Licensed Medical Physicist — Radiation Therapy**, No. `RTH10115` (valid through April 30, 2027)
 - **Authorized Medical Physicist (AMP) — Brachytherapy**, Iowa Department of Health and Human Services Materials License No. `0164-1-21-M1`
-- **U.S. Lawful Permanent Resident** (EB-1A Extraordinary Ability; no employer sponsorship required)
+- **U.S. Work Authorization:** U.S. Lawful Permanent Resident (EB-1A Extraordinary Ability; no employer sponsorship required)
 - **ABR Certification Pathway:** Not currently ABR-certified or ABR board-eligible; planning to pursue ABR certification through the International Medical Physics Graduate (IMPG) Alternate Pathway
 
 ## Education
@@ -113,9 +113,9 @@ The complete online bibliography contains **69 scholarly records**. This CV page
       "@id": "https://thanhtaiduong.com/cv/#profilepage",
       "url": "https://thanhtaiduong.com/cv/",
       "name": "Curriculum Vitae — Thanh-Tai Duong, Ph.D.",
-      "description": "Curriculum Vitae of Thanh-Tai Duong, Ph.D.: Therapeutic Medical Physics and Monte Carlo Simulation Expert (ScholarGPS 2024 Top 1.31% worldwide), Iowa-licensed Medical Physicist (RTH10115), AMP Brachytherapy (0164-1-21-M1), Associate Editor of Medical Physics and Radiation Physics and Chemistry.",
+      "description": "Curriculum Vitae of Thanh-Tai Duong, Ph.D.: Iowa-licensed Therapeutic Medical Physicist (RTH10115), AMP Brachytherapy (0164-1-21-M1), U.S. Permanent Resident (EB-1A; no sponsorship required), Monte Carlo Simulation Expert (ScholarGPS 2024 Top 1.31% worldwide), and Associate Editor of Medical Physics and Radiation Physics and Chemistry.",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19T21:15:00Z",
+      "dateModified": "2026-12-19T21:58:00Z",
       "isPartOf": { "@id": "https://thanhtaiduong.com/#website" },
       "mainEntity": { "@id": "https://thanhtaiduong.com/#person" }
     },
