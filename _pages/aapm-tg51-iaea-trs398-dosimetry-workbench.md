@@ -239,8 +239,8 @@ description: "Side-by-side AAPM TG-51 (2014 Addendum) & IAEA TRS-398 (2024 Rev. 
 
   <div class="dos-delta-strip" aria-live="polite">
     <span><strong><em>k</em><sub><em>T,P</em></sub> / <em>P</em><sub>TP</sub> Ratio:</strong> <span id="out-delta-tp">+0.677%</span></span>
-    <span><strong><em>k<sub>s</sub></em> vs. <em>P</em><sub>ion</sub> Delta:</strong> <span id="out-delta-ion">−0.017%</span></span>
-    <span><strong>Geometry ISL Applied:</strong> <span id="out-delta-isl">1.00000 (None)</span></span>
+    <span><strong><em>k<sub>s</sub></em> vs. <em>P</em><sub>ion</sub> Delta:</strong> <span id="out-delta-ion">-0.017%</span></span>
+    <span><strong>Geometry ISL Applied:</strong> <span id="out-delta-isl">1.00000 (Matched Setup)</span></span>
   </div>
 
   <div class="dos-svg-box">

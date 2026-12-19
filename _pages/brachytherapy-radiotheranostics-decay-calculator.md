@@ -135,7 +135,7 @@ description: "Free brachytherapy & radiotheranostics decay calculator for 14 iso
     <div class="calc-kpi">
       <div class="calc-kpi-lbl">Decay Factor &amp; % Remaining</div>
       <div id="dk-out-df" class="calc-kpi-val">0.500000 (50.00%)</div>
-      <div id="dk-out-hlcount" class="calc-kpi-sub">Elapsed: 1.0000 half-lives (73.829 d)</div>
+      <div id="dk-out-hlcount" class="calc-kpi-sub">Elapsed: 1.0000 half-lives (73.829 d = 1,771.90 h)</div>
     </div>
     <div class="calc-kpi">
       <div class="calc-kpi-lbl">Exact SI / Conventional Equivalents</div>
