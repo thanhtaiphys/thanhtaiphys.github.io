@@ -15,14 +15,6 @@ layout: null
   </author>
 
   <entry>
-    <title>ASTRO 2026 Dose Constraints &amp; MIM 7.4.5 CSV Templates (Interactive 634-Constraint Explorer)</title>
-    <link href="https://thanhtaiduong.com/research/astro-2026-dose-constraints-mim/" rel="alternate" type="text/html" />
-    <id>https://thanhtaiduong.com/research/astro-2026-dose-constraints-mim/</id>
-    <updated>2026-12-18T18:00:00Z</updated>
-    <summary>Searchable reference of all 634 ASTRO 2026 Appendix E3 OAR dose constraints across 42 MIM Maestro 7.4.5 scenario CSVs (T01-T25), Zenodo DOI 10.5281/zenodo.25363515.</summary>
-  </entry>
-
-  <entry>
     <title>Monte Carlo Simulation in Medical Physics (EGSnrc, PHITS, TOPAS) — Clinical Benchmarks &amp; 5 PyPI Packages</title>
     <link href="https://thanhtaiduong.com/research/monte-carlo-simulation-medical-physics-egsnrc-phits-topas/" rel="alternate" type="text/html" />
     <id>https://thanhtaiduong.com/research/monte-carlo-simulation-medical-physics-egsnrc-phits-topas/</id>
