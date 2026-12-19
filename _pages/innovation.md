@@ -3,7 +3,7 @@ layout: single
 title: "Innovation & Scientific Tools"
 permalink: /innovation/
 author_profile: true
-description: "Medical Physics Innovation Platform by Thanh-Tai Duong, Ph.D.: 3 interactive 3D WebGL Studios, 5 paper-backed dosimetry labs with 3b1b ManimCE explainers, and 8 open-source GitHub software toolkits."
+description: "Medical Physics Innovation Platform by Thanh-Tai Duong, Ph.D.: 3 interactive 3D WebGL Studios, 5 paper-backed dosimetry labs with 3b1b ManimCE explainers, and 7 open-source GitHub software toolkits."
 ---
 
 This hub brings together the **interactive 3D WebGL studios**, **paper-backed medical physics laboratories**, **3Blue1Brown-style animated mathematical explainers**, and **open-source software repositories** developed across my clinical and translational research.
@@ -221,9 +221,9 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
 <p>Reproducible Python, MATLAB, and clinical workflow tools maintained publicly at <a href="https://github.com/thanhtaiphys" target="_blank" rel="noopener">github.com/thanhtaiphys ↗</a>.</p>
 
 <div class="lab-controls" role="group" aria-label="Filter open-source software by domain" id="sw-filter-bar" style="margin-bottom:1rem;">
-  <button type="button" class="lab-toggle is-active" data-sw-filter="all">All Toolkits (8)</button>
+  <button type="button" class="lab-toggle is-active" data-sw-filter="all">All Toolkits (7)</button>
   <button type="button" class="lab-toggle" data-sw-filter="dosimetry">Dosimetry &amp; MC (5)</button>
-  <button type="button" class="lab-toggle" data-sw-filter="clinical">Clinical QA &amp; Planning (3)</button>
+  <button type="button" class="lab-toggle" data-sw-filter="clinical">Clinical QA &amp; Planning (2)</button>
 </div>
 
 <div id="sw-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0.95rem;margin-bottom:1.5rem;">
