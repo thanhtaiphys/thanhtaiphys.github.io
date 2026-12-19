@@ -183,7 +183,7 @@
       "description": {{ page.excerpt | default: page.title | strip_html | jsonify }},
       "url": "https://thanhtaiduong.com{{ page.url }}",
       {% if page.paperurl %}"sameAs": {{ page.paperurl | jsonify }},{% endif %}
-      {% if page.date %}"datePublished": "{{ page.date | date: '%Y-%m-%d' }}",{% endif %}
+      {% if page.date %}"datePublished": "{{ page.date | date_to_xmlschema }}",{% endif %}
       {% if page.venue %}"isPartOf": { "@type": "Periodical", "name": {{ page.venue | jsonify }} },{% endif %}
       "author": { "@id": "https://thanhtaiduong.com/#person" },
       "inLanguage": "en-US"
