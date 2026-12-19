@@ -4,7 +4,7 @@ layout: null
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Thanh-Tai Duong, Ph.D. — Medical Physics Research, Monte Carlo &amp; Open-Source Toolkits</title>
-  <subtitle>Peer-reviewed radiation oncology physics, Monte Carlo simulation (EGSnrc, PHITS, TOPAS), ASTRO 2026 dose constraints, and MIT-licensed PyPI toolkits.</subtitle>
+  <subtitle>Peer-reviewed radiation oncology physics, Monte Carlo simulation (EGSnrc, PHITS, TOPAS), interactive clinical physics calculators, and MIT-licensed PyPI toolkits.</subtitle>
   <link href="https://thanhtaiduong.com/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://thanhtaiduong.com/" rel="alternate" type="text/html" />
   <updated>{{ site.time | date_to_xmlschema }}</updated>
@@ -15,11 +15,11 @@ layout: null
   </author>
 
   <entry>
-    <title>Brachytherapy &amp; RPT Decay, Air-Kerma &amp; MIRD Calculator (14 NuDat 3 Isotopes)</title>
-    <link href="https://thanhtaiduong.com/research/brachytherapy-radiotheranostics-decay-calculator/" rel="alternate" type="text/html" />
-    <id>https://thanhtaiduong.com/research/brachytherapy-radiotheranostics-decay-calculator/</id>
-    <updated>2026-12-19T14:15:00Z</updated>
-    <summary>Educational decay/back-decay calculator for 14 clinical radionuclides (Ir-192, Lu-177, Ac-225, I-125, Pd-103, Cs-131, Co-60), TG-43U1 Air-Kerma Strength (S_K), HDR exchange estimator, and MIRD Pamphlet 21 Time-Integrated Activity.</summary>
+    <title>BED, EQD2, EBRT-HDR Boost &amp; Gap Compensation Radiobiology Calculator</title>
+    <link href="https://thanhtaiduong.com/research/bed-eqd2-gap-compensation-radiobiology-calculator/" rel="alternate" type="text/html" />
+    <id>https://thanhtaiduong.com/research/bed-eqd2-gap-compensation-radiobiology-calculator/</id>
+    <updated>2026-12-19T18:45:00Z</updated>
+    <summary>Educational Linear-Quadratic radiobiology workbench: BED, EQD2, isoeffective fractionation, multi-phase EBRT + HDR brachytherapy EQD2, re-irradiation recovery, and RCR/Dale treatment gap compensation.</summary>
   </entry>
 
   <entry>
@@ -28,6 +28,14 @@ layout: null
     <id>https://thanhtaiduong.com/research/aapm-tg51-iaea-trs398-dosimetry-workbench/</id>
     <updated>2026-12-19T14:16:00Z</updated>
     <summary>Side-by-side educational AAPM TG-51 (2014 Addendum) and IAEA TRS-398 (2024 Rev. 1) MV photon reference dosimetry workbench: 22/20 C P_TP vs k_TP, sign-safe P_pol, P_ion vs Weinhous-Meli k_s, Table I k_Q polynomials, FFF &amp; ISL.</summary>
+  </entry>
+
+  <entry>
+    <title>Brachytherapy &amp; RPT Decay, Air-Kerma &amp; MIRD Calculator (14 NuDat 3 Isotopes)</title>
+    <link href="https://thanhtaiduong.com/research/brachytherapy-radiotheranostics-decay-calculator/" rel="alternate" type="text/html" />
+    <id>https://thanhtaiduong.com/research/brachytherapy-radiotheranostics-decay-calculator/</id>
+    <updated>2026-12-19T14:15:00Z</updated>
+    <summary>Educational decay/back-decay calculator for 14 clinical radionuclides (Ir-192, Lu-177, Ac-225, I-125, Pd-103, Cs-131, Co-60), TG-43U1 Air-Kerma Strength (S_K), HDR exchange estimator, and MIRD Pamphlet 21 Time-Integrated Activity.</summary>
   </entry>
 
   <entry>

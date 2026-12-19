@@ -413,7 +413,7 @@ A foundational advancement across **TG-142 (2009)**, **TG-198 (2021)**, and **MP
       </tr>
       <tr>
         <td><strong>Halcyon MLC Logfiles</strong></td>
-        <td>Nguyen KS, ..., Duong TT, et al. Delivery logfile telemetry verification on Halcyon dual-layer MLC. <em>Radiat Phys Chem.</em> 2025;236:112741.</td>
+        <td>Nguyen KS, et al. (incl. Duong TT). Delivery logfile telemetry verification on Halcyon dual-layer MLC. <em>Radiat Phys Chem.</em> 2025;236:112741.</td>
         <td><a href="https://doi.org/10.1016/j.radphyschem.2025.112741" target="_blank" rel="noopener"><code>10.1016/j.radphyschem.2025.112741</code></a></td>
       </tr>
       <tr>
@@ -436,7 +436,26 @@ A foundational advancement across **TG-142 (2009)**, **TG-198 (2021)**, and **MP
 - **Brachytherapy Beyond TG-43 (TG-186):** [Beyond TG-43: `egs_brachy` HDR Brachytherapy](/research/beyond-tg43-egs-brachy-hdr/) · [Brachytherapy &amp; RPT Decay &amp; *S*<sub>K</sub> Calculator](/research/brachytherapy-radiotheranostics-decay-calculator/) · [3D HDR Brachytherapy Studio](/3d-brachy/)
 - **Monte Carlo &amp; 1D Gamma QA (TG-218):** [Monte Carlo Simulation (`EGSnrc`, `PHITS`, `TOPAS`)](/research/monte-carlo-simulation-medical-physics-egsnrc-phits-topas/) · [Phantom &amp; Gamma Index Viewer](/phantom-viewer/) · `pip install gamma1d-rt` ([PyPI](https://pypi.org/project/gamma1d-rt/))
 - **Adaptive Radiotherapy &amp; MV-CBCT Risk Modeling:** [AI &amp; Quantitative Physics for Adaptive Radiotherapy](/research/ai-adaptive-radiotherapy-physics/) · [3D VMAT Halcyon vs. Versa HD Studio](/3d-vmat/) · `pip install cbct-imaging-analysis` ([PyPI](https://pypi.org/project/cbct-imaging-analysis/))
+- **Radiobiology (BED / EQD2 / Gap Compensation):** [BED, EQD2, EBRT-HDR Boost &amp; Gap Compensation Calculator](/research/bed-eqd2-gap-compensation-radiobiology-calculator/) · [Visual BED-EQD2 Lab](/bed-eqd2/) · `pip install radiobio-plan-eval` ([PyPI](https://pypi.org/project/radiobio-plan-eval/))
 - **Vietnamese Companion Guide (Tiếng Việt):** [Tổng quan Commissioning &amp; QA LINAC/Halcyon chuẩn AAPM (`/tu-van/commissioning-qa-linac-halcyon-aapm/`)](/tu-van/commissioning-qa-linac-halcyon-aapm/)
+
+<div class="qa-cite-box">
+  <div class="qa-cite-header">
+    <strong>Cite This Reference Hub (APA &amp; BibTeX)</strong>
+    <div class="qa-cite-btns">
+      <button type="button" class="qa-chip" id="qa-copy-apa">Copy APA</button>
+      <button type="button" class="qa-chip" id="qa-copy-bib">Copy BibTeX</button>
+    </div>
+  </div>
+  <p class="qa-cite-apa" id="qa-apa-txt">Duong, T.-T. (2026). <em>AAPM TG-142 vs. MPPG 8.b &amp; TG-198: Interactive LINAC QA Tolerances &amp; Action Explorer</em> [Interactive web reference]. ThanhTaiDuong.com. https://thanhtaiduong.com/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/</p>
+  <pre class="qa-cite-bib" id="qa-bib-txt">@misc{duong2026linacqaexplorer,
+  author = {Duong, Thanh-Tai},
+  title  = {AAPM TG-142 vs. MPPG 8.b and TG-198: Interactive LINAC QA Tolerances Explorer},
+  year   = {2026},
+  url    = {https://thanhtaiduong.com/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/},
+  note   = {Educational medical physics reference hub}
+}</pre>
+</div>
 
 <div class="qa-governance-footer">
   <strong>Independence, Trademark &amp; Data-Privacy Governance Statement:</strong> This page is an independent personal academic and educational publication by Thanh-Tai Duong, Ph.D. It does <strong>not</strong> represent, and is not endorsed by, AAPM, <em>Medical Physics</em>, <em>JACMP</em>, Wiley, Jaeger Corporation, Spencer Hospital (Abben Cancer Center), June E. Nylen Cancer Center, University Medical ShingMark Hospital, Nguyen Tat Thanh University, Western University, Elekta AB, or Varian Medical Systems / Siemens Healthineers. <em>Elekta</em>, <em>Versa HD</em>, <em>Agility</em>, <em>XVI</em>, <em>HexaPOD</em>, <em>Monaco</em>, and <em>MOSAIQ</em> are trademarks of Elekta AB; <em>Varian</em>, <em>Halcyon</em>, <em>Eclipse</em>, and <em>MPC</em> are trademarks of Varian Medical Systems / Siemens Healthineers. <strong>Zero-PHI &amp; Zero-Vendor-Manual Attestation:</strong> Zero patient health information (PHI), zero confidential hospital QA records, and zero proprietary vendor service-manual specifications or internal interlock tables are included on this page.
@@ -514,8 +533,17 @@ A foundational advancement across **TG-142 (2009)**, **TG-198 (2021)**, and **MP
   .qa-table td.qa-cell-test::before{display:none;}
   .qa-platform-grid{grid-template-columns:1fr;}
 }
+.qa-cite-box{border:1px solid var(--acad-border,#cbd5e1);border-radius:8px;padding:0.85rem 1rem;background:var(--acad-surface-subtle,#f8fafc);margin:0.85rem 0 1.15rem;color:var(--acad-text,#0f172a);}
+.qa-cite-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.45rem;}
+.qa-cite-btns{display:flex;gap:0.4rem;}
+.qa-cite-apa{font-size:0.84rem;line-height:1.5;margin:0 0 0.55rem;overflow-wrap:anywhere;}
+.qa-cite-bib{font-size:0.76rem;line-height:1.45;padding:0.6rem 0.75rem;border-radius:6px;background:var(--acad-surface,#ffffff);border:1px solid var(--acad-border,#cbd5e1);color:var(--acad-text,#0f172a);overflow-x:auto;max-width:100%;box-sizing:border-box;margin:0;}
+html[data-theme="dark"] .qa-chip:hover,html[data-theme="dark"] .qa-pill:hover{border-color:#5eead4;color:#5eead4;}
+html[data-theme="dark"] .qa-link-btn{color:#5eead4;}
 @media print{
-  .qa-toolbar,.qa-platform-controls,.lab-jump-nav,#qa-expand-cases{display:none !important;}
+  .masthead,.sidebar,.page__footer,.qa-toolbar,.qa-platform-controls,.lab-jump-nav,#qa-expand-cases,.qa-cite-btns{display:none !important;}
+  .page__content{width:100% !important;margin:0 !important;padding:0 !important;}
+  .qa-cite-bib{white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible;}
 }
 </style>
 
@@ -649,6 +677,19 @@ A foundational advancement across **TG-142 (2009)**, **TG-198 (2021)**, and **MP
     }
   });
 
+  function wireCiteBtn(btnId, srcId, label){
+    const b = document.getElementById(btnId);
+    if(!b) return;
+    b.addEventListener("click", () => {
+      const txt = document.getElementById(srcId).innerText;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(() => { b.textContent = "Copied!"; setTimeout(() => { b.textContent = label; }, 1800); });
+      }
+    });
+  }
+  wireCiteBtn("qa-copy-apa", "qa-apa-txt", "Copy APA");
+  wireCiteBtn("qa-copy-bib", "qa-bib-txt", "Copy BibTeX");
+
   loadFromURL();
   apply();
 })();
@@ -666,7 +707,7 @@ A foundational advancement across **TG-142 (2009)**, **TG-198 (2021)**, and **MP
       "proficiencyLevel": "Expert",
       "inLanguage": "en-US",
       "datePublished": "2026-12-18",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-19",
       "image": "https://thanhtaiduong.com/images/labs/exploded-medical-linac-head-anatomy.jpg",
       "mainEntityOfPage": "https://thanhtaiduong.com/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/",
       "author": { "@id": "https://thanhtaiduong.com/#person" },

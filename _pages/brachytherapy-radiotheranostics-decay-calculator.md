@@ -20,7 +20,7 @@ description: "Free brachytherapy & radiotheranostics decay calculator for 14 iso
 </div>
 
 <div class="calc-privacy-pill" role="note">
-  100% Client-Side Computation · Zero Server Upload · Zero Input Tracking/Storage · Zero PHI Accepted (Do Not Enter Patient Identifiers)
+  Model Type: Analytical Physics Model · 100% Client-Side Computation · Zero Server Upload · Zero Input Tracking/Storage · Zero PHI Accepted (Do Not Enter Patient Identifiers)
 </div>
 
 <div class="research-note">
@@ -384,7 +384,25 @@ description: "Free brachytherapy & radiotheranostics decay calculator for 14 iso
 - **Nuclear Data Evaluations:** [NNDC NuDat 3.0 (Brookhaven National Laboratory)](https://www.nndc.bnl.gov/nudat3/) · [IAEA LiveChart of Nuclides](https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html) · [DDEP (BIPM/LNHB)](http://www.lnhb.fr/nuclear-data/nuclear-data-table/)
 - **Brachytherapy &amp; MIRD Standards:** Rivard MJ et al., **AAPM TG-43U1**, *Med. Phys.* 2004;31(3):633–674 ([`10.1118/1.1646040`](https://doi.org/10.1118/1.1646040)) · Perez-Calatayud J et al., **AAPM/ESTRO TG-229**, *Med. Phys.* 2012;39(5):2904–2929 ([`10.1118/1.3703892`](https://doi.org/10.1118/1.3703892)) · Bolch WE et al., **MIRD Pamphlet No. 21**, *J. Nucl. Med.* 2009;50(3):477–484 ([`10.2967/jnumed.108.056036`](https://doi.org/10.2967/jnumed.108.056036))
 - **Peer-Reviewed Studies by Dr. Duong:** [HDR Cervical `egs_brachy` Validation (*JACMP* 2025, `e70144`)](/publication/2025-hdr-brachytherapy-validation) · [Beyond TG-43 PRISMA Review (*JACMP* 2026, `e70627`)](/publication/2026-brachytherapy-model-based-dose-calculation) · [Pre-Treatment ¹⁷⁷Lu-PSMA-617 Dynamic PET &amp; `egs_mird` (*Frontiers in Oncology* 2025, `1600821`)](/publication/2025-personalized-radioligand-dosimetry)
-- **Companion Interactive Labs &amp; Calculators:** [3D HDR Brachytherapy Studio](/3d-brachy/) · [3D ¹⁷⁷Lu-PSMA Studio](/3d-rpt/) · [Multiscale ¹⁷⁷Lu vs. ²²⁵Ac Studio](/rpt-multiscale/) · [BED &amp; EQD2 Calculator](/bed-eqd2/) · [AAPM TG-51 vs. IAEA TRS-398 Dosimetry Calculator](/research/aapm-tg51-iaea-trs398-dosimetry-workbench/) · [All 15 Browser Labs](/innovation/)
+- **Companion Interactive Labs &amp; Calculators:** [3D HDR Brachytherapy Studio](/3d-brachy/) · [3D ¹⁷⁷Lu-PSMA Studio](/3d-rpt/) · [Multiscale ¹⁷⁷Lu vs. ²²⁵Ac Studio](/rpt-multiscale/) · [BED, EQD2, EBRT-HDR Boost &amp; Gap Compensation Calculator](/research/bed-eqd2-gap-compensation-radiobiology-calculator/) · [Visual BED-EQD2 Lab](/bed-eqd2/) · [AAPM TG-51 vs. IAEA TRS-398 Dosimetry Calculator](/research/aapm-tg51-iaea-trs398-dosimetry-workbench/) · [All 15 Browser Labs](/innovation/)
+
+<div class="calc-cite-box">
+  <div class="calc-cite-header">
+    <strong>Cite This Decay &amp; MIRD Calculator (APA &amp; BibTeX)</strong>
+    <div class="calc-cite-btns">
+      <button type="button" class="calc-chip" id="dk-copy-apa">Copy APA</button>
+      <button type="button" class="calc-chip" id="dk-copy-bib">Copy BibTeX</button>
+    </div>
+  </div>
+  <p class="calc-cite-apa" id="dk-apa-txt">Duong, T.-T. (2026). <em>Brachytherapy &amp; Radiotheranostics Decay, Air-Kerma Strength (S_K), and MIRD Calculator</em> [Interactive web software]. ThanhTaiDuong.com. https://thanhtaiduong.com/research/brachytherapy-radiotheranostics-decay-calculator/</p>
+  <pre class="calc-cite-bib" id="dk-bib-txt">@misc{duong2026brachyrptdecay,
+  author = {Duong, Thanh-Tai},
+  title  = {Brachytherapy and Radiotheranostics Decay, Air-Kerma Strength, and MIRD Calculator},
+  year   = {2026},
+  url    = {https://thanhtaiduong.com/research/brachytherapy-radiotheranostics-decay-calculator/},
+  note   = {Educational medical physics web application}
+}</pre>
+</div>
 
 <div class="calc-governance-footer">
   <strong>Personal-Capacity Independence, Trademark &amp; Privacy Statement (v1.0 · Reviewed Dec 2026):</strong> Published strictly in a personal academic capacity by <a href="/cv/">Thanh-Tai Duong, Ph.D.</a> Educational formulas were cross-checked against published analytical benchmarks; this tool is <strong>not</strong> clinically validated, cleared, or certified. Independent of and not endorsed by AAPM, IAEA, NIST, BIPM, any ADCL/SSDL, the Iowa Department of Health and Human Services (where AMP authorization is facility-specific), Jaeger Corporation, Spencer Hospital (Abben Cancer Center), June E. Nylen Cancer Center, Western University / Robarts Research Institute, Nguyen Tat Thanh University, or any brachytherapy/radiopharmaceutical vendor. <strong>Zero-PHI Guarantee:</strong> All calculations execute locally inside your browser with zero server transmission, zero cookies, and zero local/URL storage.
@@ -451,8 +469,15 @@ html[data-theme="dark"] .calc-alert-warn{background:#451a03;border-color:#d97706
   .calc-table td{display:block;border:none;padding:0.28rem 0;width:100% !important;box-sizing:border-box;}
   .calc-table td::before{content:attr(data-label);display:block;font-size:0.71rem;font-weight:700;text-transform:uppercase;color:var(--acad-muted,#64748b);margin-bottom:0.12rem;}
 }
+.calc-cite-box{border:1px solid var(--acad-border,#cbd5e1);border-radius:8px;padding:0.85rem 1rem;background:var(--acad-surface-subtle,#f8fafc);margin:0.85rem 0 1.15rem;color:var(--acad-text,#0f172a);}
+.calc-cite-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.45rem;}
+.calc-cite-btns{display:flex;gap:0.4rem;}
+.calc-cite-apa{font-size:0.84rem;line-height:1.5;margin:0 0 0.55rem;overflow-wrap:anywhere;}
+.calc-cite-bib{font-size:0.76rem;line-height:1.45;padding:0.6rem 0.75rem;border-radius:6px;background:var(--acad-surface,#ffffff);border:1px solid var(--acad-border,#cbd5e1);color:var(--acad-text,#0f172a);overflow-x:auto;max-width:100%;box-sizing:border-box;margin:0;}
 @media print{
-  .calc-presets,.calc-actions,.lab-jump-nav,.calc-load-iso{display:none !important;}
+  .masthead,.sidebar,.page__footer,.calc-presets,.calc-actions,.lab-jump-nav,.calc-load-iso,.calc-cite-btns{display:none !important;}
+  .page__content{width:100% !important;margin:0 !important;padding:0 !important;}
+  .calc-cite-bib{white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible;}
   .calc-print-watermark{display:block;border:2px solid #000;padding:0.5rem;font-weight:700;text-align:center;margin-top:1rem;font-size:0.85rem;}
 }
 </style>
@@ -771,6 +796,19 @@ html[data-theme="dark"] .calc-alert-warn{background:#451a03;border-color:#d97706
     }
   });
   document.getElementById("dk-print-btn").addEventListener("click", function(){ window.print(); });
+
+  function wireDkCite(btnId, srcId, label){
+    var b = document.getElementById(btnId);
+    if(!b) return;
+    b.addEventListener("click", function(){
+      var txt = document.getElementById(srcId).innerText;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(function(){ b.textContent = "Copied!"; setTimeout(function(){ b.textContent = label; }, 1800); });
+      }
+    });
+  }
+  wireDkCite("dk-copy-apa", "dk-apa-txt", "Copy APA");
+  wireDkCite("dk-copy-bib", "dk-bib-txt", "Copy BibTeX");
 
   updateDecay();
   updateSK();

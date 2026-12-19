@@ -20,7 +20,7 @@ description: "Side-by-side AAPM TG-51 (2014 Addendum) & IAEA TRS-398 (2024 Rev. 
 </div>
 
 <div class="dos-privacy-pill" role="note">
-  100% Client-Side Computation · Zero Server Upload · Zero Input Tracking/Storage · Zero PHI Accepted (Do Not Enter Patient or LINAC Identifiers)
+  Model Type: Analytical Physics Model · 100% Client-Side Computation · Zero Server Upload · Zero Input Tracking/Storage · Zero PHI Accepted (Do Not Enter Patient or LINAC Identifiers)
 </div>
 
 <div class="research-note">
@@ -415,7 +415,25 @@ description: "Side-by-side AAPM TG-51 (2014 Addendum) & IAEA TRS-398 (2024 Rev. 
 - **AAPM TG-51 Addendum (2014):** McEwen M et al., *Med. Phys.* 2014;41(4):041501 ([`10.1118/1.4866223`](https://doi.org/10.1118/1.4866223))
 - **Two-Voltage Recombination Quadratic:** Weinhous MS &amp; Meli JA, *Med. Phys.* 1984;11(6):846–849 ([`10.1118/1.595574`](https://doi.org/10.1118/1.595574))
 - **IAEA TRS-398 Rev. 1 (2024) &amp; Consensus *k<sub>Q</sub>*:** IAEA Technical Reports Series No. 398 (Rev. 1), Vienna, 2024 ([`10.61092/iaea.ve7q-y94k`](https://doi.org/10.61092/iaea.ve7q-y94k)) · Andreo P et al., *Phys. Med. Biol.* 2020;65(9):095011 ([`10.1088/1361-6560/ab807b`](https://doi.org/10.1088/1361-6560/ab807b))
-- **Companion Guides &amp; 3D Labs by Dr. Duong:** [Farmer Ionization Chamber Guide](/research/aapm-tg51-iaea-trs398-farmer-chamber-dosimetry/) · [3D Farmer Chamber Lab](/ion-chamber/) · [AAPM TG-142 vs. MPPG 8.b LINAC QA Explorer](/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/) · [Brachytherapy &amp; RPT Decay Calculator](/research/brachytherapy-radiotheranostics-decay-calculator/) · [Halcyon Commissioning Beam Matching (*Nucl. Sci. Eng.* 2025)](/publication/2024-halcyon-beam-matching)
+- **Companion Guides &amp; 3D Labs by Dr. Duong:** [Farmer Ionization Chamber Guide](/research/aapm-tg51-iaea-trs398-farmer-chamber-dosimetry/) · [3D Farmer Chamber Lab](/ion-chamber/) · [AAPM TG-142 vs. MPPG 8.b LINAC QA Explorer](/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/) · [Brachytherapy &amp; RPT Decay Calculator](/research/brachytherapy-radiotheranostics-decay-calculator/) · [BED, EQD2 &amp; Gap Compensation Calculator](/research/bed-eqd2-gap-compensation-radiobiology-calculator/) · [Halcyon Commissioning Beam Matching (*Nucl. Sci. Eng.* 2025)](/publication/2024-halcyon-beam-matching)
+
+<div class="dos-cite-box">
+  <div class="dos-cite-header">
+    <strong>Cite This Dosimetry Workbench (APA &amp; BibTeX)</strong>
+    <div class="dos-cite-btns">
+      <button type="button" class="dos-chip" id="dos-copy-apa">Copy APA</button>
+      <button type="button" class="dos-chip" id="dos-copy-bib">Copy BibTeX</button>
+    </div>
+  </div>
+  <p class="dos-cite-apa" id="dos-apa-txt">Duong, T.-T. (2026). <em>AAPM TG-51 vs. IAEA TRS-398 Photon Reference Dosimetry Workbench</em> [Interactive web software]. ThanhTaiDuong.com. https://thanhtaiduong.com/research/aapm-tg51-iaea-trs398-dosimetry-workbench/</p>
+  <pre class="dos-cite-bib" id="dos-bib-txt">@misc{duong2026tg51trs398workbench,
+  author = {Duong, Thanh-Tai},
+  title  = {AAPM TG-51 vs. IAEA TRS-398 Photon Reference Dosimetry Workbench},
+  year   = {2026},
+  url    = {https://thanhtaiduong.com/research/aapm-tg51-iaea-trs398-dosimetry-workbench/},
+  note   = {Educational medical physics web application}
+}</pre>
+</div>
 
 <div class="dos-governance-footer">
   <strong>Personal-Capacity Independence, Trademark &amp; Privacy Statement (v1.0 · Reviewed Dec 2026):</strong> Published strictly in a personal academic capacity by <a href="/cv/">Thanh-Tai Duong, Ph.D.</a> (Iowa-Licensed Therapeutic Medical Physicist; Authorized Medical Physicist — Brachytherapy). Educational formulas were cross-checked against published benchmarks; this tool is <strong>not</strong> clinically validated, cleared, or certified. Independent of and not endorsed by AAPM, IAEA, NIST, BIPM, any ADCL/SSDL, Iowa HHS, Jaeger Corporation, Spencer Hospital (Abben Cancer Center), June E. Nylen Cancer Center, Western University, Nguyen Tat Thanh University, PTW, IBA Dosimetry, Standard Imaging, Elekta AB, or Varian / Siemens Healthineers. Commercial chamber names (<code>PTW 30013</code>, <code>IBA FC65-G</code>, <code>Exradin A12</code>) are trademarks of their respective owners cited strictly for published literature identification. <strong>Zero-PHI Guarantee:</strong> 100% client-side execution with zero server uploads, zero cookies, and zero local/URL storage.
@@ -491,8 +509,15 @@ html[data-theme="dark"] .svg-lbl-tr{fill:#a5b4fc;}
   .dos-table td{display:block;border:none;padding:0.28rem 0;width:100% !important;box-sizing:border-box;}
   .dos-table td::before{content:attr(data-label);display:block;font-size:0.71rem;font-weight:700;text-transform:uppercase;color:var(--acad-muted,#64748b);margin-bottom:0.12rem;}
 }
+.dos-cite-box{border:1px solid var(--acad-border,#cbd5e1);border-radius:8px;padding:0.85rem 1rem;background:var(--acad-surface-subtle,#f8fafc);margin:0.85rem 0 1.15rem;color:var(--acad-text,#0f172a);}
+.dos-cite-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.45rem;}
+.dos-cite-btns{display:flex;gap:0.4rem;}
+.dos-cite-apa{font-size:0.84rem;line-height:1.5;margin:0 0 0.55rem;overflow-wrap:anywhere;}
+.dos-cite-bib{font-size:0.76rem;line-height:1.45;padding:0.6rem 0.75rem;border-radius:6px;background:var(--acad-surface,#ffffff);border:1px solid var(--acad-border,#cbd5e1);color:var(--acad-text,#0f172a);overflow-x:auto;max-width:100%;box-sizing:border-box;margin:0;}
 @media print{
-  .dos-presets,.dos-actions,.lab-jump-nav{display:none !important;}
+  .masthead,.sidebar,.page__footer,.dos-presets,.dos-actions,.lab-jump-nav,.dos-cite-btns{display:none !important;}
+  .page__content{width:100% !important;margin:0 !important;padding:0 !important;}
+  .dos-cite-bib{white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible;}
   .dos-print-watermark{display:block;border:2px solid #000;padding:0.5rem;font-weight:700;text-align:center;margin-top:1rem;font-size:0.85rem;}
 }
 </style>
@@ -873,6 +898,19 @@ html[data-theme="dark"] .svg-lbl-tr{fill:#a5b4fc;}
     }
   });
   document.getElementById("dos-print-btn").addEventListener("click", function(){ window.print(); });
+
+  function wireDosCite(btnId, srcId, label){
+    var b = document.getElementById(btnId);
+    if(!b) return;
+    b.addEventListener("click", function(){
+      var txt = document.getElementById(srcId).innerText;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(function(){ b.textContent = "Copied!"; setTimeout(function(){ b.textContent = label; }, 1800); });
+      }
+    });
+  }
+  wireDosCite("dos-copy-apa", "dos-apa-txt", "Copy APA");
+  wireDosCite("dos-copy-bib", "dos-bib-txt", "Copy BibTeX");
 
   update();
 })();

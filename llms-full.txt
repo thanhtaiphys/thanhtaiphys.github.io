@@ -64,7 +64,7 @@ Thanh-Tai Duong, Ph.D. (also published as Thanh Tai Duong, Duong Thanh Tai, T. T
 
 ---
 
-## 4. Open-Source Medical Physics Software Portfolio (7 CI-Verified MIT Toolkits + 5 Archival Zenodo DOIs)
+## 4. Open-Source Medical Physics Software Portfolio (6 CI-Verified MIT Toolkits + Archival Zenodo DOIs)
 
 All software repositories below are hosted under https://github.com/thanhtaiphys, licensed under MIT, verified with automated GitHub Actions CI (Python 3.10–3.13), and accompanied by machine-readable `CITATION.cff` (1.2.0) files:
 
@@ -80,8 +80,6 @@ All software repositories below are hosted under https://github.com/thanhtaiphys
 5. **`rt-workforce-planner`** (v2.0.1) — https://github.com/thanhtaiphys/rt-workforce-planner | Live App: https://thanhtaiduong.com/rt-workforce-planner/
    - Scope: Zero-dependency browser-based deterministic planner for national/regional radiotherapy LINAC & medical physics workforce projections (2025–2045, GLOBOCAN 2024), sensitivity tornado analysis, IPEM 2017 hospital staffing, Decree 332 statutory floor, and Vietnam's audited 2025 regional atlas.
    - Archival Zenodo DOI: `10.5281/zenodo.25363513`.
-6. **`astro-2026-mim-dose-constraints`** (v1.1.0) — https://github.com/thanhtaiphys/astro-2026-mim-dose-constraints
-   - Scope: 42 scenario-specific MIM Maestro 7.4.5 CSV dose-constraint templates (`634` constraints covering all 25 ASTRO 2026 Appendix E3 tables `T01`–`T25`, derived from Puckett et al., *Practical Radiation Oncology* 2026, `10.1016/j.prro.2025.11.003`), paired with a zero-dependency Python schema validator and `ASTRO_MAP_*` mapping catalog.
    - Archival Zenodo DOI: `10.5281/zenodo.25363515`.
 7. **`An-open-Source-Software-for-Calculating-1D-Gamma-Index-in-Radiation-Therapy`** (`pip install gamma1d-rt`, https://pypi.org/project/gamma1d-rt/) — https://github.com/thanhtaiphys/An-open-Source-Software-for-Calculating-1D-Gamma-Index-in-Radiation-Therapy
    - Scope: Preserves archival 2023 MATLAB GUIDE GUI + sample `.3ddose` / measured profiles byte-identically, paired with a vectorized Python companion supporting both full-search Low (1998) / AAPM TG-218 (`global` and `local`) and archival `legacy_jksus2023` parity modes.

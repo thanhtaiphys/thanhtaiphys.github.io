@@ -18,6 +18,7 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
   <a class="lab-jump-pill" href="#paper-labs-2026">Published Research Labs 2024–2026 (5)</a>
   <a class="lab-jump-pill" href="#equipment-labs">Equipment, Imaging &amp; Transport Labs (6)</a>
   <a class="lab-jump-pill" href="#labs-2d">Paper-Backed Labs &amp; 3b1b Videos (5)</a>
+  <a class="lab-jump-pill" href="#calculators">Clinical Calculators (4)</a>
   <a class="lab-jump-pill" href="#software">Open-Source Software &amp; GitHub (8)</a>
 </nav>
 
@@ -207,6 +208,13 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
     <p style="font-size:0.85rem;margin:0 0 0.55rem;">30-test side-by-side TG-142 vs. MPPG 8.b explorer with Changed-in-8.b filter, Elekta Versa HD vs. Varian Halcyon notes, and 6 physics troubleshooting cases.</p>
     <a class="doi-link" href="/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/">Launch QA Explorer →</a>
   </article>
+
+  <article class="physics-lab-card" style="margin:0;padding:0.95rem 1.1rem;">
+    <p class="lab-kicker" style="margin-bottom:0.25rem;">RADIOBIOLOGY · LQ / GEC-ESTRO / RCR 2019</p>
+    <h3 style="margin:0 0 0.35rem;font-size:1rem;">BED, EQD2, EBRT-HDR Boost &amp; Gap Compensation</h3>
+    <p style="font-size:0.85rem;margin:0 0 0.55rem;">Linear-Quadratic BED/EQD2 &amp; isoeffective converter, multi-phase EBRT + HDR brachytherapy &amp; re-irradiation recovery, and RCR/Dale treatment gap compensation.</p>
+    <a class="doi-link" href="/research/bed-eqd2-gap-compensation-radiobiology-calculator/">Launch Radiobiology Calculator →</a>
+  </article>
 </div>
 
 <h2 id="software">Open-Source Software &amp; Scientific Toolkits (GitHub)</h2>
@@ -308,8 +316,8 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
   <strong>Explore the full academic profile:</strong> View <a href="/cv/">Curriculum Vitae</a> · <a href="/publications/">69 Publications</a> · <a href="/clinical-experience/">Clinical Practice</a> · <a href="/contact/">Collaborate</a>.
 </div>
 
-<details style="margin:1.25rem 0;padding:0.9rem 1.1rem;border:1px solid #d7e0ea;border-radius:8px;background:#f8fafc;">
-  <summary style="cursor:pointer;font-weight:600;color:#1b365d;">Frequently Asked Questions — Open-Source Medical Physics Labs &amp; Archival Citation</summary>
+<details style="margin:1.25rem 0;padding:0.9rem 1.1rem;border:1px solid var(--acad-border,#d7e0ea);border-radius:8px;background:var(--acad-surface-subtle,#f8fafc);color:var(--acad-text,#1e293b);">
+  <summary style="cursor:pointer;font-weight:600;color:var(--acad-heading,#1b365d);">Frequently Asked Questions — Open-Source Medical Physics Labs &amp; Archival Citation</summary>
   <div style="margin-top:0.75rem;font-size:0.92rem;line-height:1.6;">
     <p><strong>How can educators and researchers cite this interactive 3D medical physics laboratory suite?</strong><br>
     The complete browser-based laboratory suite is archived on Zenodo under permanent DOI <a href="https://doi.org/10.5281/zenodo.25294923" target="_blank" rel="noopener"><code>10.5281/zenodo.25294923</code></a> (v2026.12, linked to ORCID <code>0000-0001-7276-8105</code>). The companion MV-CBCT NTCP/EAR Python toolkit is archived under DOI <a href="https://doi.org/10.5281/zenodo.25294539" target="_blank" rel="noopener"><code>10.5281/zenodo.25294539</code></a>.</p>
