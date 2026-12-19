@@ -165,6 +165,27 @@ As deep learning and hybrid quantum–classical models enter medical imaging, au
           }
         }
       ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://thanhtaiduong.com/research/ai-adaptive-radiotherapy-physics/#dataset",
+      "name": "Stratified Daily MV-CBCT NTCP & Secondary Cancer Risk (EAR) Modeling Code & Synthetic Cohort (JACMP 2025 Companion)",
+      "description": "MIT-licensed Python package (cbct-imaging-analysis) and zero-PHI synthetic demonstration cohort implementing vectorized Logistic/LKB NTCP and Schneider mechanistic EAR modeling for 5 MU vs. 10 MU daily MV-CBCT protocols (JACMP 2025, e70414).",
+      "url": "https://thanhtaiduong.com/research/ai-adaptive-radiotherapy-physics/",
+      "sameAs": [
+        "https://doi.org/10.5281/zenodo.25294539",
+        "https://pypi.org/project/cbct-imaging-analysis/",
+        "https://github.com/thanhtaiphys/CBCT_Imaging_Analysis"
+      ],
+      "identifier": "https://doi.org/10.5281/zenodo.25294539",
+      "version": "2.0.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "creator": {
+        "@type": "Person",
+        "@id": "https://thanhtaiduong.com/#person",
+        "name": "Thanh-Tai Duong"
+      }
     }
   ]
 }

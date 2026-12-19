@@ -80,7 +80,7 @@ All software repositories below are hosted under https://github.com/thanhtaiphys
 5. **`rt-workforce-planner`** (v2.0.1) — https://github.com/thanhtaiphys/rt-workforce-planner | Live App: https://thanhtaiduong.com/rt-workforce-planner/
    - Scope: Zero-dependency browser-based deterministic planner for national/regional radiotherapy LINAC & medical physics workforce projections (2025–2045, GLOBOCAN 2024), sensitivity tornado analysis, IPEM 2017 hospital staffing, Decree 332 statutory floor, and Vietnam's audited 2025 regional atlas.
    - Archival Zenodo DOI: `10.5281/zenodo.25363513`.
-6. **`astro-2026-mim-dose-constraints`** (v1.1.0) — https://github.com/thanhtaiphys/astro-2026-mim-dose-constraints
+6. **`astro-2026-mim-dose-constraints`** (v1.1.0) — https://github.com/thanhtaiphys/astro-2026-mim-dose-constraints | Searchable Web Hub: https://thanhtaiduong.com/research/astro-2026-dose-constraints-mim/
    - Scope: 42 scenario-specific MIM Maestro 7.4.5 CSV dose-constraint templates (`634` constraints covering all 25 ASTRO 2026 Appendix E3 tables `T01`–`T25`, derived from Puckett et al., *Practical Radiation Oncology* 2026, `10.1016/j.prro.2025.11.003`), paired with a zero-dependency Python schema validator and `ASTRO_MAP_*` mapping catalog.
    - Archival Zenodo DOI: `10.5281/zenodo.25363515`.
 7. **`An-open-Source-Software-for-Calculating-1D-Gamma-Index-in-Radiation-Therapy`** (`pip install gamma1d-rt`, https://pypi.org/project/gamma1d-rt/) — https://github.com/thanhtaiphys/An-open-Source-Software-for-Calculating-1D-Gamma-Index-in-Radiation-Therapy

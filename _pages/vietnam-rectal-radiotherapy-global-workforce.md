@@ -128,6 +128,26 @@ Our multi-institutional study across radiation oncology centers in Vietnam (*Rad
           }
         }
       ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://thanhtaiduong.com/research/vietnam-rectal-radiotherapy-global-workforce/#dataset",
+      "name": "Global Radiotherapy Equipment & Medical Physics Workforce Projection Dataset (2025-2045) & Vietnam Regional Atlas",
+      "description": "Deterministic 2025-2045 radiotherapy linear accelerator and medical physics workforce projection parameters (GLOBOCAN 2024), IPEM 2017 hospital staffing rules, and audited 2025 Vietnam regional radiotherapy capacity atlas powering rt-workforce-planner v2.0.1.",
+      "url": "https://thanhtaiduong.com/rt-workforce-planner/",
+      "sameAs": [
+        "https://doi.org/10.5281/zenodo.25363513",
+        "https://github.com/thanhtaiphys/rt-workforce-planner"
+      ],
+      "identifier": "https://doi.org/10.5281/zenodo.25363513",
+      "version": "2.0.1",
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "creator": {
+        "@type": "Person",
+        "@id": "https://thanhtaiduong.com/#person",
+        "name": "Thanh-Tai Duong"
+      }
     }
   ]
 }

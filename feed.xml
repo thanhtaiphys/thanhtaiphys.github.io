@@ -1,0 +1,43 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Thanh-Tai Duong, Ph.D. — Medical Physics Research, Monte Carlo &amp; Open-Source Toolkits</title>
+  <subtitle>Peer-reviewed radiation oncology physics, Monte Carlo simulation (EGSnrc, PHITS, TOPAS), ASTRO 2026 dose constraints, and MIT-licensed PyPI toolkits.</subtitle>
+  <link href="https://thanhtaiduong.com/feed.xml" rel="self" type="application/atom+xml" />
+  <link href="https://thanhtaiduong.com/" rel="alternate" type="text/html" />
+  <updated>{{ site.time | date_to_xmlschema }}</updated>
+  <id>https://thanhtaiduong.com/</id>
+  <author>
+    <name>Thanh-Tai Duong, Ph.D.</name>
+    <uri>https://thanhtaiduong.com/</uri>
+  </author>
+
+  <entry>
+    <title>ASTRO 2026 Dose Constraints &amp; MIM 7.4.5 CSV Templates (Interactive 634-Constraint Explorer)</title>
+    <link href="https://thanhtaiduong.com/research/astro-2026-dose-constraints-mim/" rel="alternate" type="text/html" />
+    <id>https://thanhtaiduong.com/research/astro-2026-dose-constraints-mim/</id>
+    <updated>2026-12-18T18:00:00Z</updated>
+    <summary>Searchable reference of all 634 ASTRO 2026 Appendix E3 OAR dose constraints across 42 MIM Maestro 7.4.5 scenario CSVs (T01-T25), Zenodo DOI 10.5281/zenodo.25363515.</summary>
+  </entry>
+
+  <entry>
+    <title>Monte Carlo Simulation in Medical Physics (EGSnrc, PHITS, TOPAS) — Clinical Benchmarks &amp; 5 PyPI Packages</title>
+    <link href="https://thanhtaiduong.com/research/monte-carlo-simulation-medical-physics-egsnrc-phits-topas/" rel="alternate" type="text/html" />
+    <id>https://thanhtaiduong.com/research/monte-carlo-simulation-medical-physics-egsnrc-phits-topas/</id>
+    <updated>2026-12-18T17:00:00Z</updated>
+    <summary>Code selection matrix, clinical benchmarks (BEAMnrc, DOSXYZnrc, egs_brachy, egs_mird, PHITS, TOPAS-nBio), and 5 MIT-licensed PyPI Python packages.</summary>
+  </entry>
+
+  {% assign sorted_pubs = site.publications | sort: 'date' | reverse %}
+  {% for pub in sorted_pubs %}
+  <entry>
+    <title>{{ pub.title | xml_escape }}</title>
+    <link href="https://thanhtaiduong.com{{ pub.url }}" rel="alternate" type="text/html" />
+    <id>https://thanhtaiduong.com{{ pub.url }}</id>
+    <updated>{{ pub.date | date_to_xmlschema }}</updated>
+    <summary>{{ pub.excerpt | strip_html | xml_escape }}{% if pub.venue %} ({{ pub.venue | xml_escape }}){% endif %}</summary>
+  </entry>
+  {% endfor %}
+</feed>

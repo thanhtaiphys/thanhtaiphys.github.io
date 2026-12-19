@@ -198,6 +198,7 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
     <h3 style="margin:0 0 0.35rem;font-size:1rem;"><code>astro-2026-mim-dose-constraints</code></h3>
     <p style="font-size:0.85rem;margin:0 0 0.55rem;">42 scenario-specific ASTRO 2026 Appendix E3 DVH dose-constraint CSV templates (634 constraints) for MIM 7.4.5 with automated Python schema validator.</p>
     <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+      <a class="doi-link" href="/research/astro-2026-dose-constraints-mim/">Search 634 Constraints</a>
       <a class="doi-link" href="https://github.com/thanhtaiphys/astro-2026-mim-dose-constraints" target="_blank" rel="noopener">GitHub Repo ↗</a>
       <a class="doi-link" href="https://doi.org/10.5281/zenodo.25363515" target="_blank" rel="noopener">Zenodo DOI ↗</a>
     </div>

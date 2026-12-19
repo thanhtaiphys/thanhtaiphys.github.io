@@ -31,7 +31,7 @@ Investigating CT-number-to-relative-electron-density calibration, stratified dai
 
 ### 4. Open, Reproducible Tools &amp; GitHub Repositories
 Developing transparent software and analysis pipelines to support reproducible validation across clinical and academic teams ([browse all repositories on GitHub](https://github.com/thanhtaiphys)):
-- **[`astro-2026-mim-dose-constraints`](https://github.com/thanhtaiphys/astro-2026-mim-dose-constraints)** — Scenario-specific ASTRO 2026 Appendix E3 dose constraints for MIM 7.4.5.
+- **[`astro-2026-mim-dose-constraints`](https://github.com/thanhtaiphys/astro-2026-mim-dose-constraints)** — Scenario-specific ASTRO 2026 Appendix E3 dose constraints (`634` constraints across `42` MIM 7.4.5 CSVs) · [Interactive Searchable Explorer](/research/astro-2026-dose-constraints-mim/) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25363515).
 - **[`rt-workforce-planner`](https://github.com/thanhtaiphys/rt-workforce-planner)** — Interactive Global Radiotherapy Equipment &amp; Medical Physics Workforce Planner (2025–2045) &amp; IPEM 2017 Hospital Staffing Calculator.
 - **[`CBCT_Imaging_Analysis`](https://github.com/thanhtaiphys/CBCT_Imaging_Analysis)** — Python toolkit for calculating Normal Tissue Complication Probability (NTCP) from daily CBCT imaging dose in radiotherapy.
 - **[`TCP_Parameter_Study`](https://github.com/thanhtaiphys/TCP_Parameter_Study)** — Supplementary data and code for 4D TCP parameter-space analysis in rectal cancer radiotherapy.
