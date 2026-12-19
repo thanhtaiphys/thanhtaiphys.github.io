@@ -15,6 +15,14 @@ layout: null
   </author>
 
   <entry>
+    <title>AAPM TG-142 vs. MPPG 8.b &amp; TG-198: Interactive LINAC QA Tolerances (Elekta Versa HD &amp; Varian Halcyon)</title>
+    <link href="https://thanhtaiduong.com/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/" rel="alternate" type="text/html" />
+    <id>https://thanhtaiduong.com/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/</id>
+    <updated>2026-12-18T20:45:00Z</updated>
+    <summary>Interactive comparison of AAPM TG-142 (2009), TG-198 (2021), and MPPG 8.b (2023) LINAC QA tolerances and action limits with Elekta Versa HD and Varian Halcyon clinical physics notes.</summary>
+  </entry>
+
+  <entry>
     <title>Monte Carlo Simulation in Medical Physics (EGSnrc, PHITS, TOPAS) — Clinical Benchmarks &amp; 5 PyPI Packages</title>
     <link href="https://thanhtaiduong.com/research/monte-carlo-simulation-medical-physics-egsnrc-phits-topas/" rel="alternate" type="text/html" />
     <id>https://thanhtaiduong.com/research/monte-carlo-simulation-medical-physics-egsnrc-phits-topas/</id>

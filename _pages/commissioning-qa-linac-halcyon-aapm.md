@@ -4,7 +4,9 @@ title: "Commissioning & QA Máy gia tốc LINAC và Hệ thống Halcyon chuẩn
 permalink: /tu-van/commissioning-qa-linac-halcyon-aapm/
 author_profile: true
 og_image: "labs/exploded-medical-linac-head-anatomy.jpg"
-description: "Tổng quan khoa học bằng tiếng Việt của TS. Dương Thanh Tài (Thanh-Tai Duong, Ph.D.) về commissioning, đo liều tuyệt đối IAEA TRS-398 / AAPM TG-51, QA máy gia tốc TG-142, Gamma Index TG-218, phân tích logfile MLC và hệ thống Halcyon O-ring."
+hreflang_en: "https://thanhtaiduong.com/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/"
+hreflang_vi: "https://thanhtaiduong.com/tu-van/commissioning-qa-linac-halcyon-aapm/"
+description: "Tổng quan khoa học bằng tiếng Việt của TS. Dương Thanh Tài (Thanh-Tai Duong, Ph.D.) về commissioning, đo liều tuyệt đối IAEA TRS-398 / AAPM TG-51, QA máy gia tốc TG-142, TG-198, MPPG 8.b, Gamma Index TG-218, phân tích logfile MLC và hệ thống Halcyon O-ring."
 ---
 
 <p class="section-kicker">CHUYÊN ĐỀ VẬT LÝ Y KHOA LÂM SÀNG (TIẾNG VIỆT) · TS. DƯƠNG THANH TÀI</p>
@@ -28,7 +30,7 @@ Bài tổng quan này hệ thống hóa các chuẩn quốc tế **IAEA / AAPM**
 | :--- | :--- | :--- |
 | **Đo liều tuyệt đối (Reference Dosimetry)** | **IAEA TRS-398** / **AAPM TG-51** | Hiệu chuẩn đầu ra chùm tia photon/electron bằng buồng ion hóa Farmer trong phantom nước chuẩn. |
 | **Nghiệm thu & Mô hình hóa TPS** | **AAPM TG-106** / **MPPG 5.a & 5.b** | Đo đạc PDD, beam profiles, output factors, hiệu chuẩn đường cong mật độ điện tử tương đối (**CT-to-RED**) và tinh chỉnh tham số lá MLC. |
-| **QA Máy gia tốc định kỳ** | **AAPM TG-142** | Kiểm tra hằng ngày, hằng tháng và hằng năm đối với cơ khí, hình ảnh IGRT/CBCT, độ phẳng/đối xứng và an toàn bức xạ. |
+| **QA Máy gia tốc định kỳ** | **AAPM TG-142 / TG-198 / MPPG 8.b** | Kiểm tra hằng ngày, hằng tuần (MLC 0,5 mm theo MPPG 8.b), hằng tháng và hằng năm đối với cơ khí, liều đối chiếu trực tiếp mô hình TPS, hình ảnh IGRT/CBCT và an toàn bức xạ ([xem Bảng đối chiếu tương tác TG-142 vs. MPPG 8.b bằng tiếng Anh](/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/)). |
 | **Kiểm chuẩn IMRT / VMAT** | **AAPM TG-119** & **AAPM TG-218** | Đánh giá độ chính xác liều kế hoạch phức tạp bằng chỉ số **Gamma Index** (ví dụ tiêu chuẩn lâm sàng phổ biến 3%/2 mm hoặc 2%/2 mm) trên ArcCHECK, MapCHECK2, Octavius 4D. |
 
 ---
@@ -72,6 +74,7 @@ Bạn có thể trực tiếp thực hành và minh họa các khái niệm vậ
 ## 5. Kết nối Cố vấn Độc lập, Đào tạo & Cộng đồng VMPC
 
 - **Trang Cố vấn Chuyên môn Độc lập & Đào tạo (Tiếng Việt):** [Cố vấn & Đào tạo Vật lý Y khoa (`/tu-van/`)](/tu-van/)
+- **Chuyên đề Tiếng Anh về QA Máy gia tốc LINAC (TG-142 / TG-198 / MPPG 8.b):** [Interactive AAPM TG-142 vs. MPPG 8.b &amp; TG-198 LINAC QA Tolerances (Elekta Versa HD &amp; Varian Halcyon)](/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/)
 - **Chuyên đề Tiếng Anh về AI & Xạ trị Thích ứng (Special Issue 2027):** [AI & Quantitative Physics for Adaptive Radiotherapy](/research/ai-adaptive-radiotherapy-physics/)
 - **Toàn bộ 69 Công trình Khoa học:** [Publications (`/publications/`)](/publications/) · [Zenodo DOI `10.5281/zenodo.25294923`](https://doi.org/10.5281/zenodo.25294923)
 - **Cộng đồng Vật lý Y khoa Việt Nam (VMPC):** [Nhóm Facebook Cộng đồng VMPC ↗](https://www.facebook.com/groups/1811407539602719)

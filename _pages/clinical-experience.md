@@ -15,7 +15,7 @@ description: "Clinical medical physics experience of Thanh-Tai Duong, Ph.D., in 
 - Provide clinical physics coverage for external-beam radiotherapy, including physics plan review, weekly chart checks, patient-specific QA, machine QA, and treatment delivery support.
 - Review and support treatment plans across **3D-CRT, IMRT, VMAT, SBRT**, and special procedures with focus on prescription accuracy, dose constraints, image guidance, and delivery safety.
 - Perform patient-specific IMRT/VMAT QA using **ArcCHECK** and independent dose verification within the clinical workflow.
-- Lead monthly **AAPM TG-142** machine QA and support routine mechanical, dosimetric, imaging, and safety QA activities.
+- Lead monthly **[AAPM TG-142 / MPPG 8.b](/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/)** machine QA and support routine mechanical, dosimetric, imaging, and safety QA activities.
 - Support planning, record-and-verify, and IGRT workflows using **Monaco, MOSAIQ, and XVI**, and contribute to SBRT/SRS program development and end-to-end testing.
 - Collaborate with radiation oncologists, dosimetrists, therapists, and service engineers on urgent replans, DICOM troubleshooting, and same-day clinical needs.
 

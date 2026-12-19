@@ -31,6 +31,10 @@
 <link rel="alternate" hreflang="en" href="https://thanhtaiduong.com/" />
 <link rel="alternate" hreflang="vi" href="https://thanhtaiduong.com/tu-van/" />
 <link rel="alternate" hreflang="x-default" href="https://thanhtaiduong.com/" />
+{% elsif page.hreflang_en and page.hreflang_vi %}
+<link rel="alternate" hreflang="en" href="{{ page.hreflang_en }}" />
+<link rel="alternate" hreflang="vi" href="{{ page.hreflang_vi }}" />
+<link rel="alternate" hreflang="x-default" href="{{ page.hreflang_en }}" />
 {% endif %}
 
 <!-- Unified Authoritative Structured Academic Identity (Schema.org @graph: WebSite + Person + ProfilePage) -->

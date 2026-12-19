@@ -57,7 +57,7 @@ description: "Clinical medical physics reference guide by Thanh-Tai Duong, Ph.D.
 ## 4. Companion Resources
 
 - **Interactive Labs:** [Farmer Ionization Chamber (`/ion-chamber/`)](/ion-chamber/) · [Exploded LINAC Anatomy (`/linac-anatomy/`)](/linac-anatomy/) · [3D VMAT Studio (`/3d-vmat/`)](/3d-vmat/) · [All 14 Labs (`/innovation/`)](/innovation/)
-- **Research Pillars:** [Monte Carlo Simulation in Medical Physics](/research/monte-carlo-simulation-medical-physics-egsnrc-phits-topas/) · [AI & Quantitative Physics for Adaptive Radiotherapy](/research/ai-adaptive-radiotherapy-physics/) · [Commissioning & QA LINAC/Halcyon (Tiếng Việt)](/tu-van/commissioning-qa-linac-halcyon-aapm/)
+- **Research Pillars:** [AAPM TG-142 vs. MPPG 8.b & TG-198 LINAC QA Tolerances](/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/) · [Monte Carlo Simulation in Medical Physics](/research/monte-carlo-simulation-medical-physics-egsnrc-phits-topas/) · [AI & Quantitative Physics for Adaptive Radiotherapy](/research/ai-adaptive-radiotherapy-physics/) · [Commissioning & QA LINAC/Halcyon (Tiếng Việt)](/tu-van/commissioning-qa-linac-halcyon-aapm/)
 
 <p class="cv-note"><em>Educational &amp; Research Disclaimer: This reference dosimetry overview and linked browser simulator are provided strictly for medical physics education and academic review. Clinical LINAC calibration must always follow official AAPM TG-51 / IAEA TRS-398 documentation, ADCL/SSDL certificates, and institutional QA procedures.</em></p>
 
