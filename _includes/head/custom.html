@@ -49,7 +49,7 @@
       "name": "Thanh-Tai Duong, Ph.D.",
       "description": "Academic portfolio, publications, editorial service, and interactive 3D medical physics labs of Thanh-Tai Duong, Ph.D.",
       "inLanguage": ["en-US", "vi-VN"],
-      "dateModified": "{{ site.time | date: '%Y-%m-%d' }}",
+      "dateModified": "{{ site.time | date_to_xmlschema }}",
       "publisher": { "@id": "https://thanhtaiduong.com/#person" }
     },
     {
@@ -157,7 +157,7 @@
       "name": "Thanh-Tai Duong, Ph.D. — Academic Profile & Medical Physics Research Portfolio",
       "isPartOf": { "@id": "https://thanhtaiduong.com/#website" },
       "mainEntity": { "@id": "https://thanhtaiduong.com/#person" },
-      "dateModified": "{{ site.time | date: '%Y-%m-%d' }}",
+      "dateModified": "{{ site.time | date_to_xmlschema }}",
       "inLanguage": "en-US"
     }{% endif %}
   ]

@@ -120,7 +120,7 @@ description: "Editorial appointments, special issue call for papers, peer review
       "name": "Editorial & Professional Service — Thanh-Tai Duong, Ph.D.",
       "description": "Six international journal editorial appointments (Medical Physics, Radiation Physics and Chemistry, JRRAS, BPEX, Medical Dosimetry, PLOS ONE), two Special Issues, peer review across 26 journals, AAPM mentorship, and media outreach of Thanh-Tai Duong, Ph.D.",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-16",
+      "dateModified": "2026-12-16T00:00:00Z",
       "isPartOf": { "@id": "https://thanhtaiduong.com/#website" },
       "about": { "@id": "https://thanhtaiduong.com/#person" }
     },

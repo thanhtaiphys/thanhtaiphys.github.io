@@ -115,7 +115,7 @@ The complete online bibliography contains **69 scholarly records**. This CV page
       "name": "Curriculum Vitae — Thanh-Tai Duong, Ph.D.",
       "description": "Curriculum Vitae of Thanh-Tai Duong, Ph.D.: Therapeutic Medical Physics and Monte Carlo Simulation Expert (ScholarGPS 2024 Top 1.31% worldwide), Iowa-licensed Medical Physicist (RTH10115), AMP Brachytherapy (0164-1-21-M1), Associate Editor of Medical Physics and Radiation Physics and Chemistry.",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-16",
+      "dateModified": "2026-12-19T21:15:00Z",
       "isPartOf": { "@id": "https://thanhtaiduong.com/#website" },
       "mainEntity": { "@id": "https://thanhtaiduong.com/#person" }
     },

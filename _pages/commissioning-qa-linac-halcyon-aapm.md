@@ -93,8 +93,8 @@ Bạn có thể trực tiếp thực hành và minh họa các khái niệm vậ
       "url": "https://thanhtaiduong.com/tu-van/commissioning-qa-linac-halcyon-aapm/",
       "image": "https://thanhtaiduong.com/images/labs/exploded-medical-linac-head-anatomy.jpg",
       "inLanguage": "vi-VN",
-      "datePublished": "2026-12-13",
-      "dateModified": "2026-12-16",
+      "datePublished": "2026-12-13T00:00:00Z",
+      "dateModified": "2026-12-16T00:00:00Z",
       "author": {
         "@id": "https://thanhtaiduong.com/#person",
         "name": "Thanh-Tai Duong",
