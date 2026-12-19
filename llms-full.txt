@@ -83,7 +83,7 @@ All software repositories below are hosted under https://github.com/thanhtaiphys
 6. **`astro-2026-mim-dose-constraints`** (v1.1.0) — https://github.com/thanhtaiphys/astro-2026-mim-dose-constraints
    - Scope: 42 scenario-specific MIM Maestro 7.4.5 CSV dose-constraint templates (`634` constraints covering all 25 ASTRO 2026 Appendix E3 tables `T01`–`T25`, derived from Puckett et al., *Practical Radiation Oncology* 2026, `10.1016/j.prro.2025.11.003`), paired with a zero-dependency Python schema validator and `ASTRO_MAP_*` mapping catalog.
    - Archival Zenodo DOI: `10.5281/zenodo.25363515`.
-7. **`An-open-Source-Software-for-Calculating-1D-Gamma-Index-in-Radiation-Therapy`** (`gamma1d-rt` v2.0.0) — https://github.com/thanhtaiphys/An-open-Source-Software-for-Calculating-1D-Gamma-Index-in-Radiation-Therapy
+7. **`An-open-Source-Software-for-Calculating-1D-Gamma-Index-in-Radiation-Therapy`** (`pip install gamma1d-rt`, https://pypi.org/project/gamma1d-rt/) — https://github.com/thanhtaiphys/An-open-Source-Software-for-Calculating-1D-Gamma-Index-in-Radiation-Therapy
    - Scope: Preserves archival 2023 MATLAB GUIDE GUI + sample `.3ddose` / measured profiles byte-identically, paired with a vectorized Python companion supporting both full-search Low (1998) / AAPM TG-218 (`global` and `local`) and archival `legacy_jksus2023` parity modes.
    - Companion Paper: *JKSUS* 2023 (`10.1016/j.jksus.2023.102937`) · Archival Zenodo DOI: `10.5281/zenodo.25294541`.
 8. **Interactive 3D Medical Physics Educational Laboratories Suite (v2026.12)** — https://thanhtaiduong.com/innovation/

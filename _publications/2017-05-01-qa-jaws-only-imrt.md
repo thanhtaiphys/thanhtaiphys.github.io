@@ -23,7 +23,7 @@ Before introducing **jaws-only intensity-modulated radiation therapy (JO-IMRT)**
 ## Companion Open-Source Software, Interactive Labs & Guides
 
 - **Interactive Gamma QA Viewer:** [Phantom, DVH & Gamma Index TG-218 Viewer](/phantom-viewer/)
-- **Open-Source 1D Gamma Software:** [GitHub (`1D Gamma Index`)](https://github.com/thanhtaiphys/An-open-Source-Software-for-Calculating-1D-Gamma-Index-in-Radiation-Therapy) · [Zenodo DOI `10.5281/zenodo.25294541`](https://doi.org/10.5281/zenodo.25294541)
+- **Open-Source 1D Gamma Software (PyPI):** `pip install gamma1d-rt` ([PyPI](https://pypi.org/project/gamma1d-rt/) · [GitHub](https://github.com/thanhtaiphys/An-open-Source-Software-for-Calculating-1D-Gamma-Index-in-Radiation-Therapy) · [Zenodo DOI `10.5281/zenodo.25294541`](https://doi.org/10.5281/zenodo.25294541))
 - **Companion JO-IMRT Studies:** [EGSnrc Monte Carlo Verification (*RPOR*, 2019)](/publication/2019-jaws-only-imrt-verification) · [JO-IMRT vs. 3D-CRT Radiobiology (*SJBS*, 2022)](/publication/2022-jo-imrt-head-neck)
 
 ## BibTeX Citation

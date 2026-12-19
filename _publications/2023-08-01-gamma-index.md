@@ -22,7 +22,7 @@ The **Gamma Index** (Low et al., 1998; **AAPM TG-218**) is the standard quantita
 
 ## Companion Open-Source Software, Interactive Labs & Guides
 
-- **Official Companion Repository & Archive:** [GitHub (`An-open-Source-Software-for-Calculating-1D-Gamma-Index-in-Radiation-Therapy`)](https://github.com/thanhtaiphys/An-open-Source-Software-for-Calculating-1D-Gamma-Index-in-Radiation-Therapy) · [Zenodo DOI `10.5281/zenodo.25294541`](https://doi.org/10.5281/zenodo.25294541)
+- **Official Companion Package (PyPI) & Archive:** `pip install gamma1d-rt` ([PyPI](https://pypi.org/project/gamma1d-rt/) · [GitHub](https://github.com/thanhtaiphys/An-open-Source-Software-for-Calculating-1D-Gamma-Index-in-Radiation-Therapy) · [Zenodo DOI `10.5281/zenodo.25294541`](https://doi.org/10.5281/zenodo.25294541))
 - **Pillar Synthesis Guide:** [Monte Carlo Transport, Proton Shielding & Open-Source Gamma QA](/research/monte-carlo-proton-shielding-gamma-qa/)
 - **Interactive Web App:** [Phantom, DVH & Gamma Index TG-218 Viewer](/phantom-viewer/)
 - **Related Monte Carlo Verification Study:** [EGSnrc Verification of Jaws-Only IMRT (*RPOR*, 2019)](/publication/2019-jaws-only-imrt-verification)

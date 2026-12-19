@@ -231,6 +231,7 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
     <h3 style="margin:0 0 0.35rem;font-size:1rem;"><code>1D Gamma Index Software</code></h3>
     <p style="font-size:0.85rem;margin:0 0 0.55rem;">Archival MATLAB GUI plus vectorized Python AAPM TG-218 / Low (1998) companion toolkit for 1D Gamma Index dose verification.</p>
     <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+      <a class="doi-link" href="https://pypi.org/project/gamma1d-rt/" target="_blank" rel="noopener">PyPI ↗</a>
       <a class="doi-link" href="https://github.com/thanhtaiphys/An-open-Source-Software-for-Calculating-1D-Gamma-Index-in-Radiation-Therapy" target="_blank" rel="noopener">GitHub Repo ↗</a>
       <a class="doi-link" href="https://doi.org/10.5281/zenodo.25294541" target="_blank" rel="noopener">Zenodo DOI ↗</a>
       <a class="doi-link" href="/research/#lab-gamma">Lab 03</a>
