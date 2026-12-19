@@ -619,7 +619,7 @@ A foundational advancement across **TG-142 (2009)**, **TG-198 (2021)**, and **MP
   });
   printBtn.addEventListener("click", () => window.print());
 
-  // Platform view switcher (progressive enhancement; default "both" keeps both panels visible)
+  /* Platform view switcher (progressive enhancement; default "both" keeps both panels visible) */
   const platBtns = Array.from(document.querySelectorAll(".qa-pill[data-platview]"));
   const pVersa = document.getElementById("plat-versa");
   const pHalcyon = document.getElementById("plat-halcyon");
@@ -630,7 +630,7 @@ A foundational advancement across **TG-142 (2009)**, **TG-198 (2021)**, and **MP
     pHalcyon.hidden = (v === "versa");
   }));
 
-  // Expand/collapse all 6 case scenarios
+  /* Expand/collapse all 6 case scenarios */
   const expBtn = document.getElementById("qa-expand-cases");
   const cases = Array.from(document.querySelectorAll("details.qa-case"));
   let expanded = false;
@@ -640,7 +640,7 @@ A foundational advancement across **TG-142 (2009)**, **TG-198 (2021)**, and **MP
     expBtn.textContent = expanded ? "Collapse All Scenarios" : "Expand All 6 Scenarios";
   });
 
-  // Keyboard shortcuts: "/" focuses search, "Escape" clears search
+  /* Keyboard shortcuts: "/" focuses search, "Escape" clears search */
   document.addEventListener("keydown", e => {
     if(e.key === "/" && document.activeElement !== searchIn && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
       e.preventDefault(); searchIn.focus();
