@@ -80,11 +80,10 @@ All software repositories below are hosted under https://github.com/thanhtaiphys
 5. **`rt-workforce-planner`** (v2.0.1) — https://github.com/thanhtaiphys/rt-workforce-planner | Live App: https://thanhtaiduong.com/rt-workforce-planner/
    - Scope: Zero-dependency browser-based deterministic planner for national/regional radiotherapy LINAC & medical physics workforce projections (2025–2045, GLOBOCAN 2024), sensitivity tornado analysis, IPEM 2017 hospital staffing, Decree 332 statutory floor, and Vietnam's audited 2025 regional atlas.
    - Archival Zenodo DOI: `10.5281/zenodo.25363513`.
-   - Archival Zenodo DOI: `10.5281/zenodo.25363515`.
-7. **`An-open-Source-Software-for-Calculating-1D-Gamma-Index-in-Radiation-Therapy`** (`pip install gamma1d-rt`, https://pypi.org/project/gamma1d-rt/) — https://github.com/thanhtaiphys/An-open-Source-Software-for-Calculating-1D-Gamma-Index-in-Radiation-Therapy
+6. **`An-open-Source-Software-for-Calculating-1D-Gamma-Index-in-Radiation-Therapy`** (`pip install gamma1d-rt`, https://pypi.org/project/gamma1d-rt/) — https://github.com/thanhtaiphys/An-open-Source-Software-for-Calculating-1D-Gamma-Index-in-Radiation-Therapy
    - Scope: Preserves archival 2023 MATLAB GUIDE GUI + sample `.3ddose` / measured profiles byte-identically, paired with a vectorized Python companion supporting both full-search Low (1998) / AAPM TG-218 (`global` and `local`) and archival `legacy_jksus2023` parity modes.
    - Companion Paper: *JKSUS* 2023 (`10.1016/j.jksus.2023.102937`) · Archival Zenodo DOI: `10.5281/zenodo.25294541`.
-8. **Interactive 3D Medical Physics Educational Laboratories Suite (v2026.12)** — https://thanhtaiduong.com/innovation/
+7. **Interactive 3D Medical Physics Educational Laboratories Suite (v2026.12)** — https://thanhtaiduong.com/innovation/
    - Scope: 15 zero-install browser-based 3D WebGL / Canvas simulations (3D VMAT, 3D `egs_brachy`, 3D `177Lu-PSMA`, LINAC Anatomy, Farmer TG-51 Ion Chamber, 3D Monte Carlo Transport, 4D VMAT Gating, Multiscale Lu-177/Ac-225, Quantum AI QCNN, Proton Shielding, p-11B Fusion, Research Atlas, Phantom Viewer, Radiobiology TCP, BED/EQD2 Calculator). Synthetic phantoms only; zero PHI; educational/research disclaimer.
    - Archival Zenodo DOI: `10.5281/zenodo.25294923`.
 

@@ -533,11 +533,11 @@ html[data-theme="dark"] .rb-svg-line-cur{stroke:#5eead4;}
     setText("out-g-loss", bedLoss.toFixed(2) + " Gy BED");
     setText("out-g-loss-eqd2", "Equivalent to " + (eqd2Loss > 1e-6 ? "-" : "") + eqd2Loss.toFixed(2) + " Gy EQD2");
     setText("out-g-opta", extraFx.toFixed(2) + " fx (~" + extraFxCeil + " fx)");
-    setText("out-g-opta-sub", "OAR EQD2: " + oarOptAExact.toFixed(2) + " Gy exact / " + oarOptACeil.toFixed(2) + " Gy (" + extraFxCeil + " fx, +" + oarOptADeltaCeil.toFixed(2) + " Gy)");
+    setText("out-g-opta-sub", "OAR EQD2: " + oarOptAExact.toFixed(2) + " Gy exact / " + oarOptACeil.toFixed(2) + " Gy (" + extraFxCeil + " fx, +" + Math.max(0.0, oarOptADeltaCeil).toFixed(2) + " Gy)");
     setText("out-g-optb", dComp.toFixed(3) + " Gy/fx");
-    setText("out-g-optb-sub", "+" + (dComp - d).toFixed(3) + " Gy/fx over " + nRem + " remaining fx");
+    setText("out-g-optb-sub", "+" + Math.max(0.0, dComp - d).toFixed(3) + " Gy/fx over " + nRem + " remaining fx");
     setText("out-g-oar", oarComp.toFixed(2) + " Gy");
-    setText("out-g-oar-sub", "+" + oarDelta.toFixed(2) + " Gy OAR EQD2 vs. " + oarNom.toFixed(2) + " Gy planned");
+    setText("out-g-oar-sub", "+" + Math.max(0.0, oarDelta).toFixed(2) + " Gy OAR EQD2 vs. " + oarNom.toFixed(2) + " Gy planned");
 
     var warns = [];
     if(tAct <= tk && gap > 0){

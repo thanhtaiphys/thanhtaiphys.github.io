@@ -10,7 +10,7 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
 
 <div class="research-note" style="margin-bottom:1.25rem;">
   <strong>Educational &amp; Research Scope Disclaimer:</strong> <em>All interactive studios, labs, videos, and open-source research scripts listed on this page are intended for educational and research demonstration purposes only. They are not validated clinical dose calculation engines or treatment planning systems and must not be used for patient-specific clinical decisions.</em><br>
-  <strong>Archival Zenodo Software &amp; Dataset DOIs (5 Permanent Citable Records):</strong> 3D Labs Suite: <a href="https://doi.org/10.5281/zenodo.25294923" target="_blank" rel="noopener"><code>10.5281/zenodo.25294923</code> ↗</a> · <code>CBCT_Imaging_Analysis</code>: <a href="https://doi.org/10.5281/zenodo.25294539" target="_blank" rel="noopener"><code>10.5281/zenodo.25294539</code> ↗</a> · <code>rt-workforce-planner</code>: <a href="https://doi.org/10.5281/zenodo.25363513" target="_blank" rel="noopener"><code>10.5281/zenodo.25363513</code> ↗</a> · <code>astro-2026-mim-dose-constraints</code>: <a href="https://doi.org/10.5281/zenodo.25363515" target="_blank" rel="noopener"><code>10.5281/zenodo.25363515</code> ↗</a> · <code>1D Gamma</code>: <a href="https://doi.org/10.5281/zenodo.25294541" target="_blank" rel="noopener"><code>10.5281/zenodo.25294541</code> ↗</a>
+  <strong>Archival Zenodo Software &amp; Dataset DOIs (4 Permanent Citable Records):</strong> 3D Labs Suite: <a href="https://doi.org/10.5281/zenodo.25294923" target="_blank" rel="noopener"><code>10.5281/zenodo.25294923</code> ↗</a> · <code>CBCT_Imaging_Analysis</code>: <a href="https://doi.org/10.5281/zenodo.25294539" target="_blank" rel="noopener"><code>10.5281/zenodo.25294539</code> ↗</a> · <code>rt-workforce-planner</code>: <a href="https://doi.org/10.5281/zenodo.25363513" target="_blank" rel="noopener"><code>10.5281/zenodo.25363513</code> ↗</a> · <code>1D Gamma</code>: <a href="https://doi.org/10.5281/zenodo.25294541" target="_blank" rel="noopener"><code>10.5281/zenodo.25294541</code> ↗</a>
 </div>
 
 <nav class="lab-jump-nav" aria-label="Jump to innovation sections" style="margin-bottom:1.5rem;">
@@ -19,7 +19,7 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
   <a class="lab-jump-pill" href="#equipment-labs">Equipment, Imaging &amp; Transport Labs (6)</a>
   <a class="lab-jump-pill" href="#labs-2d">Paper-Backed Labs &amp; 3b1b Videos (5)</a>
   <a class="lab-jump-pill" href="#calculators">Clinical Calculators (4)</a>
-  <a class="lab-jump-pill" href="#software">Open-Source Software &amp; GitHub (8)</a>
+  <a class="lab-jump-pill" href="#software">Open-Source Software &amp; GitHub (7)</a>
 </nav>
 
 <h2 id="studios-3d">Interactive 3D WebGL Studios</h2>
@@ -228,16 +228,6 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
 
 <div id="sw-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0.95rem;margin-bottom:1.5rem;">
   <article class="physics-lab-card" data-sw-cat="clinical" style="margin:0;padding:0.95rem 1.1rem;">
-    <p class="lab-kicker" style="margin-bottom:0.25rem;">CLINICAL PLANNING · MIM 7.4.5 · CI VERIFIED</p>
-    <h3 style="margin:0 0 0.35rem;font-size:1rem;"><code>astro-2026-mim-dose-constraints</code></h3>
-    <p style="font-size:0.85rem;margin:0 0 0.55rem;">42 scenario-specific ASTRO 2026 Appendix E3 DVH dose-constraint CSV templates (634 constraints) for MIM 7.4.5 with automated Python schema validator.</p>
-    <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
-      <a class="doi-link" href="https://github.com/thanhtaiphys/astro-2026-mim-dose-constraints" target="_blank" rel="noopener">GitHub Repo ↗</a>
-      <a class="doi-link" href="https://doi.org/10.5281/zenodo.25363515" target="_blank" rel="noopener">Zenodo DOI ↗</a>
-    </div>
-  </article>
-
-  <article class="physics-lab-card" data-sw-cat="clinical" style="margin:0;padding:0.95rem 1.1rem;">
     <p class="lab-kicker" style="margin-bottom:0.25rem;">WORKFORCE &amp; STAFFING · IPEM 2017 · CI VERIFIED</p>
     <h3 style="margin:0 0 0.35rem;font-size:1rem;"><code>rt-workforce-planner</code></h3>
     <p style="font-size:0.85rem;margin:0 0 0.55rem;">Interactive Global Radiotherapy Equipment &amp; Medical Physics Workforce Planner (2025–2045) and IPEM 2017 Hospital Staffing Calculator.</p>
@@ -383,15 +373,6 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
       "programmingLanguage": "Python",
       "license": "https://opensource.org/licenses/MIT",
       "author": { "@id": "https://thanhtaiduong.com/#person" }
-    },
-    {
-      "@type": "Dataset",
-      "@id": "https://thanhtaiduong.com/innovation/#astro-2026-mim",
-      "name": "ASTRO 2026 DVH Dose Constraints for MIM 7.4.5 (42 Templates)",
-      "url": "https://github.com/thanhtaiphys/astro-2026-mim-dose-constraints",
-      "identifier": "https://doi.org/10.5281/zenodo.25363515",
-      "license": "https://opensource.org/licenses/MIT",
-      "creator": { "@id": "https://thanhtaiduong.com/#person" }
     },
     {
       "@type": "BreadcrumbList",
