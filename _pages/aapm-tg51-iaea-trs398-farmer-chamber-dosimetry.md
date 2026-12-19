@@ -27,8 +27,8 @@ description: "Clinical physics guide to the 0.6 cm3 Farmer ionization chamber: t
 | Dosimetry Parameter | **AAPM TG-51** (North America) | **IAEA TRS-398** (International) | Practical Clinical Physics Note |
 | :--- | :--- | :--- | :--- |
 | **Calibration Coefficient** | <i>N</i><sub>D,w</sub><sup>60Co</sup> (ADCL / NIST-traceable) | <i>N</i><sub>D,w,Q0</sub> (SSDL / BIPM-traceable) | Absorbed-dose-to-water calibration in <sup>60</sup>Co reference beam |
-| **Beam Quality Specifier** | <i>%dd</i>(10)<sub>x</sub> (10×10 cm², SSD 100 cm, 1 mm Pb foil for &gt;10 MV) | <i>TPR</i><sub>20,10</sub> (ratio of doses at 20 cm and 10 cm depth, constant SCD) | Determines beam quality conversion factor <i>k</i><sub>Q</sub> |
-| **Temperature–Pressure Correction** | <i>P</i><sub>TP</sub> = [(273.15 + <i>T</i>) / 295.15] × (101.33 / <i>P</i>) | <i>k</i><sub>TP</sub> = [(273.2 + <i>T</i>) / (273.2 + <i>T</i><sub>0</sub>)] × (<i>P</i><sub>0</sub> / <i>P</i>) | Standard reference: 22.0 °C (TG-51) or 20.0 °C (TRS-398), 101.33 kPa |
+| **Beam Quality Specifier** | <i>%dd</i>(10)<sub>x</sub> (10×10 cm², SSD 100 cm, 1 mm Pb foil for &ge;10 MV) | <i>TPR</i><sub>20,10</sub> (ratio of doses at 20 cm and 10 cm depth, constant SCD) | Determines beam quality conversion factor <i>k</i><sub>Q</sub> |
+| **Temperature–Pressure Correction** | <i>P</i><sub>TP</sub> = [(273.15 + <i>T</i>) / 295.15] × (101.33 / <i>P</i>) | <i>k</i><sub>T,P</sub> = [(273.15 + <i>T</i>) / (273.15 + <i>T</i><sub>0</sub>)] × (<i>P</i><sub>0</sub> / <i>P</i>) | Standard reference: 22.0 °C / 101.33 kPa (TG-51) vs. 20.0 °C / 101.325 kPa (TRS-398 Rev. 1, 2024; 273.2 K / 101.33 kPa in 2000 ed.) |
 | **Ion Recombination** | <i>P</i><sub>ion</sub> (two-voltage technique, pulsed beams) | <i>k</i><sub>s</sub> (two-voltage quadratic/linear fit) | Crucial for high-dose-rate 6 MV FFF beams (e.g., Varian Halcyon / TrueBeam) |
 | **Polarity & Electrometer** | <i>P</i><sub>pol</sub>, <i>P</i><sub>elec</sub>, <i>P</i><sub>rp</sub> (TG-51 Addendum) | <i>k</i><sub>pol</sub>, <i>k</i><sub>elec</sub> | Verify chamber stabilization & leakage before collecting reference readings |
 
@@ -46,8 +46,8 @@ description: "Clinical physics guide to the 0.6 cm3 Farmer ionization chamber: t
 
 ## 3. Frequently Asked Questions (Farmer Chamber, AAPM TG-51 & IAEA TRS-398)
 
-<details open style="margin:0.75rem 0 1.15rem;padding:0.85rem 1.05rem;border:1px solid #d7e0ea;border-radius:8px;background:#f8fafc;">
-  <summary style="cursor:pointer;font-weight:600;color:#1b365d;">Key Clinical Reference Dosimetry Questions</summary>
+<details open style="margin:0.75rem 0 1.15rem;padding:0.85rem 1.05rem;border:1px solid var(--acad-border,#d7e0ea);border-radius:8px;background:var(--acad-surface-subtle,#f8fafc);color:var(--acad-text,#1e293b);">
+  <summary style="cursor:pointer;font-weight:600;color:var(--acad-heading,#1b365d);">Key Clinical Reference Dosimetry Questions</summary>
   <div style="margin-top:0.65rem;font-size:0.92rem;line-height:1.6;">
     <p><strong>Why is the 0.6 cm3 Farmer ionization chamber the global standard for LINAC output calibration?</strong><br>
     Its 0.6 cm3 vented cylindrical cavity combines strong signal-to-noise stability, well-characterized <i>k</i><sub>Q</sub> beam quality factors in both AAPM TG-51 and IAEA TRS-398, minimal stem effect via its guard ring, and decades of traceable ADCL/SSDL calibration consistency.</p>
@@ -60,7 +60,7 @@ description: "Clinical physics guide to the 0.6 cm3 Farmer ionization chamber: t
 
 ## 4. Companion Resources
 
-- **Interactive Labs:** [Farmer Ionization Chamber (`/ion-chamber/`)](/ion-chamber/) · [Exploded LINAC Anatomy (`/linac-anatomy/`)](/linac-anatomy/) · [3D VMAT Studio (`/3d-vmat/`)](/3d-vmat/) · [All 14 Labs (`/innovation/`)](/innovation/)
+- **Interactive Labs:** [Farmer Ionization Chamber (`/ion-chamber/`)](/ion-chamber/) · [Exploded LINAC Anatomy (`/linac-anatomy/`)](/linac-anatomy/) · [3D VMAT Studio (`/3d-vmat/`)](/3d-vmat/) · [All 15 Labs (`/innovation/`)](/innovation/)
 - **Research Pillars &amp; Calculators:** [AAPM TG-51 vs. IAEA TRS-398 Dosimetry Calculator](/research/aapm-tg51-iaea-trs398-dosimetry-workbench/) · [AAPM TG-142 vs. MPPG 8.b & TG-198 LINAC QA Tolerances](/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/) · [Monte Carlo Simulation in Medical Physics](/research/monte-carlo-simulation-medical-physics-egsnrc-phits-topas/) · [AI & Quantitative Physics for Adaptive Radiotherapy](/research/ai-adaptive-radiotherapy-physics/) · [Commissioning & QA LINAC/Halcyon (Tiếng Việt)](/tu-van/commissioning-qa-linac-halcyon-aapm/)
 
 <p class="cv-note"><em>Educational &amp; Research Disclaimer: This reference dosimetry overview and linked browser simulator are provided strictly for medical physics education and academic review. Clinical LINAC calibration must always follow official AAPM TG-51 / IAEA TRS-398 documentation, ADCL/SSDL certificates, and institutional QA procedures.</em></p>
@@ -78,7 +78,7 @@ description: "Clinical physics guide to the 0.6 cm3 Farmer ionization chamber: t
       "image": "https://thanhtaiduong.com/images/labs/farmer-ionization-chamber-aapm-tg51.jpg",
       "inLanguage": "en-US",
       "datePublished": "2026-12-17",
-      "dateModified": "2026-12-17",
+      "dateModified": "2026-12-19",
       "author": { "@id": "https://thanhtaiduong.com/#person" },
       "publisher": { "@id": "https://thanhtaiduong.com/#person" },
       "isPartOf": { "@id": "https://thanhtaiduong.com/#website" },

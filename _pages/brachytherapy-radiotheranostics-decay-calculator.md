@@ -120,7 +120,7 @@ description: "Free brachytherapy & radiotheranostics decay calculator for 14 iso
   </div>
 
   <div class="calc-inline-note">
-    <strong>Time-Zone &amp; Certificate Caution:</strong> Always match the exact half-life printed on your vendor/NIST calibration certificate and TPS/afterloader console. In Date/Time mode, <strong>Explicit UTC</strong> avoids Daylight Saving Time (<code>±1 h</code>) traps that can shift short-lived PET tracers (<sup>18</sup>F, <sup>68</sup>Ga, <sup>99m</sup>Tc) by 11%–46%.
+    <strong>Time-Zone &amp; Certificate Caution:</strong> Always match the exact half-life printed on your vendor/NIST calibration certificate and TPS/afterloader console. In Date/Time mode, <strong>Explicit UTC</strong> avoids Daylight Saving Time (<code>±1 h</code>) traps that can shift short-lived PET/SPECT tracers (<sup>18</sup>F, <sup>68</sup>Ga, <sup>99m</sup>Tc) by 11%–46% on forward decay (and up to +85% on +1 h back-decay for <sup>68</sup>Ga).
   </div>
 
   <div id="dk-error" class="calc-alert calc-alert-error" role="alert" hidden></div>
@@ -139,12 +139,12 @@ description: "Free brachytherapy & radiotheranostics decay calculator for 14 iso
     </div>
     <div class="calc-kpi">
       <div class="calc-kpi-lbl">Exact SI / Conventional Equivalents</div>
-      <div id="dk-out-equiv" class="calc-kpi-val">185.00 GBq · 5,000.0 mCi</div>
-      <div id="dk-out-exactnote" class="calc-kpi-sub">Exact SI identity: 1 Ci = 37 GBq = 3.7×10¹⁰ Bq</div>
+      <div id="dk-out-equiv" class="calc-kpi-val">185.000 GBq · 5,000.00 mCi (approx. 20,410.0 U)</div>
+      <div id="dk-out-exactnote" class="calc-kpi-sub">1 Ci = 37 GBq exact; S_K [U] estimate is approximate/vendor-dependent.</div>
     </div>
     <div class="calc-kpi">
       <div class="calc-kpi-lbl">Decay Constant λ &amp; Half-Life</div>
-      <div id="dk-out-lambda" class="calc-kpi-val">0.0093885 d⁻¹</div>
+      <div id="dk-out-lambda" class="calc-kpi-val">0.009389 d⁻¹</div>
       <div id="dk-out-source" class="calc-kpi-sub">NuDat 3 (DDEP: 73.827 d; clinical TPS often 73.83 d)</div>
     </div>
   </div>
@@ -207,7 +207,7 @@ description: "Free brachytherapy & radiotheranostics decay calculator for 14 iso
     <label class="calc-field">
       <span>Direction</span>
       <select id="sk-dir">
-        <option value="a2sk" selected>Apparent Activity (mCi / Ci) → Air-Kerma Strength S_K (U)</option>
+        <option value="a2sk" selected>Apparent Activity (mCi) → Air-Kerma Strength S_K (U)</option>
         <option value="sk2a">Air-Kerma Strength S_K (U) → Approximate A_app (mCi / Ci)</option>
       </select>
     </label>
@@ -228,13 +228,13 @@ description: "Free brachytherapy & radiotheranostics decay calculator for 14 iso
   <div class="calc-results-grid" aria-live="polite">
     <div class="calc-kpi">
       <div class="calc-kpi-lbl">Converted Air-Kerma Strength <em>S<sub>K</sub></em></div>
-      <div id="sk-out-u" class="calc-kpi-val">40,820.0 U</div>
-      <div id="sk-out-u-sub" class="calc-kpi-sub">40,820.0 µGy·m²/h (= cGy·cm²/h)</div>
+      <div id="sk-out-u" class="calc-kpi-val">40,820.00 U</div>
+      <div id="sk-out-u-sub" class="calc-kpi-sub">40,820.00 µGy·m²/h (Γ = 4.082 U/mCi)</div>
     </div>
     <div class="calc-kpi">
       <div class="calc-kpi-lbl">Approximate Apparent Activity <em>A</em><sub>app</sub></div>
-      <div id="sk-out-a" class="calc-kpi-val">10,000.0 mCi (10.000 Ci)</div>
-      <div id="sk-out-a-sub" class="calc-kpi-sub">370.00 GBq · Illustrative only (verify certificate S_K)</div>
+      <div id="sk-out-a" class="calc-kpi-val">10,000.00 mCi (10.0000 Ci)</div>
+      <div id="sk-out-a-sub" class="calc-kpi-sub">370.000 GBq · Illustrative only (prescribe in S_K [U])</div>
     </div>
   </div>
 
@@ -250,7 +250,7 @@ description: "Free brachytherapy & radiotheranostics decay calculator for 14 iso
     </label>
     <div class="calc-kpi" style="margin:0;">
       <div class="calc-kpi-lbl">Estimated Days Until Exchange Floor</div>
-      <div id="ex-days" class="calc-kpi-val">111.83 days</div>
+      <div id="ex-days" class="calc-kpi-val">111.82 days (3.67 mo)</div>
       <div id="ex-sub" class="calc-kpi-sub">t = T₁/₂·ln(A₀/A_floor)/ln(2) · Actual schedule follows clinic QA &amp; treatment-time limits</div>
     </div>
   </div>
@@ -304,18 +304,18 @@ description: "Free brachytherapy & radiotheranostics decay calculator for 14 iso
   <div class="calc-results-grid" aria-live="polite">
     <div class="calc-kpi">
       <div class="calc-kpi-lbl">Effective Half-Life <em>T</em><sub>eff</sub></div>
-      <div id="mird-teff" class="calc-kpi-val">36.893 h (1.537 d)</div>
+      <div id="mird-teff" class="calc-kpi-val">36.894 h (1.537 d)</div>
       <div class="calc-kpi-sub">T_eff = (T_phys · T_biol) / (T_phys + T_biol)</div>
     </div>
     <div class="calc-kpi">
       <div class="calc-kpi-lbl">TIAC <em>ã</em> (formerly Residence Time τ)</div>
-      <div id="mird-tiac" class="calc-kpi-val">53.226 h</div>
+      <div id="mird-tiac" class="calc-kpi-val">53.227 h</div>
       <div class="calc-kpi-sub">ã = T_eff / ln(2) ≈ 1.4427 · T_eff</div>
     </div>
     <div class="calc-kpi">
       <div class="calc-kpi-lbl">Time-Integrated Activity <em>Ã</em></div>
-      <div id="mird-atilde" class="calc-kpi-val">5,322.6 MBq·h (5.323 GBq·h)</div>
-      <div id="mird-bqs" class="calc-kpi-sub">1.9161 × 10¹³ Bq·s (total disintegrations)</div>
+      <div id="mird-atilde" class="calc-kpi-val">5,322.74 MBq·h (5.3227 GBq·h)</div>
+      <div id="mird-bqs" class="calc-kpi-sub">1.9162e+13 Bq·s (total disintegrations)</div>
     </div>
   </div>
 </div>
@@ -618,9 +618,7 @@ html[data-theme="dark"] .calc-alert-warn{background:#451a03;border-color:#d97706
       err.hidden = false;
       document.getElementById("sk-out-u").textContent = "—";
       document.getElementById("sk-out-a").textContent = "—";
-      return;
-    }
-    if(gamma === null){
+    } else if(gamma === null){
       err.textContent = iso.symbol + " is S_K-only per AAPM TG-43U1S1 / TG-229 (no universal apparent-activity constant). Enter a vendor/certificate Γ_eff [U/mCi] override to illustrate conversion.";
       err.hidden = false;
       document.getElementById("sk-out-u").textContent = (dir === "sk2a") ? (fmt(val, 2) + " U") : "— (S_K-only)";

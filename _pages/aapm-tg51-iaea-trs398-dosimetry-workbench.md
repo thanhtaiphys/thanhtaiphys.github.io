@@ -219,27 +219,27 @@ description: "Side-by-side AAPM TG-51 (2014 Addendum) & IAEA TRS-398 (2024 Rev. 
       <div class="dos-row"><span><em>P</em><sub>TP</sub> (22.0 °C / 101.33 kPa)</span><strong id="out-tg-ptp">1.01877</strong></div>
       <div class="dos-row"><span><em>P</em><sub>pol</sub></span><strong id="out-tg-ppol">0.99901</strong></div>
       <div class="dos-row"><span><em>P</em><sub>ion</sub> (Linear Two-Voltage)</span><strong id="out-tg-pion">1.00553</strong></div>
-      <div class="dos-row"><span><em>k<sub>Q</sub></em> (Table I Polynomial)</span><strong id="out-tg-kq">0.99156</strong></div>
-      <div class="dos-row"><span>Corrected Reading <em>M</em> [nC]</span><strong id="out-tg-m">20.5906</strong></div>
+      <div class="dos-row"><span><em>k<sub>Q</sub></em> (Table I Polynomial)</span><strong id="out-tg-kq">0.99158</strong></div>
+      <div class="dos-row"><span>Corrected Reading <em>M</em> [nC]</span><strong id="out-tg-m">20.5905</strong></div>
       <div class="dos-row dos-row-hl"><span><em>D<sub>w</sub><sup>Q</sup></em>(10 cm) [cGy/MU]</span><strong id="out-tg-dw10">1.0923</strong></div>
-      <div class="dos-row dos-row-hl"><span>Output at <em>d</em><sub>max</sub> [cGy/MU]</span><strong id="out-tg-dmax">1.6425</strong></div>
+      <div class="dos-row dos-row-hl"><span>Output at <em>d</em><sub>max</sub> [cGy/MU]</span><strong id="out-tg-dmax">1.6426</strong></div>
     </section>
 
     <section class="dos-proto-card">
       <h4>IAEA TRS-398 (Rev. 1, 2024)</h4>
       <div class="dos-row"><span><em>k</em><sub><em>T,P</em></sub> (20.0 °C / 101.325 kPa)</span><strong id="out-tr-ktp">1.02567</strong></div>
       <div class="dos-row"><span><em>k</em><sub>pol</sub></span><strong id="out-tr-kpol">0.99901</strong></div>
-      <div class="dos-row"><span><em>k<sub>s</sub></em> (Weinhous–Meli Quadratic)</span><strong id="out-tr-ks">1.00547</strong></div>
+      <div class="dos-row"><span><em>k<sub>s</sub></em> (Weinhous–Meli Quadratic)</span><strong id="out-tr-ks">1.00536</strong></div>
       <div class="dos-row"><span><em>k</em><sub><em>Q,Q</em>0</sub> (User TPR<sub>20,10</sub>)</span><strong id="out-tr-kq">0.99120</strong></div>
-      <div class="dos-row"><span>Corrected Reading <em>M<sub>Q</sub></em> [nC]</span><strong id="out-tr-m">20.7289</strong></div>
-      <div class="dos-row dos-row-hl"><span><em>D<sub>w,Q</sub></em>(10 cm) [cGy/MU]</span><strong id="out-tr-dw10">1.0992</strong></div>
-      <div class="dos-row dos-row-hl"><span>Output at <em>d</em><sub>max</sub> [cGy/MU]</span><strong id="out-tr-dmax">1.6530</strong></div>
+      <div class="dos-row"><span>Corrected Reading <em>M<sub>Q</sub></em> [nC]</span><strong id="out-tr-m">20.7264</strong></div>
+      <div class="dos-row dos-row-hl"><span><em>D<sub>w,Q</sub></em>(10 cm) [cGy/MU]</span><strong id="out-tr-dw10">1.0991</strong></div>
+      <div class="dos-row dos-row-hl"><span>Output at <em>d</em><sub>max</sub> [cGy/MU]</span><strong id="out-tr-dmax">1.6528</strong></div>
     </section>
   </div>
 
   <div class="dos-delta-strip" aria-live="polite">
     <span><strong><em>k</em><sub><em>T,P</em></sub> / <em>P</em><sub>TP</sub> Ratio:</strong> <span id="out-delta-tp">+0.677%</span></span>
-    <span><strong><em>k<sub>s</sub></em> vs. <em>P</em><sub>ion</sub> Delta:</strong> <span id="out-delta-ion">−0.006%</span></span>
+    <span><strong><em>k<sub>s</sub></em> vs. <em>P</em><sub>ion</sub> Delta:</strong> <span id="out-delta-ion">−0.017%</span></span>
     <span><strong>Geometry ISL Applied:</strong> <span id="out-delta-isl">1.00000 (None)</span></span>
   </div>
 
@@ -312,7 +312,7 @@ description: "Side-by-side AAPM TG-51 (2014 Addendum) & IAEA TRS-398 (2024 Rev. 
       <tr>
         <td data-label="Quantity"><strong>Full Corrected Reading</strong></td>
         <td data-label="AAPM TG-51"><em>M</em> = <em>M</em><sub>raw</sub>·<em>P</em><sub>TP</sub>·<em>P</em><sub>ion</sub>·<em>P</em><sub>pol</sub>·<em>P</em><sub>elec</sub>·<em>P</em><sub>leak</sub>·<em>P</em><sub>rp</sub> (McEwen 2014 Eq. 2)</td>
-        <td data-label="IAEA TRS-398 Rev. 1"><em>M<sub>Q</sub></em> = <em>M</em><sub>1</sub>·<em>k</em><sub><em>T,P</em></sub>·<em>k<sub>s</sub></em>·<em>k</em><sub>pol</sub>·<em>k</em><sub>elec</sub>·<em>k</em><sub>vol</sub></td>
+        <td data-label="IAEA TRS-398 Rev. 1"><em>M<sub>Q</sub></em> = <em>M</em><sub>1</sub>·<em>k</em><sub><em>T,P</em></sub>·<em>k<sub>s</sub></em>·<em>k</em><sub>pol</sub>·<em>k</em><sub>elec</sub>·<em>k</em><sub>vol</sub> *(leakage checked &lt; 0.1%, applied uniformly if entered)*</td>
         <td data-label="Quantitative Impact">TRS-398 Rev. 1 incorporates <strong>ICRU Report 90</strong> key data (shifting consensus Farmer <em>k<sub>Q,Q0</sub></em> by ~0.3–0.8% vs. TRS-398 [2000]) and adds <em>k</em><sub>vol</sub> for FFF.</td>
       </tr>
       <tr>
@@ -708,7 +708,13 @@ html[data-theme="dark"] .svg-lbl-tr{fill:#a5b4fc;}
       ? ((273.15 + T) / 293.15) * (101.325 / P)
       : ((273.15 + T) / 293.15) * (760.0 / P);
 
-    var mRawUse = Math.abs(mh);
+    /* Use mRefAbs (normal collecting polarity reading, exact denominator of P_pol) for M_raw */
+    var mRawUse = mRefAbs;
+    if(Math.abs(Math.abs(mh) - mRefAbs) / mRefAbs > 0.001){
+      warns.push("Polarity/Recombination alignment note: |M^H| (" + Math.abs(mh).toFixed(3) + " nC) differs from your selected normal-polarity reading (" + mRefAbs.toFixed(3) + " nC). Corrected charge uses the normal-polarity reading consistent with P_pol.");
+      warnEl.textContent = warns.join("\n");
+      warnEl.hidden = false;
+    }
     var mTg = mRawUse * ptpTg * pion * ppol * pelec * pleak * prp;
     var dw10Tg = (mTg * kqTg * ndw_cGy_nC) / mu;
 
@@ -762,19 +768,27 @@ html[data-theme="dark"] .svg-lbl-tr{fill:#a5b4fc;}
     /* Update inline SVG recombination sensitivity curve for active V_H/V_L */
     var tgPts = [];
     var trPts = [];
-    var wmCurve = (Math.abs(vRatio - 3.0) < 1e-6) ? WM[3] : WM[2];
+    var wmCurve = (Math.abs(vRatio - 2.0) < 1e-6) ? WM[2] : ((Math.abs(vRatio - 3.0) < 1e-6) ? WM[3] : null);
     for(var i = 0; i <= 25; i++){
       var mr = 1.0 + (i / 25.0) * 0.05;
       var x = 65.0 + ((mr - 1.0) / 0.05) * 540.0;
       var yTgVal = (1.0 - vRatio) / (mr - vRatio);
       var yTg = Math.max(25.0, 205.0 - ((yTgVal - 1.0) / 0.05) * 150.0);
       tgPts.push((i === 0 ? "M " : "L ") + x.toFixed(1) + " " + yTg.toFixed(1));
-      var yTrVal = wmCurve.a0 + wmCurve.a1 * mr + wmCurve.a2 * mr * mr;
-      var yTr = Math.max(25.0, 205.0 - ((yTrVal - 1.0) / 0.05) * 150.0);
-      trPts.push((i === 0 ? "M " : "L ") + x.toFixed(1) + " " + yTr.toFixed(1));
+      if(wmCurve !== null){
+        var yTrVal = wmCurve.a0 + wmCurve.a1 * mr + wmCurve.a2 * mr * mr;
+        var yTr = Math.max(25.0, 205.0 - ((yTrVal - 1.0) / 0.05) * 150.0);
+        trPts.push((i === 0 ? "M " : "L ") + x.toFixed(1) + " " + yTr.toFixed(1));
+      }
     }
     document.getElementById("dos-svg-tg").setAttribute("d", tgPts.join(" "));
-    document.getElementById("dos-svg-tr").setAttribute("d", trPts.join(" "));
+    var trPath = document.getElementById("dos-svg-tr");
+    if(wmCurve !== null){
+      trPath.setAttribute("d", trPts.join(" "));
+      trPath.style.display = "inline";
+    } else {
+      trPath.style.display = "none";
+    }
     var dot = document.getElementById("dos-svg-pt");
     var lbl = document.getElementById("dos-svg-pt-lbl");
     if(mRatio >= 1.0 && mRatio <= 1.05){
@@ -818,6 +832,16 @@ html[data-theme="dark"] .svg-lbl-tr{fill:#a5b4fc;}
       document.getElementById("d-press").value = pr.P;
       document.getElementById("d-punit").value = pr.pu;
       document.getElementById("d-polmode").value = "unsigned";
+      document.getElementById("d-polref").value = "pos";
+      document.getElementById("d-vh").value = "300";
+      document.getElementById("d-vl").value = "150";
+      document.getElementById("d-ndw").value = "5.350";
+      document.getElementById("d-ndw-unit").value = "cGy_nC";
+      document.getElementById("d-mu").value = "100";
+      document.getElementById("d-pelec").value = "1.0000";
+      document.getElementById("d-pleak").value = "1.0000";
+      document.getElementById("d-meas-geom").value = "SSD";
+      document.getElementById("d-cal-geom").value = "SSD";
       document.getElementById("d-ch").value = pr.ch;
       document.getElementById("d-beamtype").value = pr.bt;
       document.getElementById("d-dd10x").value = pr.dd10x;
