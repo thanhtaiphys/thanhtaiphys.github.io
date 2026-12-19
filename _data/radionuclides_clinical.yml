@@ -1,0 +1,212 @@
+# Verified Clinical Brachytherapy & Radiotheranostics Radionuclide Library
+# Primary Evaluation: NNDC NuDat 3.0 (ENSDF) / IAEA LiveChart; DDEP & precision metrology variants disclosed explicitly.
+
+- id: "Ir-192"
+  symbol: "¹⁹²Ir"
+  name: "Iridium-192"
+  category: "Brachytherapy (HDR)"
+  decay_mode: "β⁻ (95.1%), EC (4.9%)"
+  half_life_val: 73.829
+  half_life_unit: "d"
+  half_life_hours: 1771.896
+  half_life_display: "73.829 d"
+  variant_note: "NuDat 3 (DDEP: 73.827 d; clinical TPS often 73.83 d)"
+  sk_factor_u_per_mci: 4.082
+  sk_note: "~4.082 U/mCi (illustrative, vendor-encapsulation dependent — prescribe in S_K [U] per TG-43U1)"
+  key_emissions: "Mean γ ~380 keV (range 296–612 keV)"
+  is_brachy: true
+
+- id: "Co-60"
+  symbol: "⁶⁰Co"
+  name: "Cobalt-60"
+  category: "Brachytherapy (HDR)"
+  decay_mode: "β⁻ (100%)"
+  half_life_val: 1925.28
+  half_life_unit: "d"
+  half_life_hours: 46206.72
+  half_life_display: "1,925.28 d (5.271 yr)"
+  variant_note: "NuDat 3 (DDEP: 1,925.23 d)"
+  sk_factor_u_per_mci: null
+  sk_note: "S_K-only per TG-229 (no universal A_app; encapsulated HDR ~11.1 U/mCi vs. bare ~11.45 U/mCi)"
+  key_emissions: "γ 1.173 & 1.332 MeV (mean 1.25 MeV)"
+  is_brachy: true
+
+- id: "I-125"
+  symbol: "¹²⁵I"
+  name: "Iodine-125"
+  category: "Brachytherapy (LDR)"
+  decay_mode: "EC (100%)"
+  half_life_val: 59.407
+  half_life_unit: "d"
+  half_life_hours: 1425.768
+  half_life_display: "59.407 d"
+  variant_note: "NuDat 3 (DDEP: 59.392 d; TG-43U1: 59.40 d)"
+  sk_factor_u_per_mci: 1.270
+  sk_note: "1.270 U/mCi (TG-43U1 apparent-activity convention; prescribe strictly in S_K [U])"
+  key_emissions: "Low-energy γ/X-rays ~27–35 keV (mean ~28 keV)"
+  is_brachy: true
+
+- id: "Pd-103"
+  symbol: "¹⁰³Pd"
+  name: "Palladium-103"
+  category: "Brachytherapy (LDR)"
+  decay_mode: "EC (100%)"
+  half_life_val: 16.991
+  half_life_unit: "d"
+  half_life_hours: 407.784
+  half_life_display: "16.991 d"
+  variant_note: "NuDat 3 & DDEP: 16.991 d"
+  sk_factor_u_per_mci: 1.293
+  sk_note: "1.293 U/mCi (TG-43U1 apparent-activity convention; prescribe strictly in S_K [U])"
+  key_emissions: "Rh K X-rays ~20–23 keV (mean ~21 keV)"
+  is_brachy: true
+
+- id: "Cs-131"
+  symbol: "¹³¹Cs"
+  name: "Cesium-131"
+  category: "Brachytherapy (LDR)"
+  decay_mode: "EC (100%)"
+  half_life_val: 9.689
+  half_life_unit: "d"
+  half_life_hours: 232.536
+  half_life_display: "9.689 d"
+  variant_note: "NuDat 3 (DDEP: 9.69 d)"
+  sk_factor_u_per_mci: null
+  sk_note: "S_K-only per TG-43U1S1 (no universal A_app; vendor CS-1 Rev2 ~0.653 U/mCi non-standardized)"
+  key_emissions: "Xe K X-rays ~29–34 keV (mean ~30.4 keV)"
+  is_brachy: true
+
+- id: "Lu-177"
+  symbol: "¹⁷⁷Lu"
+  name: "Lutetium-177"
+  category: "Radiotheranostics (β⁻)"
+  decay_mode: "β⁻ (100%)"
+  half_life_val: 6.6443
+  half_life_unit: "d"
+  half_life_hours: 159.4632
+  half_life_display: "6.6443 d (159.46 h)"
+  variant_note: "NuDat 3 / IAEA: 6.6443 d (DDEP: 6.647 d)"
+  sk_factor_u_per_mci: null
+  sk_note: "Unsealed RPT source — specified in activity (MBq / GBq / mCi)"
+  key_emissions: "β⁻ E_max 498 keV (mean 134 keV); γ 113 & 208 keV (SPECT)"
+  is_brachy: false
+
+- id: "Ac-225"
+  symbol: "²²⁵Ac"
+  name: "Actinium-225"
+  category: "Radiotheranostics (α-cascade)"
+  decay_mode: "α cascade (4α, 2β⁻)"
+  half_life_val: 9.920
+  half_life_unit: "d"
+  half_life_hours: 238.08
+  half_life_display: "9.920 d"
+  variant_note: "NuDat 3: 9.920 d (DDEP: 9.919 d; legacy 10.0 d)"
+  sk_factor_u_per_mci: null
+  sk_note: "Unsealed α-RPT parent — daughter recoil (²¹³Bi) breaks mono-exponential MIRD"
+  key_emissions: "4 α (5.8–8.4 MeV across ²²⁵Ac→²²¹Fr→²¹⁷At→²¹³Bi/²¹³Po); γ 218 & 440 keV"
+  is_brachy: false
+
+- id: "Tb-161"
+  symbol: "¹⁶¹Tb"
+  name: "Terbium-161"
+  category: "Radiotheranostics (β⁻ + Auger)"
+  decay_mode: "β⁻ + CE / Auger"
+  half_life_val: 6.89
+  half_life_unit: "d"
+  half_life_hours: 165.36
+  half_life_display: "6.89 d"
+  variant_note: "NuDat 3: 6.89 d (Collins 2022 precision metrology: 6.953 d, +2.54% at 4 T1/2)"
+  sk_factor_u_per_mci: null
+  sk_note: "Unsealed RPT source — high Auger/CE microdosimetry yield"
+  key_emissions: "β⁻ mean ~154 keV + abundant CE/Auger e⁻ (<50 keV); γ 49 & 75 keV"
+  is_brachy: false
+
+- id: "Cu-67"
+  symbol: "⁶⁷Cu"
+  name: "Copper-67"
+  category: "Radiotheranostics (β⁻)"
+  decay_mode: "β⁻ (100%)"
+  half_life_val: 61.83
+  half_life_unit: "h"
+  half_life_hours: 61.83
+  half_life_display: "61.83 h (2.576 d)"
+  variant_note: "NuDat 3 & DDEP: 61.83 h"
+  sk_factor_u_per_mci: null
+  sk_note: "Unsealed RPT source (theranostic pair with ⁶⁴Cu)"
+  key_emissions: "β⁻ E_max 562 keV (mean ~141 keV); γ 185 keV (SPECT)"
+  is_brachy: false
+
+- id: "Y-90"
+  symbol: "⁹⁰Y"
+  name: "Yttrium-90"
+  category: "Radiotheranostics / TARE (β⁻)"
+  decay_mode: "β⁻ (100%)"
+  half_life_val: 64.053
+  half_life_unit: "h"
+  half_life_hours: 64.053
+  half_life_display: "64.053 h (2.669 d)"
+  variant_note: "NuDat 3: 64.053 h (DDEP: 64.041 h)"
+  sk_factor_u_per_mci: null
+  sk_note: "Unsealed microspheres / RPT — pure high-energy β⁻ emitter"
+  key_emissions: "β⁻ E_max 2.28 MeV (mean 0.934 MeV); minor β⁺ pair (32 ppm)"
+  is_brachy: false
+
+- id: "I-131"
+  symbol: "¹³¹I"
+  name: "Iodine-131"
+  category: "Nuclear Medicine Therapy (β⁻/γ)"
+  decay_mode: "β⁻ (100%)"
+  half_life_val: 8.0252
+  half_life_unit: "d"
+  half_life_hours: 192.6048
+  half_life_display: "8.0252 d"
+  variant_note: "NuDat 3: 8.0252 d (DDEP: 8.0233 d)"
+  sk_factor_u_per_mci: null
+  sk_note: "Unsealed thyroid therapy / dosimetry"
+  key_emissions: "β⁻ E_max 606 keV (89%); γ 364 keV (81.5%)"
+  is_brachy: false
+
+- id: "F-18"
+  symbol: "¹⁸F"
+  name: "Fluorine-18"
+  category: "Diagnostic PET (β⁺)"
+  decay_mode: "β⁺ (96.9%), EC (3.1%)"
+  half_life_val: 109.77
+  half_life_unit: "min"
+  half_life_hours: 1.8295
+  half_life_display: "109.77 min (1.830 h)"
+  variant_note: "NuDat 3: 109.77 min (DDEP: 109.734 min)"
+  sk_factor_u_per_mci: null
+  sk_note: "Short-lived PET tracer (¹⁸F-FDG, ¹⁸F-PSMA-1007, ¹⁸F-DCFPyL) — check UTC/DST!"
+  key_emissions: "511 keV annihilation photons (193.7%)"
+  is_brachy: false
+
+- id: "Ga-68"
+  symbol: "⁶⁸Ga"
+  name: "Gallium-68"
+  category: "Diagnostic PET (β⁺)"
+  decay_mode: "β⁺ (88.9%), EC (11.1%)"
+  half_life_val: 67.71
+  half_life_unit: "min"
+  half_life_hours: 1.1285
+  half_life_display: "67.71 min (1.129 h)"
+  variant_note: "NuDat 3: 67.71 min (DDEP: 67.83 min, +0.18%)"
+  sk_factor_u_per_mci: null
+  sk_note: "Short-lived PET tracer (⁶⁸Ga-PSMA-11, DOTATATE) — check UTC/DST!"
+  key_emissions: "511 keV annihilation photons (177.8%)"
+  is_brachy: false
+
+- id: "Tc-99m"
+  symbol: "⁹⁹ᵐTc"
+  name: "Technetium-99m"
+  category: "Diagnostic SPECT (IT)"
+  decay_mode: "IT (100%)"
+  half_life_val: 6.0072
+  half_life_unit: "h"
+  half_life_hours: 6.0072
+  half_life_display: "6.0072 h"
+  variant_note: "NuDat 3: 6.0072 h (DDEP: 6.0067 h)"
+  sk_factor_u_per_mci: null
+  sk_note: "Standard SPECT diagnostic radionuclide"
+  key_emissions: "γ 140.5 keV (89%)"
+  is_brachy: false

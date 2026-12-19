@@ -10,7 +10,7 @@ description: "Peer-reviewed HDR brachytherapy dosimetry synthesis by Thanh-Tai D
 Conventional high-dose-rate (HDR) brachytherapy treatment planning relies on the **AAPM Task Group No. 43 (TG-43)** formalism, which models dose deposition in an infinite, homogeneous water medium. While fast and standardized, TG-43 neglects patient-specific tissue heterogeneities—including pelvic cortical bone, rectal air cavities, and high-atomic-number applicator attenuation—motivating **AAPM TG-186** model-based dose-calculation algorithms (MBDCAs) and patient-specific **Monte Carlo** verification.
 
 <div class="research-note" style="margin:0.85rem 0 1.25rem;">
-  <strong>Interactive 3D Studio &amp; Animated Explainer:</strong> Explore heterogeneous <sup>192</sup>Ir isodose contraction in real time inside our <a href="/3d-brachy/"><strong>3D HDR Brachytherapy Studio (WebGL) →</strong></a> or inspect patient cohort tables &amp; the Manim mathematical walkthrough in <a href="/research/#lab-brachy"><strong>Interactive Lab 01 →</strong></a>.
+  <strong>Interactive 3D Studio, Decay Calculator &amp; Animated Explainer:</strong> Explore heterogeneous <sup>192</sup>Ir isodose contraction in real time inside our <a href="/3d-brachy/"><strong>3D HDR Brachytherapy Studio (WebGL) →</strong></a>, compute <sup>192</sup>Ir/<sup>125</sup>I/<sup>103</sup>Pd decay, Air-Kerma Strength (<em>S<sub>K</sub></em>) &amp; HDR source-exchange intervals in our <a href="/research/brachytherapy-radiotheranostics-decay-calculator/"><strong>Brachytherapy &amp; RPT Decay Calculator →</strong></a>, or inspect patient cohort tables in <a href="/research/#lab-brachy"><strong>Interactive Lab 01 →</strong></a>.
 </div>
 
 <figure style="margin:0.9rem 0 1.25rem;">

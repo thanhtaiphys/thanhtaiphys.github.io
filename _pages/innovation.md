@@ -183,6 +183,32 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
   </article>
 </div>
 
+<h2 id="calculators">Educational Medical Physics Calculators &amp; Reference Workbenches</h2>
+<p>Zero-login, 100% client-side interactive calculators and reference matrices built for medical physics education and protocol comparison (zero PHI; non-clinical educational use).</p>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:0.95rem;margin-bottom:1.5rem;">
+  <article class="physics-lab-card" style="margin:0;padding:0.95rem 1.1rem;">
+    <p class="lab-kicker" style="margin-bottom:0.25rem;">BRACHYTHERAPY &amp; RPT · 14 NUDAT 3 ISOTOPES</p>
+    <h3 style="margin:0 0 0.35rem;font-size:1rem;">Brachytherapy &amp; RPT Decay, <em>S<sub>K</sub></em> &amp; MIRD Calculator</h3>
+    <p style="font-size:0.85rem;margin:0 0 0.55rem;">Forward/back-decay for 14 isotopes (<sup>192</sup>Ir, <sup>177</sup>Lu, <sup>225</sup>Ac, <sup>125</sup>I), TG-43U1 Air-Kerma Strength converter, HDR exchange estimator, and MIRD Pamphlet 21 <em>Ã</em> &amp; <em>T</em><sub>eff</sub>.</p>
+    <a class="doi-link" href="/research/brachytherapy-radiotheranostics-decay-calculator/">Launch Decay Calculator →</a>
+  </article>
+
+  <article class="physics-lab-card" style="margin:0;padding:0.95rem 1.1rem;">
+    <p class="lab-kicker" style="margin-bottom:0.25rem;">REFERENCE DOSIMETRY · TG-51 (2014) ↔ TRS-398 (2024)</p>
+    <h3 style="margin:0 0 0.35rem;font-size:1rem;">AAPM TG-51 vs. IAEA TRS-398 Dosimetry Calculator</h3>
+    <p style="font-size:0.85rem;margin:0 0 0.55rem;">Side-by-side MV photon reference dosimetry (22 °C vs 20 °C <em>P</em><sub>TP</sub>/<em>k</em><sub><em>T,P</em></sub>, sign-safe <em>P</em><sub>pol</sub>, <em>P</em><sub>ion</sub> vs quadratic <em>k<sub>s</sub></em>, Table I <em>k<sub>Q</sub></em> polynomials, FFF &amp; ISL).</p>
+    <a class="doi-link" href="/research/aapm-tg51-iaea-trs398-dosimetry-workbench/">Launch Dosimetry Calculator →</a>
+  </article>
+
+  <article class="physics-lab-card" style="margin:0;padding:0.95rem 1.1rem;">
+    <p class="lab-kicker" style="margin-bottom:0.25rem;">LINAC QA · TG-142 / TG-198 / MPPG 8.b</p>
+    <h3 style="margin:0 0 0.35rem;font-size:1rem;">Interactive LINAC QA Tolerance &amp; Action Explorer</h3>
+    <p style="font-size:0.85rem;margin:0 0 0.55rem;">30-test side-by-side TG-142 vs. MPPG 8.b explorer with Changed-in-8.b filter, Elekta Versa HD vs. Varian Halcyon notes, and 6 physics troubleshooting cases.</p>
+    <a class="doi-link" href="/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/">Launch QA Explorer →</a>
+  </article>
+</div>
+
 <h2 id="software">Open-Source Software &amp; Scientific Toolkits (GitHub)</h2>
 <p>Reproducible Python, MATLAB, and clinical workflow tools maintained publicly at <a href="https://github.com/thanhtaiphys" target="_blank" rel="noopener">github.com/thanhtaiphys ↗</a>.</p>
 

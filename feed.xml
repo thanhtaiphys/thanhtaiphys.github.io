@@ -15,6 +15,22 @@ layout: null
   </author>
 
   <entry>
+    <title>Brachytherapy &amp; RPT Decay, Air-Kerma &amp; MIRD Calculator (14 NuDat 3 Isotopes)</title>
+    <link href="https://thanhtaiduong.com/research/brachytherapy-radiotheranostics-decay-calculator/" rel="alternate" type="text/html" />
+    <id>https://thanhtaiduong.com/research/brachytherapy-radiotheranostics-decay-calculator/</id>
+    <updated>2026-12-19T14:15:00Z</updated>
+    <summary>Educational decay/back-decay calculator for 14 clinical radionuclides (Ir-192, Lu-177, Ac-225, I-125, Pd-103, Cs-131, Co-60), TG-43U1 Air-Kerma Strength (S_K), HDR exchange estimator, and MIRD Pamphlet 21 Time-Integrated Activity.</summary>
+  </entry>
+
+  <entry>
+    <title>AAPM TG-51 vs. IAEA TRS-398 Dosimetry Calculator (MV Photons &amp; FFF)</title>
+    <link href="https://thanhtaiduong.com/research/aapm-tg51-iaea-trs398-dosimetry-workbench/" rel="alternate" type="text/html" />
+    <id>https://thanhtaiduong.com/research/aapm-tg51-iaea-trs398-dosimetry-workbench/</id>
+    <updated>2026-12-19T14:16:00Z</updated>
+    <summary>Side-by-side educational AAPM TG-51 (2014 Addendum) and IAEA TRS-398 (2024 Rev. 1) MV photon reference dosimetry workbench: 22/20 C P_TP vs k_TP, sign-safe P_pol, P_ion vs Weinhous-Meli k_s, Table I k_Q polynomials, FFF &amp; ISL.</summary>
+  </entry>
+
+  <entry>
     <title>AAPM TG-142 vs. MPPG 8.b &amp; TG-198: Interactive LINAC QA Tolerances (Elekta Versa HD &amp; Varian Halcyon)</title>
     <link href="https://thanhtaiduong.com/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/" rel="alternate" type="text/html" />
     <id>https://thanhtaiduong.com/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/</id>

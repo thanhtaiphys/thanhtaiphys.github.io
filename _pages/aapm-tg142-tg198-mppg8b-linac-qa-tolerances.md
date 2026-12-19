@@ -432,8 +432,8 @@ A foundational advancement across **TG-142 (2009)**, **TG-198 (2021)**, and **MP
 
 ### Complete AAPM Clinical Physics Quartet, Bilingual Guide &amp; Open-Source Ecosystem
 
-- **Reference Dosimetry (TG-51 / IAEA TRS-398):** [AAPM TG-51 &amp; IAEA TRS-398 Farmer Ionization Chamber Dosimetry](/research/aapm-tg51-iaea-trs398-farmer-chamber-dosimetry/) · [Interactive 3D Farmer Chamber Lab](/ion-chamber/)
-- **Brachytherapy Beyond TG-43 (TG-186):** [Beyond TG-43: `egs_brachy` HDR Brachytherapy](/research/beyond-tg43-egs-brachy-hdr/) · [3D HDR Brachytherapy Studio](/3d-brachy/)
+- **Reference Dosimetry (TG-51 / IAEA TRS-398):** [AAPM TG-51 vs. IAEA TRS-398 Dosimetry Calculator](/research/aapm-tg51-iaea-trs398-dosimetry-workbench/) · [Farmer Ionization Chamber Guide](/research/aapm-tg51-iaea-trs398-farmer-chamber-dosimetry/) · [Interactive 3D Farmer Chamber Lab](/ion-chamber/)
+- **Brachytherapy Beyond TG-43 (TG-186):** [Beyond TG-43: `egs_brachy` HDR Brachytherapy](/research/beyond-tg43-egs-brachy-hdr/) · [Brachytherapy &amp; RPT Decay &amp; *S*<sub>K</sub> Calculator](/research/brachytherapy-radiotheranostics-decay-calculator/) · [3D HDR Brachytherapy Studio](/3d-brachy/)
 - **Monte Carlo &amp; 1D Gamma QA (TG-218):** [Monte Carlo Simulation (`EGSnrc`, `PHITS`, `TOPAS`)](/research/monte-carlo-simulation-medical-physics-egsnrc-phits-topas/) · [Phantom &amp; Gamma Index Viewer](/phantom-viewer/) · `pip install gamma1d-rt` ([PyPI](https://pypi.org/project/gamma1d-rt/))
 - **Adaptive Radiotherapy &amp; MV-CBCT Risk Modeling:** [AI &amp; Quantitative Physics for Adaptive Radiotherapy](/research/ai-adaptive-radiotherapy-physics/) · [3D VMAT Halcyon vs. Versa HD Studio](/3d-vmat/) · `pip install cbct-imaging-analysis` ([PyPI](https://pypi.org/project/cbct-imaging-analysis/))
 - **Vietnamese Companion Guide (Tiếng Việt):** [Tổng quan Commissioning &amp; QA LINAC/Halcyon chuẩn AAPM (`/tu-van/commissioning-qa-linac-halcyon-aapm/`)](/tu-van/commissioning-qa-linac-halcyon-aapm/)

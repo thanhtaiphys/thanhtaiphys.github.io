@@ -1,11 +1,15 @@
 ---
 layout: single
-title: "AAPM TG-51 & IAEA TRS-398 Reference Dosimetry: Farmer Ionization Chamber Guide"
+title: "Farmer Ionization Chamber Guide: TG-51 & TRS-398"
 permalink: /research/aapm-tg51-iaea-trs398-farmer-chamber-dosimetry/
 author_profile: true
 og_image: "labs/farmer-ionization-chamber-aapm-tg51.jpg"
-description: "Clinical medical physics reference guide by Thanh-Tai Duong, Ph.D. (Iowa-licensed Therapeutic Medical Physicist, RTH10115): Farmer 0.6 cm3 ionization chamber anatomy, AAPM TG-51 vs. IAEA TRS-398 formalism, temperature-pressure (k_TP), ion recombination (P_ion), polarity (P_pol), and LINAC output calibration."
+description: "Clinical physics guide to the 0.6 cm3 Farmer ionization chamber: thimble wall, guard ring, ADCL/SSDL calibration, FFF beam nuances, and interactive 3D lab."
 ---
+
+<div class="research-note" style="margin:0 0 1rem;">
+  <strong>Interactive Equation Workbench:</strong> Need to compute <em>P</em><sub>TP</sub> vs. <em>k</em><sub><em>T,P</em></sub> (22.0 °C vs. 20.0 °C), two-voltage <em>P</em><sub>ion</sub> vs. Weinhous–Meli quadratic <em>k<sub>s</sub></em>, TG-51 Addendum Table I <em>k<sub>Q</sub></em> polynomials, and <em>D<sub>w</sub><sup>Q</sup></em>? Launch our <a href="/research/aapm-tg51-iaea-trs398-dosimetry-workbench/"><strong>AAPM TG-51 vs. IAEA TRS-398 Dosimetry Calculator →</strong></a>.
+</div>
 
 **Absolute beam output calibration** in water using a calibrated **0.6 cm³ Farmer cylindrical ionization chamber** is the foundation of safe external-beam radiotherapy. Whether a clinic follows **AAPM Task Group No. 51 (TG-51)** (plus the TG-51 Addendum for flattening-filter-free beams) in North America or **IAEA Technical Reports Series No. 398 (TRS-398)** internationally, both protocols convert electrometer charge readings into absorbed dose to water (<i>D</i><sub>w</sub>) under strict reference conditions.
 
@@ -57,7 +61,7 @@ description: "Clinical medical physics reference guide by Thanh-Tai Duong, Ph.D.
 ## 4. Companion Resources
 
 - **Interactive Labs:** [Farmer Ionization Chamber (`/ion-chamber/`)](/ion-chamber/) · [Exploded LINAC Anatomy (`/linac-anatomy/`)](/linac-anatomy/) · [3D VMAT Studio (`/3d-vmat/`)](/3d-vmat/) · [All 14 Labs (`/innovation/`)](/innovation/)
-- **Research Pillars:** [AAPM TG-142 vs. MPPG 8.b & TG-198 LINAC QA Tolerances](/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/) · [Monte Carlo Simulation in Medical Physics](/research/monte-carlo-simulation-medical-physics-egsnrc-phits-topas/) · [AI & Quantitative Physics for Adaptive Radiotherapy](/research/ai-adaptive-radiotherapy-physics/) · [Commissioning & QA LINAC/Halcyon (Tiếng Việt)](/tu-van/commissioning-qa-linac-halcyon-aapm/)
+- **Research Pillars &amp; Calculators:** [AAPM TG-51 vs. IAEA TRS-398 Dosimetry Calculator](/research/aapm-tg51-iaea-trs398-dosimetry-workbench/) · [AAPM TG-142 vs. MPPG 8.b & TG-198 LINAC QA Tolerances](/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/) · [Monte Carlo Simulation in Medical Physics](/research/monte-carlo-simulation-medical-physics-egsnrc-phits-topas/) · [AI & Quantitative Physics for Adaptive Radiotherapy](/research/ai-adaptive-radiotherapy-physics/) · [Commissioning & QA LINAC/Halcyon (Tiếng Việt)](/tu-van/commissioning-qa-linac-halcyon-aapm/)
 
 <p class="cv-note"><em>Educational &amp; Research Disclaimer: This reference dosimetry overview and linked browser simulator are provided strictly for medical physics education and academic review. Clinical LINAC calibration must always follow official AAPM TG-51 / IAEA TRS-398 documentation, ADCL/SSDL certificates, and institutional QA procedures.</em></p>
 
