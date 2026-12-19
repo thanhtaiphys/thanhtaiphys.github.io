@@ -15,22 +15,65 @@ excerpt: "Thanh-Tai Duong, Ph.D.: Iowa-licensed therapeutic medical physicist, U
       <p class="hero-affiliations">Jaeger Corporation at Spencer Hospital (Iowa, USA) · Research Associate, Western University (Canada) · Lecturer, Nguyen Tat Thanh University (Vietnam)</p>
     </div>
     <figure class="hero-viz-wrap" aria-label="Interactive 3D Halcyon VMAT radiotherapy model">
-      <iframe id="hero-3d-iframe" data-src="/3d-vmat/?hero=1" src="about:blank" loading="lazy" title="Interactive 3D Halcyon VMAT Radiotherapy Model" style="width:260px;height:260px;border:0;border-radius:8px;display:block;background:#0b1220;"></iframe>
+      <style>#hero-3d-poster:focus-visible{outline:2px solid #5eead4;outline-offset:-3px;}</style>
+      <div id="hero-3d-stage" style="position:relative;width:260px;height:260px;border-radius:8px;overflow:hidden;background:#0b1220;">
+        <iframe id="hero-3d-iframe" data-src="/3d-vmat/?hero=1" src="about:blank" loading="lazy" aria-hidden="true" tabindex="-1" title="Interactive 3D Halcyon VMAT Radiotherapy Model" style="width:260px;height:260px;border:0;border-radius:8px;display:block;background:#0b1220;"></iframe>
+        <button id="hero-3d-poster" type="button" style="position:absolute;inset:0;width:100%;height:100%;border:0;margin:0;padding:16px;background:radial-gradient(circle at 50% 42%,rgba(30,58,95,0.85),#0b1220 78%);color:#f1f5f9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;text-align:center;">
+          <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="28" fill="none" stroke="#5eead4" stroke-width="2" stroke-opacity="0.75"/><circle cx="36" cy="36" r="20" fill="none" stroke="#93c5fd" stroke-width="1.4" stroke-dasharray="4 3"/><polygon points="36,10 27,40 45,40" fill="#5eead4" fill-opacity="0.22" stroke="#5eead4" stroke-width="1.2"/><circle cx="36" cy="36" r="5" fill="#5eead4"/></svg>
+          <span style="font-size:13px;font-weight:600;line-height:1.3;color:#f8fafc;">3D Halcyon™ VMAT Studio</span>
+          <span id="hero-3d-poster-cta" aria-live="polite" style="font-size:11.5px;font-weight:600;color:#0b1220;background:#5eead4;padding:4px 10px;border-radius:999px;">Tap to Load 3D Model</span>
+        </button>
+      </div>
       <figcaption class="hero-viz-caption">3D Halcyon™ VMAT · Drag to Rotate</figcaption>
       <a class="hero-viz-link" href="/3d-vmat/" target="_blank" rel="noopener">Open Full 3D Studio ↗</a>
       <script>
         (function(){
           var loaded = false;
-          function loadHero3D(){
-            if (loaded) return;
-            loaded = true;
-            var f = document.getElementById('hero-3d-iframe');
-            if (f && f.dataset && f.dataset.src) f.src = f.dataset.src;
+          var done = false;
+          var timer = null;
+          var iframe = document.getElementById('hero-3d-iframe');
+          var poster = document.getElementById('hero-3d-poster');
+          var cta = document.getElementById('hero-3d-poster-cta');
+          function onFrameLoad(){
+            if (!loaded || done) return;
+            try {
+              if (iframe.contentWindow && iframe.contentWindow.location && iframe.contentWindow.location.href === 'about:blank') return;
+            } catch (e) {}
+            done = true;
+            if (timer) { clearTimeout(timer); timer = null; }
+            iframe.removeAttribute('aria-hidden');
+            iframe.removeAttribute('tabindex');
+            if (poster) {
+              var wasFocused = (document.activeElement === poster);
+              poster.style.display = 'none';
+              if (wasFocused && iframe.focus) iframe.focus();
+            }
+            iframe.removeEventListener('load', onFrameLoad);
           }
-          ['pointerdown','mousemove','touchstart','scroll','keydown'].forEach(function(ev){
-            window.addEventListener(ev, loadHero3D, { once: true, passive: true });
-          });
-          window.addEventListener('load', function(){ setTimeout(loadHero3D, 3500); }, { once: true });
+          function onFrameFail(){
+            if (done) return;
+            loaded = false;
+            if (cta) cta.textContent = 'Retry 3D Model';
+          }
+          function loadHero3D(){
+            if (loaded || done || !iframe || !iframe.dataset || !iframe.dataset.src) return;
+            loaded = true;
+            if (cta) cta.textContent = 'Loading 3D Studio...';
+            iframe.removeAttribute('loading');
+            iframe.addEventListener('load', onFrameLoad);
+            iframe.addEventListener('error', onFrameFail, { once: true });
+            timer = setTimeout(onFrameFail, 12000);
+            iframe.src = iframe.dataset.src;
+          }
+          if (poster) poster.addEventListener('click', loadHero3D);
+          var isDesktop = window.matchMedia && window.matchMedia('(min-width: 769px)').matches;
+          var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (isDesktop && !reducedMotion) {
+            ['pointerdown','mousemove','scroll'].forEach(function(ev){
+              window.addEventListener(ev, loadHero3D, { once: true, passive: true });
+            });
+            window.addEventListener('load', function(){ setTimeout(loadHero3D, 4800); }, { once: true });
+          }
         })();
       </script>
     </figure>
