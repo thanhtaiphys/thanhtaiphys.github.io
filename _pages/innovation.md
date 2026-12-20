@@ -3,7 +3,7 @@ layout: single
 title: "Innovation & Scientific Tools"
 permalink: /innovation/
 author_profile: true
-description: "Medical Physics Innovation Platform by Thanh-Tai Duong, Ph.D.: 3 interactive 3D WebGL Studios, 5 paper-backed dosimetry labs with 3b1b ManimCE explainers, and 7 open-source GitHub software toolkits."
+description: "Medical Physics Innovation Hub by Thanh-Tai Duong, Ph.D.: 15 interactive 3D/2D labs, 5 educational protocol calculators, and 7 open-source GitHub toolkits."
 ---
 
 This hub brings together the **interactive 3D WebGL studios**, **paper-backed medical physics laboratories**, **3Blue1Brown-style animated mathematical explainers**, and **open-source software repositories** developed across my clinical and translational research.
@@ -18,7 +18,7 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
   <a class="lab-jump-pill" href="#paper-labs-2026">Published Research Labs 2024–2026 (5)</a>
   <a class="lab-jump-pill" href="#equipment-labs">Equipment, Imaging &amp; Transport Labs (6)</a>
   <a class="lab-jump-pill" href="#labs-2d">Paper-Backed Labs &amp; 3b1b Videos (5)</a>
-  <a class="lab-jump-pill" href="#calculators">Clinical Calculators (4)</a>
+  <a class="lab-jump-pill" href="#calculators">Educational Calculators (5)</a>
   <a class="lab-jump-pill" href="#software">Open-Source Software &amp; GitHub (7)</a>
 </nav>
 
@@ -189,6 +189,13 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
 
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:0.95rem;margin-bottom:1.5rem;">
   <article class="physics-lab-card" style="margin:0;padding:0.95rem 1.1rem;">
+    <p class="lab-kicker" style="margin-bottom:0.25rem;">OAR CONSTRAINTS · TG-101 / HYTEC / QUANTEC</p>
+    <h3 style="margin:0 0 0.35rem;font-size:1rem;">OAR Dose Constraints Lookup (SBRT &amp; Conventional)</h3>
+    <p style="font-size:0.85rem;margin:0 0 0.55rem;">22-organ normal tissue lookup comparing AAPM TG-101 (1/3/5 fx; ≤ 0.035 cc point max), HyTEC CNS/Spine updates (Brain V<sub>12Gy</sub>, Thecal Sac 25.3 Gy, Optic), and QUANTEC limits.</p>
+    <a class="doi-link" href="/research/sbrt-conventional-oar-dose-constraints/">Launch OAR Constraints Lookup →</a>
+  </article>
+
+  <article class="physics-lab-card" style="margin:0;padding:0.95rem 1.1rem;">
     <p class="lab-kicker" style="margin-bottom:0.25rem;">BRACHYTHERAPY &amp; RPT · 14 NUDAT 3 ISOTOPES</p>
     <h3 style="margin:0 0 0.35rem;font-size:1rem;">Brachytherapy &amp; RPT Decay, <em>S<sub>K</sub></em> &amp; MIRD Calculator</h3>
     <p style="font-size:0.85rem;margin:0 0 0.55rem;">Forward/back-decay for 14 isotopes (<sup>192</sup>Ir, <sup>177</sup>Lu, <sup>225</sup>Ac, <sup>125</sup>I), TG-43U1 Air-Kerma Strength converter, HDR exchange estimator, and MIRD Pamphlet 21 <em>Ã</em> &amp; <em>T</em><sub>eff</sub>.</p>
@@ -312,9 +319,9 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
     <p><strong>How can educators and researchers cite this interactive 3D medical physics laboratory suite?</strong><br>
     The complete browser-based laboratory suite is archived on Zenodo under permanent DOI <a href="https://doi.org/10.5281/zenodo.25294923" target="_blank" rel="noopener"><code>10.5281/zenodo.25294923</code></a> (v2026.12, linked to ORCID <code>0000-0001-7276-8105</code>). The companion MV-CBCT NTCP/EAR Python toolkit is archived under DOI <a href="https://doi.org/10.5281/zenodo.25294539" target="_blank" rel="noopener"><code>10.5281/zenodo.25294539</code></a>.</p>
     <p><strong>Do these browser-based simulations require installation, licenses, or patient data?</strong><br>
-    No. All 14 standalone interactive labs and 5 embedded calculators run 100% client-side in modern desktop and mobile browsers at zero cost, using exclusively analytical physics models, precomputed Monte Carlo datasets, or published anonymized cohort summary values (zero PHI).</p>
+    No. All 15 interactive medical physics laboratories and 5 standalone educational calculators and reference workbenches run 100% client-side in modern desktop and mobile browsers at zero cost, using exclusively analytical physics models, precomputed Monte Carlo datasets, or published anonymized cohort summary values (zero PHI).</p>
     <p><strong>Which international medical physics standards and peer-reviewed studies underpin these labs?</strong><br>
-    Individual labs align with AAPM TG-43, TG-51, TG-142, TG-186, TG-218, IAEA TRS-398, and MIRD formalisms, directly linking to Dr. Thanh-Tai Duong's published studies in <em>JACMP</em> (2025/2026), <em>Frontiers in Oncology</em> (2025), <em>Physica Medica</em> (2026), <em>Radiation Physics and Chemistry</em> (2025/2026), and <em>Diagnostics</em> (2026).</p>
+    Individual labs and educational calculators align with AAPM TG-43, TG-51, TG-101, TG-142, TG-186, TG-198, TG-218, MPPG 8.b, HyTEC, QUANTEC, IAEA TRS-398, and MIRD formalisms, directly linking to Dr. Thanh-Tai Duong's published studies in <em>JACMP</em> (2025/2026), <em>Frontiers in Oncology</em> (2025), <em>Physica Medica</em> (2026), <em>Radiation Physics and Chemistry</em> (2025/2026), and <em>Diagnostics</em> (2026).</p>
   </div>
 </details>
 
@@ -600,7 +607,7 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
           "name": "Do these browser-based simulations require installation, licenses, or patient data?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. All 14 standalone interactive labs and 5 embedded calculators run 100% client-side in modern desktop and mobile browsers at zero cost, using exclusively analytical physics models, precomputed Monte Carlo datasets, or published anonymized cohort summary values (zero PHI)."
+            "text": "No. All 15 interactive medical physics laboratories and 5 standalone educational calculators and reference workbenches run 100% client-side in modern desktop and mobile browsers at zero cost, using exclusively analytical physics models, precomputed Monte Carlo datasets, or published anonymized cohort summary values (zero PHI)."
           }
         },
         {
@@ -608,7 +615,7 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
           "name": "Which international medical physics standards and peer-reviewed studies underpin these labs?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Individual labs align with AAPM TG-43, TG-51, TG-142, TG-186, TG-218, IAEA TRS-398, and MIRD formalisms, directly linking to Dr. Thanh-Tai Duong's published studies in JACMP (2025/2026), Frontiers in Oncology (2025), Physica Medica (2026), Radiation Physics and Chemistry (2025/2026), and Diagnostics (2026)."
+            "text": "Individual labs and educational calculators align with AAPM TG-43, TG-51, TG-101, TG-142, TG-186, TG-198, TG-218, MPPG 8.b, HyTEC, QUANTEC, IAEA TRS-398, and MIRD formalisms, directly linking to Dr. Thanh-Tai Duong's published studies in JACMP (2025/2026), Frontiers in Oncology (2025), Physica Medica (2026), Radiation Physics and Chemistry (2025/2026), and Diagnostics (2026)."
           }
         }
       ]

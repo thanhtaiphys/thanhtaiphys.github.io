@@ -432,6 +432,7 @@ A foundational advancement across **TG-142 (2009)**, **TG-198 (2021)**, and **MP
 
 ### Complete AAPM Clinical Physics Quartet, Bilingual Guide &amp; Open-Source Ecosystem
 
+- **OAR Dose Constraints (TG-101 / HyTEC / QUANTEC):** [Interactive OAR Dose Constraints Lookup (SBRT 1/3/5 fx &amp; Conventional)](/research/sbrt-conventional-oar-dose-constraints/)
 - **Reference Dosimetry (TG-51 / IAEA TRS-398):** [AAPM TG-51 vs. IAEA TRS-398 Dosimetry Calculator](/research/aapm-tg51-iaea-trs398-dosimetry-workbench/) · [Farmer Ionization Chamber Guide](/research/aapm-tg51-iaea-trs398-farmer-chamber-dosimetry/) · [Interactive 3D Farmer Chamber Lab](/ion-chamber/)
 - **Brachytherapy Beyond TG-43 (TG-186):** [Beyond TG-43: `egs_brachy` HDR Brachytherapy](/research/beyond-tg43-egs-brachy-hdr/) · [Brachytherapy &amp; RPT Decay &amp; *S*<sub>K</sub> Calculator](/research/brachytherapy-radiotheranostics-decay-calculator/) · [3D HDR Brachytherapy Studio](/3d-brachy/)
 - **Monte Carlo &amp; 1D Gamma QA (TG-218):** [Monte Carlo Simulation (`EGSnrc`, `PHITS`, `TOPAS`)](/research/monte-carlo-simulation-medical-physics-egsnrc-phits-topas/) · [Phantom &amp; Gamma Index Viewer](/phantom-viewer/) · `pip install gamma1d-rt` ([PyPI](https://pypi.org/project/gamma1d-rt/))

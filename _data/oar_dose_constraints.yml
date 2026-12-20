@@ -1,0 +1,464 @@
+# Verified Educational Normal Tissue (OAR) Dose-Volume Reference Matrix (22 Structures)
+# Primary Sources:
+#   - AAPM TG-101 Table III: Benedict et al., Med Phys 2010;37(8):4078-4101 (DOI: 10.1118/1.3438081)
+#   - AAPM TG-101 Erratum: Benedict et al., Med Phys 2012;39(1):563 (DOI: 10.1118/1.3671956)
+#   - QUANTEC Table 1: Marks et al., Int J Radiat Oncol Biol Phys 2010;76(3 Suppl):S10-S19 (DOI: 10.1016/j.ijrobp.2009.07.1754)
+#   - QUANTEC Small Bowel/Stomach: Kavanagh et al., Int J Radiat Oncol Biol Phys 2010;76(3 Suppl):S101-S107 (DOI: 10.1016/j.ijrobp.2009.05.071)
+#   - HyTEC Overview: Grimm et al., Int J Radiat Oncol Biol Phys 2021;110(1):1-10 (DOI: 10.1016/j.ijrobp.2020.10.039)
+#   - HyTEC Brain SRS: Milano et al., Int J Radiat Oncol Biol Phys 2021;110(1):68-86 (DOI: 10.1016/j.ijrobp.2020.08.013)
+#   - HyTEC Optic Pathway: Milano et al., Int J Radiat Oncol Biol Phys 2021;110(1):87-99 (DOI: 10.1016/j.ijrobp.2018.01.053)
+#   - HyTEC Spinal Cord SBRT: Sahgal et al., Int J Radiat Oncol Biol Phys 2021;110(1):124-136 (DOI: 10.1016/j.ijrobp.2019.09.038)
+# Note: Educational reference only; not a clinical SOP or medical advice.
+
+- id: spinal-cord
+  organ: "Spinal Cord & Medulla"
+  region: cns
+  region_label: "CNS & Spine"
+  architecture: serial
+  arch_label: "Serial"
+  endpoint: "Radiation myelopathy (Grade ≥ 3)"
+  tg101_vol: "< 0.35 cc, < 1.2 cc, & < 10% subvolume"
+  fx1_tg101: "< 0.35 cc: 10.0 Gy · < 1.2 cc: 7.0 Gy · Dmax (≤ 0.035 cc): 14.0 Gy"
+  fx3_tg101: "< 0.35 cc: 18.0 Gy · < 1.2 cc: 12.3 Gy · Dmax (≤ 0.035 cc): 21.9 Gy"
+  fx5_tg101: "< 0.35 cc: 23.0 Gy · < 1.2 cc: 14.5 Gy · Dmax (≤ 0.035 cc): 30.0 Gy"
+  fx1_dmax_num: 14.0
+  fx3_dmax_num: 21.9
+  fx5_dmax_num: 30.0
+  hytec_update: true
+  hytec_summary: "De novo thecal sac / cord-surrogate Dmax (1–5% myelopathy risk, Sahgal 2021): 1 fx 12.4–14.0 Gy · 2 fx 17.0 Gy · 3 fx 20.3 Gy · 4 fx 23.0 Gy · 5 fx 25.3 Gy (stricter than TG-101 5-fx 30.0 Gy)."
+  hytec_fx1_num: 12.4
+  hytec_fx3_num: 20.3
+  hytec_fx5_num: 25.3
+  quantec_available: true
+  quantec_conv: "Dmax 50 Gy → 0.2% risk · 60 Gy → 6% risk · 69 Gy → 50% risk (full cord cross-section, ~2 Gy/fx)."
+  ab_ref: 2.0
+  notes: "TG-101 also limits < 10% of the cord subvolume (5–6 mm above/below target) to 10.0 / 18.0 / 23.0 Gy. Sahgal (HyTEC 2021) modeled thecal sac (cord PRV surrogate) Dmax; always distinguish true cord vs. thecal sac/PRV and reduce tolerances for re-irradiation."
+
+- id: brainstem
+  organ: "Brainstem (excluding medulla)"
+  region: cns
+  region_label: "CNS & Spine"
+  architecture: serial
+  arch_label: "Serial"
+  endpoint: "Cranial neuropathy / brainstem necrosis (Grade ≥ 3)"
+  tg101_vol: "< 0.5 cc"
+  fx1_tg101: "< 0.5 cc: 10.0 Gy · Dmax (≤ 0.035 cc): 15.0 Gy"
+  fx3_tg101: "< 0.5 cc: 18.0 Gy · Dmax (≤ 0.035 cc): 23.1 Gy"
+  fx5_tg101: "< 0.5 cc: 23.0 Gy · Dmax (≤ 0.035 cc): 31.0 Gy"
+  fx1_dmax_num: 15.0
+  fx3_dmax_num: 23.1
+  fx5_dmax_num: 31.0
+  hytec_update: false
+  hytec_summary: "—"
+  quantec_available: true
+  quantec_conv: "Whole brainstem Dmax < 54 Gy (< 5% risk); D1–10 cc ≤ 59 Gy; Dmax < 64 Gy only for point volumes ≪ 1 cc."
+  ab_ref: 2.0
+  notes: "TG-101 explicitly excludes medulla from the brainstem row and groups medulla with spinal cord."
+
+- id: brain-parenchyma
+  organ: "Brain Parenchyma (SRS / fSRS Radionecrosis)"
+  region: cns
+  region_label: "CNS & Spine"
+  architecture: parallel
+  arch_label: "Volume-Dependent"
+  endpoint: "Symptomatic radionecrosis / edema"
+  tg101_vol: "HyTEC V12 / V20 / V24"
+  fx1_tg101: "See HyTEC 1-fx V12Gy (not tabulated in TG-101 Table III)"
+  fx3_tg101: "See HyTEC 3-fx V20Gy (not tabulated in TG-101 Table III)"
+  fx5_tg101: "See HyTEC 5-fx V24Gy (not tabulated in TG-101 Table III)"
+  hytec_update: true
+  hytec_summary: "Milano (2021, brain plus target [GTV]): 1-fx SRS V12Gy of 5 / 10 / > 15 cc → ~10% / 15% / 20% symptomatic RN risk. 3-fx fSRS V20Gy < 20 cc (< 10% any necrosis/edema; < 4% resection-requiring; ~30 cc → ~20%). 5-fx fSRS V24Gy < 20 cc (< 10% any necrosis/edema; < 4% resection-requiring; ~30 cc → ~20%)."
+  quantec_available: true
+  quantec_conv: "Conventional 2 Gy/fx: Dmax < 60 Gy (< 3% necrosis risk); 72 Gy → ~5% risk."
+  ab_ref: 2.0
+  notes: "Milano (2021) fSRS V20Gy/V24Gy thresholds apply specifically to brain plus target (GTV); verify institutional Brain-minus-GTV vs. Brain+GTV convention and adjust for prior WBRT or systemic therapy."
+
+- id: optic-pathway
+  organ: "Optic Nerves & Optic Chiasm"
+  region: cns
+  region_label: "CNS & Spine"
+  architecture: serial
+  arch_label: "Serial"
+  endpoint: "Radiation-induced optic neuropathy (RION) / neuritis"
+  tg101_vol: "< 0.2 cc"
+  fx1_tg101: "< 0.2 cc: 8.0 Gy · Dmax (≤ 0.035 cc): 10.0 Gy"
+  fx3_tg101: "< 0.2 cc: 15.3 Gy · Dmax (≤ 0.035 cc): 17.4 Gy"
+  fx5_tg101: "< 0.2 cc: 23.0 Gy · Dmax (≤ 0.035 cc): 25.0 Gy"
+  fx1_dmax_num: 10.0
+  fx3_dmax_num: 17.4
+  fx5_dmax_num: 25.0
+  hytec_update: true
+  hytec_summary: "De novo RION risk < 1% (Milano 2021): 1 fx Dmax ≤ 10–12 Gy (planning goal ≤ 10 Gy) · 3 fx Dmax ≤ 20.0 Gy · 5 fx Dmax ≤ 25.0 Gy. Prior RT markedly increases risk (> 10%)."
+  hytec_fx1_num: 10.0
+  hytec_fx3_num: 20.0
+  hytec_fx5_num: 25.0
+  quantec_available: true
+  quantec_conv: "Dmax < 55 Gy → < 3% risk · 55–60 Gy → 3–7% risk · > 60 Gy → 7–20% risk."
+  ab_ref: 2.0
+  notes: "Use fused thin-slice MRI for chiasm/optic nerve delineation; prioritize strict margin verification during skull-base SRS/fSRS."
+
+- id: cochlea
+  organ: "Cochlea"
+  region: cns
+  region_label: "CNS & Spine"
+  architecture: serial
+  arch_label: "Serial"
+  endpoint: "Sensorineural hearing loss"
+  tg101_vol: "Max Point (≤ 0.035 cc)"
+  fx1_tg101: "Dmax (≤ 0.035 cc): 9.0 Gy"
+  fx3_tg101: "Dmax (≤ 0.035 cc): 17.1 Gy"
+  fx5_tg101: "Dmax (≤ 0.035 cc): 25.0 Gy"
+  fx1_dmax_num: 9.0
+  fx3_dmax_num: 17.1
+  fx5_dmax_num: 25.0
+  hytec_update: false
+  hytec_summary: "—"
+  quantec_available: true
+  quantec_conv: "Mean dose ≤ 45 Gy (conservative goal ≤ 35 Gy with concurrent cisplatin) → < 30% hearing loss risk."
+  ab_ref: 3.0
+  notes: "Very small structure (~0.1–0.2 cc); requires fine dose grid (≤ 1–1.5 mm) and bone-window CT contouring."
+
+- id: cauda-equina
+  organ: "Cauda Equina"
+  region: cns
+  region_label: "CNS & Spine"
+  architecture: serial
+  arch_label: "Serial"
+  endpoint: "Neuritis / lower-extremity neuropathy"
+  tg101_vol: "< 5 cc"
+  fx1_tg101: "< 5 cc: 14.0 Gy · Dmax (≤ 0.035 cc): 16.0 Gy"
+  fx3_tg101: "< 5 cc: 21.9 Gy · Dmax (≤ 0.035 cc): 24.0 Gy"
+  fx5_tg101: "< 5 cc: 30.0 Gy · Dmax (≤ 0.035 cc): 32.0 Gy"
+  fx1_dmax_num: 16.0
+  fx3_dmax_num: 24.0
+  fx5_dmax_num: 32.0
+  hytec_update: false
+  hytec_summary: "—"
+  quantec_available: false
+  quantec_conv: "No dedicated QUANTEC table; conventional clinical practice typically limits Dmax to ~55–60 Gy depending on protocol."
+  ab_ref: 2.0
+  notes: "Applies below the conus medullaris (typically L1–L2); confirm conus level on T2-weighted MRI before relaxing spinal cord constraints."
+
+- id: parotid
+  organ: "Parotid Glands (Unilateral / Bilateral)"
+  region: hn
+  region_label: "Head & Neck"
+  architecture: parallel
+  arch_label: "Parallel"
+  endpoint: "Long-term salivary flow < 25% of baseline (xerostomia)"
+  tg101_vol: "Conventional QUANTEC"
+  fx1_tg101: "Not in TG-101 Table III"
+  fx3_tg101: "Not in TG-101 Table III"
+  fx5_tg101: "Not in TG-101 Table III"
+  hytec_update: false
+  hytec_summary: "—"
+  quantec_available: true
+  quantec_conv: "At least one parotid Mean ≤ 20 Gy, OR bilateral combined Mean ≤ 25 Gy (< 20% severe xerostomia risk); combined Mean < 39 Gy (< 50% risk)."
+  ab_ref: 3.0
+  notes: "Classic parallel glandular organ; sparing at least one contralateral parotid gland meaningfully preserves stimulated salivary function."
+
+- id: brachial-plexus
+  organ: "Brachial Plexus"
+  region: hn
+  region_label: "Head & Neck"
+  architecture: serial
+  arch_label: "Serial"
+  endpoint: "Brachial plexopathy / neuropathy (Grade ≥ 3)"
+  tg101_vol: "< 3 cc"
+  fx1_tg101: "< 3 cc: 14.0 Gy · Dmax (≤ 0.035 cc): 17.5 Gy"
+  fx3_tg101: "< 3 cc: 20.4 Gy · Dmax (≤ 0.035 cc): 24.0 Gy"
+  fx5_tg101: "< 3 cc: 27.0 Gy · Dmax (≤ 0.035 cc): 30.5 Gy"
+  fx1_dmax_num: 17.5
+  fx3_dmax_num: 24.0
+  fx5_dmax_num: 30.5
+  hytec_update: false
+  hytec_summary: "—"
+  quantec_available: false
+  quantec_conv: "Not in QUANTEC Table 1; conventional H&N/apical lung RTOG protocols commonly restrict Dmax ≤ 60–66 Gy at 2 Gy/fx."
+  ab_ref: 2.0
+  notes: "Critical for apical lung SBRT and supraclavicular/neck re-irradiation; contour per RTOG brachial plexus atlas from C5–T1 roots to axillary vessels."
+
+- id: lungs-combined
+  organ: "Lungs (Right & Left Combined)"
+  region: thorax
+  region_label: "Thorax"
+  architecture: parallel
+  arch_label: "Parallel"
+  endpoint: "Basic lung function (≥ 1500 cc) & symptomatic pneumonitis (≥ 1000 cc)"
+  tg101_vol: "Spare ≥ 1500 cc (basic function) & ≥ 1000 cc (pneumonitis)"
+  fx1_tg101: "≥ 1500 cc < 7.0 Gy (basic function) · ≥ 1000 cc < 7.4 Gy (pneumonitis)"
+  fx3_tg101: "≥ 1500 cc < 11.6 Gy (basic function; 3.87 Gy/fx) · ≥ 1000 cc < 12.4 Gy (pneumonitis; 4.13 Gy/fx)"
+  fx5_tg101: "≥ 1500 cc < 12.5 Gy (basic function) · ≥ 1000 cc < 13.5 Gy (pneumonitis)"
+  hytec_update: false
+  hytec_summary: "—"
+  quantec_available: true
+  quantec_conv: "Total lung minus GTV: V20Gy ≤ 30% and Mean Lung Dose (MLD) ≤ 20 Gy (< 20% symptomatic pneumonitis risk; MLD 13 Gy → ~10%, 24 Gy → ~30%)."
+  ab_ref: 3.0
+  notes: "3-fx TG-101 values reflect Table III & 2012 Erratum (11.6 / 12.4 Gy); some clinics adopt tighter Timmerman 3-fx thresholds (10.5 / 11.4 Gy) and consult dedicated HyTEC lung SBRT literature. Use 4D-CT ITV/GTV subtraction consistently."
+
+- id: heart-pericardium
+  organ: "Heart / Pericardium"
+  region: thorax
+  region_label: "Thorax"
+  architecture: serial
+  arch_label: "Serial / Mixed"
+  endpoint: "Pericarditis / late cardiac mortality"
+  tg101_vol: "< 15 cc"
+  fx1_tg101: "< 15 cc: 16.0 Gy · Dmax (≤ 0.035 cc): 22.0 Gy"
+  fx3_tg101: "< 15 cc: 24.0 Gy · Dmax (≤ 0.035 cc): 30.0 Gy"
+  fx5_tg101: "< 15 cc: 32.0 Gy · Dmax (≤ 0.035 cc): 38.0 Gy"
+  fx1_dmax_num: 22.0
+  fx3_dmax_num: 30.0
+  fx5_dmax_num: 38.0
+  hytec_update: false
+  hytec_summary: "—"
+  quantec_available: true
+  quantec_conv: "Pericarditis (< 15% risk): Mean < 26 Gy or V30Gy < 46%. Long-term cardiac mortality (< 1% risk): V25Gy < 10%."
+  ab_ref: 3.0
+  notes: "In left-sided breast and central thoracic RT, modern practice also minimizes mean heart dose and LAD substructure dose (e.g., DIBH)."
+
+- id: esophagus
+  organ: "Esophagus"
+  region: thorax
+  region_label: "Thorax"
+  architecture: serial
+  arch_label: "Serial"
+  endpoint: "Stenosis, fistula, or acute esophagitis (Grade ≥ 2 / ≥ 3)"
+  tg101_vol: "< 5 cc"
+  fx1_tg101: "< 5 cc: 11.9 Gy · Dmax (≤ 0.035 cc): 15.4 Gy"
+  fx3_tg101: "< 5 cc: 17.7 Gy · Dmax (≤ 0.035 cc): 25.2 Gy"
+  fx5_tg101: "< 5 cc: 19.5 Gy · Dmax (≤ 0.035 cc): 35.0 Gy"
+  fx1_dmax_num: 15.4
+  fx3_dmax_num: 25.2
+  fx5_dmax_num: 35.0
+  hytec_update: false
+  hytec_summary: "—"
+  quantec_available: true
+  quantec_conv: "Mean < 34 Gy (5–20% Grade ≥ 3 acute esophagitis); V35Gy < 50%, V50Gy < 40%, V70Gy < 20% (< 30% Grade ≥ 2 acute esophagitis)."
+  ab_ref: 3.0
+  notes: "Ultra-central lung tumors abutting the esophagus carry elevated severe toxicity risk under ablative SBRT; consider more protracted regimens."
+
+- id: trachea-bronchus
+  organ: "Trachea & Large Bronchi"
+  region: thorax
+  region_label: "Thorax"
+  architecture: serial
+  arch_label: "Serial"
+  endpoint: "Stenosis / fistula / fatal airway toxicity"
+  tg101_vol: "< 4 cc"
+  fx1_tg101: "< 4 cc: 10.5 Gy · Dmax (≤ 0.035 cc): 20.2 Gy"
+  fx3_tg101: "< 4 cc: 15.0 Gy · Dmax (≤ 0.035 cc): 30.0 Gy"
+  fx5_tg101: "< 4 cc: 16.5 Gy · Dmax (≤ 0.035 cc): 40.0 Gy"
+  fx1_dmax_num: 20.2
+  fx3_dmax_num: 30.0
+  fx5_dmax_num: 40.0
+  hytec_update: false
+  hytec_summary: "—"
+  quantec_available: false
+  quantec_conv: "No dedicated QUANTEC table; conventional thoracic protocols typically restrict proximal bronchial tree per institutional standards."
+  ab_ref: 3.0
+  notes: "Critical in central lung SBRT (within 2 cm of the proximal bronchial tree); verify 4D respiratory excursion and steep dose fall-off."
+
+- id: great-vessels
+  organ: "Great Vessels (Aorta / Vena Cava / Pulmonary Artery)"
+  region: thorax
+  region_label: "Thorax"
+  architecture: serial
+  arch_label: "Serial"
+  endpoint: "Aneurysm / vessel wall rupture"
+  tg101_vol: "< 10 cc"
+  fx1_tg101: "< 10 cc: 31.0 Gy · Dmax (≤ 0.035 cc): 37.0 Gy"
+  fx3_tg101: "< 10 cc: 39.0 Gy · Dmax (≤ 0.035 cc): 45.0 Gy"
+  fx5_tg101: "< 10 cc: 47.0 Gy · Dmax (≤ 0.035 cc): 53.0 Gy"
+  fx1_dmax_num: 37.0
+  fx3_dmax_num: 45.0
+  fx5_dmax_num: 53.0
+  hytec_update: false
+  hytec_summary: "—"
+  quantec_available: false
+  quantec_conv: "No dedicated QUANTEC summary entry."
+  ab_ref: 3.0
+  notes: "Contour great vessels consistently including vessel wall; avoid hotspots > 105–110% directly inside the aortic wall."
+
+- id: ribs-chest-wall
+  organ: "Rib (TG-101) / Chest Wall"
+  region: thorax
+  region_label: "Thorax"
+  architecture: serial
+  arch_label: "Serial"
+  endpoint: "Chest wall pain / rib fracture (Grade ≥ 3)"
+  tg101_vol: "< 1 cc (Rib)"
+  fx1_tg101: "< 1 cc: 22.0 Gy · Dmax (≤ 0.035 cc): 30.0 Gy"
+  fx3_tg101: "< 1 cc: 28.8 Gy · Dmax (≤ 0.035 cc): 36.9 Gy"
+  fx5_tg101: "< 1 cc: 35.0 Gy · Dmax (≤ 0.035 cc): 43.0 Gy"
+  fx1_dmax_num: 30.0
+  fx3_dmax_num: 36.9
+  fx5_dmax_num: 43.0
+  hytec_update: false
+  hytec_summary: "—"
+  quantec_available: false
+  quantec_conv: "No dedicated QUANTEC summary entry."
+  ab_ref: 3.0
+  notes: "TG-101 Table III specifically labels this structure 'Rib' (< 1 cc). For peripheral lung SBRT abutting the chest wall, institutional protocols often track chest wall V30Gy < 30 cc alongside TG-101 rib limits."
+
+- id: liver
+  organ: "Liver (Normal Liver minus GTV)"
+  region: abdomen
+  region_label: "Abdomen"
+  architecture: parallel
+  arch_label: "Parallel"
+  endpoint: "Classic Radiation-Induced Liver Disease (RILD)"
+  tg101_vol: "Spare ≥ 700 cc"
+  fx1_tg101: "≥ 700 cc < 9.1 Gy"
+  fx3_tg101: "≥ 700 cc < 19.2 Gy (6.4 Gy/fx per 2012 Erratum)"
+  fx5_tg101: "≥ 700 cc < 21.0 Gy"
+  hytec_update: false
+  hytec_summary: "—"
+  quantec_available: true
+  quantec_conv: "Non-cirrhotic (metastatic): Mean < 30–32 Gy (< 5% RILD); < 42 Gy (< 50%). Child-Pugh A primary liver disease: Mean < 28 Gy (< 5% RILD)."
+  ab_ref: 3.0
+  notes: "3-fx TG-101 Table III value is 19.2 Gy (per-fraction dose corrected to 6.4 Gy/fx in 2012 Erratum; some clinics apply tighter Timmerman ~17.1 Gy or HyTEC liver constraints). Baseline Child-Pugh class strongly modifies safe tolerance."
+
+- id: renal-cortex
+  organ: "Renal Cortex / Bilateral Kidneys"
+  region: abdomen
+  region_label: "Abdomen"
+  architecture: parallel
+  arch_label: "Parallel"
+  endpoint: "Clinical renal dysfunction (Grade ≥ 3)"
+  tg101_vol: "Spare ≥ 200 cc"
+  fx1_tg101: "≥ 200 cc < 8.4 Gy"
+  fx3_tg101: "≥ 200 cc < 16.0 Gy (5.33 Gy/fx)"
+  fx5_tg101: "≥ 200 cc < 17.5 Gy"
+  hytec_update: false
+  hytec_summary: "—"
+  quantec_available: true
+  quantec_conv: "Bilateral kidneys: Mean < 15–18 Gy (< 5% dysfunction risk); V20Gy ≤ 32%; V28Gy ≤ 20%."
+  ab_ref: 3.0
+  notes: "3-fx TG-101 Table III value is 16.0 Gy (some institutional protocols use Timmerman's tighter 14.4 Gy). Confirm bilateral functional status and note TG-101 tracks renal hilum/vascular trunk separately."
+
+- id: stomach
+  organ: "Stomach"
+  region: abdomen
+  region_label: "Abdomen"
+  architecture: serial
+  arch_label: "Serial"
+  endpoint: "Ulceration / bleeding / perforation"
+  tg101_vol: "< 10 cc"
+  fx1_tg101: "< 10 cc: 11.2 Gy · Dmax (≤ 0.035 cc): 12.4 Gy"
+  fx3_tg101: "< 10 cc: 16.5 Gy · Dmax (≤ 0.035 cc): 22.2 Gy"
+  fx5_tg101: "< 10 cc: 18.0 Gy · Dmax (≤ 0.035 cc): 32.0 Gy"
+  fx1_dmax_num: 12.4
+  fx3_dmax_num: 22.2
+  fx5_dmax_num: 32.0
+  hytec_update: false
+  hytec_summary: "—"
+  quantec_available: true
+  quantec_conv: "Uniform whole-stomach irradiation < 45 Gy (QUANTEC Table 1 'D100% < 45 Gy', < 7% ulceration risk; do not interpret as allowing high partial-organ hotspots > 45–50 Gy)."
+  ab_ref: 3.0
+  notes: "Inter-fraction gastric filling varies markedly; standardized fasting protocols and daily CBCT/MR-guided verification are essential for upper-GI SBRT."
+
+- id: duodenum
+  organ: "Duodenum"
+  region: abdomen
+  region_label: "Abdomen"
+  architecture: serial
+  arch_label: "Serial"
+  endpoint: "Ulceration / bleeding / stricture"
+  tg101_vol: "< 5 cc (and < 10 cc)"
+  fx1_tg101: "< 5 cc: 11.2 Gy · < 10 cc: 9.0 Gy · Dmax (≤ 0.035 cc): 12.4 Gy"
+  fx3_tg101: "< 5 cc: 16.5 Gy · < 10 cc: 11.4 Gy · Dmax (≤ 0.035 cc): 22.2 Gy"
+  fx5_tg101: "< 5 cc: 18.0 Gy · < 10 cc: 12.5 Gy · Dmax (≤ 0.035 cc): 32.0 Gy"
+  fx1_dmax_num: 12.4
+  fx3_dmax_num: 22.2
+  fx5_dmax_num: 32.0
+  hytec_update: false
+  hytec_summary: "—"
+  quantec_available: false
+  quantec_conv: "Evaluated with upper-GI/small bowel constraints in conventional RT (typically respecting Dmax ≤ 50–55 Gy per protocol)."
+  ab_ref: 3.0
+  notes: "Primary dose-limiting OAR in pancreatic SBRT; daily image guidance (or online adaptive RT) is critical due to proximity to the pancreatic head."
+
+- id: small-bowel
+  organ: "Small Bowel (Jejunum / Ileum)"
+  region: abdomen
+  region_label: "Abdomen"
+  architecture: serial
+  arch_label: "Serial"
+  endpoint: "Enteritis / obstruction / perforation (Grade ≥ 3)"
+  tg101_vol: "< 5 cc"
+  fx1_tg101: "< 5 cc: 11.9 Gy · Dmax (≤ 0.035 cc): 15.4 Gy"
+  fx3_tg101: "< 5 cc: 17.7 Gy · Dmax (≤ 0.035 cc): 25.2 Gy"
+  fx5_tg101: "< 5 cc: 19.5 Gy · Dmax (≤ 0.035 cc): 35.0 Gy"
+  fx1_dmax_num: 15.4
+  fx3_dmax_num: 25.2
+  fx5_dmax_num: 35.0
+  hytec_update: false
+  hytec_summary: "—"
+  quantec_available: true
+  quantec_conv: "Individual bowel loops: V15Gy < 120 cc (< 10% acute Grade ≥ 3). Peritoneal cavity ('bowel bag'): V45Gy < 195 cc (< 10% acute Grade ≥ 3)."
+  ab_ref: 3.0
+  notes: "Contouring definition is essential in QUANTEC (Kavanagh 2010): never apply the V45Gy < 195 cc peritoneal-cavity limit to individual loops, or vice versa."
+
+- id: colon
+  organ: "Colon (Large Bowel)"
+  region: pelvis
+  region_label: "Pelvis"
+  architecture: serial
+  arch_label: "Serial"
+  endpoint: "Colitis / fistula / perforation"
+  tg101_vol: "< 20 cc"
+  fx1_tg101: "< 20 cc: 14.3 Gy · Dmax (≤ 0.035 cc): 18.4 Gy"
+  fx3_tg101: "< 20 cc: 24.0 Gy · Dmax (≤ 0.035 cc): 28.2 Gy"
+  fx5_tg101: "< 20 cc: 25.0 Gy · Dmax (≤ 0.035 cc): 38.0 Gy"
+  fx1_dmax_num: 18.4
+  fx3_dmax_num: 28.2
+  fx5_dmax_num: 38.0
+  hytec_update: false
+  hytec_summary: "—"
+  quantec_available: false
+  quantec_conv: "Evaluated alongside rectum/bowel bag in conventional pelvic RT."
+  ab_ref: 3.0
+  notes: "Monitor daily gas/stool displacement on CBCT during abdominopelvic SBRT."
+
+- id: rectum
+  organ: "Rectum"
+  region: pelvis
+  region_label: "Pelvis"
+  architecture: serial
+  arch_label: "Serial"
+  endpoint: "Proctitis / rectal bleeding / fistula (Grade ≥ 3)"
+  tg101_vol: "< 20 cc"
+  fx1_tg101: "< 20 cc: 14.3 Gy · Dmax (≤ 0.035 cc): 18.4 Gy"
+  fx3_tg101: "< 20 cc: 24.0 Gy · Dmax (≤ 0.035 cc): 28.2 Gy"
+  fx5_tg101: "< 20 cc: 25.0 Gy · Dmax (≤ 0.035 cc): 38.0 Gy"
+  fx1_dmax_num: 18.4
+  fx3_dmax_num: 28.2
+  fx5_dmax_num: 38.0
+  hytec_update: false
+  hytec_summary: "—"
+  quantec_available: true
+  quantec_conv: "Conventional prostate RT (< 10% Grade ≥ 3 late toxicity): V50Gy < 50% · V60Gy < 35% · V65Gy < 25% · V70Gy < 20% · V75Gy < 15%."
+  ab_ref: 3.0
+  notes: "Prostate SBRT trials (e.g., 36.25–40 Gy / 5 fx) often apply stricter anterior rectal wall D1cc / D0.03cc limits and hydrogel spacers where indicated."
+
+- id: bladder
+  organ: "Bladder (TG-101 Wall / QUANTEC Whole Organ)"
+  region: pelvis
+  region_label: "Pelvis"
+  architecture: serial
+  arch_label: "Serial / Mixed"
+  endpoint: "Cystitis / hematuria / contracture / fistula (Grade ≥ 3)"
+  tg101_vol: "< 15 cc (Bladder wall)"
+  fx1_tg101: "< 15 cc: 11.4 Gy · Dmax (≤ 0.035 cc): 18.4 Gy"
+  fx3_tg101: "< 15 cc: 16.8 Gy · Dmax (≤ 0.035 cc): 28.2 Gy"
+  fx5_tg101: "< 15 cc: 18.3 Gy · Dmax (≤ 0.035 cc): 38.0 Gy"
+  fx1_dmax_num: 18.4
+  fx3_dmax_num: 28.2
+  fx5_dmax_num: 38.0
+  hytec_update: false
+  hytec_summary: "—"
+  quantec_available: true
+  quantec_conv: "Whole bladder (conventional prostate RT, RTOG 0415 Grade ≥ 3): V65Gy < 50% · V70Gy < 35% · V75Gy < 25% · V80Gy < 15%."
+  ab_ref: 3.0
+  notes: "TG-101 Table III constrains bladder wall (< 15 cc), whereas QUANTEC prostate V65–V80 applies to whole bladder. Reproducible bladder filling at CT simulation and daily CBCT stabilizes DVH metrics."

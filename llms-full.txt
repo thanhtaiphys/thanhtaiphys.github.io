@@ -1,6 +1,6 @@
 # Thanh-Tai Duong, Ph.D. — Complete Verified Academic & Scientific Digest (`llms-full.txt`)
 
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 Canonical URL: https://thanhtaiduong.com/
 Wikidata Entity: https://www.wikidata.org/wiki/Q88214705
 ORCID: https://orcid.org/0000-0001-7276-8105
@@ -88,7 +88,8 @@ All software repositories below are hosted under https://github.com/thanhtaiphys
 7. **Interactive 3D Medical Physics Educational Laboratories Suite (v2026.12)** — https://thanhtaiduong.com/innovation/
    - Scope: 15 zero-install browser-based 3D WebGL / Canvas simulations (3D VMAT, 3D `egs_brachy`, 3D `177Lu-PSMA`, LINAC Anatomy, Farmer TG-51 Ion Chamber, 3D Monte Carlo Transport, 4D VMAT Gating, Multiscale Lu-177/Ac-225, Quantum AI QCNN, Proton Shielding, p-11B Fusion, Research Atlas, Phantom Viewer, Radiobiology TCP, BED/EQD2 Calculator). Synthetic phantoms only; zero PHI; educational/research disclaimer.
    - Archival Zenodo DOI: `10.5281/zenodo.25294923`.
-8. **Interactive Educational Protocol Calculators (Client-Side Web Workbenches, Not Medical Devices):**
+8. **Interactive Educational Protocol Calculators & Reference Explorers (Client-Side Web Workbenches, Not Medical Devices):**
+   - OAR Dose Constraints (22-organ AAPM TG-101, HyTEC CNS/Spine & QUANTEC lookup): https://thanhtaiduong.com/research/sbrt-conventional-oar-dose-constraints/
    - AAPM TG-142 vs. MPPG 8.b & TG-198 LINAC QA Tolerances: https://thanhtaiduong.com/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/
    - AAPM TG-51 vs. IAEA TRS-398 Photon Dosimetry Workbench: https://thanhtaiduong.com/research/aapm-tg51-iaea-trs398-dosimetry-workbench/
    - Brachytherapy & Radiotheranostics Decay, Air-Kerma & MIRD Calculator: https://thanhtaiduong.com/research/brachytherapy-radiotheranostics-decay-calculator/
