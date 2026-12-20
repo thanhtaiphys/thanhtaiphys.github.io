@@ -398,7 +398,14 @@ The three interactive 3D WebGL studios and five paper-backed demonstrations belo
       "operatingSystem": "Web Browser (WebGL)",
       "isAccessibleForFree": true,
       "url": "https://thanhtaiduong.com/3d-vmat/",
-      "author": { "@id": "https://thanhtaiduong.com/#person" }
+      "author": {
+        "@id": "https://thanhtaiduong.com/#person"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
     },
     {
       "@type": "SoftwareApplication",
@@ -408,7 +415,14 @@ The three interactive 3D WebGL studios and five paper-backed demonstrations belo
       "operatingSystem": "Web Browser (WebGL)",
       "isAccessibleForFree": true,
       "url": "https://thanhtaiduong.com/3d-brachy/",
-      "author": { "@id": "https://thanhtaiduong.com/#person" }
+      "author": {
+        "@id": "https://thanhtaiduong.com/#person"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
     },
     {
       "@type": "SoftwareApplication",
@@ -418,7 +432,14 @@ The three interactive 3D WebGL studios and five paper-backed demonstrations belo
       "operatingSystem": "Web Browser (WebGL)",
       "isAccessibleForFree": true,
       "url": "https://thanhtaiduong.com/3d-rpt/",
-      "author": { "@id": "https://thanhtaiduong.com/#person" }
+      "author": {
+        "@id": "https://thanhtaiduong.com/#person"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
     }
   ]
 }

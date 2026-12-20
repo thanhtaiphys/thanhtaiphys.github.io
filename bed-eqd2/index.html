@@ -17,63 +17,71 @@
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Interactive BED & EQD2 Calculator (EBRT + HDR Brachytherapy, GEC-ESTRO)",
-    "applicationCategory": "EducationalApplication",
-    "operatingSystem": "Web Browser",
-    "url": "https://thanhtaiduong.com/bed-eqd2/",
-    "author": {
-      "@id": "https://thanhtaiduong.com/#person",
-      "@type": "Person",
-      "name": "Thanh-Tai Duong, Ph.D.",
-      "url": "https://thanhtaiduong.com/",
-      "sameAs": [
-        "https://orcid.org/0000-0001-7276-8105",
-        "https://openalex.org/A5063326025",
-        "https://www.semanticscholar.org/author/Thanh-Tai-Duong/2189581273"
-      ]
-    },
-    "description": "Free client-side Linear-Quadratic BED and EQD2 calculator supporting combined EBRT plus HDR brachytherapy summation per GEC-ESTRO conventions, OAR EQD2_3 tracking, and exact isoeffective fractionation conversion.",
-    "isAccessibleForFree": true,
-    "isPartOf": {
-      "@type": "SoftwareSourceCode",
-      "name": "Interactive 3D Medical Physics Educational Laboratories",
-      "url": "https://thanhtaiduong.com/innovation/",
-      "identifier": "https://doi.org/10.5281/zenodo.25294923"
-    }
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "How are BED and EQD2 calculated using the Linear-Quadratic (LQ) model?",
-        "acceptedAnswer": {
-          "text": "For a fractionation schedule delivering n fractions of physical dose d (Gy) with tissue alpha/beta ratio (Gy), Biologically Effective Dose is BED = n * d * (1 + d / (alpha/beta)), and Equivalent Dose in 2 Gy fractions is EQD2 = BED / (1 + 2 / (alpha/beta)) = n * d * ((d + alpha/beta) / (2 + alpha/beta))."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How do you sum EBRT and HDR brachytherapy doses in EQD2 under GEC-ESTRO recommendations?",
-        "acceptedAnswer": {
-          "text": "Under GEC-ESTRO guidelines for cervical cancer, external-beam radiotherapy (EBRT) and high-dose-rate (HDR) brachytherapy doses are converted independently into EQD2 using alpha/beta = 10 Gy for HR-CTV target volumes and alpha/beta = 3 Gy for late-responding organs at risk (bladder, rectum, sigmoid), then summed linearly: EQD2_total = EQD2_EBRT + EQD2_HDR."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What are the limitations of the standard Linear-Quadratic model at very high doses per fraction?",
-        "acceptedAnswer": {
-          "text": "Above roughly 10-12 Gy per fraction (such as ultra-hypofractionated SBRT or single-fraction SRS), the standard LQ model may overestimate cell kill compared with linear-quadratic-linear (LQ-L) or universal survival curve models and does not capture vascular or immune mechanisms. All calculations on this page are strictly educational and must never replace clinical judgment."
-        }
-      }
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Interactive BED & EQD2 Calculator (EBRT + HDR Brachytherapy, GEC-ESTRO)",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web Browser",
+  "url": "https://thanhtaiduong.com/bed-eqd2/",
+  "author": {
+    "@id": "https://thanhtaiduong.com/#person",
+    "@type": "Person",
+    "name": "Thanh-Tai Duong, Ph.D.",
+    "url": "https://thanhtaiduong.com/",
+    "sameAs": [
+      "https://orcid.org/0000-0001-7276-8105",
+      "https://openalex.org/A5063326025",
+      "https://www.semanticscholar.org/author/Thanh-Tai-Duong/2189581273"
     ]
+  },
+  "description": "Free client-side Linear-Quadratic BED and EQD2 calculator supporting combined EBRT plus HDR brachytherapy summation per GEC-ESTRO conventions, OAR EQD2_3 tracking, and exact isoeffective fractionation conversion.",
+  "isAccessibleForFree": true,
+  "isPartOf": {
+    "@type": "SoftwareSourceCode",
+    "name": "Interactive 3D Medical Physics Educational Laboratories",
+    "url": "https://thanhtaiduong.com/innovation/",
+    "identifier": "https://doi.org/10.5281/zenodo.25294923"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
   }
-  </script>
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How are BED and EQD2 calculated using the Linear-Quadratic (LQ) model?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a fractionation schedule delivering n fractions of physical dose d (Gy) with tissue alpha/beta ratio (Gy), Biologically Effective Dose is BED = n * d * (1 + d / (alpha/beta)), and Equivalent Dose in 2 Gy fractions is EQD2 = BED / (1 + 2 / (alpha/beta)) = n * d * ((d + alpha/beta) / (2 + alpha/beta))."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you sum EBRT and HDR brachytherapy doses in EQD2 under GEC-ESTRO recommendations?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Under GEC-ESTRO guidelines for cervical cancer, external-beam radiotherapy (EBRT) and high-dose-rate (HDR) brachytherapy doses are converted independently into EQD2 using alpha/beta = 10 Gy for HR-CTV target volumes and alpha/beta = 3 Gy for late-responding organs at risk (bladder, rectum, sigmoid), then summed linearly: EQD2_total = EQD2_EBRT + EQD2_HDR."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the limitations of the standard Linear-Quadratic model at very high doses per fraction?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Above roughly 10-12 Gy per fraction (such as ultra-hypofractionated SBRT or single-fraction SRS), the standard LQ model may overestimate cell kill compared with linear-quadratic-linear (LQ-L) or universal survival curve models and does not capture vascular or immune mechanisms. All calculations on this page are strictly educational and must never replace clinical judgment."
+      }
+    }
+  ]
+}
+</script>
   <style>
     :root {
       --bg: #0b1120; --panel: #111a2e; --card: #16223b; --border: #243454;

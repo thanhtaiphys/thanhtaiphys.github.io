@@ -329,9 +329,15 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
       "name": "Innovation & Scientific Tools — Interactive 3D Medical Physics Labs",
       "description": "Open-access browser-based 3D WebGL studios, peer-reviewed medical physics laboratories, and open-source software repositories by Thanh-Tai Duong, Ph.D.",
       "inLanguage": "en-US",
-      "author": { "@id": "https://thanhtaiduong.com/#person" },
-      "isPartOf": { "@id": "https://thanhtaiduong.com/#website" },
-      "mainEntity": { "@id": "https://thanhtaiduong.com/innovation/#software-suite" }
+      "author": {
+        "@id": "https://thanhtaiduong.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://thanhtaiduong.com/#website"
+      },
+      "mainEntity": {
+        "@id": "https://thanhtaiduong.com/innovation/#software-suite"
+      }
     },
     {
       "@type": "SoftwareSourceCode",
@@ -341,27 +347,212 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
       "identifier": "https://doi.org/10.5281/zenodo.25294923",
       "sameAs": "https://zenodo.org/records/25294923",
       "codeRepository": "https://github.com/thanhtaiphys/thanhtaiphys.github.io",
-      "programmingLanguage": ["JavaScript", "HTML5", "WebGL", "Three.js", "Python"],
+      "programmingLanguage": [
+        "JavaScript",
+        "HTML5",
+        "WebGL",
+        "Three.js",
+        "Python"
+      ],
       "runtimePlatform": "Web Browser (Client-Side)",
       "isAccessibleForFree": true,
-      "author": { "@id": "https://thanhtaiduong.com/#person" },
+      "author": {
+        "@id": "https://thanhtaiduong.com/#person"
+      },
       "hasPart": [
-        { "@type": "WebApplication", "name": "3D VMAT Radiotherapy Studio", "url": "https://thanhtaiduong.com/3d-vmat/" },
-        { "@type": "WebApplication", "name": "3D HDR Brachytherapy & Pelvic Anatomy (egs_brachy)", "url": "https://thanhtaiduong.com/3d-brachy/" },
-        { "@type": "WebApplication", "name": "3D 177Lu-PSMA-617 Personalized Radiotheranostics", "url": "https://thanhtaiduong.com/3d-rpt/" },
-        { "@type": "WebApplication", "name": "Interactive Exploded-View Medical LINAC Anatomy", "url": "https://thanhtaiduong.com/linac-anatomy/" },
-        { "@type": "WebApplication", "name": "Dynamic Farmer Ionization Chamber & AAPM TG-51", "url": "https://thanhtaiduong.com/ion-chamber/" },
-        { "@type": "WebApplication", "name": "3D Monte Carlo Particle Transport Sandbox", "url": "https://thanhtaiduong.com/mc-3d/" },
-        { "@type": "WebApplication", "name": "Aneutronic Proton-Boron-11 Fusion Lawson Criterion Lab", "url": "https://thanhtaiduong.com/pb11-fusion/" },
-        { "@type": "WebApplication", "name": "Tri-Planar Synthetic Phantom CT & Isodose Overlay Viewer", "url": "https://thanhtaiduong.com/phantom-viewer/" },
-        { "@type": "WebApplication", "name": "Multilayer Proton, LEO Satellite Shielding & Cyclotron 18F Lab", "url": "https://thanhtaiduong.com/proton-shielding/" },
-        { "@type": "WebApplication", "name": "4-Qubit Quantum CNN Explorer & MRI Data-Leakage Audit Lab", "url": "https://thanhtaiduong.com/quantum-ai/" },
-        { "@type": "WebApplication", "name": "Clinical Radiobiology Lab: Poisson-LQ TCP, EBRT+TRT & Hypofractionation", "url": "https://thanhtaiduong.com/radiobiology-tcp/" },
-        { "@type": "WebApplication", "name": "Interactive 10-Year Research Atlas (2016-2026)", "url": "https://thanhtaiduong.com/research-atlas/" },
-        { "@type": "WebApplication", "name": "Multiscale Lu-177 vs Ac-225 Dosimetry", "url": "https://thanhtaiduong.com/rpt-multiscale/" },
-        { "@type": "WebApplication", "name": "Dynamic 120-Leaf MLC & VMAT 4D Delivery", "url": "https://thanhtaiduong.com/vmat-4d/" },
-        { "@type": "WebApplication", "name": "Interactive BED & EQD2 Calculator (EBRT + HDR Brachytherapy)", "url": "https://thanhtaiduong.com/bed-eqd2/" },
-        { "@type": "WebApplication", "name": "Global Radiotherapy Equipment & Medical Physics Workforce Planner (2025-2045)", "url": "https://thanhtaiduong.com/rt-workforce-planner/", "identifier": "https://doi.org/10.5281/zenodo.25363513" }
+        {
+          "@type": "WebApplication",
+          "name": "3D VMAT Radiotherapy Studio",
+          "url": "https://thanhtaiduong.com/3d-vmat/",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Web Browser"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "3D HDR Brachytherapy & Pelvic Anatomy (egs_brachy)",
+          "url": "https://thanhtaiduong.com/3d-brachy/",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Web Browser"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "3D 177Lu-PSMA-617 Personalized Radiotheranostics",
+          "url": "https://thanhtaiduong.com/3d-rpt/",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Web Browser"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "Interactive Exploded-View Medical LINAC Anatomy",
+          "url": "https://thanhtaiduong.com/linac-anatomy/",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Web Browser"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "Dynamic Farmer Ionization Chamber & AAPM TG-51",
+          "url": "https://thanhtaiduong.com/ion-chamber/",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Web Browser"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "3D Monte Carlo Particle Transport Sandbox",
+          "url": "https://thanhtaiduong.com/mc-3d/",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Web Browser"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "Aneutronic Proton-Boron-11 Fusion Lawson Criterion Lab",
+          "url": "https://thanhtaiduong.com/pb11-fusion/",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Web Browser"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "Tri-Planar Synthetic Phantom CT & Isodose Overlay Viewer",
+          "url": "https://thanhtaiduong.com/phantom-viewer/",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Web Browser"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "Multilayer Proton, LEO Satellite Shielding & Cyclotron 18F Lab",
+          "url": "https://thanhtaiduong.com/proton-shielding/",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Web Browser"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "4-Qubit Quantum CNN Explorer & MRI Data-Leakage Audit Lab",
+          "url": "https://thanhtaiduong.com/quantum-ai/",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Web Browser"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "Clinical Radiobiology Lab: Poisson-LQ TCP, EBRT+TRT & Hypofractionation",
+          "url": "https://thanhtaiduong.com/radiobiology-tcp/",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Web Browser"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "Interactive 10-Year Research Atlas (2016-2026)",
+          "url": "https://thanhtaiduong.com/research-atlas/",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Web Browser"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "Multiscale Lu-177 vs Ac-225 Dosimetry",
+          "url": "https://thanhtaiduong.com/rpt-multiscale/",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Web Browser"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "Dynamic 120-Leaf MLC & VMAT 4D Delivery",
+          "url": "https://thanhtaiduong.com/vmat-4d/",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Web Browser"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "Interactive BED & EQD2 Calculator (EBRT + HDR Brachytherapy)",
+          "url": "https://thanhtaiduong.com/bed-eqd2/",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Web Browser"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "Global Radiotherapy Equipment & Medical Physics Workforce Planner (2025-2045)",
+          "url": "https://thanhtaiduong.com/rt-workforce-planner/",
+          "identifier": "https://doi.org/10.5281/zenodo.25363513",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Web Browser"
+        }
       ]
     },
     {
@@ -372,13 +563,25 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
       "identifier": "https://doi.org/10.5281/zenodo.25294539",
       "programmingLanguage": "Python",
       "license": "https://opensource.org/licenses/MIT",
-      "author": { "@id": "https://thanhtaiduong.com/#person" }
+      "author": {
+        "@id": "https://thanhtaiduong.com/#person"
+      }
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://thanhtaiduong.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Innovation & Scientific Tools", "item": "https://thanhtaiduong.com/innovation/" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://thanhtaiduong.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Innovation & Scientific Tools",
+          "item": "https://thanhtaiduong.com/innovation/"
+        }
       ]
     },
     {

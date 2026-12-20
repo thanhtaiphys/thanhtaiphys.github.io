@@ -35,9 +35,14 @@
     "name": "Interactive 3D Medical Physics Educational Laboratories",
     "url": "https://thanhtaiduong.com/innovation/",
     "identifier": "https://doi.org/10.5281/zenodo.25294923"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
   }
 }
-  </script>
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,6 +52,7 @@
       "@type": "Question",
       "name": "What is a Farmer ionization chamber and why is 0.6 cm3 the reference dosimetry standard?",
       "acceptedAnswer": {
+        "@type": "Answer",
         "text": "A Farmer cylindrical ionization chamber is a vented 0.6 cm3 thimble cavity detector with a graphite or waterproof wall, a central aluminum or graphite collecting electrode, and a guard ring that defines the active air volume and suppresses stem leakage. It is the clinical reference detector recommended in AAPM TG-51 and IAEA TRS-398 for calibrating megavoltage LINAC photon and electron beams in water."
       }
     },
@@ -54,6 +60,7 @@
       "@type": "Question",
       "name": "How is the temperature-pressure correction factor k_TP (P_TP) calculated in AAPM TG-51?",
       "acceptedAnswer": {
+        "@type": "Answer",
         "text": "Because a Farmer chamber cavity is vented to ambient room air, air density varies with temperature T (in degrees Celsius) and atmospheric pressure P (in kPa). AAPM TG-51 defines P_TP = ((273.15 + T) / 295.15) * (101.33 / P), normalizing the measured charge to standard reference conditions of 22.0 C and 101.33 kPa."
       }
     },
@@ -61,6 +68,7 @@
       "@type": "Question",
       "name": "Why do AAPM TG-51 and IAEA TRS-398 require ion recombination (P_ion) and polarity (P_pol) corrections?",
       "acceptedAnswer": {
+        "@type": "Answer",
         "text": "In pulsed LINAC radiation beams, some electron-ion pairs recombine before reaching the electrodes unless corrected by the two-voltage ion recombination factor P_ion (k_s in IAEA TRS-398). Measuring charge at both positive and negative polarizing voltages yields P_pol (k_pol) to account for polarity-dependent signal offsets."
       }
     }
