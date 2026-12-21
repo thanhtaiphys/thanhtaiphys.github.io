@@ -38,7 +38,7 @@ description: "Interactive 22-OAR dose constraints lookup comparing AAPM TG-101 S
 
 <p>Selecting the wrong constraint framework—or mixing up serial maximum-volume limits with parallel minimum-spared-volume limits—is one of the most common pitfalls in radiotherapy plan evaluation. The table below summarizes the scope and key physics definitions of the three foundational standards:</p>
 
-<div class="oar-simple-wrap">
+<div class="oar-simple-wrap" tabindex="0" role="region" aria-label="Comparing AAPM TG-101, HyTEC, and QUANTEC">
   <table class="oar-simple-table">
     <thead>
       <tr>
@@ -244,6 +244,56 @@ description: "Interactive 22-OAR dose constraints lookup comparing AAPM TG-101 S
   </div>
 </div>
 
+<h3 id="oar-parallel-brain">3B. Parallel OAR Spared-Volume (TG-101) &amp; Brain SRS Radionecrosis Risk (HyTEC) Checker</h3>
+
+<p class="oar-lead">Check <strong>parallel OAR spared volumes</strong> (minimum volume remaining <em>below</em> the AAPM TG-101 Table III / 2012 Erratum threshold) or estimate <strong>HyTEC Brain+GTV radionecrosis risk</strong> (Milano et al., 2021) for 1-, 3-, and 5-fraction brain SRS/fSRS:</p>
+
+<div class="oar-checker-card" role="region" aria-label="Parallel OAR and Brain SRS Risk Checker">
+  <div class="oar-checker-grid">
+    <label class="oar-field">
+      <span>Evaluation Mode</span>
+      <select id="pb-mode">
+        <option value="brain-1fx" selected>Brain SRS 1 Fx — V12Gy (Brain+GTV, HyTEC)</option>
+        <option value="brain-3fx">Brain fSRS 3 Fx — V20Gy (Brain+GTV, HyTEC)</option>
+        <option value="brain-5fx">Brain fSRS 5 Fx — V24Gy (Brain+GTV, HyTEC)</option>
+        <option value="lung-basic">Lungs Combined — Basic Function (TG-101 ≥ 1500 cc)</option>
+        <option value="lung-pneum">Lungs Combined — Pneumonitis (TG-101 ≥ 1000 cc)</option>
+        <option value="liver">Liver (Normal minus GTV) — RILD (TG-101 ≥ 700 cc)</option>
+        <option value="kidney">Renal Cortex (Bilateral) — Function (TG-101 ≥ 200 cc)</option>
+      </select>
+    </label>
+
+    <label class="oar-field" id="pb-fx-wrap" hidden>
+      <span>SBRT Regimen (Parallel OAR)</span>
+      <select id="pb-fx">
+        <option value="1">1 Fraction</option>
+        <option value="3" selected>3 Fractions</option>
+        <option value="5">5 Fractions</option>
+      </select>
+    </label>
+
+    <label class="oar-field">
+      <span id="pb-val-label">Brain+GTV Volume Receiving ≥ 12 Gy (cc)</span>
+      <input id="pb-val" type="number" min="0" max="5000" step="0.5" value="8.5">
+    </label>
+  </div>
+
+  <div id="pb-results" class="oar-checker-out" aria-live="polite">
+    <div class="oar-kpi-grid">
+      <div class="oar-kpi">
+        <span class="oar-kpi-label">Reference Threshold</span>
+        <strong class="oar-kpi-val" id="pb-ref">V12Gy: 5 / 10 / &gt;15 cc</strong>
+      </div>
+      <div class="oar-kpi">
+        <span class="oar-kpi-label">Educational Risk / Status</span>
+        <strong class="oar-kpi-val oar-status-warn" id="pb-status">~10%–15% Symptomatic RN Risk</strong>
+      </div>
+    </div>
+    <p class="oar-checker-detail" id="pb-detail">For 1-fraction brain metastasis SRS (Milano et al., HyTEC 2021, brain plus target [GTV]), V12Gy = 8.5 cc falls in the 5–10 cc (~10%–15% risk) symptomatic radionecrosis tier. Always review prior WBRT history and institutional Brain-minus-GTV vs. Brain+GTV rules.</p>
+    <p class="oar-checker-caveat"><strong>Clinical Modifiers Notice:</strong> All HyTEC brain SRS/fSRS risk tiers and AAPM TG-101 parallel spared-volume thresholds assume <em>de novo</em> treatment without prior overlapping irradiation (prior WBRT/RT significantly elevates risk), consistent contouring definitions (Brain+GTV vs. Brain−GTV), and adequate baseline organ reserve (e.g., Child-Pugh class, pulmonary/renal function). Always defer to the attending Radiation Oncologist and QMP.</p>
+  </div>
+</div>
+
 ---
 
 <h2 id="clinical-pitfalls">4. Five High-Yield Clinical Physics Pitfalls in OAR Plan Evaluation</h2>
@@ -291,7 +341,7 @@ description: "Interactive 22-OAR dose constraints lookup comparing AAPM TG-101 S
 
 <h2 id="primary-sources">6. Verified Primary Literature, Calculators &amp; Open-Source Tools</h2>
 
-<div class="oar-simple-wrap">
+<div class="oar-simple-wrap" tabindex="0" role="region" aria-label="Verified Primary Literature and DOIs">
   <table class="oar-simple-table">
     <thead>
       <tr>
@@ -308,7 +358,7 @@ description: "Interactive 22-OAR dose constraints lookup comparing AAPM TG-101 S
       </tr>
       <tr>
         <td><strong>AAPM TG-101 Erratum (2012)</strong></td>
-        <td>Benedict SH, Yenice KM, Followill D, et al. Erratum: "Stereotactic body radiation therapy: The report of AAPM Task Group 101" [<em>Med. Phys.</em> 37, 4078–4101 (2010)]. <em>Med Phys.</em> 2012;39(1):563.</td>
+        <td>Benedict SH, Yenice KM, Followill D, et al. Erratum: Correction to stereotactic body radiation therapy: The report from the Task Group 101. <em>Med Phys.</em> 2012;39(1):563.</td>
         <td><a href="https://doi.org/10.1118/1.3671956" target="_blank" rel="noopener"><code>10.1118/1.3671956</code></a></td>
       </tr>
       <tr>
@@ -341,12 +391,18 @@ description: "Interactive 22-OAR dose constraints lookup comparing AAPM TG-101 S
         <td>Sahgal A, Chang JH, Ma L, et al. Spinal Cord Dose Tolerance to Stereotactic Body Radiation Therapy. <em>Int J Radiat Oncol Biol Phys.</em> 2021;110(1):124–136.</td>
         <td><a href="https://doi.org/10.1016/j.ijrobp.2019.09.038" target="_blank" rel="noopener"><code>10.1016/j.ijrobp.2019.09.038</code></a></td>
       </tr>
+      <tr>
+        <td><strong>Timmerman Tables (2022)</strong></td>
+        <td>Timmerman R. A story of hypofractionation and the table on the wall. <em>Int J Radiat Oncol Biol Phys.</em> 2022;112(1):4–21.</td>
+        <td><a href="https://doi.org/10.1016/j.ijrobp.2021.09.027" target="_blank" rel="noopener"><code>10.1016/j.ijrobp.2021.09.027</code></a></td>
+      </tr>
     </tbody>
   </table>
 </div>
 
 ### Companion Educational Medical Physics Calculators &amp; Labs
 
+- **SBRT Plan Quality &amp; Conformity (RTOG 0813 / 0915):** [SBRT Plan Quality Calculator (R<sub>50%</sub>, D<sub>2cm</sub> Linear Interpolation, Paddick CI &amp; Gradient Index)](/research/sbrt-plan-quality-rtog-0813-0915-paddick-calculator/)
 - **Radiobiology (BED / EQD2 / Gap Compensation):** [BED, EQD2, EBRT-HDR Boost &amp; Gap Compensation Calculator](/research/bed-eqd2-gap-compensation-radiobiology-calculator/) · [Visual BED-EQD2 Lab](/bed-eqd2/) · `pip install radiobio-plan-eval` ([PyPI](https://pypi.org/project/radiobio-plan-eval/))
 - **LINAC QA (TG-142 / TG-198 / MPPG 8.b):** [Interactive LINAC QA Tolerance &amp; Action Explorer](/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/) · [3D LINAC Head Anatomy](/linac-anatomy/)
 - **Reference Dosimetry (TG-51 ↔ TRS-398):** [AAPM TG-51 vs. IAEA TRS-398 Dosimetry Calculator](/research/aapm-tg51-iaea-trs398-dosimetry-workbench/) · [Interactive 3D Farmer Chamber Lab](/ion-chamber/)
@@ -362,7 +418,7 @@ description: "Interactive 22-OAR dose constraints lookup comparing AAPM TG-101 S
     </div>
   </div>
   <p class="oar-cite-apa" id="oar-apa-txt">Duong, T.-T. (2026). <em>OAR Dose Constraints: Interactive AAPM TG-101, HyTEC &amp; QUANTEC Reference Lookup</em> [Interactive web reference]. ThanhTaiDuong.com. https://thanhtaiduong.com/research/sbrt-conventional-oar-dose-constraints/</p>
-  <pre class="oar-cite-bib" id="oar-bib-txt">@misc{duong2026oarconstraints,
+  <pre class="oar-cite-bib" id="oar-bib-txt" tabindex="0">@misc{duong2026oarconstraints,
   author = {Duong, Thanh-Tai},
   title  = {OAR Dose Constraints: Interactive AAPM TG-101, HyTEC and QUANTEC Lookup},
   year   = {2026},
@@ -734,6 +790,112 @@ description: "Interactive 22-OAR dose constraints lookup comparing AAPM TG-101 S
   if (chkAb) { chkAb.addEventListener("input", function () { updateChecker(false); }); }
   updateChecker(false);
 
+  var PARALLEL_REF = {
+    "lung-basic": { name: "Lungs Combined (Basic Function)", minVol: 1500, d: { 1: 7.0, 3: 11.6, 5: 12.5 }, note: "AAPM TG-101 Table III & 2012 Erratum (3-fx 11.6 Gy = 3.87 Gy/fx)" },
+    "lung-pneum": { name: "Lungs Combined (Pneumonitis)", minVol: 1000, d: { 1: 7.4, 3: 12.4, 5: 13.5 }, note: "AAPM TG-101 Table III & 2012 Erratum (3-fx 12.4 Gy = 4.13 Gy/fx)" },
+    "liver": { name: "Liver (Normal minus GTV)", minVol: 700, d: { 1: 9.1, 3: 19.2, 5: 21.0 }, note: "AAPM TG-101 Table III & 2012 Erratum (3-fx 19.2 Gy = 6.4 Gy/fx)" },
+    "kidney": { name: "Renal Cortex (Bilateral)", minVol: 200, d: { 1: 8.4, 3: 16.0, 5: 17.5 }, note: "AAPM TG-101 Table III (3-fx 16.0 Gy = 5.33 Gy/fx)" }
+  };
+  var pbMode = document.getElementById("pb-mode");
+  var pbFxWrap = document.getElementById("pb-fx-wrap");
+  var pbFx = document.getElementById("pb-fx");
+  var pbValLbl = document.getElementById("pb-val-label");
+  var pbVal = document.getElementById("pb-val");
+  var pbRef = document.getElementById("pb-ref");
+  var pbStatus = document.getElementById("pb-status");
+  var pbDetail = document.getElementById("pb-detail");
+
+  function updatePb(modeChanged) {
+    if (!pbMode || !pbVal) { return; }
+    var m = pbMode.value;
+    var isBrain = m.indexOf("brain-") === 0;
+    if (pbFxWrap) { pbFxWrap.hidden = isBrain; }
+    var fx = parseInt(pbFx ? pbFx.value : "3", 10) || 3;
+    if (modeChanged) {
+      if (m === "brain-1fx") { pbVal.value = "8.5"; }
+      else if (m === "brain-3fx" || m === "brain-5fx") { pbVal.value = "18.0"; }
+      else if (m === "lung-basic") { pbVal.value = "1650"; }
+      else if (m === "lung-pneum") { pbVal.value = "1200"; }
+      else if (m === "liver") { pbVal.value = "850"; }
+      else { pbVal.value = "240"; }
+    }
+    var raw = (pbVal.value || "").trim();
+    var v = parseFloat(raw);
+    pbStatus.classList.remove("oar-status-ok", "oar-status-warn", "oar-status-alert", "oar-status-neutral");
+
+    if (isBrain) {
+      var metric = m === "brain-1fx" ? "V12Gy" : (m === "brain-3fx" ? "V20Gy" : "V24Gy");
+      var fxLbl = m === "brain-1fx" ? "1-fraction" : (m === "brain-3fx" ? "3-fraction" : "5-fraction");
+      var doseLbl = m === "brain-1fx" ? "12 Gy" : (m === "brain-3fx" ? "20 Gy" : "24 Gy");
+      pbValLbl.textContent = "Brain+GTV Volume Receiving \u2265 " + doseLbl + " (cc)";
+      pbRef.textContent = m === "brain-1fx" ? "V12Gy: 5 / 10 / >15 cc" : metric + ": < 20 cc (<10%) \u00b7 ~30 cc (~20%)";
+      if (raw === "" || !isFinite(v) || v < 0) {
+        pbStatus.textContent = "Enter Volume >= 0 cc";
+        pbStatus.classList.add("oar-status-neutral");
+        pbDetail.textContent = "Enter a non-negative Brain+GTV volume (cc) to inspect HyTEC (Milano et al., 2021) radionecrosis risk tiers.";
+        return;
+      }
+      if (m === "brain-1fx") {
+        if (v < 5) {
+          pbStatus.textContent = "< 10% Symptomatic RN Risk";
+          pbStatus.classList.add("oar-status-ok");
+          pbDetail.textContent = "For 1-fraction brain metastasis SRS (Milano et al., HyTEC 2021, brain plus target [GTV]), V12Gy = " + v.toFixed(1) + " cc is below the 5 cc (~10% symptomatic radionecrosis) reference tier. Always review prior WBRT history and institutional Brain-minus-GTV vs. Brain+GTV rules.";
+        } else if (v <= 10) {
+          pbStatus.textContent = "~10%\u201315% Symptomatic RN Risk";
+          pbStatus.classList.add("oar-status-warn");
+          pbDetail.textContent = "For 1-fraction brain metastasis SRS (Milano et al., HyTEC 2021, brain plus target [GTV]), V12Gy = " + v.toFixed(1) + " cc falls in the 5\u201310 cc (~10%\u201315% risk) symptomatic radionecrosis tier. Always review prior WBRT history and institutional Brain-minus-GTV vs. Brain+GTV rules.";
+        } else if (v <= 15) {
+          pbStatus.textContent = "~15%\u201320% Symptomatic RN Risk";
+          pbStatus.classList.add("oar-status-warn");
+          pbDetail.textContent = "For 1-fraction brain metastasis SRS (Milano et al., HyTEC 2021, brain plus target [GTV]), V12Gy = " + v.toFixed(1) + " cc falls in the 10\u201315 cc (~15%\u201320% risk) symptomatic radionecrosis tier; multifraction SRS is often considered in clinical practice.";
+        } else {
+          pbStatus.textContent = "~20%+ Symptomatic RN Risk Tier";
+          pbStatus.classList.add("oar-status-alert");
+          pbDetail.textContent = "For 1-fraction brain metastasis SRS (Milano et al., HyTEC 2021, brain plus target [GTV]), V12Gy = " + v.toFixed(1) + " cc exceeds 15 cc (~20%+ symptomatic radionecrosis risk tier). Review fractionated SRS options and institutional protocols.";
+        }
+      } else {
+        if (v < 20) {
+          pbStatus.textContent = "< 10% Any RN/Edema (< 4% Resection)";
+          pbStatus.classList.add("oar-status-ok");
+          pbDetail.textContent = "For " + fxLbl + " fSRS (Milano et al., HyTEC 2021, brain plus target [GTV]), " + metric + " = " + v.toFixed(1) + " cc is below 20 cc (< 10% risk of any necrosis/edema and < 4% resection-requiring necrosis).";
+        } else if (v < 30) {
+          pbStatus.textContent = "~10%\u201320% RN/Edema Risk";
+          pbStatus.classList.add("oar-status-warn");
+          pbDetail.textContent = "For " + fxLbl + " fSRS (Milano et al., HyTEC 2021, brain plus target [GTV]), " + metric + " = " + v.toFixed(1) + " cc falls in the 20\u201330 cc (~10%\u201320% risk) edema/radionecrosis tier.";
+        } else {
+          pbStatus.textContent = "~20%+ RN/Edema Risk Tier";
+          pbStatus.classList.add("oar-status-alert");
+          pbDetail.textContent = "For " + fxLbl + " fSRS (Milano et al., HyTEC 2021, brain plus target [GTV]), " + metric + " = " + v.toFixed(1) + " cc reaches or exceeds 30 cc (~20%+ risk tier). Defer to attending physician and QMP review.";
+        }
+      }
+      return;
+    }
+
+    var pRec = PARALLEL_REF[m];
+    var thresh = pRec.d[fx];
+    pbValLbl.textContent = "Spared Volume Below " + thresh.toFixed(1) + " Gy (cc)";
+    pbRef.textContent = "\u2265 " + pRec.minVol + " cc < " + thresh.toFixed(1) + " Gy (" + fx + " fx)";
+    if (raw === "" || !isFinite(v) || v < 0) {
+      pbStatus.textContent = "Enter Spared Volume (cc)";
+      pbStatus.classList.add("oar-status-neutral");
+      pbDetail.textContent = "Enter the healthy organ volume (cc) receiving less than " + thresh.toFixed(1) + " Gy in " + fx + " fraction" + (fx > 1 ? "s" : "") + ".";
+      return;
+    }
+    if (v >= pRec.minVol) {
+      pbStatus.textContent = "Meets Spared-Volume Goal (\u2265 " + pRec.minVol + " cc)";
+      pbStatus.classList.add("oar-status-ok");
+      pbDetail.textContent = "For " + pRec.name + " in " + fx + " fraction" + (fx > 1 ? "s" : "") + ", sparing " + v.toFixed(1) + " cc below " + thresh.toFixed(1) + " Gy meets the TG-101 minimum spared-volume reference (\u2265 " + pRec.minVol + " cc; " + pRec.note + "). Always verify baseline organ reserve (e.g., Child-Pugh / pulmonary function) and institutional protocols.";
+    } else {
+      pbStatus.textContent = "Below Spared-Volume Goal (< " + pRec.minVol + " cc)";
+      pbStatus.classList.add("oar-status-alert");
+      pbDetail.textContent = "For " + pRec.name + " in " + fx + " fraction" + (fx > 1 ? "s" : "") + ", sparing " + v.toFixed(1) + " cc below " + thresh.toFixed(1) + " Gy is below the TG-101 minimum spared-volume reference (\u2265 " + pRec.minVol + " cc; " + pRec.note + "). Always verify baseline organ reserve, dose fall-off, motion management, and institutional protocols with the radiation oncologist and QMP.";
+    }
+  }
+  if (pbMode) { pbMode.addEventListener("change", function () { updatePb(true); }); }
+  if (pbFx) { pbFx.addEventListener("change", function () { updatePb(false); }); }
+  if (pbVal) { pbVal.addEventListener("input", function () { updatePb(false); }); }
+  updatePb(false);
+
   function bindCopy(btnId, srcId, label) {
     var b = document.getElementById(btnId);
     var s = document.getElementById(srcId);
@@ -791,7 +953,8 @@ description: "Interactive 22-OAR dose constraints lookup comparing AAPM TG-101 S
         "https://doi.org/10.1016/j.ijrobp.2020.10.039",
         "https://doi.org/10.1016/j.ijrobp.2020.08.013",
         "https://doi.org/10.1016/j.ijrobp.2018.01.053",
-        "https://doi.org/10.1016/j.ijrobp.2019.09.038"
+        "https://doi.org/10.1016/j.ijrobp.2019.09.038",
+        "https://doi.org/10.1016/j.ijrobp.2021.09.027"
       ]
     },
     {

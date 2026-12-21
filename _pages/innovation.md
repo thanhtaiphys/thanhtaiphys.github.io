@@ -3,7 +3,7 @@ layout: single
 title: "Innovation & Scientific Tools"
 permalink: /innovation/
 author_profile: true
-description: "Medical Physics Innovation Hub by Thanh-Tai Duong, Ph.D.: 15 interactive 3D/2D labs, 5 educational protocol calculators, and 7 open-source GitHub toolkits."
+description: "Medical Physics Innovation Hub by Thanh-Tai Duong, Ph.D.: 15 interactive 3D/2D labs, 6 educational protocol calculators, and 7 open-source GitHub toolkits."
 ---
 
 This hub brings together the **interactive 3D WebGL studios**, **paper-backed medical physics laboratories**, **3Blue1Brown-style animated mathematical explainers**, and **open-source software repositories** developed across my clinical and translational research.
@@ -18,7 +18,7 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
   <a class="lab-jump-pill" href="#paper-labs-2026">Published Research Labs 2024–2026 (5)</a>
   <a class="lab-jump-pill" href="#equipment-labs">Equipment, Imaging &amp; Transport Labs (6)</a>
   <a class="lab-jump-pill" href="#labs-2d">Paper-Backed Labs &amp; 3b1b Videos (5)</a>
-  <a class="lab-jump-pill" href="#calculators">Educational Calculators (5)</a>
+  <a class="lab-jump-pill" href="#calculators">Educational Calculators (6)</a>
   <a class="lab-jump-pill" href="#software">Open-Source Software &amp; GitHub (7)</a>
 </nav>
 
@@ -189,6 +189,13 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
 
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:0.95rem;margin-bottom:1.5rem;">
   <article class="physics-lab-card" style="margin:0;padding:0.95rem 1.1rem;">
+    <p class="lab-kicker" style="margin-bottom:0.25rem;">SBRT PLAN QUALITY · RTOG 0813 / 0915 · ICRU 91</p>
+    <h3 style="margin:0 0 0.35rem;font-size:1rem;">SBRT Plan Quality, <em>R</em><sub>50%</sub>, <em>D</em><sub>2cm</sub> &amp; Paddick CI</h3>
+    <p style="font-size:0.85rem;margin:0 0 0.55rem;">Exact 11-bin RTOG 0813/0915 linear interpolation for <em>R</em><sub>50%</sub> and <em>D</em><sub>2cm</sub> (1.8–163 cc), Paddick CI (PCI), RTOG CI, and Gradient Index (GI) evaluator.</p>
+    <a class="doi-link" href="/research/sbrt-plan-quality-rtog-0813-0915-paddick-calculator/">Launch SBRT Quality Calculator →</a>
+  </article>
+
+  <article class="physics-lab-card" style="margin:0;padding:0.95rem 1.1rem;">
     <p class="lab-kicker" style="margin-bottom:0.25rem;">OAR CONSTRAINTS · TG-101 / HYTEC / QUANTEC</p>
     <h3 style="margin:0 0 0.35rem;font-size:1rem;">OAR Dose Constraints Lookup (SBRT &amp; Conventional)</h3>
     <p style="font-size:0.85rem;margin:0 0 0.55rem;">22-organ normal tissue lookup comparing AAPM TG-101 (1/3/5 fx; ≤ 0.035 cc point max), HyTEC CNS/Spine updates (Brain V<sub>12Gy</sub>, Thecal Sac 25.3 Gy, Optic), and QUANTEC limits.</p>
@@ -309,7 +316,7 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
 </div>
 
 <div class="research-note">
-  <strong>New Standalone Tool:</strong> Launch our <a href="/bed-eqd2/"><strong>Interactive BED &amp; EQD2 Calculator (EBRT + HDR Brachytherapy, GEC-ESTRO) →</strong></a><br>
+  <strong>Featured SBRT Physics Hub:</strong> Launch <a href="/research/sbrt-conventional-oar-dose-constraints/"><strong>22-OAR Dose Constraints (TG-101, HyTEC &amp; QUANTEC) →</strong></a> · <a href="/research/sbrt-plan-quality-rtog-0813-0915-paddick-calculator/"><strong>SBRT Plan Quality (RTOG 0813/0915, Paddick CI &amp; GI) →</strong></a> · <a href="/bed-eqd2/"><strong>Visual BED &amp; EQD2 Lab →</strong></a><br>
   <strong>Explore the full academic profile:</strong> View <a href="/cv/">Curriculum Vitae</a> · <a href="/publications/">69 Publications</a> · <a href="/clinical-experience/">Clinical Practice</a> · <a href="/contact/">Collaborate</a>.
 </div>
 
@@ -319,9 +326,9 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
     <p><strong>How can educators and researchers cite this interactive 3D medical physics laboratory suite?</strong><br>
     The complete browser-based laboratory suite is archived on Zenodo under permanent DOI <a href="https://doi.org/10.5281/zenodo.25294923" target="_blank" rel="noopener"><code>10.5281/zenodo.25294923</code></a> (v2026.12, linked to ORCID <code>0000-0001-7276-8105</code>). The companion MV-CBCT NTCP/EAR Python toolkit is archived under DOI <a href="https://doi.org/10.5281/zenodo.25294539" target="_blank" rel="noopener"><code>10.5281/zenodo.25294539</code></a>.</p>
     <p><strong>Do these browser-based simulations require installation, licenses, or patient data?</strong><br>
-    No. All 15 interactive medical physics laboratories and 5 standalone educational calculators and reference workbenches run 100% client-side in modern desktop and mobile browsers at zero cost, using exclusively analytical physics models, precomputed Monte Carlo datasets, or published anonymized cohort summary values (zero PHI).</p>
+    No. All 15 interactive medical physics laboratories and 6 standalone educational calculators and reference workbenches run 100% client-side in modern desktop and mobile browsers at zero cost, using exclusively analytical physics models, precomputed Monte Carlo datasets, or published anonymized cohort summary values (zero PHI).</p>
     <p><strong>Which international medical physics standards and peer-reviewed studies underpin these labs?</strong><br>
-    Individual labs and educational calculators align with AAPM TG-43, TG-51, TG-101, TG-142, TG-186, TG-198, TG-218, MPPG 8.b, HyTEC, QUANTEC, IAEA TRS-398, and MIRD formalisms, directly linking to Dr. Thanh-Tai Duong's published studies in <em>JACMP</em> (2025/2026), <em>Frontiers in Oncology</em> (2025), <em>Physica Medica</em> (2026), <em>Radiation Physics and Chemistry</em> (2025/2026), and <em>Diagnostics</em> (2026).</p>
+    Individual labs and educational calculators align with AAPM TG-43, TG-51, TG-101, TG-142, TG-186, TG-198, TG-218, MPPG 8.b, RTOG 0813/0915, ICRU 91, HyTEC, QUANTEC, IAEA TRS-398, and MIRD formalisms, directly linking to Dr. Thanh-Tai Duong's published studies in <em>JACMP</em> (2025/2026), <em>Frontiers in Oncology</em> (2025), <em>Physica Medica</em> (2026), <em>Radiation Physics and Chemistry</em> (2025/2026), and <em>Diagnostics</em> (2026).</p>
   </div>
 </details>
 
@@ -607,7 +614,7 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
           "name": "Do these browser-based simulations require installation, licenses, or patient data?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. All 15 interactive medical physics laboratories and 5 standalone educational calculators and reference workbenches run 100% client-side in modern desktop and mobile browsers at zero cost, using exclusively analytical physics models, precomputed Monte Carlo datasets, or published anonymized cohort summary values (zero PHI)."
+            "text": "No. All 15 interactive medical physics laboratories and 6 standalone educational calculators and reference workbenches run 100% client-side in modern desktop and mobile browsers at zero cost, using exclusively analytical physics models, precomputed Monte Carlo datasets, or published anonymized cohort summary values (zero PHI)."
           }
         },
         {
@@ -615,7 +622,7 @@ This hub brings together the **interactive 3D WebGL studios**, **paper-backed me
           "name": "Which international medical physics standards and peer-reviewed studies underpin these labs?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Individual labs and educational calculators align with AAPM TG-43, TG-51, TG-101, TG-142, TG-186, TG-198, TG-218, MPPG 8.b, HyTEC, QUANTEC, IAEA TRS-398, and MIRD formalisms, directly linking to Dr. Thanh-Tai Duong's published studies in JACMP (2025/2026), Frontiers in Oncology (2025), Physica Medica (2026), Radiation Physics and Chemistry (2025/2026), and Diagnostics (2026)."
+            "text": "Individual labs and educational calculators align with AAPM TG-43, TG-51, TG-101, TG-142, TG-186, TG-198, TG-218, MPPG 8.b, RTOG 0813/0915, ICRU 91, HyTEC, QUANTEC, IAEA TRS-398, and MIRD formalisms, directly linking to Dr. Thanh-Tai Duong's published studies in JACMP (2025/2026), Frontiers in Oncology (2025), Physica Medica (2026), Radiation Physics and Chemistry (2025/2026), and Diagnostics (2026)."
           }
         }
       ]
