@@ -677,6 +677,9 @@ description: "Interactive 177Lu & 161Tb theranostics dosimetry workbench: MTP SP
     --r-band-sec:rgba(29,78,216,0.14);
   }
   [data-theme="dark"] .rpt-breadcrumb a{color:#1b365d !important;}
+  h1.page__title{color:#000000 !important;}
+  .page__content .section-kicker{color:#7c521c !important;}
+  .rpt-breadcrumb,.rpt-breadcrumb span{color:#334155 !important;}
   [data-theme="dark"] .rpt-wb .rpt-disclaimer{background:#f8fafc !important;border-color:#b45309 !important;color:#111111 !important;}
   .rpt-wb .rpt-tabs,.rpt-wb .rpt-preset-row,.rpt-wb .rpt-hdr-actions,.rpt-wb .rpt-mini-btn,.lab-jump-nav,.rpt-wb .rpt-cite-btns{display:none !important;}
   .rpt-wb .rpt-panel[hidden]{display:block !important;}
@@ -1450,12 +1453,12 @@ description: "Interactive 177Lu & 161Tb theranostics dosimetry workbench: MTP SP
 
     var haloStyle = "paint-order:stroke;stroke:var(--r-chart-bg);stroke-width:4px;stroke-linejoin:round;";
 
-    /* Shaded +/-10% band with non-colliding bottom-center label */
+    /* Shaded +/-10% band with non-colliding top-right label in empty band corner */
     stpSvg.appendChild(svgEl("rect", {
       x: sx(H_LO), y: syRaw(10), width: sx(H_HI) - sx(H_LO), height: syRaw(-10) - syRaw(10),
       fill: "var(--r-band-ok)"
     }));
-    stpSvg.appendChild(svgEl("text", { x: sx(1.44), y: syRaw(-10) - 6, "text-anchor": "middle", fill: "var(--r-ok)", "font-size": 11, "font-weight": 700, style: haloStyle }, "\u00b110% Band"));
+    stpSvg.appendChild(svgEl("text", { x: sx(H_HI) - 6, y: syRaw(10) + 14, "text-anchor": "end", fill: "var(--r-ok)", "font-size": 11, "font-weight": 700, style: haloStyle }, "\u00b110% Band"));
 
     [-40, -30, -20, -10, 0, 10, 20, 30].forEach(function (yv) {
       var gy = syRaw(yv);
