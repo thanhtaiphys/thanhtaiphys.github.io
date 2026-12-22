@@ -60,6 +60,7 @@ Our multi-institutional study across radiation oncology centers in Vietnam (*Rad
 
 ## 4. Complete Research Cluster Hub
 
+- [Medical Physics in Vietnam: Workforce, Education &amp; VMPC](/research/medical-physics-in-vietnam/)
 - [AI & Quantitative Physics for Adaptive Radiotherapy](/research/ai-adaptive-radiotherapy-physics/)
 - [Beyond TG-43: `egs_brachy` HDR Brachytherapy](/research/beyond-tg43-egs-brachy-hdr/)
 - [Pre-Treatment ¹⁷⁷Lu-PSMA Voxel Dosimetry](/research/177lu-psma-personalized-voxel-dosimetry/)
@@ -81,7 +82,7 @@ Our multi-institutional study across radiation oncology centers in Vietnam (*Rad
       "image": "https://thanhtaiduong.com/images/labs/radiobiology-poisson-lq-tcp-ntcp-lab.jpg",
       "inLanguage": ["en-US", "vi-VN"],
       "datePublished": "2026-12-14T00:00:00Z",
-      "dateModified": "2026-12-16T00:00:00Z",
+      "dateModified": "2026-12-22T00:00:00Z",
       "author": { "@id": "https://thanhtaiduong.com/#person" },
       "publisher": { "@id": "https://thanhtaiduong.com/#person" },
       "isPartOf": { "@id": "https://thanhtaiduong.com/#website" },
