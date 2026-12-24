@@ -1,9 +1,10 @@
 ---
 permalink: /
 title: ""
+seo_title: "Thanh-Tai Duong, Ph.D. — Medical Physicist & Monte Carlo Labs"
 author_profile: true
 description: "Thanh-Tai Duong, Ph.D.: Iowa-licensed medical physicist, U.S. Permanent Resident (EB-1A), Monte Carlo dosimetry & Associate Editor of Medical Physics."
-excerpt: "Thanh-Tai Duong, Ph.D.: Iowa-licensed therapeutic medical physicist, U.S. Permanent Resident (EB-1A), Monte Carlo dosimetry specialist & Associate Editor."
+excerpt: "Thanh-Tai Duong, Ph.D.: Iowa-licensed medical physicist, U.S. Permanent Resident (EB-1A), Monte Carlo dosimetry & Associate Editor of Medical Physics."
 ---
 
 <section class="profile-hero">
@@ -78,7 +79,7 @@ excerpt: "Thanh-Tai Duong, Ph.D.: Iowa-licensed therapeutic medical physicist, U
       </script>
     </figure>
   </div>
-  <p class="hero-lede">I am an Iowa-licensed therapeutic medical physicist with clinical, research, and university teaching experience spanning Vietnam, Canada, and the United States since 2009. My work connects routine clinical radiotherapy implementation with Monte Carlo dose verification, quantitative imaging, and personalized radiotheranostics.</p>
+  <p class="hero-lede">I am a Vietnamese medical physicist practicing in the United States, licensed in radiation therapy physics in Iowa, with clinical, research, and university teaching experience across three continents—Vietnam, Canada, and the U.S.—since 2009. My work connects routine clinical radiotherapy implementation with Monte Carlo dose verification, quantitative imaging, and personalized radiotheranostics.</p>
   <div class="credential-pills" aria-label="Key credentials">
     <span class="credential-pill">Iowa License RTH10115</span>
     <span class="credential-pill">AMP — Brachytherapy</span>
@@ -109,8 +110,8 @@ excerpt: "Thanh-Tai Duong, Ph.D.: Iowa-licensed therapeutic medical physicist, U
     <span class="metric-label">Current editorial board &amp; editor appointments</span>
   </div>
   <div class="metric-box">
-    <span class="metric-value" data-count="26">26</span>
-    <span class="metric-label">Scientific journals served as peer reviewer</span>
+    <span class="metric-value" data-count="127">127</span>
+    <span class="metric-label">Verified peer reviews across ~28 journals (ORCID / WoS)</span>
   </div>
 </section>
 
@@ -281,7 +282,7 @@ excerpt: "Thanh-Tai Duong, Ph.D.: Iowa-licensed therapeutic medical physicist, U
       <span class="lab-mini-go">Launch interactive lab <span class="lab-mini-arrow">→</span></span>
     </a>
   </div>
-  <p style="margin-top:1rem;"><a class="btn btn--inverse" href="/innovation/">Explore Full Innovation Platform (3D Studios, Interactive Calculators &amp; 7 Open-Source Toolkits) →</a></p>
+  <p style="margin-top:1rem;"><a class="btn btn--inverse" href="/innovation/">Explore Full Innovation Platform (3D Studios, Interactive Calculators &amp; 6 MIT Open-Source Toolkits) →</a></p>
   <script defer src="/assets/js/site-motion.js"></script>
 </section>
 

@@ -17,7 +17,7 @@ I welcome inquiries across clinical practice, translational research, editorial 
 
 **Current affiliations:** Jaeger Corporation at Spencer Hospital (USA) · Western University (Canada) · Nguyen Tat Thanh University (Vietnam)
 
-**Verified profiles:** [Google Scholar](https://scholar.google.com/citations?hl=en&user=D_fwrx4AAAAJ) · [ORCID](https://orcid.org/0000-0001-7276-8105) · [Scopus](https://www.scopus.com/authid/detail.uri?authorId=57194330291) · [Semantic Scholar](https://www.semanticscholar.org/author/Thanh-Tai-Duong/2189581273) · [OpenAlex](https://openalex.org/A5063326025) · [PubMed My Bibliography (.gov)](https://www.ncbi.nlm.nih.gov/myncbi/duong%20thanh.tai.1/bibliography/public/) · [ResearchGate](https://www.researchgate.net/profile/Thanh-Tai-Duong) · [LinkedIn](https://www.linkedin.com/in/drduongthanhtai/) · [GitHub](https://github.com/thanhtaiphys)
+**Verified profiles:** [Google Scholar](https://scholar.google.com/citations?hl=en&user=D_fwrx4AAAAJ) · [ORCID](https://orcid.org/0000-0001-7276-8105) · [Scopus](https://www.scopus.com/authid/detail.uri?authorId=57194330291) · [Web of Science](https://www.webofscience.com/wos/author/record/U-9445-2018) · [Semantic Scholar](https://www.semanticscholar.org/author/Thanh-Tai-Duong/2189581273) · [OpenAlex](https://openalex.org/A5063326025) · [PubMed My Bibliography (.gov)](https://www.ncbi.nlm.nih.gov/myncbi/duong%20thanh.tai.1/bibliography/public/) · [ResearchGate](https://www.researchgate.net/profile/Thanh-Tai-Duong) · [LinkedIn](https://www.linkedin.com/in/drduongthanhtai/) · [GitHub](https://github.com/thanhtaiphys)
 
 For publications and identity disambiguation, the publication name variants **Duong Thanh Tai** and **Thanh Tai Duong** may also appear in indexed records.
 

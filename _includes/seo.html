@@ -6,18 +6,20 @@
 {% endif %}
 {% assign seo_url = seo_url | default: site.github.url %}
 
-{% if page.title and page.title != empty %}
+{% if page.seo_title and page.seo_title != empty %}
+  {% assign seo_title = page.seo_title %}
+{% elsif page.title and page.title != empty %}
   {% assign seo_title = page.title | append: " " | append: site.title_separator | append: " " | append: site.title %}
 {% endif %}
 {% if seo_title %}
-  {% assign seo_title = seo_title | markdownify | strip_html | strip_newlines | strip | escape_once %}
+  {% assign seo_title = seo_title | replace: "|", "&#124;" | markdownify | strip_html | strip_newlines | strip | escape_once %}
 {% endif %}
 {% assign seo_title = seo_title | default: site.title | strip | escape_once %}
 <title>{{ seo_title }}{% if paginator %}{% unless paginator.page == 1 %} {{ site.title_separator }} {{ site.data.ui-text[site.locale].page | default: "Page" }} {{ paginator.page }}{% endunless %}{% endif %}</title>
 
 {% assign seo_description = page.description | default: page.excerpt | default: site.description %}
 {% if seo_description %}
-  {% assign seo_description = seo_description | markdownify | strip_html | strip_newlines | escape_once %}
+  {% assign seo_description = seo_description | replace: "|", "&#124;" | markdownify | strip_html | strip_newlines | escape_once %}
 {% endif %}
 <meta name="description" content="{{ seo_description }}">
 

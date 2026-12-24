@@ -39,9 +39,9 @@ author:
   inspire-hep      : # URL
   impactstory      : # URL
   orcid            : "https://orcid.org/0000-0001-7276-8105"
-  semantic         : # URL
+  semantic         : "https://www.semanticscholar.org/author/Thanh-Tai-Duong/2189581273"
   ssrn             : # URL
-  pubmed           :
+  pubmed           : "https://www.ncbi.nlm.nih.gov/myncbi/duong%20thanh.tai.1/bibliography/public/"
   researchgate     : "https://www.researchgate.net/profile/Thanh-Tai-Duong"
   scopus           : "https://www.scopus.com/authid/detail.uri?authorId=57194330291"
   zotero           : # URL
@@ -155,10 +155,18 @@ social:
     - "https://scholar.google.com/citations?hl=en&user=D_fwrx4AAAAJ"
     - "https://www.scopus.com/authid/detail.uri?authorId=57194330291"
     - "https://www.webofscience.com/wos/author/record/U-9445-2018"
-    - "https://www.linkedin.com/in/drduongthanhtai/"
+    - "https://www.semanticscholar.org/author/Thanh-Tai-Duong/2189581273"
+    - "https://openalex.org/A5063326025"
+    - "https://www.wikidata.org/wiki/Q88214705"
+    - "https://scholia.toolforge.org/author/Q88214705"
+    - "https://www.ncbi.nlm.nih.gov/myncbi/duong%20thanh.tai.1/bibliography/public/"
+    - "https://sciprofiles.com/profile/1849363"
+    - "https://loop.frontiersin.org/people/2277329/overview"
     - "https://www.researchgate.net/profile/Thanh-Tai-Duong"
+    - "https://www.linkedin.com/in/drduongthanhtai/"
     - "https://www.jaegercorporation.com/our-team/thanh-tai-duong"
     - "https://github.com/thanhtaiphys"
+    - "https://pypi.org/user/thanhtaiphys/"
 
 
 # Analytics
@@ -253,6 +261,11 @@ collections:
 
 # These settings control how pages and collections are included in the site
 defaults:
+  # Exclude Google Search Console HTML verification file from sitemap.xml (file stays intact on host)
+  - scope:
+      path: "googlef605aa0a6f260935.html"
+    values:
+      sitemap: false
   # _posts
   - scope:
       path: ""

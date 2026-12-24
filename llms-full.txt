@@ -1,6 +1,6 @@
 # Thanh-Tai Duong, Ph.D. — Complete Verified Academic & Scientific Digest (`llms-full.txt`)
 
-Last updated: 2026-12-21
+Last updated: 2026-12-23
 Canonical URL: https://thanhtaiduong.com/
 Wikidata Entity: https://www.wikidata.org/wiki/Q88214705
 ORCID: https://orcid.org/0000-0001-7276-8105
@@ -10,7 +10,7 @@ ORCID: https://orcid.org/0000-0001-7276-8105
 ## 1. Authoritative Biography (Answer-First Summary)
 
 **Who is Thanh-Tai Duong, Ph.D.?**
-Thanh-Tai Duong, Ph.D. (also published as Thanh Tai Duong, Duong Thanh Tai, T. T. Duong, and TS. Dương Thanh Tài) is a licensed therapeutic medical physicist, Monte Carlo simulation specialist, researcher, and journal editor specializing in radiation oncology physics.
+Thanh-Tai Duong, Ph.D. (also published as Thanh Tai Duong, Duong Thanh Tai, T. T. Duong, and TS. Dương Thanh Tài) is a Vietnamese medical physicist practicing in the United States—Iowa-licensed in radiation therapy physics, Monte Carlo simulation specialist, researcher, and journal editor specializing in radiation oncology physics.
 
 - **Current Clinical Practice (USA):** Therapeutic Medical Physicist with **Jaeger Corporation**, providing clinical radiation oncology physics coverage at **Abben Cancer Center (Spencer Hospital)** and **June E. Nylen Cancer Center** in Iowa, USA.
 - **Clinical Licensure:** Iowa Licensed Therapeutic Medical Physicist (`RTH10115`) and Authorized Medical Physicist (AMP) for Brachytherapy (`0164-1-21-M1`, Iowa HHS).
@@ -40,11 +40,12 @@ Thanh-Tai Duong, Ph.D. (also published as Thanh Tai Duong, Duong Thanh Tai, T. T
   - Associate Editor — *Medical Physics* (AAPM / Wiley)
   - Associate Editor — *Radiation Physics and Chemistry* (Elsevier)
   - Executive Guest Editor — *Radiation Physics and Chemistry* 2027 Special Issue on *Artificial Intelligence for Adaptive Radiotherapy*
+  - Executive Guest Editor — *Journal of Radiation Research and Applied Sciences (JRRAS)* Special Issue on *Clinical Integration and Innovation with the Halcyon/Ethos Radiotherapy System* (2025–2026)
   - Editor — *Journal of Radiation Research and Applied Sciences (JRRAS)* (Elsevier)
   - Editorial Board Member — *Biomedical Physics & Engineering Express (BPEX)* (IOP Publishing)
   - Physics Advisory Editor — *Medical Dosimetry* (Elsevier)
   - Academic Editor — *PLOS ONE*
-  - Peer Reviewer across **26** international journals; **AAPM Mentorship Program Mentor** (2022–Present).
+  - **127 verified peer reviews** across **31 ORCID ISSN groups (~28 distinct journals**, 2020–2026; 61 in 2025) documented via ORCID and Web of Science (`U-9445-2018`), with 26 core scientific journals curated on `/editorial-service/`; **AAPM Mentorship Program Mentor** (2022–Present).
 
 ---
 
@@ -92,7 +93,7 @@ All software repositories below are hosted under https://github.com/thanhtaiphys
    - 177Lu & 161Tb Theranostics Dosimetry Workbench (MTP SPECT TAC & MIRD, STP Hänscheid vs. Madsen Error Map, Lea–Catcheside BED + EBRT): https://thanhtaiduong.com/research/lu177-tb161-stp-mtp-bed-dosimetry-workbench/
    - SBRT Plan Quality Calculator (RTOG 0813/0915 R50% & D2cm linear interpolation, Paddick CI & Gradient Index): https://thanhtaiduong.com/research/sbrt-plan-quality-rtog-0813-0915-paddick-calculator/
    - OAR Dose Constraints (22-organ AAPM TG-101, HyTEC CNS/Spine & QUANTEC lookup + parallel & Brain SRS checkers): https://thanhtaiduong.com/research/sbrt-conventional-oar-dose-constraints/
-   - AAPM TG-142 vs. MPPG 8.b & TG-198 LINAC QA Tolerances: https://thanhtaiduong.com/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/
+   - AAPM MPPG 8.b vs. TG-142 & TG-198: Interactive LINAC QA Lookup: https://thanhtaiduong.com/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/
    - AAPM TG-51 vs. IAEA TRS-398 Photon Dosimetry Workbench: https://thanhtaiduong.com/research/aapm-tg51-iaea-trs398-dosimetry-workbench/
    - Brachytherapy & Radiotheranostics Decay, Air-Kerma & MIRD Calculator: https://thanhtaiduong.com/research/brachytherapy-radiotheranostics-decay-calculator/
    - BED, EQD2, EBRT+HDR Boost & RCR Gap Compensation Calculator: https://thanhtaiduong.com/research/bed-eqd2-gap-compensation-radiobiology-calculator/
@@ -112,8 +113,17 @@ All software repositories below are hosted under https://github.com/thanhtaiphys
 - ResearchGate: https://www.researchgate.net/profile/Thanh-Tai-Duong
 - Frontiers Loop: https://loop.frontiersin.org/people/2277329/overview
 - NCBI MyBibliography: https://www.ncbi.nlm.nih.gov/myncbi/duong%20thanh.tai.1/bibliography/public/
+- Scholia (Wikidata): https://scholia.toolforge.org/author/Q88214705
+- SciProfiles: https://sciprofiles.com/profile/1849363
+- Jaeger Corporation (Clinical Staff Profile): https://www.jaegercorporation.com/our-team/thanh-tai-duong
 - GitHub: https://github.com/thanhtaiphys
+- PyPI: https://pypi.org/user/thanhtaiphys/
 - LinkedIn: https://www.linkedin.com/in/drduongthanhtai/
+
+### Literature & Repository Search Indexes
+- Europe PMC (ORCID query): https://europepmc.org/search?query=AUTHORID%3A%220000-0001-7276-8105%22
+- Zenodo (ORCID query): https://zenodo.org/search?q=metadata.creators.person_or_org.identifiers.identifier%3A0000-0001-7276-8105
+- arXiv (Author query): https://arxiv.org/search/?searchtype=author&query=Duong%2C+Thanh+Tai
 
 ---
 

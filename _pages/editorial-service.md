@@ -3,7 +3,7 @@ layout: single
 title: "Editorial & Professional Service"
 permalink: /editorial-service/
 author_profile: true
-description: "Editorial appointments, special issue call for papers, peer review across 26 journals, professional memberships, and media coverage of Thanh-Tai Duong, Ph.D."
+description: "Editorial service of Thanh-Tai Duong, Ph.D.: 6 journal editor roles (Medical Physics, RPC, JRRAS, PLOS ONE), 127 verified peer reviews & AAPM mentorship."
 ---
 
 <div class="cfp-callout" role="region" aria-label="Open Call for Papers">
@@ -27,9 +27,9 @@ description: "Editorial appointments, special issue call for papers, peer review
 - **Executive Guest Editor**, [*Clinical Integration and Innovation with the Halcyon/Ethos™ Radiotherapy System: Global Perspectives and Practical Experiences*](https://www.sciencedirect.com/special-issue/325183/clinical-integration-and-innovation-with-the-halcyonethos-radiotherapy-system-global-perspectives-and-practical-experiences), *Journal of Radiation Research and Applied Sciences* (Elsevier) · 2025 – 2026
 - **Executive Guest Editor**, [*Artificial Intelligence for Adaptive Radiotherapy: From Imaging and Dosimetry to Intelligent Radiation Physics*](https://www.sciencedirect.com/special-issue/338344/artificial-intelligence-for-adaptive-radiotherapy-from-imaging-and-dosimetry-to-intelligent-radiation-physics), *Radiation Physics and Chemistry* (Elsevier) · 2026 – Present *(submissions open January – June 2027)*
 
-## Peer Review (26 Scientific Journals)
+## Peer Review (127 Verified Reviews · ~28 Scientific Journals)
 
-<p class="cv-note"><em>Note:</em> Journal quartiles listed below reflect Scimago SJR / Clarivate JCR journal rankings at the time of editorial record compilation (2024–2025 editions) and may vary by indexing database and release year.</p>
+<p class="cv-note"><strong>Verified Review Record:</strong> <strong>127 verified peer reviews</strong> across <strong>31 ORCID ISSN groups (~28 distinct journals</strong> after merging print/eISSN pairs, 2020–2026; including 61 reviews in 2025) are independently documented via <a href="https://orcid.org/0000-0001-7276-8105" target="_blank" rel="noopener">ORCID</a> and <a href="https://www.webofscience.com/wos/author/record/U-9445-2018" target="_blank" rel="noopener">Web of Science ResearcherID (U-9445-2018)</a>. The 26 core scientific journals highlighted below (a subset of the ~28 ORCID-verified journals) include Scimago SJR / Clarivate JCR quartiles at the time of compilation (2024–2025 editions), which may vary by indexing database and release year.</p>
 
 <ul class="journal-grid">
   <li><em>Medical Physics</em> (Q1)</li>
@@ -118,9 +118,9 @@ description: "Editorial appointments, special issue call for papers, peer review
       "@id": "https://thanhtaiduong.com/editorial-service/#webpage",
       "url": "https://thanhtaiduong.com/editorial-service/",
       "name": "Editorial & Professional Service — Thanh-Tai Duong, Ph.D.",
-      "description": "Six international journal editorial appointments (Medical Physics, Radiation Physics and Chemistry, JRRAS, BPEX, Medical Dosimetry, PLOS ONE), two Special Issues, peer review across 26 journals, AAPM mentorship, and media outreach of Thanh-Tai Duong, Ph.D.",
+      "description": "Six international journal editorial appointments (Medical Physics, Radiation Physics and Chemistry, JRRAS, BPEX, Medical Dosimetry, PLOS ONE), two Special Issues, 127 verified peer reviews across ~28 journals (ORCID / Web of Science), AAPM mentorship, and media outreach of Thanh-Tai Duong, Ph.D.",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-16T00:00:00Z",
+      "dateModified": "2026-12-23T00:00:00Z",
       "isPartOf": { "@id": "https://thanhtaiduong.com/#website" },
       "about": { "@id": "https://thanhtaiduong.com/#person" }
     },

@@ -8,7 +8,7 @@ redirect_from:
   - /resume
 ---
 
-<p class="cv-note">Profile details are synchronized with the Master CV as of December 2026. Licensure, appointments, and editorial roles are time-sensitive and reviewed periodically.</p>
+<p class="cv-note">Dr. Thanh-Tai Duong is a Vietnamese medical physicist practicing in the United States (Iowa-licensed in radiation therapy; Brachytherapy AMP). Profile details are synchronized with the Master CV as of December 2026; licensure, appointments, and editorial roles are time-sensitive and reviewed periodically.</p>
 
 <p>
   <a class="btn btn--primary" href="/files/01_Duong_CV.pdf">Download Full CV (PDF)</a>
@@ -69,7 +69,7 @@ redirect_from:
 - **Academic Editor**, *PLOS ONE* (PLOS) · Nov 2026 – Present
 - **Executive Guest Editor** for special issues on *Halcyon/Ethos Radiotherapy* (JRRAS) and *AI for Adaptive Radiotherapy* (RPC, submissions Jan 25 – Jun 30, 2027)
 - **Mentor**, AAPM Mentorship Program (July 2022 – Present)
-- **Peer Reviewer** for 26 scientific journals; member of **AAPM, COMP, EFOMP, IRPS, VSMP, and VPS**
+- **Peer Reviewer** with **127 verified peer reviews** documented across 31 ORCID ISSN groups (~28 distinct journals, 2020–2026; 61 in 2025 alone) via [ORCID](https://orcid.org/0000-0001-7276-8105) and [Web of Science (`U-9445-2018`)](https://www.webofscience.com/wos/author/record/U-9445-2018), alongside a curated record across 26 core scientific journals; member of **AAPM, COMP, EFOMP, IRPS, VSMP, and VPS**
 
 ## Research Grants &amp; Funded Collaborations
 
@@ -113,9 +113,9 @@ The complete online bibliography contains **69 scholarly records**. This CV page
       "@id": "https://thanhtaiduong.com/cv/#profilepage",
       "url": "https://thanhtaiduong.com/cv/",
       "name": "Curriculum Vitae — Thanh-Tai Duong, Ph.D.",
-      "description": "Curriculum Vitae of Thanh-Tai Duong, Ph.D.: Iowa-licensed Therapeutic Medical Physicist (RTH10115), AMP Brachytherapy (0164-1-21-M1), U.S. Permanent Resident (EB-1A; no sponsorship required), Monte Carlo Simulation Expert (ScholarGPS 2024 Top 1.31% worldwide), and Associate Editor of Medical Physics and Radiation Physics and Chemistry.",
+      "description": "Curriculum Vitae of Thanh-Tai Duong, Ph.D.: Vietnamese medical physicist practicing in the United States (Iowa radiation therapy license RTH10115; AMP Brachytherapy 0164-1-21-M1), U.S. Permanent Resident (EB-1A; no sponsorship required), Monte Carlo Simulation Expert (ScholarGPS 2024 Top 1.31% worldwide), and Associate Editor of Medical Physics and Radiation Physics and Chemistry.",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19T21:58:00Z",
+      "dateModified": "2026-12-23T00:00:00Z",
       "isPartOf": { "@id": "https://thanhtaiduong.com/#website" },
       "mainEntity": { "@id": "https://thanhtaiduong.com/#person" }
     },

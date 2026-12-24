@@ -27,7 +27,6 @@
 
 <!-- Reciprocal bilingual hreflang between English homepage and Vietnamese advisory page -->
 <link rel="alternate" type="text/plain" href="https://thanhtaiduong.com/llms.txt" title="LLMs.txt — AI-Readable Academic Directory" />
-<link rel="alternate" type="application/atom+xml" href="https://thanhtaiduong.com/feed.xml" title="Thanh-Tai Duong, Ph.D. — Medical Physics Research Feed" />
 {% if page.url == "/" %}
 <link rel="alternate" hreflang="en" href="https://thanhtaiduong.com/" />
 <link rel="alternate" hreflang="vi" href="https://thanhtaiduong.com/tu-van/" />
@@ -62,7 +61,11 @@
       "alternateName": ["Thanh Tai Duong", "Duong Thanh Tai", "T. T. Duong", "TS. Dương Thanh Tài"],
       "honorificSuffix": "Ph.D.",
       "jobTitle": "Therapeutic Medical Physicist, Monte Carlo Simulation Expert, Researcher, and Lecturer",
-      "description": "Iowa-licensed therapeutic medical physicist (RTH10115), Authorized Medical Physicist for Brachytherapy (0164-1-21-M1), and U.S. Permanent Resident (EB-1A) with 15+ years of clinical medical physics experience, recognized in the ScholarGPS 2024 Top 1.31% worldwide in Monte Carlo simulation productivity (#148 of 14,983 scholars). Associate Editor of Medical Physics and Radiation Physics and Chemistry, Editor of JRRAS, Editorial Board Member of BPEX, Physics Advisory Editor of Medical Dosimetry, and Academic Editor of PLOS ONE.",
+      {% if page.url == "/" or page.url == "/cv/" or page.url == "/clinical-experience/" or page.url == "/contact/" %}
+      "description": "Vietnamese medical physicist practicing in the United States (Iowa therapeutic radiation physics license RTH10115; AMP Brachytherapy 0164-1-21-M1) and U.S. Permanent Resident (EB-1A) with 15+ years of clinical medical physics experience, recognized in the ScholarGPS 2024 Top 1.31% worldwide in Monte Carlo simulation productivity (#148 of 14,983 scholars). Associate Editor of Medical Physics and Radiation Physics and Chemistry, Editor of JRRAS, Editorial Board Member of BPEX, Physics Advisory Editor of Medical Dosimetry, and Academic Editor of PLOS ONE.",
+      {% else %}
+      "description": "Vietnamese medical physicist practicing in the United States, Iowa-licensed in radiation therapy physics, with 15+ years of clinical and research experience in Monte Carlo dosimetry, radiotherapy QA, and radiotheranostics. Associate Editor of Medical Physics and Radiation Physics and Chemistry, Editor of JRRAS, Editorial Board Member of BPEX, Physics Advisory Editor of Medical Dosimetry, and Academic Editor of PLOS ONE.",
+      {% endif %}
       "url": "https://thanhtaiduong.com/",
       "mainEntityOfPage": "https://thanhtaiduong.com/",
       "image": {
@@ -82,14 +85,14 @@
         { "@type": "PropertyValue", "propertyID": "Web of Science ResearcherID", "value": "U-9445-2018" },
         { "@type": "PropertyValue", "propertyID": "Semantic Scholar Author ID", "value": "2189581273" },
         { "@type": "PropertyValue", "propertyID": "OpenAlex Author ID", "value": "A5063326025" },
-        { "@type": "PropertyValue", "propertyID": "Wikidata Entity ID", "value": "Q88214705" },
+        { "@type": "PropertyValue", "propertyID": "Wikidata Entity ID", "value": "Q88214705" }{% if page.url == "/" or page.url == "/cv/" or page.url == "/clinical-experience/" or page.url == "/contact/" %},
         { "@type": "PropertyValue", "propertyID": "Iowa Therapeutic Medical Physicist License", "value": "RTH10115" },
-        { "@type": "PropertyValue", "propertyID": "Iowa HHS Authorized Medical Physicist (AMP) Brachytherapy License", "value": "0164-1-21-M1" }
+        { "@type": "PropertyValue", "propertyID": "Iowa HHS Radioactive Materials License (AMP — Brachytherapy)", "value": "0164-1-21-M1" }{% endif %}
       ],
       "hasCredential": [
-        { "@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "Ph.D. in Nuclear Physics (Medical Physics dissertation)" },
+        { "@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "Ph.D. in Nuclear Physics (Medical Physics dissertation)" }{% if page.url == "/" or page.url == "/cv/" or page.url == "/clinical-experience/" or page.url == "/contact/" %},
         { "@type": "EducationalOccupationalCredential", "credentialCategory": "license", "name": "Iowa Licensed Therapeutic Medical Physicist (RTH10115)" },
-        { "@type": "EducationalOccupationalCredential", "credentialCategory": "certification", "name": "Authorized Medical Physicist (AMP) — Brachytherapy (Iowa HHS License 0164-1-21-M1)" }
+        { "@type": "EducationalOccupationalCredential", "credentialCategory": "license", "name": "Authorized Medical Physicist (AMP) — Brachytherapy (Iowa HHS Materials License 0164-1-21-M1)" }{% endif %}
       ],
       "award": [
         "ScholarGPS 2024 Top 1.31% Worldwide in Monte Carlo Method Productivity (#148 of 14,983 scholars)",
@@ -148,14 +151,17 @@
         "https://www.semanticscholar.org/author/Thanh-Tai-Duong/2189581273",
         "https://openalex.org/A5063326025",
         "https://www.wikidata.org/wiki/Q88214705",
-        "https://www.ncbi.nlm.nih.gov/myncbi/duong%20thanh.tai.1/bibliography/public/"
+        "https://scholia.toolforge.org/author/Q88214705",
+        "https://www.ncbi.nlm.nih.gov/myncbi/duong%20thanh.tai.1/bibliography/public/",
+        "https://sciprofiles.com/profile/1849363",
+        "https://pypi.org/user/thanhtaiphys/"
       ]
     }{% if page.url == "/" %},
     {
       "@type": "ProfilePage",
       "@id": "https://thanhtaiduong.com/#profilepage",
       "url": "https://thanhtaiduong.com/",
-      "name": "Thanh-Tai Duong, Ph.D. — Academic Profile & Medical Physics Research Portfolio",
+      "name": "Thanh-Tai Duong, Ph.D. — Medical Physicist & Monte Carlo Labs",
       "isPartOf": { "@id": "https://thanhtaiduong.com/#website" },
       "mainEntity": { "@id": "https://thanhtaiduong.com/#person" },
       "dateModified": "{{ site.time | date_to_xmlschema }}",

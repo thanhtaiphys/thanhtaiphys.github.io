@@ -1,10 +1,11 @@
 ---
 layout: single
-title: "AAPM TG-142 vs. MPPG 8.b & TG-198: LINAC QA Tolerances"
+title: "AAPM MPPG 8.b vs. TG-142 & TG-198: Interactive LINAC QA Lookup"
+seo_title: "AAPM MPPG 8.b vs. TG-142 & TG-198 LINAC QA — T.-T. Duong"
 permalink: /research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/
 author_profile: true
 og_image: "labs/exploded-medical-linac-head-anatomy.jpg"
-description: "Compare AAPM TG-142 (2009), TG-198 (2021), and MPPG 8.b (2023) LINAC QA tolerances and action limits with Elekta Versa HD and Varian Halcyon clinical notes."
+description: "Free interactive lookup comparing AAPM MPPG 8.b (2023), TG-142 (2009) & TG-198 (2021) Daily/Weekly/Monthly/Annual LINAC QA limits (Versa HD & Halcyon)."
 hreflang_en: "https://thanhtaiduong.com/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/"
 hreflang_vi: "https://thanhtaiduong.com/tu-van/commissioning-qa-linac-halcyon-aapm/"
 ---
@@ -448,10 +449,10 @@ A foundational advancement across **TG-142 (2009)**, **TG-198 (2021)**, and **MP
       <button type="button" class="qa-chip" id="qa-copy-bib">Copy BibTeX</button>
     </div>
   </div>
-  <p class="qa-cite-apa" id="qa-apa-txt">Duong, T.-T. (2026). <em>AAPM TG-142 vs. MPPG 8.b &amp; TG-198: Interactive LINAC QA Tolerances &amp; Action Explorer</em> [Interactive web reference]. ThanhTaiDuong.com. https://thanhtaiduong.com/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/</p>
+  <p class="qa-cite-apa" id="qa-apa-txt">Duong, T.-T. (2026). <em>AAPM MPPG 8.b vs. TG-142 &amp; TG-198: Interactive LINAC QA Lookup</em> [Interactive web reference]. ThanhTaiDuong.com. https://thanhtaiduong.com/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/</p>
   <pre class="qa-cite-bib" id="qa-bib-txt">@misc{duong2026linacqaexplorer,
   author = {Duong, Thanh-Tai},
-  title  = {AAPM TG-142 vs. MPPG 8.b and TG-198: Interactive LINAC QA Tolerances Explorer},
+  title  = {AAPM MPPG 8.b vs. TG-142 and TG-198: Interactive LINAC QA Lookup},
   year   = {2026},
   url    = {https://thanhtaiduong.com/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/},
   note   = {Educational medical physics reference hub}
@@ -703,12 +704,12 @@ html[data-theme="dark"] .qa-link-btn{color:#5eead4;}
     {
       "@type": "TechArticle",
       "@id": "https://thanhtaiduong.com/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/#article",
-      "headline": "AAPM TG-142 vs. MPPG 8.b & TG-198: LINAC QA Tolerances",
-      "description": "Compare AAPM TG-142 (2009), TG-198 (2021), and MPPG 8.b (2023) LINAC QA tolerances and action limits with Elekta Versa HD and Varian Halcyon clinical notes.",
+      "headline": "AAPM MPPG 8.b vs. TG-142 & TG-198: Interactive LINAC QA Lookup",
+      "description": "Free interactive lookup comparing AAPM MPPG 8.b (2023), TG-142 (2009) & TG-198 (2021) Daily/Weekly/Monthly/Annual LINAC QA limits (Versa HD & Halcyon).",
       "proficiencyLevel": "Expert",
       "inLanguage": "en-US",
       "datePublished": "2026-12-18T00:00:00Z",
-      "dateModified": "2026-12-19T00:00:00Z",
+      "dateModified": "2026-12-23T00:00:00Z",
       "image": "https://thanhtaiduong.com/images/labs/exploded-medical-linac-head-anatomy.jpg",
       "mainEntityOfPage": "https://thanhtaiduong.com/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/",
       "author": { "@id": "https://thanhtaiduong.com/#person" },
