@@ -94,6 +94,10 @@
       &.current {
         color: #fff;
         background: var(--global-base-color);
+
+        html[data-theme="dark"] & {
+          color: #0b1120;
+        }
       }
 
       &.disabled {
@@ -189,7 +193,7 @@
     }
   }
 
-  button {
+  > button {
     position: absolute;
     height: 2.5rem;
     right: 0;
@@ -226,11 +230,27 @@
     }
 
     #theme-toggle {
-      a {
-        width: 25px;
-        display: flex;
+      a,
+      button.theme-toggle-btn {
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        margin: 0 0.15rem;
+        border: 1px solid var(--global-border-color);
+        border-radius: 6px;
+        background: transparent;
+        color: var(--global-masthead-link-color);
+        display: inline-flex;
+        align-items: center;
         justify-content: center;
         cursor: pointer;
+
+        &:hover,
+        &:focus-visible {
+          color: var(--global-masthead-link-color-hover);
+          border-color: var(--global-masthead-link-color-hover);
+          background: var(--acad-surface-subtle, rgba(125, 211, 252, 0.1));
+        }
       }
     }
 
@@ -350,8 +370,16 @@
     background: var(--global-base-color);
     border-radius: $border-radius;
 
+    html[data-theme="dark"] & {
+      color: #0b1120;
+    }
+
     &:hover {
       color: #fff;
+
+      html[data-theme="dark"] & {
+        color: #0b1120;
+      }
     }
   }
 }

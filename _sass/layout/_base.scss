@@ -16,7 +16,7 @@ body {
 
   margin: 0;
   padding: $masthead-height 0 0;
-  padding-bottom: 9em;
+  padding-bottom: 0;
   font-family: $global-font-family;
   line-height: 1.5;
 
@@ -262,8 +262,8 @@ figcaption {
     transition: $global-transition;
 
     &:hover {
-      color: #000;
-      border-bottom-color: #000;
+      color: var(--global-text-color);
+      border-bottom-color: var(--global-text-color);
     }
   }
 }
@@ -341,8 +341,8 @@ nav {
     }
   }
 
-/* Global animation transition */
-b, i, strong, em, blockquote, p, q, span, figure, img, h1, h2, header, input, a, tr, td, form button, input[type="submit"], .btn, .highlight, .archive__item-teaser {
+/* Interactive transitions (avoid animating every static text element) */
+a, input, form button, input[type="submit"], .btn, .archive__item-teaser {
   -webkit-transition: $global-transition;
   transition: $global-transition;
 }

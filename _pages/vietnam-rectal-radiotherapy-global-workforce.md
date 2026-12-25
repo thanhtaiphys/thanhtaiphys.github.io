@@ -10,14 +10,14 @@ description: "Bilingual research & global medical physics education synthesis by
 Improving cancer care equity worldwide requires more than advanced linear accelerators—it requires **multi-center dosimetric standardization**, quantitative **radiobiological plan evaluation (TCP/NTCP)**, sustainable **medical physics workforce planning**, and open-access training resources accessible to clinicians and trainees in both high-resource and emerging healthcare systems.
 
 <div class="research-note" style="margin:0.85rem 0 1.25rem;">
-  <strong>Open Planning &amp; Teaching Tools:</strong> Explore the <a href="/bed-eqd2/"><strong>BED &amp; EQD2 Calculator (EBRT + HDR) →</strong></a>, <a href="/radiobiology-tcp/"><strong>Radiobiology TCP/NTCP/BED Calculator →</strong></a>, <a href="https://github.com/thanhtaiphys/rt-workforce-planner" target="_blank" rel="noopener"><strong>Global RT Workforce Planner (2025–2045) ↗</strong></a>, <a href="/research-atlas/"><strong>66-Paper Research Atlas →</strong></a>, and <a href="/tu-van/commissioning-qa-linac-halcyon-aapm/"><strong>Chuyên đề Tiếng Việt Commissioning &amp; QA →</strong></a>.
+  <strong>Open Planning &amp; Teaching Tools:</strong> Explore the <a href="/bed-eqd2/"><strong>BED &amp; EQD2 Calculator (EBRT + HDR) →</strong></a>, <a href="/radiobiology-tcp/"><strong>Radiobiology TCP/NTCP/BED Calculator →</strong></a>, <a href="https://github.com/thanhtaiphys/rt-workforce-planner" target="_blank" rel="noopener"><strong>Global RT Workforce Planner (2025–2045) ↗</strong></a>, <a href="/research-atlas/"><strong>69-Paper Research Atlas →</strong></a>, and <a href="/tu-van/commissioning-qa-linac-halcyon-aapm/"><strong>Chuyên đề Tiếng Việt Commissioning &amp; QA →</strong></a>.
 </div>
 
 <figure style="margin:0.9rem 0 1.25rem;">
   <a href="/radiobiology-tcp/">
     <img src="/images/labs/radiobiology-poisson-lq-tcp-ntcp-lab.webp" width="1200" height="675" loading="eager" alt="Clinical radiobiology calculator modeling Poisson linear-quadratic TCP, NTCP, BED, and hypofractionation sensitivity">
   </a>
-  <figcaption style="font-size:0.86rem;color:#475569;margin-top:0.35rem;">Interactive <a href="/radiobiology-tcp/">Clinical Radiobiology Lab (Poisson-LQ TCP, NTCP &amp; Hypofractionation)</a> supporting our Vietnam multi-center rectal cancer planning and TCP parameter studies (<em>RPC</em> 2025–2026).</figcaption>
+  <figcaption style="font-size:0.86rem;color:var(--acad-muted,#475569);margin-top:0.35rem;">Interactive <a href="/radiobiology-tcp/">Clinical Radiobiology Lab (Poisson-LQ TCP, NTCP &amp; Hypofractionation)</a> supporting our Vietnam multi-center rectal cancer planning and TCP parameter studies (<em>RPC</em> 2025–2026).</figcaption>
 </figure>
 
 ## Verified Multi-Center & Radiobiological Reference Matrix
@@ -48,8 +48,8 @@ Our multi-institutional study across radiation oncology centers in Vietnam (*Rad
 
 ## 3. Frequently Asked Questions (Multi-Center Planning, Radiobiology & VMPC)
 
-<details open style="margin:0.75rem 0 1.15rem;padding:0.85rem 1.05rem;border:1px solid #d7e0ea;border-radius:8px;background:#f8fafc;">
-  <summary style="cursor:pointer;font-weight:600;color:#1b365d;">Key Questions on Multi-Center Radiotherapy Quality &amp; Global Medical Physics Education</summary>
+<details open class="innov-faq">
+  <summary >Key Questions on Multi-Center Radiotherapy Quality &amp; Global Medical Physics Education</summary>
   <div style="margin-top:0.65rem;font-size:0.92rem;line-height:1.6;">
     <p><strong>Why pair physical DVH metrics with Poisson Linear-Quadratic TCP modeling in multi-center studies?</strong><br>
     Physical dose-volume histograms alone do not capture sensitivity to biological parameters (<i>α/β</i>, clonogen density, repopulation). Combining DVH comparisons with Poisson-LQ TCP sensitivity analysis (<em>Radiation Physics and Chemistry</em> 2025–2026, <code>10.1016/j.radphyschem.2025.112902</code> and <code>10.1016/j.radphyschem.2026.113780</code>) reveals how inter-center planning variation translates into predicted tumor control.</p>

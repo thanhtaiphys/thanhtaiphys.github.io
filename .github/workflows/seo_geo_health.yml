@@ -31,10 +31,18 @@ jobs:
           ]
           PAGES = [
               "/", "/research/", "/research/ai-adaptive-radiotherapy-physics/",
+              "/research/medical-physics-in-vietnam/",
+              "/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/",
+              "/research/aapm-tg51-iaea-trs398-dosimetry-workbench/",
+              "/research/sbrt-conventional-oar-dose-constraints/",
+              "/research/sbrt-plan-quality-rtog-0813-0915-paddick-calculator/",
+              "/research/lu177-tb161-stp-mtp-bed-dosimetry-workbench/",
+              "/research/bed-eqd2-gap-compensation-radiobiology-calculator/",
+              "/research/brachytherapy-radiotheranostics-decay-calculator/",
               "/clinical-experience/", "/publications/", "/innovation/",
               "/editorial-service/", "/teaching-presentations/", "/cv/",
               "/contact/", "/tu-van/", "/tu-van/commissioning-qa-linac-halcyon-aapm/",
-              "/3d-vmat/", "/3d-brachy/", "/3d-rpt/", "/robots.txt", "/sitemap.xml",
+              "/3d-vmat/", "/3d-brachy/", "/3d-rpt/", "/bed-eqd2/", "/robots.txt", "/sitemap.xml",
           ]
 
           failures = []
@@ -58,5 +66,5 @@ jobs:
           if failures:
               print("CLOUD_HEALTH_FAIL:", failures)
               sys.exit(1)
-          print("CLOUD_HEALTH_PASS: 8/8 AI Crawlers + 17/17 Core URLs OK")
+          print(f"CLOUD_HEALTH_PASS: 8/8 AI Crawlers + {len(PAGES)}/{len(PAGES)} Core URLs OK")
           PY

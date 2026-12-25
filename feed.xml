@@ -15,6 +15,38 @@ layout: null
   </author>
 
   <entry>
+    <title>Medical Physics in Vietnam: Clinical Landscape, Training Pathways, Research &amp; VMPC</title>
+    <link href="https://thanhtaiduong.com/research/medical-physics-in-vietnam/" rel="alternate" type="text/html" />
+    <id>https://thanhtaiduong.com/research/medical-physics-in-vietnam/</id>
+    <updated>2026-12-22T18:00:00Z</updated>
+    <summary>Comprehensive English–Vietnamese synthesis of medical physics in Vietnam: clinical radiotherapy infrastructure, Vietnam's first Varian Halcyon commissioning, university training, multi-center rectal cancer planning, and VMPC community education.</summary>
+  </entry>
+
+  <entry>
+    <title>Lu-177 &amp; Tb-161 Single/Multi-Time-Point MIRD &amp; BED Dosimetry Workbench</title>
+    <link href="https://thanhtaiduong.com/research/lu177-tb161-stp-mtp-bed-dosimetry-workbench/" rel="alternate" type="text/html" />
+    <id>https://thanhtaiduong.com/research/lu177-tb161-stp-mtp-bed-dosimetry-workbench/</id>
+    <updated>2026-12-21T16:00:00Z</updated>
+    <summary>Interactive educational radiopharmaceutical therapy dosimetry workbench comparing 177Lu-PSMA-617 and 161Tb-PSMA single-time-point (Hänscheid/Madsen) and multi-time-point MIRD/BED organ dose models.</summary>
+  </entry>
+
+  <entry>
+    <title>SBRT Plan Quality, Conformity &amp; RTOG 0813/0915 Dose-Gradient Workbench</title>
+    <link href="https://thanhtaiduong.com/research/sbrt-plan-quality-rtog-0813-0915-paddick-calculator/" rel="alternate" type="text/html" />
+    <id>https://thanhtaiduong.com/research/sbrt-plan-quality-rtog-0813-0915-paddick-calculator/</id>
+    <updated>2026-12-20T18:00:00Z</updated>
+    <summary>Educational stereotactic body radiation therapy plan-quality evaluator computing Paddick CI, R100%, R50%, D2cm, and RTOG 0813/0915 no-deviation vs. minor-deviation benchmarks.</summary>
+  </entry>
+
+  <entry>
+    <title>SBRT 22-OAR Constraint Explorer (AAPM TG-101, HyTEC &amp; UK SABR)</title>
+    <link href="https://thanhtaiduong.com/research/sbrt-conventional-oar-dose-constraints/" rel="alternate" type="text/html" />
+    <id>https://thanhtaiduong.com/research/sbrt-conventional-oar-dose-constraints/</id>
+    <updated>2026-12-20T12:00:00Z</updated>
+    <summary>Interactive 1-, 3-, 5-, and 8-fraction SBRT organ-at-risk dose-constraint comparator cross-referencing AAPM TG-101, HyTEC, and UK SABR Consensus guidelines with BED/EQD2 conversion.</summary>
+  </entry>
+
+  <entry>
     <title>BED, EQD2, EBRT-HDR Boost &amp; Gap Compensation Radiobiology Calculator</title>
     <link href="https://thanhtaiduong.com/research/bed-eqd2-gap-compensation-radiobiology-calculator/" rel="alternate" type="text/html" />
     <id>https://thanhtaiduong.com/research/bed-eqd2-gap-compensation-radiobiology-calculator/</id>

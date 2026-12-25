@@ -17,7 +17,7 @@ description: "Peer-reviewed radiopharmaceutical therapy dosimetry framework by T
   <a href="/3d-rpt/">
     <img src="/images/labs/3d-177lu-psma-voxel-dosimetry.webp" width="1200" height="675" loading="eager" alt="3D pre-treatment 177Lu-PSMA-617 personalized voxel dosimetry studio using 22-minute dynamic 18F-DCFPyL PET/CT Logan LDV and egs_mird Monte Carlo">
   </a>
-  <figcaption style="font-size:0.86rem;color:#475569;margin-top:0.35rem;">Interactive <a href="/3d-rpt/">3D <sup>177</sup>Lu-PSMA-617 Radiotheranostics Studio</a> showing the 3-stage Logan LDV → <code>egs_mird</code> → Extended LQ BED pipeline across the 6 IGPC-2 pilot profiles (<em>Frontiers in Oncology</em> 2025, <code>10.3389/fonc.2025.1600821</code>).</figcaption>
+  <figcaption style="font-size:0.86rem;color:var(--acad-muted,#475569);margin-top:0.35rem;">Interactive <a href="/3d-rpt/">3D <sup>177</sup>Lu-PSMA-617 Radiotheranostics Studio</a> showing the 3-stage Logan LDV → <code>egs_mird</code> → Extended LQ BED pipeline across the 6 IGPC-2 pilot profiles (<em>Frontiers in Oncology</em> 2025, <code>10.3389/fonc.2025.1600821</code>).</figcaption>
 </figure>
 
 ## Verified Publication & Benchmark Reference Matrix
@@ -50,8 +50,8 @@ For high-LET alpha emitters such as **<sup>225</sup>Ac** (where recoil daughter 
 
 ## 3. Frequently Asked Questions (Pre-Treatment ¹⁷⁷Lu-PSMA Voxel Dosimetry)
 
-<details open style="margin:0.75rem 0 1.15rem;padding:0.85rem 1.05rem;border:1px solid #d7e0ea;border-radius:8px;background:#f8fafc;">
-  <summary style="cursor:pointer;font-weight:600;color:#1b365d;">Key Radiotheranostics Physics Questions (Dynamic PET + egs_mird)</summary>
+<details open class="innov-faq">
+  <summary >Key Radiotheranostics Physics Questions (Dynamic PET + egs_mird)</summary>
   <div style="margin-top:0.65rem;font-size:0.92rem;line-height:1.6;">
     <p><strong>How can a single 22-minute pre-treatment dynamic PET/CT scan predict ¹⁷⁷Lu-PSMA-617 absorbed dose?</strong><br>
     Voxel-wise Logan graphical analysis of dynamic <sup>18</sup>F-DCFPyL PET/CT paired with an iliac arterial input function (AIF) yields linear distribution volume (LDV) maps (mean <i>R</i><sup>2</sup> = 0.999973 ± 0.000047 in <em>Frontiers in Oncology</em> 2025, <code>10.3389/fonc.2025.1600821</code>) that scale into time-integrated activity inputs for <code>egs_mird</code> Monte Carlo voxel transport prior to therapy administration.</p>

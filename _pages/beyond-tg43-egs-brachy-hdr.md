@@ -17,7 +17,7 @@ Conventional high-dose-rate (HDR) brachytherapy treatment planning relies on the
   <a href="/3d-brachy/">
     <img src="/images/labs/3d-egs-brachy-hdr-cervical-dosimetry.webp" width="1200" height="675" loading="eager" alt="3D HDR Brachytherapy egs_brachy Beyond TG-43 Monte Carlo simulation showing Utrecht applicator Ir-192 isodose contraction across pelvic bone and rectum">
   </a>
-  <figcaption style="font-size:0.86rem;color:#475569;margin-top:0.35rem;">Interactive <a href="/3d-brachy/">3D HDR Brachytherapy Studio (egs_brachy Beyond TG-43)</a> illustrating heterogeneous <sup>192</sup>Ir dose contraction relative to AAPM TG-43 (JACMP 2025 <code>e70144</code> &amp; JACMP 2026 <code>e70627</code>).</figcaption>
+  <figcaption style="font-size:0.86rem;color:var(--acad-muted,#475569);margin-top:0.35rem;">Interactive <a href="/3d-brachy/">3D HDR Brachytherapy Studio (egs_brachy Beyond TG-43)</a> illustrating heterogeneous <sup>192</sup>Ir dose contraction relative to AAPM TG-43 (JACMP 2025 <code>e70144</code> &amp; JACMP 2026 <code>e70627</code>).</figcaption>
 </figure>
 
 ## Verified Publication Reference Matrix (Exact DOIs & Study Identifiers)
@@ -53,8 +53,8 @@ In Tran, Duong et al. (*JACMP*, 27, **e70627**, 2026; [`10.1002/acm2.70627`](htt
 
 ## 3. Frequently Asked Questions (Beyond TG-43 & `egs_brachy`)
 
-<details open style="margin:0.75rem 0 1.15rem;padding:0.85rem 1.05rem;border:1px solid #d7e0ea;border-radius:8px;background:#f8fafc;">
-  <summary style="cursor:pointer;font-weight:600;color:#1b365d;">Key Clinical Physics Questions (AAPM TG-43 vs. TG-186 / Monte Carlo)</summary>
+<details open class="innov-faq">
+  <summary >Key Clinical Physics Questions (AAPM TG-43 vs. TG-186 / Monte Carlo)</summary>
   <div style="margin-top:0.65rem;font-size:0.92rem;line-height:1.6;">
     <p><strong>Why does AAPM TG-43 overestimate HR-CTV <i>D</i><sub>90</sub> in cervical HDR brachytherapy?</strong><br>
     TG-43 assumes an infinite homogeneous water medium and ignores attenuation by high-atomic-number applicator components, pelvic cortical bone, and tissue composition differences. In our 12-fraction Utrecht applicator validation (<em>JACMP</em> 2025, <code>10.1002/acm2.70144</code>), TG-43 overestimated HR-CTV <i>D</i><sub>90</sub> by a cohort median of +7.9% (IQR 6.4%–9.8%) compared with heterogeneous <code>egs_brachy</code> Monte Carlo.</p>

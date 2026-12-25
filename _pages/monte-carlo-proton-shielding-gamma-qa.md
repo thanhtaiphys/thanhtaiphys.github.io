@@ -17,7 +17,7 @@ description: "Monte Carlo simulation & medical physics research portfolio by Tha
   <a href="/proton-shielding/">
     <img src="/images/labs/phits-multilayer-proton-shielding-mc.webp" width="1200" height="675" loading="eager" alt="PHITS Monte Carlo multilayer concrete-iron-polyethylene and LEO satellite proton radiation shielding simulator">
   </a>
-  <figcaption style="font-size:0.86rem;color:#475569;margin-top:0.35rem;">Interactive <a href="/proton-shielding/">Multilayer Proton, LEO Satellite Shielding &amp; Cyclotron <sup>18</sup>F Lab</a> linked to our PHITS Monte Carlo studies in <em>Radiation Physics and Chemistry</em> (2025–2026).</figcaption>
+  <figcaption style="font-size:0.86rem;color:var(--acad-muted,#475569);margin-top:0.35rem;">Interactive <a href="/proton-shielding/">Multilayer Proton, LEO Satellite Shielding &amp; Cyclotron <sup>18</sup>F Lab</a> linked to our PHITS Monte Carlo studies in <em>Radiation Physics and Chemistry</em> (2025–2026).</figcaption>
 </figure>
 
 ## Verified Publication & Open-Source Reference Matrix
@@ -48,8 +48,8 @@ High-energy proton beams generate penetrating secondary neutrons whose attenuati
 
 ## 3. Frequently Asked Questions (PHITS Proton Shielding & EGSnrc Dosimetry)
 
-<details open style="margin:0.75rem 0 1.15rem;padding:0.85rem 1.05rem;border:1px solid #d7e0ea;border-radius:8px;background:#f8fafc;">
-  <summary style="cursor:pointer;font-weight:600;color:#1b365d;">Key Monte Carlo Transport &amp; Shielding Physics Questions</summary>
+<details open class="innov-faq">
+  <summary >Key Monte Carlo Transport &amp; Shielding Physics Questions</summary>
   <div style="margin-top:0.65rem;font-size:0.92rem;line-height:1.6;">
     <p><strong>Why does layer order matter in multilayer proton radiation shielding?</strong><br>
     High-energy protons produce penetrating secondary fast neutrons. As quantified in our PHITS Monte Carlo studies (<em>Radiation Physics and Chemistry</em> 2025–2026, <code>10.1016/j.radphyschem.2025.113422</code> and <code>10.1016/j.radphyschem.2026.114076</code>), combining high-Z iron/lead for inelastic neutron slowing with hydrogen-rich polyethylene and rare-earth concrete substantially improves secondary-radiation attenuation over single-material slabs.</p>

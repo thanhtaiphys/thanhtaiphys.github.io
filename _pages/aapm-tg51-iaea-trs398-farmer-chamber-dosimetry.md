@@ -17,7 +17,7 @@ description: "Clinical physics guide to the 0.6 cm3 Farmer ionization chamber: t
   <a href="/ion-chamber/">
     <img src="/images/labs/farmer-ionization-chamber-aapm-tg51.webp" width="1200" height="675" loading="eager" alt="Interactive exploded Farmer cylindrical ionization chamber (0.6 cm3) demonstrating graphite thimble wall, guard ring, central electrode, ion drift, and AAPM TG-51 k_TP calculation">
   </a>
-  <figcaption style="font-size:0.86rem;color:#475569;margin-top:0.4rem;">Launch the interactive <a href="/ion-chamber/">Dynamic Farmer Ionization Chamber &amp; AAPM TG-51 Simulator</a> to inspect electrode geometry, polarizing voltage recombination, and real-time <i>k</i><sub>TP</sub> calculations — archived under Zenodo DOI <a href="https://doi.org/10.5281/zenodo.25294923" target="_blank" rel="noopener"><code>10.5281/zenodo.25294923</code></a>.</figcaption>
+  <figcaption style="font-size:0.86rem;color:var(--acad-muted,#475569);margin-top:0.4rem;">Launch the interactive <a href="/ion-chamber/">Dynamic Farmer Ionization Chamber &amp; AAPM TG-51 Simulator</a> to inspect electrode geometry, polarizing voltage recombination, and real-time <i>k</i><sub>TP</sub> calculations — archived under Zenodo DOI <a href="https://doi.org/10.5281/zenodo.25294923" target="_blank" rel="noopener"><code>10.5281/zenodo.25294923</code></a>.</figcaption>
 </figure>
 
 ## 1. Side-by-Side Comparison: AAPM TG-51 vs. IAEA TRS-398 (High-Energy Photon Beams)

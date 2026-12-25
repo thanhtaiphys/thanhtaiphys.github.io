@@ -153,3 +153,17 @@
     font-size: $type-size-7;
   }
 }
+
+html[data-theme="dark"] .btn:not(.btn--inverse):not(.btn--light-outline):not(.btn--bluesky):not(.btn--facebook):not(.btn--google-plus):not(.btn--linkedin):not(.btn--mastodon):not(.btn--twitter):not(.btn--info):not(.btn--warning):not(.btn--success):not(.btn--danger) {
+  color: #0b1120 !important;
+
+  &:hover {
+    background-color: var(--global-link-color-hover);
+    color: #0b1120 !important;
+  }
+}
+
+html[data-theme="dark"] .btn--inverse:hover {
+  color: #0b1120 !important;
+  background-color: var(--global-base-color);
+}

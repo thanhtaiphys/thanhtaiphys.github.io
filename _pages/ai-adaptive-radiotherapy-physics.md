@@ -20,7 +20,7 @@ Online and offline **adaptive radiotherapy (ART)** promises tighter target margi
   <a href="/3d-vmat/">
     <img src="/images/labs/3d-vmat-halcyon-adaptive-radiotherapy.webp" width="1200" height="675" loading="eager" alt="3D VMAT radiotherapy studio comparing Varian Halcyon O-ring and Elekta C-arm linear accelerators with dynamic MLC and 3D isodose shells">
   </a>
-  <figcaption style="font-size:0.86rem;color:#475569;margin-top:0.35rem;">Interactive <a href="/3d-vmat/">3D VMAT Radiotherapy Studio</a> comparing Varian Halcyon™ O-ring and C-arm delivery geometry with dynamic MLC modulation and volumetric isodose shells.</figcaption>
+  <figcaption style="font-size:0.86rem;color:var(--acad-muted,#475569);margin-top:0.35rem;">Interactive <a href="/3d-vmat/">3D VMAT Radiotherapy Studio</a> comparing Varian Halcyon™ O-ring and C-arm delivery geometry with dynamic MLC modulation and volumetric isodose shells.</figcaption>
 </figure>
 
 ## Verified Publication Reference Matrix (Exact DOIs & Study Identifiers)
@@ -74,8 +74,8 @@ As deep learning and hybrid quantum–classical models enter medical imaging, au
 
 ## Frequently Asked Questions (Adaptive Radiotherapy, Halcyon & MV-CBCT)
 
-<details open style="margin:0.75rem 0 1.15rem;padding:0.85rem 1.05rem;border:1px solid #d7e0ea;border-radius:8px;background:#f8fafc;">
-  <summary style="cursor:pointer;font-weight:600;color:#1b365d;">Key Clinical Physics &amp; Special Issue Questions</summary>
+<details open class="innov-faq">
+  <summary >Key Clinical Physics &amp; Special Issue Questions</summary>
   <div style="margin-top:0.65rem;font-size:0.92rem;line-height:1.6;">
     <p><strong>Why stratify daily MV-CBCT protocols (5 MU vs. 10 MU) on a Varian Halcyon O-ring LINAC?</strong><br>
     Daily megavoltage CBCT adds cumulative concomitant dose to organs at risk. In our 67-patient clinical modeling study (<em>JACMP</em> 2025, <code>10.1002/acm2.70414</code>; open code Zenodo DOI <a href="https://doi.org/10.5281/zenodo.25294539" target="_blank" rel="noopener"><code>10.5281/zenodo.25294539</code></a>), combining logistic/LKB ΔNTCP with age-stratified Schneider Excess Absolute Risk (EAR) guides site- and age-appropriate imaging protocol selection.</p>

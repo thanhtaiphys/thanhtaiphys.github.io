@@ -19,7 +19,7 @@ Bài tổng quan này hệ thống hóa các chuẩn quốc tế **IAEA / AAPM**
   <a href="/linac-anatomy/">
     <img src="/images/labs/exploded-medical-linac-head-anatomy.webp" width="1200" height="675" loading="eager" alt="Mô phỏng giải phẫu 3D đầu máy gia tốc xạ trị LINAC: ống dẫn sóng, bia vonfram, phin lọc phẳng, buồng ion hóa giám sát và hệ thống lá MLC">
   </a>
-  <figcaption style="font-size:0.86rem;color:#475569;margin-top:0.35rem;">Mô phỏng tương tác miễn phí <a href="/linac-anatomy/">Giải phẫu Đầu máy Gia tốc LINAC</a> kết hợp cùng <a href="/ion-chamber/">Buồng Ion hóa Farmer (AAPM TG-51 / IAEA TRS-398)</a> và <a href="/3d-vmat/">3D VMAT Halcyon O-Ring</a>.</figcaption>
+  <figcaption style="font-size:0.86rem;color:var(--acad-muted,#475569);margin-top:0.35rem;">Mô phỏng tương tác miễn phí <a href="/linac-anatomy/">Giải phẫu Đầu máy Gia tốc LINAC</a> kết hợp cùng <a href="/ion-chamber/">Buồng Ion hóa Farmer (AAPM TG-51 / IAEA TRS-398)</a> và <a href="/3d-vmat/">3D VMAT Halcyon O-Ring</a>.</figcaption>
 </figure>
 
 ---
@@ -59,21 +59,22 @@ Bạn có thể trực tiếp thực hành và minh họa các khái niệm vậ
 
 ## 4. Câu hỏi Thường gặp về Commissioning & QA LINAC / Halcyon (Chuẩn AAPM)
 
-<details open style="margin:0.75rem 0 1.15rem;padding:0.85rem 1.05rem;border:1px solid #d7e0ea;border-radius:8px;background:#f8fafc;">
-  <summary style="cursor:pointer;font-weight:600;color:#1b365d;">Giải đáp nhanh cho Kỹ sư Vật lý Y khoa (IAEA TRS-398 · AAPM TG-51 · TG-142 · TG-218)</summary>
-  <div style="margin-top:0.65rem;font-size:0.92rem;line-height:1.6;">
+<details open class="innov-faq">
+  <summary>Giải đáp nhanh cho Kỹ sư Vật lý Y khoa (IAEA TRS-398 · AAPM TG-51 · TG-142 · TG-218)</summary>
+  <div class="innov-faq-body">
     <p><strong>Khác biệt cốt lõi giữa đo liều chuẩn IAEA TRS-398 và AAPM TG-51 là gì?</strong><br>
     Cả hai quy trình đều hiệu chuẩn liều hấp thụ trong nước bằng buồng ion hóa Farmer đặt trong phantom nước chuẩn, nhưng sử dụng hệ số chất lượng chùm tia tương ứng (TPR<sub>20,10</sub> trong IAEA TRS-398 và %dd(10)<sub>x</sub> trong AAPM TG-51) để đạt độ chính xác hiệu chuẩn đầu ra lâm sàng.</p>
     <p><strong>Hệ thống Varian Halcyon O-ring cần lưu ý những điểm QA đặc thù nào?</strong><br>
     Do sử dụng chùm tia 6 MV FFF và hệ thống lá MLC hai tầng cố định trong vòng O-ring, công tác commissioning và QA chú trọng kiểm tra beam matching (<em>NSE</em> 2025, <code>10.1080/00295639.2024.2366733</code>), phân tích logfile MLC (<em>RPC</em> 2025, <code>10.1016/j.radphyschem.2025.112741</code>), hiệu chuẩn CT-to-RED và quản lý liều MV-CBCT hằng ngày (<em>JACMP</em> 2025, <code>10.1002/acm2.70414</code>).</p>
     <p><strong>Sinh viên và kỹ sư tại Việt Nam có thể thực hành mô phỏng ở đâu miễn phí?</strong><br>
-    Toàn bộ bộ 14 ứng dụng mô phỏng 3D/2D (<a href="/linac-anatomy/">Giải phẫu LINAC</a>, <a href="/ion-chamber/">Buồng Farmer TG-51</a>, <a href="/3d-vmat/">3D VMAT</a>, <a href="/phantom-viewer/">Gamma TG-218</a>) chạy trực tiếp trên trình duyệt tại <a href="/innovation/"><code>thanhtaiduong.com/innovation/</code></a> và được lưu trữ trích dẫn với Zenodo DOI <a href="https://doi.org/10.5281/zenodo.25294923" target="_blank" rel="noopener"><code>10.5281/zenodo.25294923</code></a>.</p>
+    Toàn bộ bộ 15 ứng dụng mô phỏng 3D/2D (<a href="/linac-anatomy/">Giải phẫu LINAC</a>, <a href="/ion-chamber/">Buồng Farmer TG-51</a>, <a href="/3d-vmat/">3D VMAT</a>, <a href="/phantom-viewer/">Gamma TG-218</a>) chạy trực tiếp trên trình duyệt tại <a href="/innovation/"><code>thanhtaiduong.com/innovation/</code></a> và được lưu trữ trích dẫn với Zenodo DOI <a href="https://doi.org/10.5281/zenodo.25294923" target="_blank" rel="noopener"><code>10.5281/zenodo.25294923</code></a>.</p>
   </div>
 </details>
 
 ## 5. Kết nối Cố vấn Độc lập, Đào tạo & Cộng đồng VMPC
 
 - **Trang Cố vấn Chuyên môn Độc lập & Đào tạo (Tiếng Việt):** [Cố vấn & Đào tạo Vật lý Y khoa (`/tu-van/`)](/tu-van/)
+- **Bài tổng quan Song ngữ Vật lý Y khoa Việt Nam & VMPC:** [Medical Physics in Vietnam: Clinical Landscape, Training, Research &amp; VMPC (`/research/medical-physics-in-vietnam/`)](/research/medical-physics-in-vietnam/)
 - **Chuyên đề Tiếng Anh về QA Máy gia tốc LINAC (TG-142 / TG-198 / MPPG 8.b):** [Interactive AAPM TG-142 vs. MPPG 8.b &amp; TG-198 LINAC QA Tolerances (Elekta Versa HD &amp; Varian Halcyon)](/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/)
 - **Chuyên đề Tiếng Anh về AI & Xạ trị Thích ứng (Special Issue 2027):** [AI & Quantitative Physics for Adaptive Radiotherapy](/research/ai-adaptive-radiotherapy-physics/)
 - **Toàn bộ 69 Công trình Khoa học:** [Publications (`/publications/`)](/publications/) · [Zenodo DOI `10.5281/zenodo.25294923`](https://doi.org/10.5281/zenodo.25294923)
@@ -152,7 +153,7 @@ Bạn có thể trực tiếp thực hành và minh họa các khái niệm vậ
           "name": "Sinh viên và kỹ sư tại Việt Nam có thể thực hành mô phỏng ở đâu miễn phí?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Toàn bộ bộ 14 ứng dụng mô phỏng 3D/2D (Giải phẫu LINAC, Buồng Farmer TG-51, 3D VMAT, Gamma TG-218) chạy trực tiếp trên trình duyệt tại https://thanhtaiduong.com/innovation/ và được lưu trữ trích dẫn với Zenodo DOI 10.5281/zenodo.25294923."
+            "text": "Toàn bộ bộ 15 ứng dụng mô phỏng 3D/2D (Giải phẫu LINAC, Buồng Farmer TG-51, 3D VMAT, Gamma TG-218) chạy trực tiếp trên trình duyệt tại https://thanhtaiduong.com/innovation/ và được lưu trữ trích dẫn với Zenodo DOI 10.5281/zenodo.25294923."
           }
         }
       ]

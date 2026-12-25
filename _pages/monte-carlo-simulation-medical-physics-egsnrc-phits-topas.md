@@ -17,7 +17,7 @@ Ranked in the **ScholarGPS® 2024 Top 1.31% worldwide in Monte Carlo method prod
   <a href="/mc-3d/">
     <img src="/images/labs/3d-monte-carlo-particle-transport-egsnrc.webp" width="1200" height="675" loading="eager" alt="Interactive 3D Monte Carlo particle transport sandbox showing photoelectric, Compton, pair production, and secondary electron showers in medical physics">
   </a>
-  <figcaption style="font-size:0.86rem;color:#475569;margin-top:0.4rem;">Interactive browser-based <a href="/mc-3d/">3D Monte Carlo Particle Transport Sandbox</a> illustrating photon interactions, secondary electron tracks, and percentage depth dose (PDD) buildup — archived under Zenodo DOI <a href="https://doi.org/10.5281/zenodo.25294923" target="_blank" rel="noopener"><code>10.5281/zenodo.25294923</code></a>.</figcaption>
+  <figcaption style="font-size:0.86rem;color:var(--acad-muted,#475569);margin-top:0.4rem;">Interactive browser-based <a href="/mc-3d/">3D Monte Carlo Particle Transport Sandbox</a> illustrating photon interactions, secondary electron tracks, and percentage depth dose (PDD) buildup — archived under Zenodo DOI <a href="https://doi.org/10.5281/zenodo.25294923" target="_blank" rel="noopener"><code>10.5281/zenodo.25294923</code></a>.</figcaption>
 </figure>
 
 ## 1. EGSnrc vs. PHITS vs. TOPAS in Medical Physics (Code-Selection Matrix)
@@ -97,8 +97,8 @@ print(f"Total deposited energy: {result.total_energy_mev:.6e} +/- {result.total_
 
 ## 5. Frequently Asked Questions (Monte Carlo Simulation & Radiation Dosimetry)
 
-<details open style="margin:0.75rem 0 1.15rem;padding:0.85rem 1.05rem;border:1px solid #d7e0ea;border-radius:8px;background:#f8fafc;">
-  <summary style="cursor:pointer;font-weight:600;color:#1b365d;">Key Technical Questions on EGSnrc, PHITS, TOPAS &amp; Clinical Monte Carlo Dosimetry</summary>
+<details open class="innov-faq">
+  <summary >Key Technical Questions on EGSnrc, PHITS, TOPAS &amp; Clinical Monte Carlo Dosimetry</summary>
   <div style="margin-top:0.65rem;font-size:0.92rem;line-height:1.6;">
     <p><strong>When should medical physicists use EGSnrc versus PHITS or TOPAS?</strong><br>
     Use <code>EGSnrc</code> (<code>BEAMnrc</code>, <code>DOSXYZnrc</code>, <code>egs_brachy</code>, <code>egs_mird</code>) for high-precision clinical photon and electron transport in LINAC beams, HDR brachytherapy, and beta radiopharmaceutical voxel dosimetry. Use <code>PHITS</code> or <code>Geant4</code>/<code>TOPAS</code> when proton beams, heavy ions, secondary neutron cascades, or sub-cellular DNA track-structure microdosimetry (<code>TOPAS-nBio</code>) are required.</p>

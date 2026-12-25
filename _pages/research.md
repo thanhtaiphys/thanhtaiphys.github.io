@@ -9,7 +9,7 @@ description: "Research program of Thanh-Tai Duong, Ph.D., in radiation therapy p
 My research connects **clinical medical physics** with physics-based computational modeling and translational cancer science. I focus on methods that move from a clinical observation, commissioning test, or imaging study into a rigorously validated workflow with transparent uncertainty characterization.
 
 <figure class="research-figure">
-  <img src="/images/research-clinical-cycle.png" alt="Clinical-to-research translational workflow cycle: clinical observation, testable research question, method development, validation and uncertainty, evidence and limitations, and reviewed clinical translation.">
+  <img src="/images/research-clinical-cycle.png" width="2010" height="525" loading="lazy" decoding="async" alt="Clinical-to-research translational workflow cycle: clinical observation, testable research question, method development, validation and uncertainty, evidence and limitations, and reviewed clinical translation.">
   <figcaption><strong>Figure 1. Clinical–research translation cycle.</strong> Research questions originate from clinical radiotherapy and imaging workflows, progress through quantitative method development and uncertainty validation, and return to practice only after peer-reviewed evidence assessment.</figcaption>
 </figure>
 
@@ -19,7 +19,7 @@ My research connects **clinical medical physics** with physics-based computation
 Developing patient-specific voxel-wise dosimetry for targeted radioligand therapy (including ¹⁷⁷Lu-PSMA), combining pretreatment diagnostic dynamic PET/CT, graphical time-integrated activity estimation, and Monte Carlo dose calculation (`egs_mird`), alongside radiobiological modeling of combined-modality regimens with external-beam radiotherapy and brachytherapy. In the **2023 AAPM TACTIC Challenge** (120+ international groups from 30+ countries), this dosimetry methodology ranked **#2 in Phase 1** and **Top 15 overall**. These studies evaluate modeled dose and radiobiological hypotheses rather than claiming established clinical benefit.
 
 <figure class="research-figure">
-  <img src="/images/research-rpt-dosimetry.png" alt="Radiopharmaceutical therapy dosimetry validation workflow: pretreatment and post-treatment imaging feeding quantification, kinetics, registration, and Monte Carlo dosimetry, followed by prediction error, uncertainty, and independent checks.">
+  <img src="/images/research-rpt-dosimetry.png" width="2010" height="525" loading="lazy" decoding="async" alt="Radiopharmaceutical therapy dosimetry validation workflow: pretreatment and post-treatment imaging feeding quantification, kinetics, registration, and Monte Carlo dosimetry, followed by prediction error, uncertainty, and independent checks.">
   <figcaption><strong>Figure 2. Patient-specific radiopharmaceutical therapy (RPT) dosimetry validation framework.</strong> Pretreatment and post-treatment quantitative imaging inform kinetic modeling, image registration, and Monte Carlo voxel dosimetry, verified against independent checks and uncertainty bounds.</figcaption>
 </figure>
 
@@ -55,16 +55,51 @@ My research is built on long-term, multi-institutional collaborations across Nor
 - Which computational and AI-assisted methods achieve clinical utility while remaining interpretable and leakage-free?
 - How can advanced radiotherapy technologies be commissioned, verified, and taught safely across diverse clinical settings?
 
-<div class="research-note"><strong>Open to collaboration.</strong> I welcome collaborative projects spanning radiation oncology physics, adaptive radiotherapy, Monte Carlo dosimetry, quantitative imaging, and multi-center validation. Browse our peer-reviewed research synthesis guides &amp; interactive educational calculators: <a href="/research/lu177-tb161-stp-mtp-bed-dosimetry-workbench/">¹⁷⁷Lu &amp; ¹⁶¹Tb Theranostics Workbench (STP, MTP &amp; BED)</a> · <a href="/research/monte-carlo-simulation-medical-physics-egsnrc-phits-topas/">Monte Carlo (EGSnrc / PHITS / TOPAS)</a> · <a href="/research/sbrt-conventional-oar-dose-constraints/">OAR Dose Constraints (TG-101, HyTEC &amp; QUANTEC)</a> · <a href="/research/sbrt-plan-quality-rtog-0813-0915-paddick-calculator/">SBRT Plan Quality (RTOG 0813/0915, Paddick CI &amp; GI)</a> · <a href="/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/">AAPM TG-142 vs. MPPG 8.b LINAC QA</a> · <a href="/research/aapm-tg51-iaea-trs398-dosimetry-workbench/">TG-51 vs. TRS-398 Calculator</a> · <a href="/research/brachytherapy-radiotheranostics-decay-calculator/">Brachytherapy &amp; RPT Decay Calculator</a> · <a href="/research/bed-eqd2-gap-compensation-radiobiology-calculator/">BED, EQD2 &amp; Gap Compensation Calculator</a> · <a href="/research/aapm-tg51-iaea-trs398-farmer-chamber-dosimetry/">Farmer Chamber Guide</a> · <a href="/research/ai-adaptive-radiotherapy-physics/">Adaptive RT &amp; AI</a> · <a href="/research/beyond-tg43-egs-brachy-hdr/">Beyond TG-43 Brachytherapy</a> · <a href="/research/177lu-psma-personalized-voxel-dosimetry/">¹⁷⁷Lu-PSMA Voxel Dosimetry</a> · <a href="/research/monte-carlo-proton-shielding-gamma-qa/">Proton Shielding &amp; Gamma QA</a> · <a href="/research/vietnam-rectal-radiotherapy-global-workforce/">Vietnam Multi-Center RT &amp; Workforce</a> · <a href="/research/medical-physics-in-vietnam/">Medical Physics in Vietnam &amp; VMPC</a> · <a href="/tu-van/commissioning-qa-linac-halcyon-aapm/">Commissioning &amp; QA Halcyon (Tiếng Việt)</a> — or see the <a href="/publications/">complete 69-record bibliography</a>, <a href="/innovation/">Innovation Hub</a>, and <a href="/contact/">Contact</a>.</div>
+## Featured Research Synthesis Guides &amp; Educational Workbenches
+
+<div class="guide-grid" aria-label="Featured research synthesis guides">
+  <a class="guide-card" href="/research/medical-physics-in-vietnam/">
+    <span class="guide-card-kicker">Global Medical Physics · EN / VI</span>
+    <span class="guide-card-title">Medical Physics in Vietnam &amp; VMPC</span>
+    <span class="guide-card-desc">Clinical radiotherapy landscape, Vietnam’s first Halcyon deployment, training pathways, and VMPC community hub.</span>
+  </a>
+  <a class="guide-card" href="/research/monte-carlo-simulation-medical-physics-egsnrc-phits-topas/">
+    <span class="guide-card-kicker">Monte Carlo · Top 1.31% Worldwide</span>
+    <span class="guide-card-title">Monte Carlo Simulation (EGSnrc / PHITS / TOPAS)</span>
+    <span class="guide-card-desc">Code selection matrix, clinical benchmarks, and 5 MIT-licensed Python packages on PyPI.</span>
+  </a>
+  <a class="guide-card" href="/research/ai-adaptive-radiotherapy-physics/">
+    <span class="guide-card-kicker">Adaptive RT · EFOMP Featured</span>
+    <span class="guide-card-title">Adaptive RT, Halcyon, MV-CBCT &amp; Leakage-Aware AI</span>
+    <span class="guide-card-desc">Halcyon systematic review, stratified daily MV-CBCT NTCP/EAR, and the 2027 RPC AI Special Issue.</span>
+  </a>
+  <a class="guide-card" href="/research/beyond-tg43-egs-brachy-hdr/">
+    <span class="guide-card-kicker">Brachytherapy · JACMP Top 10 (#9)</span>
+    <span class="guide-card-title">Beyond TG-43 &amp; egs_brachy HDR Dosimetry</span>
+    <span class="guide-card-desc">PRISMA systematic review of model-based dose calculation and patient-specific DICOM-RT Monte Carlo.</span>
+  </a>
+  <a class="guide-card" href="/research/177lu-psma-personalized-voxel-dosimetry/">
+    <span class="guide-card-kicker">Radiotheranostics · Frontiers 2025</span>
+    <span class="guide-card-title">¹⁷⁷Lu-PSMA Personalized Voxel Dosimetry</span>
+    <span class="guide-card-desc">Dynamic PET/CT Logan graphical analysis, egs_mird Monte Carlo, and ¹⁷⁷Lu/¹⁶¹Tb STP/MTP/BED workbench.</span>
+  </a>
+  <a class="guide-card" href="/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/">
+    <span class="guide-card-kicker">Clinical QA · 7 Protocol Calculators</span>
+    <span class="guide-card-title">TG-142 ↔ MPPG 8.b, TG-51 ↔ TRS-398 &amp; SBRT Suite</span>
+    <span class="guide-card-desc">Interactive LINAC QA, reference dosimetry, 22-OAR SBRT constraints, RTOG 0813/0915, Decay &amp; BED/EQD2 tools.</span>
+  </a>
+</div>
+
+<p style="font-size:0.86rem;color:var(--acad-muted);margin:0 0 1.4rem;">Also browse: <a href="/research/aapm-tg51-iaea-trs398-farmer-chamber-dosimetry/">Farmer Chamber Dosimetry Guide</a> · <a href="/research/monte-carlo-proton-shielding-gamma-qa/">Proton Shielding &amp; 1D Gamma QA</a> · <a href="/research/vietnam-rectal-radiotherapy-global-workforce/">Vietnam Multi-Center RT &amp; Workforce</a> · <a href="/tu-van/commissioning-qa-linac-halcyon-aapm/">Commissioning &amp; QA Halcyon (Tiếng Việt)</a> · <a href="/publications/">All 69 Publications</a> · <a href="/innovation/">Innovation Hub</a>.</p>
 
 ## Research Projects Dashboard
 
 <p>Verified portfolio of active funded collaborations and published open-source research programs. Use the filter below to browse by status.</p>
 
 <div class="lab-controls" role="group" aria-label="Filter research projects by status" id="rp-filter-bar" style="margin-bottom:1rem;">
-  <button type="button" class="lab-toggle is-active" data-rp-filter="all">All Programs (6)</button>
-  <button type="button" class="lab-toggle" data-rp-filter="active">Funded / Active Collaborations (2)</button>
-  <button type="button" class="lab-toggle" data-rp-filter="published">Published &amp; Open-Source (4)</button>
+  <button type="button" class="lab-toggle is-active" data-rp-filter="all" aria-pressed="true">All Programs (6)</button>
+  <button type="button" class="lab-toggle" data-rp-filter="active" aria-pressed="false">Funded / Active Collaborations (2)</button>
+  <button type="button" class="lab-toggle" data-rp-filter="published" aria-pressed="false">Published &amp; Open-Source (4)</button>
 </div>
 
 <div id="rp-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:1rem;margin-bottom:1.75rem;">
@@ -129,7 +164,7 @@ My research is built on long-term, multi-institutional collaborations across Nor
     <div style="display:flex;flex-wrap:wrap;gap:0.45rem;font-size:0.82rem;">
       <a class="doi-link" href="#lab-aircavity">Lab 02</a>
       <a class="doi-link" href="#lab-gamma">Lab 03</a>
-      <a class="doi-link" href="/innovation/#software">All 8 Tools →</a>
+      <a class="doi-link" href="/innovation/#software">All 7 Toolkits (5 PyPI) →</a>
     </div>
   </article>
 </div>
@@ -144,7 +179,11 @@ document.addEventListener('DOMContentLoaded', function () {
   btns.forEach(function (btn) {
     btn.addEventListener('click', function () {
       var f = btn.getAttribute('data-rp-filter');
-      btns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+      btns.forEach(function (b) {
+        var act = b === btn;
+        b.classList.toggle('is-active', act);
+        b.setAttribute('aria-pressed', String(act));
+      });
       cards.forEach(function (c) {
         c.style.display = (f === 'all' || c.getAttribute('data-rp-status') === f) ? '' : 'none';
       });
@@ -175,8 +214,16 @@ The three interactive 3D WebGL studios and five paper-backed demonstrations belo
     <a class="lab-play-btn" href="/3d-vmat/" target="_blank" rel="noopener" style="text-decoration:none;">Launch Full-Screen 3D Studio ↗</a>
   </div>
   <p class="lab-question">“How does a 360° VMAT arc sculpt nested 95%/80%/50% 3D isodose shells tightly around a PTV while dynamic MLC modulation spares adjacent organs at risk?”</p>
-  <div style="position:relative;width:100%;height:520px;border-radius:8px;overflow:hidden;border:1px solid var(--acad-border);background:#0b1220;">
-    <iframe src="/3d-vmat/?embed=1" title="Interactive 3D VMAT Radiotherapy Studio" loading="lazy" style="width:100%;height:100%;border:0;display:block;"></iframe>
+  <div class="lab-poster-stage">
+    <iframe data-lazy-src="/3d-vmat/?embed=1" src="about:blank" title="Interactive 3D VMAT Radiotherapy Studio" aria-hidden="true" tabindex="-1" style="width:100%;height:100%;border:0;display:block;"></iframe>
+    <button type="button" class="lab-poster-btn" data-load-3d aria-label="Load interactive 3D VMAT Radiotherapy Studio">
+      <img src="/images/labs/3d-vmat-halcyon-adaptive-radiotherapy.webp" width="1200" height="675" loading="lazy" decoding="async" alt="3D VMAT Halcyon and Versa HD studio preview">
+      <span class="lab-poster-overlay">
+        <span class="lab-poster-badge">3D WebGL Studio 01 · Halcyon™ &amp; Versa HD</span>
+        <span class="lab-poster-heading">3D VMAT Linac &amp; Volumetric Isodose Sculpting</span>
+        <span class="lab-poster-cta">▶ Click to Load Interactive 3D Studio</span>
+      </span>
+    </button>
   </div>
   <p class="lab-footnote"><strong>Interactive controls:</strong> Drag to rotate 360°, scroll to zoom, switch between <strong>Halcyon™ O-Ring</strong> and <strong>Versa HD C-Arm</strong> platforms, toggle 3D isodose shells (95%/80%/50%), stochastic 3D Compton scatter tracks, OAR anatomy, or camera presets (<em>3D Iso, Axial, Sagittal, Auto-Orbit</em>). Built in pure client-side WebGL (Three.js).</p>
 </section>
@@ -188,8 +235,16 @@ The three interactive 3D WebGL studios and five paper-backed demonstrations belo
     <a class="lab-play-btn" href="/3d-brachy/" target="_blank" rel="noopener" style="text-decoration:none;">Launch Full-Screen 3D Brachy ↗</a>
   </div>
   <p class="lab-question">“How do pelvic cortical bone and rectal air heterogeneities contract the 3D pear-shaped <sup>192</sup>Ir HDR isodose distribution compared to homogeneous water TG-43?”</p>
-  <div style="position:relative;width:100%;height:520px;border-radius:8px;overflow:hidden;border:1px solid var(--acad-border);background:#0b1220;">
-    <iframe src="/3d-brachy/?embed=1" title="Interactive 3D HDR Brachytherapy Studio" loading="lazy" style="width:100%;height:100%;border:0;display:block;"></iframe>
+  <div class="lab-poster-stage">
+    <iframe data-lazy-src="/3d-brachy/?embed=1" src="about:blank" title="Interactive 3D HDR Brachytherapy Studio" aria-hidden="true" tabindex="-1" style="width:100%;height:100%;border:0;display:block;"></iframe>
+    <button type="button" class="lab-poster-btn" data-load-3d aria-label="Load interactive 3D HDR Brachytherapy Studio">
+      <img src="/images/labs/3d-egs-brachy-hdr-cervical-dosimetry.webp" width="1200" height="675" loading="lazy" decoding="async" alt="3D Beyond TG-43 egs_brachy HDR cervical brachytherapy studio preview">
+      <span class="lab-poster-overlay">
+        <span class="lab-poster-badge">3D WebGL Studio 02 · JACMP 2025 &amp; 2026</span>
+        <span class="lab-poster-heading">Beyond TG-43: 3D egs_brachy HDR Cervical Brachytherapy</span>
+        <span class="lab-poster-cta">▶ Click to Load Interactive 3D Studio</span>
+      </span>
+    </button>
   </div>
   <p class="lab-footnote"><strong>Source data:</strong> Duong et al., <em>JACMP</em> 26(7), e70144 (2025), Tables 5–7 (12 <sup>192</sup>Ir Utrecht HDR cervical fractions, Oncentra TG-43 vs. <code>egs_brachy</code> MC cohort medians: HR-CTV D<sub>90</sub> Δ +7.9%, Rectum D<sub>2cc</sub> Δ +3.6%, Bladder D<sub>2cc</sub> Δ +0.7%) &amp; Tran, Duong et al., <em>JACMP</em> 27, e70627 (2026, #9 Most-Downloaded).</p>
 </section>
@@ -201,9 +256,58 @@ The three interactive 3D WebGL studios and five paper-backed demonstrations belo
     <a class="lab-play-btn" href="/3d-rpt/" target="_blank" rel="noopener" style="text-decoration:none;">Launch Full-Screen 3D RPT ↗</a>
   </div>
   <p class="lab-question">“How can a single 22-min pre-treatment dynamic <sup>18</sup>F-DCFPyL PET/CT scan (Logan LDV × Iliac AIF AUC) predict 3D <code>egs_mird</code> tumor &amp; bone marrow doses without 3-day post-treatment SPECT/CT?”</p>
-  <div style="position:relative;width:100%;height:540px;border-radius:8px;overflow:hidden;border:1px solid var(--acad-border);background:#0b1220;">
-    <iframe src="/3d-rpt/?embed=1" title="Interactive 3D 177Lu-PSMA-617 Radiotheranostics Studio" loading="lazy" style="width:100%;height:100%;border:0;display:block;"></iframe>
+  <div class="lab-poster-stage">
+    <iframe data-lazy-src="/3d-rpt/?embed=1" src="about:blank" title="Interactive 3D 177Lu-PSMA-617 Radiotheranostics Studio" aria-hidden="true" tabindex="-1" style="width:100%;height:100%;border:0;display:block;"></iframe>
+    <button type="button" class="lab-poster-btn" data-load-3d aria-label="Load interactive 3D 177Lu-PSMA-617 Radiotheranostics Studio">
+      <img src="/images/labs/3d-177lu-psma-voxel-dosimetry.webp" width="1200" height="675" loading="lazy" decoding="async" alt="3D 177Lu-PSMA-617 personalized voxel dosimetry studio preview">
+      <span class="lab-poster-overlay">
+        <span class="lab-poster-badge">3D WebGL Studio 03 · Frontiers in Oncology 2025</span>
+        <span class="lab-poster-heading">3D Pre-Treatment ¹⁷⁷Lu-PSMA-617 Voxel Dosimetry</span>
+        <span class="lab-poster-cta">▶ Click to Load Interactive 3D Studio</span>
+      </span>
+    </button>
   </div>
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-load-3d]').forEach(function (btn) {
+      var loading = false;
+      var done = false;
+      var timer = null;
+      btn.addEventListener('click', function () {
+        if (loading || done) return;
+        var stage = btn.closest('.lab-poster-stage');
+        var frame = stage ? stage.querySelector('iframe[data-lazy-src]') : null;
+        if (!frame) return;
+        loading = true;
+        var cta = btn.querySelector('.lab-poster-cta');
+        if (cta) cta.textContent = 'Loading 3D WebGL Studio...';
+        function onLoad() {
+          if (!loading || done) return;
+          try {
+            if (frame.contentWindow && frame.contentWindow.location && frame.contentWindow.location.href === 'about:blank') return;
+          } catch (e) {}
+          done = true;
+          if (timer) { clearTimeout(timer); timer = null; }
+          var wasFocused = (document.activeElement === btn);
+          frame.removeAttribute('aria-hidden');
+          frame.removeAttribute('tabindex');
+          btn.style.display = 'none';
+          if (wasFocused && frame.focus) frame.focus();
+          frame.removeEventListener('load', onLoad);
+        }
+        function onFail() {
+          if (done) return;
+          loading = false;
+          if (cta) cta.textContent = 'Retry Loading 3D Studio';
+        }
+        frame.addEventListener('load', onLoad);
+        frame.addEventListener('error', onFail, { once: true });
+        timer = setTimeout(onFail, 12000);
+        frame.src = frame.getAttribute('data-lazy-src');
+      });
+    });
+  });
+  </script>
   <p class="lab-footnote"><strong>Source data:</strong> Duong et al., <em>Frontiers in Oncology</em> 15:1600821 (2025), Tables 1–7 &amp; Figs. 1–4 — all 6 IGPC-2 prostate cancer patients (NCT04009174), voxel-wise Logan LDV (mean R² = 0.999973 ± 0.000047), <code>egs_mird</code> Monte Carlo (Tumor 50.6–146.3 Gy, BED 59.1–230.4 Gy, Femur Marrow 5.3–11.0 Gy at 7.4 GBq).</p>
 </section>
 

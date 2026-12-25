@@ -1,403 +1,683 @@
 - number: 69
   year: 2026
   type: Journal article
-  title: "Does the Quantum Layer Help? A Leakage-Aware Benchmark of Hybrid Quantum-Classical Models for Brain Tumor MRI Classification"
-  venue: "Diagnostics, 16(21), 3485"
-  doi: "10.3390/diagnostics16213485"
+  title: Does the Quantum Layer Help? A Leakage-Aware Benchmark of Hybrid Quantum-Classical Models for Brain Tumor MRI Classification
+  venue: Diagnostics, 16(21), 3485
+  doi: 10.3390/diagnostics16213485
+  authors: Duong, T.L., Maswita, P.W., Sumaryada, T., Yani, S., Duong, T.T.*, Omer, H., Tamam, N., and Sulieman, A.
+  authors_bib: Duong, T.L. and Maswita, P.W. and Sumaryada, T. and Yani, S. and Duong, T.T. and Omer, H. and Tamam, N. and Sulieman, A.
+  first_author: false
+  corresponding_author: true
 - number: 68
   year: 2026
   type: Journal article
-  title: "Clinical applications of the Halcyon O-ring linear accelerator in radiation therapy: a systematic review of treatment efficacy, workflow efficiency, and imaging integration"
-  venue: "Physica Medica, 150, 107206"
-  doi: "10.1016/j.ejmp.2026.107206"
+  title: 'Clinical applications of the Halcyon O-ring linear accelerator in radiation therapy: a systematic review of treatment efficacy, workflow efficiency, and imaging integration'
+  venue: Physica Medica, 150, 107206
+  doi: 10.1016/j.ejmp.2026.107206
+  authors: Duong, T.T.*, Tran, D., Bradley, D.A., and Chow, J.C.L.
+  authors_bib: Duong, T.T. and Tran, D. and Bradley, D.A. and Chow, J.C.L.
+  first_author: true
+  corresponding_author: true
+  honor: EFOMP Featured Article
 - number: 67
   year: 2026
   type: Proceedings paper
-  title: "Optimization of proton energy and target thickness for cyclotron-based 18F production: An ISOTOPIA simulation study"
-  venue: "Journal of Physics: Conference Series, 3284, 012027"
-  doi: "10.1088/1742-6596/3284/1/012027"
+  title: 'Optimization of proton energy and target thickness for cyclotron-based 18F production: An ISOTOPIA simulation study'
+  venue: 'Journal of Physics: Conference Series, 3284, 012027'
+  doi: 10.1088/1742-6596/3284/1/012027
+  authors: Du, N.M.*, Ngo, H.H., and Duong, T.T.
+  authors_bib: Du, N.M. and Ngo, H.H. and Duong, T.T.
+  first_author: false
+  corresponding_author: false
 - number: 66
   year: 2026
   type: Journal article
-  title: "Evaluation of multi-layer shielding effectiveness against high-energy protons and secondary radiation in LEO satellites using PHITS"
-  venue: "Radiation Physics and Chemistry, 248, 114076"
-  doi: "10.1016/j.radphyschem.2026.114076"
+  title: Evaluation of multi-layer shielding effectiveness against high-energy protons and secondary radiation in LEO satellites using PHITS
+  venue: Radiation Physics and Chemistry, 248, 114076
+  doi: 10.1016/j.radphyschem.2026.114076
+  authors: Yani, S.*, Nikmah, K., Kholis, T.S.N., Ramadhan, M.V., Sumaryada, T., Fitrianingsih, E., Nasser, E.N., Pratomo, B., Budiantoro, P.A., Mayditia, H., Duong, T.T.*, Tamam, N., and Sulieman, A.
+  authors_bib: Yani, S. and Nikmah, K. and Kholis, T.S.N. and Ramadhan, M.V. and Sumaryada, T. and Fitrianingsih, E. and Nasser, E.N. and Pratomo, B. and Budiantoro, P.A. and Mayditia, H. and Duong, T.T. and Tamam, N. and Sulieman, A.
+  first_author: false
+  corresponding_author: true
 - number: 65
   year: 2026
   type: Journal article
-  title: "Optimization of proton radiation shielding using multilayer concrete-iron-polyethylene barriers: A PHITS Monte Carlo study"
-  venue: "Radiation Physics and Chemistry, 240, 113422"
-  doi: "10.1016/j.radphyschem.2025.113422"
+  title: 'Optimization of proton radiation shielding using multilayer concrete-iron-polyethylene barriers: A PHITS Monte Carlo study'
+  venue: Radiation Physics and Chemistry, 240, 113422
+  doi: 10.1016/j.radphyschem.2025.113422
+  authors: Yani, S., Rahma, W., Sumaryada, T., Endarko, Haryanto, F., Duong, T.T.*, Omer, H., Tamam, N., Sulieman, A., Dirgayussa, I.G.E., and Nuraeni, N.
+  authors_bib: Yani, S. and Rahma, W. and Sumaryada, T. and Endarko and Haryanto, F. and Duong, T.T. and Omer, H. and Tamam, N. and Sulieman, A. and Dirgayussa, I.G.E. and Nuraeni, N.
+  first_author: false
+  corresponding_author: true
 - number: 64
   year: 2026
   type: Journal article
-  title: "Beyond TG-43: A PRISMA-based systematic review on model-based dose-calculation algorithms in brachytherapy"
-  venue: "Journal of Applied Clinical Medical Physics, 27, e70627"
-  doi: "10.1002/acm2.70627"
+  title: 'Beyond TG-43: A PRISMA-based systematic review on model-based dose-calculation algorithms in brachytherapy'
+  venue: Journal of Applied Clinical Medical Physics, 27, e70627
+  doi: 10.1002/acm2.70627
+  authors: Tran, D., Duong, T.T.*, Wadi-Ramahi, S., Bradley, D., and Chow, J.C.L.
+  authors_bib: Tran, D. and Duong, T.T. and Wadi-Ramahi, S. and Bradley, D. and Chow, J.C.L.
+  first_author: false
+  corresponding_author: true
+  honor: JACMP Top 10 Downloaded 2026 (#9)
 - number: 63
   year: 2026
   type: Journal article
-  title: "Rectal cancer radiotherapy planning in Vietnam: A multi-center dosimetric and radiobiological study"
-  venue: "Radiation Physics and Chemistry, 244, 113780"
-  doi: "10.1016/j.radphyschem.2026.113780"
+  title: 'Rectal cancer radiotherapy planning in Vietnam: A multi-center dosimetric and radiobiological study'
+  venue: Radiation Physics and Chemistry, 244, 113780
+  doi: 10.1016/j.radphyschem.2026.113780
+  authors: Duong, T.T.*, Luong, T.P., Nguyen, T.L., Nguyen, V.T., Ngo, H.L., Dang, Q.H., Mac, D.Q., Nguyen, N.A., and Chow, J.C.L.
+  authors_bib: Duong, T.T. and Luong, T.P. and Nguyen, T.L. and Nguyen, V.T. and Ngo, H.L. and Dang, Q.H. and Mac, D.Q. and Nguyen, N.A. and Chow, J.C.L.
+  first_author: true
+  corresponding_author: true
 - number: 62
   year: 2025
   type: Journal article
-  title: "From standard to stratified: Modeling NTCP and EAR to personalize daily MV-CBCT in radiotherapy"
-  venue: "Journal of Applied Clinical Medical Physics, 26, e70414"
-  doi: "10.1002/acm2.70414"
+  title: 'From standard to stratified: Modeling NTCP and EAR to personalize daily MV-CBCT in radiotherapy'
+  venue: Journal of Applied Clinical Medical Physics, 26, e70414
+  doi: 10.1002/acm2.70414
+  authors: Duong, T.T.*, Luong, T.P., Tran, T.K., Duong, T.L., Nguyen, N.A., Nguyen, Q.H., Sandwall, P., Alaei, P., Bradley, D., and Chow, J.C.L.
+  authors_bib: Duong, T.T. and Luong, T.P. and Tran, T.K. and Duong, T.L. and Nguyen, N.A. and Nguyen, Q.H. and Sandwall, P. and Alaei, P. and Bradley, D. and Chow, J.C.L.
+  first_author: true
+  corresponding_author: true
 - number: 61
   year: 2025
   type: Journal article
-  title: "Hippocampal-avoidance whole-brain radiotherapy: Dosimetric comparison of 3D-CRT, IMRT, and VMAT for brain metastases from lung cancer"
-  venue: "Cancers, 17, 3744"
-  doi: "10.3390/cancers17233744"
+  title: 'Hippocampal-avoidance whole-brain radiotherapy: Dosimetric comparison of 3D-CRT, IMRT, and VMAT for brain metastases from lung cancer'
+  venue: Cancers, 17, 3744
+  doi: 10.3390/cancers17233744
+  authors: Thach, L.B., Thao, M.T., Nghia, N.V., My, T.N., Duong, T.T.*, Tamam, N., Sulieman, A., Omer, H., Toufig, H., and Bradley, D.
+  authors_bib: Thach, L.B. and Thao, M.T. and Nghia, N.V. and My, T.N. and Duong, T.T. and Tamam, N. and Sulieman, A. and Omer, H. and Toufig, H. and Bradley, D.
+  first_author: false
+  corresponding_author: true
 - number: 60
   year: 2026
   type: Journal article
-  title: "Hybrid quantum-classical convolutional neural networks for multiclass lung X-ray image classification"
-  venue: "Journal of Radiation Research and Applied Sciences, 19, 102165"
-  doi: "10.1016/j.jrras.2026.102165"
+  title: Hybrid quantum-classical convolutional neural networks for multiclass lung X-ray image classification
+  venue: Journal of Radiation Research and Applied Sciences, 19, 102165
+  doi: 10.1016/j.jrras.2026.102165
+  authors: Alfajri, A.I., Sumaryada, T., Yani, S.*, Duong, T.T.*, Tamam, N., and Sulieman, A.
+  authors_bib: Alfajri, A.I. and Sumaryada, T. and Yani, S. and Duong, T.T. and Tamam, N. and Sulieman, A.
+  first_author: false
+  corresponding_author: true
 - number: 59
   year: 2026
   type: Journal article
-  title: "Evaluation of the Lawson criterion for aneutronic proton-boron-11 fusion: Effects of ion temperature and bremsstrahlung losses"
-  venue: "Frontiers in Nuclear Engineering, 5, 1714531"
-  doi: "10.3389/fnuen.2026.1714531"
+  title: 'Evaluation of the Lawson criterion for aneutronic proton-boron-11 fusion: Effects of ion temperature and bremsstrahlung losses'
+  venue: Frontiers in Nuclear Engineering, 5, 1714531
+  doi: 10.3389/fnuen.2026.1714531
+  authors: Ahmad, I.M., Husin, A.D., Duong, T.T.*, Tamam, N., Sulieman, A., and Yani, S.*
+  authors_bib: Ahmad, I.M. and Husin, A.D. and Duong, T.T. and Tamam, N. and Sulieman, A. and Yani, S.
+  first_author: false
+  corresponding_author: true
 - number: 58
   year: 2026
   type: Journal article
-  title: "Assessment of occupational exposure and safety for customs and border protection personnel in Saudi Arabia"
-  venue: "Radiation Physics and Chemistry, 245, 113887"
-  doi: "10.1016/j.radphyschem.2026.113887"
+  title: Assessment of occupational exposure and safety for customs and border protection personnel in Saudi Arabia
+  venue: Radiation Physics and Chemistry, 245, 113887
+  doi: 10.1016/j.radphyschem.2026.113887
+  authors: Sulieman, A., Almogren, K.S.*, Siddig, E., Salah, H., Alrebdi, H., Tamam, N., Alkhallas, F., Abuhadi, N., Omer, H., Duong, T.T., and Bradley, D.A.
+  authors_bib: Sulieman, A. and Almogren, K.S. and Siddig, E. and Salah, H. and Alrebdi, H. and Tamam, N. and Alkhallas, F. and Abuhadi, N. and Omer, H. and Duong, T.T. and Bradley, D.A.
+  first_author: false
+  corresponding_author: false
 - number: 57
   year: 2026
   type: Journal article
-  title: "Quantum convolutional neural network for MRI brain tumor analysis: Binary and multiclass classification using a four-qubit architecture"
-  venue: "Radiation Physics and Chemistry, 242, 113545"
-  doi: "10.1016/j.radphyschem.2025.113545"
+  title: 'Quantum convolutional neural network for MRI brain tumor analysis: Binary and multiclass classification using a four-qubit architecture'
+  venue: Radiation Physics and Chemistry, 242, 113545
+  doi: 10.1016/j.radphyschem.2025.113545
+  authors: Yani, S., Nugraha, S.P., Alfajri, A.I., Sumaryada, T., Duong, T.T.*, Omer, H., Tamam, N., and Sulieman, A.
+  authors_bib: Yani, S. and Nugraha, S.P. and Alfajri, A.I. and Sumaryada, T. and Duong, T.T. and Omer, H. and Tamam, N. and Sulieman, A.
+  first_author: false
+  corresponding_author: true
 - number: 56
   year: 2025
   type: Journal article
-  title: "A proof-of-concept study of personalized dosimetry for targeted radioligand therapy using pre-treatment diagnostic dynamic PET/CT and Monte Carlo simulation"
-  venue: "Frontiers in Oncology, 15, 1600821"
-  doi: "10.3389/fonc.2025.1600821"
+  title: A proof-of-concept study of personalized dosimetry for targeted radioligand therapy using pre-treatment diagnostic dynamic PET/CT and Monte Carlo simulation
+  venue: Frontiers in Oncology, 15, 1600821
+  doi: 10.3389/fonc.2025.1600821
+  authors: Duong, T.T.*, De Sarno, D., Fakir, H., Bauman, G., Martinov, M., Thomson, R., and Lee, T.-Y.
+  authors_bib: Duong, T.T. and De Sarno, D. and Fakir, H. and Bauman, G. and Martinov, M. and Thomson, R. and Lee, T.-Y.
+  first_author: true
+  corresponding_author: true
+  honor: OncoDaily Feature
 - number: 55
   year: 2025
   type: Journal article
-  title: "Novel validation of HDR brachytherapy dosimetry for cervical cancer using egs brachy Monte Carlo simulations: A comparative analysis with Oncentra treatment planning system"
-  venue: "Journal of Applied Clinical Medical Physics, 26(7), e70144"
-  doi: "10.1002/acm2.70144"
+  title: 'Novel validation of HDR brachytherapy dosimetry for cervical cancer using egs_brachy Monte Carlo simulations: A comparative analysis with Oncentra treatment planning system'
+  venue: Journal of Applied Clinical Medical Physics, 26(7), e70144
+  doi: 10.1002/acm2.70144
+  authors: Duong, T.T.*, Nguyen, T.A.T., Tran, T.T., Pham, A.T., Chamberland, M.J.P., Sandwall, P., Bradley, D.A., and Chow, J.C.L.
+  authors_bib: Duong, T.T. and Nguyen, T.A.T. and Tran, T.T. and Pham, A.T. and Chamberland, M.J.P. and Sandwall, P. and Bradley, D.A. and Chow, J.C.L.
+  first_author: true
+  corresponding_author: true
+  honor: AAPM JACMP Featured Article
 - number: 54
   year: 2025
   type: Journal article
-  title: "Application of volumetric modulated arc therapy (VMAT) for craniospinal irradiation: Dosimetric analysis and clinical implementation"
-  venue: "Radiation Physics and Chemistry, 236, 112965"
-  doi: "10.1016/j.radphyschem.2025.112965"
+  title: 'Application of volumetric modulated arc therapy (VMAT) for craniospinal irradiation: Dosimetric analysis and clinical implementation'
+  venue: Radiation Physics and Chemistry, 236, 112965
+  doi: 10.1016/j.radphyschem.2025.112965
+  authors: Pham, N.T., Phan, C.D., Nguyen, V.T., Nguyen, L.T., Thao, M.T., Duong, T.T.*, Sandwall, P., Ashmeg, S., Sulieman, A., and Chow, J.C.L.
+  authors_bib: Pham, N.T. and Phan, C.D. and Nguyen, V.T. and Nguyen, L.T. and Thao, M.T. and Duong, T.T. and Sandwall, P. and Ashmeg, S. and Sulieman, A. and Chow, J.C.L.
+  first_author: false
+  corresponding_author: true
 - number: 53
   year: 2025
   type: Journal article
-  title: "Assessing efficacy and toxicity in rectal cancer radiotherapy: A comparative study of two fractionation regimens"
-  venue: "Oncologie, 27(4), 509-518"
-  doi: "10.1515/oncologie-2025-0037"
+  title: 'Assessing efficacy and toxicity in rectal cancer radiotherapy: A comparative study of two fractionation regimens'
+  venue: Oncologie, 27(4), 509-518
+  doi: 10.1515/oncologie-2025-0037
+  authors: Duong, T.T.*, Loc, T.M., Kien, T.T., Phat, L.T., Anh, N.N., Omer, H., Sulieman, A., Bradley, D.A., and Chow, J.C.L.
+  authors_bib: Duong, T.T. and Loc, T.M. and Kien, T.T. and Phat, L.T. and Anh, N.N. and Omer, H. and Sulieman, A. and Bradley, D.A. and Chow, J.C.L.
+  first_author: true
+  corresponding_author: true
 - number: 52
   year: 2025
   type: Journal article
-  title: "Assessment of proton shielding properties of rare earth metal-concrete using PHITS Monte Carlo code"
-  venue: "Radiation Physics and Chemistry, 236, 112908"
-  doi: "10.1016/j.radphyschem.2025.112908"
+  title: Assessment of proton shielding properties of rare earth metal-concrete using PHITS Monte Carlo code
+  venue: Radiation Physics and Chemistry, 236, 112908
+  doi: 10.1016/j.radphyschem.2025.112908
+  authors: Yani, S., Kholis, T.S.N., Duong, T.T.*, Tamam, N., Sulieman, A., Sumaryada, T., Akhiruddin, A., Wahyudi, S.T., and Arif, I.
+  authors_bib: Yani, S. and Kholis, T.S.N. and Duong, T.T. and Tamam, N. and Sulieman, A. and Sumaryada, T. and Akhiruddin, A. and Wahyudi, S.T. and Arif, I.
+  first_author: false
+  corresponding_author: true
 - number: 51
   year: 2025
   type: Journal article
-  title: "Impact of radiobiological parameters on tumor control probability in rectal cancer using the Poisson linear quadratic model"
-  venue: "Radiation Physics and Chemistry, 236, 112902"
-  doi: "10.1016/j.radphyschem.2025.112902"
+  title: Impact of radiobiological parameters on tumor control probability in rectal cancer using the Poisson linear quadratic model
+  venue: Radiation Physics and Chemistry, 236, 112902
+  doi: 10.1016/j.radphyschem.2025.112902
+  authors: Duong, T.T., Nguyen, N.A., Phat, L.T., Kien, T.T., Hai, N.X., Tiep, N.H., Sandwall, P., Omer, H., Sulieman, A., Tamam, N., and Chow, J.C.L.
+  authors_bib: Duong, T.T. and Nguyen, N.A. and Phat, L.T. and Kien, T.T. and Hai, N.X. and Tiep, N.H. and Sandwall, P. and Omer, H. and Sulieman, A. and Tamam, N. and Chow, J.C.L.
+  first_author: true
+  corresponding_author: false
 - number: 50
   year: 2025
   type: Journal article
-  title: "Enhancing patient positioning accuracy: Evaluating daily cone beam computed tomography in the Halcyon system"
-  venue: "Japanese Journal of Clinical Oncology, 55(8), 925-932"
-  doi: "10.1093/jjco/hyaf067"
+  title: 'Enhancing patient positioning accuracy: Evaluating daily cone beam computed tomography in the Halcyon system'
+  venue: Japanese Journal of Clinical Oncology, 55(8), 925-932
+  doi: 10.1093/jjco/hyaf067
+  authors: Duong, T.T.*, Phat, L.T., Kien, T.T., Nguyen, N.A., Hai, N.X., Sandwall, P., Bradley, D., and Chow, J.C.L.
+  authors_bib: Duong, T.T. and Phat, L.T. and Kien, T.T. and Nguyen, N.A. and Hai, N.X. and Sandwall, P. and Bradley, D. and Chow, J.C.L.
+  first_author: true
+  corresponding_author: true
 - number: 49
   year: 2025
   type: Journal article
-  title: "Dosimetric validation of Elekta Synergy 6 MV and 10 MV photon beam models in the Monaco"
-  venue: "Radiation Physics and Chemistry, 236, 112819"
-  doi: "10.1016/j.radphyschem.2025.112819"
+  title: Dosimetric validation of Elekta Synergy 6 MV and 10 MV photon beam models in the Monaco
+  venue: Radiation Physics and Chemistry, 236, 112819
+  doi: 10.1016/j.radphyschem.2025.112819
+  authors: Thao, M.T., Thach, L.B., Phat, L.T., Thanh, N.V., Duong, T.T.*, Sandwall, P., Sulieman, A., Tamam, N., and Chow, J.C.L.
+  authors_bib: Thao, M.T. and Thach, L.B. and Phat, L.T. and Thanh, N.V. and Duong, T.T. and Sandwall, P. and Sulieman, A. and Tamam, N. and Chow, J.C.L.
+  first_author: false
+  corresponding_author: true
 - number: 48
   year: 2025
   type: Journal article
-  title: "A comparative dosimetric evaluation of dynamic conformal arc therapy and volumetric modulated arc therapy for lung stereotactic body radiotherapy"
-  venue: "Nuclear Engineering and Technology, 57(4), 103311"
-  doi: "10.1016/j.net.2024.11.013"
+  title: A comparative dosimetric evaluation of dynamic conformal arc therapy and volumetric modulated arc therapy for lung stereotactic body radiotherapy
+  venue: Nuclear Engineering and Technology, 57(4), 103311
+  doi: 10.1016/j.net.2024.11.013
+  authors: Nguyen, V.T., Pham, N.T., Duong, T.T.*, Truong, T.H.L., Sandwall, P., Bradley, D.A., and Chow, J.C.L.
+  authors_bib: Nguyen, V.T. and Pham, N.T. and Duong, T.T. and Truong, T.H.L. and Sandwall, P. and Bradley, D.A. and Chow, J.C.L.
+  first_author: false
+  corresponding_author: true
 - number: 47
   year: 2025
   type: Journal article
-  title: "Scanning protocol influence on relative electron density-CT number calibrations and radiotherapy dose calculation for a Halcyon linac"
-  venue: "Radiation Physics and Chemistry, 236, 112760"
-  doi: "10.1016/j.radphyschem.2025.112760"
+  title: Scanning protocol influence on relative electron density-CT number calibrations and radiotherapy dose calculation for a Halcyon linac
+  venue: Radiation Physics and Chemistry, 236, 112760
+  doi: 10.1016/j.radphyschem.2025.112760
+  authors: Duong, T.T.*, Pham, N.T., Hoang, D.T., Hoang, T.P.H., Kandemir, R., Omer, H., Sulieman, A., Bradley, D.A., and Chow, J.C.L.
+  authors_bib: Duong, T.T. and Pham, N.T. and Hoang, D.T. and Hoang, T.P.H. and Kandemir, R. and Omer, H. and Sulieman, A. and Bradley, D.A. and Chow, J.C.L.
+  first_author: true
+  corresponding_author: true
 - number: 46
   year: 2025
   type: Journal article
-  title: "Dosimetric analysis of beam number variations in IMRT for head-and-neck, breast, and pelvic cancers using Halcyon"
-  venue: "Radiation Physics and Chemistry, 236, 112755"
-  doi: "10.1016/j.radphyschem.2025.112755"
+  title: Dosimetric analysis of beam number variations in IMRT for head-and-neck, breast, and pelvic cancers using Halcyon
+  venue: Radiation Physics and Chemistry, 236, 112755
+  doi: 10.1016/j.radphyschem.2025.112755
+  authors: Phat, L.T., Thao, M.T., Kien, T.T., Duong, T.T.*, Sandwall, P., Sulieman, A., Tamam, N., Yani, S., and Chow, J.C.L.
+  authors_bib: Phat, L.T. and Thao, M.T. and Kien, T.T. and Duong, T.T. and Sandwall, P. and Sulieman, A. and Tamam, N. and Yani, S. and Chow, J.C.L.
+  first_author: false
+  corresponding_author: true
 - number: 45
   year: 2025
   type: Journal article
-  title: "Evaluation of multi-leaf collimator accuracy in Halcyon system using logfile analysis"
-  venue: "Radiation Physics and Chemistry, 236, 112741"
-  doi: "10.1016/j.radphyschem.2025.112741"
+  title: Evaluation of multi-leaf collimator accuracy in Halcyon system using logfile analysis
+  venue: Radiation Physics and Chemistry, 236, 112741
+  doi: 10.1016/j.radphyschem.2025.112741
+  authors: Nguyen, K.S., Luong, T.P., Ha, A.T., Ngo, H.L., Duong, T.T.*, Booker, P., Yani, S., Sulieman, A., Tamam, N., Sandwall, P., and Chow, J.C.L.
+  authors_bib: Nguyen, K.S. and Luong, T.P. and Ha, A.T. and Ngo, H.L. and Duong, T.T. and Booker, P. and Yani, S. and Sulieman, A. and Tamam, N. and Sandwall, P. and Chow, J.C.L.
+  first_author: false
+  corresponding_author: true
 - number: 44
   year: 2025
   type: Journal article
-  title: "Improving radiotherapy precision through MLC model optimization for a Monaco treatment planning system"
-  venue: "Radiation Physics and Chemistry, 236, 112730"
-  doi: "10.1016/j.radphyschem.2025.112730"
+  title: Improving radiotherapy precision through MLC model optimization for a Monaco treatment planning system
+  venue: Radiation Physics and Chemistry, 236, 112730
+  doi: 10.1016/j.radphyschem.2025.112730
+  authors: Nguyen, T.H., Luong, T.P., Ngo, H.L., Nguyen, K.S., Duong, T.T.*, Sandwall, P., Sulieman, A., Tamam, N., Yani, S., and Chow, J.C.L.
+  authors_bib: Nguyen, T.H. and Luong, T.P. and Ngo, H.L. and Nguyen, K.S. and Duong, T.T. and Sandwall, P. and Sulieman, A. and Tamam, N. and Yani, S. and Chow, J.C.L.
+  first_author: false
+  corresponding_author: true
 - number: 43
   year: 2025
   type: Journal article
-  title: "Optimizing intensity-modulated radiation therapy for stage II nasopharyngeal cancer: A comparative study of 7-field and 9-field treatment plans"
-  venue: "Radiation Physics and Chemistry, 236, 112700"
-  doi: "10.1016/j.radphyschem.2025.112700"
+  title: 'Optimizing intensity-modulated radiation therapy for stage II nasopharyngeal cancer: A comparative study of 7-field and 9-field treatment plans'
+  venue: Radiation Physics and Chemistry, 236, 112700
+  doi: 10.1016/j.radphyschem.2025.112700
+  authors: Nguyen, T.H., Nguyen, K.S., Ngo, H.L., Duong, T.T.*, Sandwall, P., Sulieman, A., Tamam, N., Yani, S., and Chow, J.C.L.
+  authors_bib: Nguyen, T.H. and Nguyen, K.S. and Ngo, H.L. and Duong, T.T. and Sandwall, P. and Sulieman, A. and Tamam, N. and Yani, S. and Chow, J.C.L.
+  first_author: false
+  corresponding_author: true
 - number: 42
   year: 2025
   type: Proceedings paper
-  title: "Monte Carlo simulation of nanolayer shielding for 1 MeV photon and neutron particle"
-  venue: "Journal of Physics: Conference Series, 2973, 012013"
-  doi: "10.1088/1742-6596/2973/1/012013"
+  title: Monte Carlo simulation of nanolayer shielding for 1 MeV photon and neutron particle
+  venue: 'Journal of Physics: Conference Series, 2973, 012013'
+  doi: 10.1088/1742-6596/2973/1/012013
+  authors: Yani, S., Nikmah, K., Duong, T.T., Husin, A.D., Akhiruddin, A., and Arif, I.
+  authors_bib: Yani, S. and Nikmah, K. and Duong, T.T. and Husin, A.D. and Akhiruddin, A. and Arif, I.
+  first_author: false
+  corresponding_author: false
 - number: 41
   year: 2025
   type: Journal article
-  title: "Examining beam matching in the commissioning of a Halcyon accelerator"
-  venue: "Nuclear Science and Engineering, 199(2), 314-324"
-  doi: "10.1080/00295639.2024.2366733"
+  title: Examining beam matching in the commissioning of a Halcyon accelerator
+  venue: Nuclear Science and Engineering, 199(2), 314-324
+  doi: 10.1080/00295639.2024.2366733
+  authors: Duong, T.T.*, Hoang, D.T., Nguyen, X.H., Nguyen, N.A., Bradley, D.A., Sandwall, P.A., and Chow, J.C.L.
+  authors_bib: Duong, T.T. and Hoang, D.T. and Nguyen, X.H. and Nguyen, N.A. and Bradley, D.A. and Sandwall, P.A. and Chow, J.C.L.
+  first_author: true
+  corresponding_author: true
 - number: 40
   year: 2024
   type: Conference abstract
-  title: "Combining targeted radionuclide therapy with external beam radiotherapy for prostate cancer: A dosimetric and radiobiological simulation study"
-  venue: "Journal of Nuclear Medicine, SNMMI Annual Meeting Abstracts, abstract 242528"
+  title: 'Combining targeted radionuclide therapy with external beam radiotherapy for prostate cancer: A dosimetric and radiobiological simulation study'
+  venue: Journal of Nuclear Medicine, SNMMI Annual Meeting Abstracts, abstract 242528
+  authors: Duong, T.T.*, De Sarno, D., Martinov, M., Fakir, H., Bauman, G., Thomson, R., and Lee, T.-Y.
+  authors_bib: Duong, T.T. and De Sarno, D. and Martinov, M. and Fakir, H. and Bauman, G. and Thomson, R. and Lee, T.-Y.
+  first_author: true
+  corresponding_author: true
 - number: 39
   year: 2024
   type: Conference abstract
-  title: "Personalized dosimetry for targeted radionuclide therapy: Predicting absorbed dose from a single diagnostic dynamic PET study using graphical analysis and Monte Carlo simulation"
-  venue: "Journal of Nuclear Medicine, SNMMI Annual Meeting Abstracts, abstract 242470"
+  title: 'Personalized dosimetry for targeted radionuclide therapy: Predicting absorbed dose from a single diagnostic dynamic PET study using graphical analysis and Monte Carlo simulation'
+  venue: Journal of Nuclear Medicine, SNMMI Annual Meeting Abstracts, abstract 242470
+  authors: Duong, T.T.*, De Sarno, D., Martinov, M., Fakir, H., Bauman, G., Thomson, R., and Lee, T.-Y.
+  authors_bib: Duong, T.T. and De Sarno, D. and Martinov, M. and Fakir, H. and Bauman, G. and Thomson, R. and Lee, T.-Y.
+  first_author: true
+  corresponding_author: true
 - number: 38
   year: 2024
   type: Conference abstract
-  title: "Micro vs clinical scale dosimetry of alpha particle targeted radionuclide therapy - comparison of absorbed dose and DNA damage"
-  venue: "Journal of Nuclear Medicine, SNMMI Annual Meeting Abstracts, abstract 242227"
+  title: Micro vs clinical scale dosimetry of alpha particle targeted radionuclide therapy - comparison of absorbed dose and DNA damage
+  venue: Journal of Nuclear Medicine, SNMMI Annual Meeting Abstracts, abstract 242227
+  authors: Ghaseminejed, S., De Sarno, D., Duong, T.T., Opara, C., Bertolet, A., and Lee, T.-Y.
+  authors_bib: Ghaseminejed, S. and De Sarno, D. and Duong, T.T. and Opara, C. and Bertolet, A. and Lee, T.-Y.
+  first_author: false
+  corresponding_author: false
 - number: 37
   year: 2024
   type: Journal article
-  title: "A user-friendly deep learning application for accurate lung cancer diagnosis"
-  venue: "Journal of X-Ray Science and Technology, 32(3), 611-622"
-  doi: "10.3233/XST-230255"
+  title: A user-friendly deep learning application for accurate lung cancer diagnosis
+  venue: Journal of X-Ray Science and Technology, 32(3), 611-622
+  doi: 10.3233/XST-230255
+  authors: Duong, T.T.*, Nguyen, T.N., Pham, A.T., Sulieman, A., Omer, H., Alirezaei, Z., Bradley, D.A., and Chow, J.C.L.
+  authors_bib: Duong, T.T. and Nguyen, T.N. and Pham, A.T. and Sulieman, A. and Omer, H. and Alirezaei, Z. and Bradley, D.A. and Chow, J.C.L.
+  first_author: true
+  corresponding_author: true
 - number: 36
   year: 2023
   type: Journal article
-  title: "An open-source software for calculating 1D gamma index in radiation therapy"
-  venue: "Journal of King Saud University - Science, 35(10), 102937"
-  doi: "10.1016/j.jksus.2023.102937"
+  title: An open-source software for calculating 1D gamma index in radiation therapy
+  venue: Journal of King Saud University - Science, 35(10), 102937
+  doi: 10.1016/j.jksus.2023.102937
+  authors: Duong, T.T.*, Omer, H., Le, C.Q., Nguyen, X.H., Truong, V.M., Sulieman, A., Mattar, E., Toufig, H., Tamam, N., and Bradley, D.A.
+  authors_bib: Duong, T.T. and Omer, H. and Le, C.Q. and Nguyen, X.H. and Truong, V.M. and Sulieman, A. and Mattar, E. and Toufig, H. and Tamam, N. and Bradley, D.A.
+  first_author: true
+  corresponding_author: true
 - number: 35
   year: 2023
   type: Journal article
-  title: "Dosimetric and radiobiological comparison between conventional and hypofractionated breast treatment plans using the Halcyon system"
-  venue: "Frontiers in Oncology, 13, 1259416"
-  doi: "10.3389/fonc.2023.1259416"
+  title: Dosimetric and radiobiological comparison between conventional and hypofractionated breast treatment plans using the Halcyon system
+  venue: Frontiers in Oncology, 13, 1259416
+  doi: 10.3389/fonc.2023.1259416
+  authors: Duong, T.T.*, Luong, T.P., Nguyen, N.A.*, Huynh, V.T.S., Tran, M.L., Nguyen, X.H., Sandwall, P.A., Bradley, D.A. and Chow, J.C.L.
+  authors_bib: Duong, T.T. and Luong, T.P. and Nguyen, N.A. and Huynh, V.T.S. and Tran, M.L. and Nguyen, X.H. and Sandwall, P.A. and Bradley, D.A. and Chow, J.C.L.
+  first_author: true
+  corresponding_author: true
 - number: 34
   year: 2023
   type: Journal article
-  title: "The design and construction of a 12-channel electrocardiogram device developed on an ADS1293 chip platform"
-  venue: "Electronics, 12(11), 2389"
-  doi: "10.3390/electronics12112389"
+  title: The design and construction of a 12-channel electrocardiogram device developed on an ADS1293 chip platform
+  venue: Electronics, 12(11), 2389
+  doi: 10.3390/electronics12112389
+  authors: Nguyen, T.N., Duong, T.T.*, Omer, H., Sulieman, A., and Bradley, D.A.
+  authors_bib: Nguyen, T.N. and Duong, T.T. and Omer, H. and Sulieman, A. and Bradley, D.A.
+  first_author: false
+  corresponding_author: true
 - number: 33
   year: 2023
   type: Journal article
-  title: "Assessment of radiation exposure in a nuclear medicine department of an oncology hospital"
-  venue: "Journal of Radiation Research and Applied Sciences, 16(2), 100564"
-  doi: "10.1016/j.jrras.2023.100564"
+  title: Assessment of radiation exposure in a nuclear medicine department of an oncology hospital
+  venue: Journal of Radiation Research and Applied Sciences, 16(2), 100564
+  doi: 10.1016/j.jrras.2023.100564
+  authors: Hoang, T.P.H., Pham, N.T., Duong, T.T.*, Ha, Q.L., Sulieman, A., Omer, H., Tamam, N., Almujally, A., Chow, J.C.L., and Lee, T.-Y.
+  authors_bib: Hoang, T.P.H. and Pham, N.T. and Duong, T.T. and Ha, Q.L. and Sulieman, A. and Omer, H. and Tamam, N. and Almujally, A. and Chow, J.C.L. and Lee, T.-Y.
+  first_author: false
+  corresponding_author: true
 - number: 32
   year: 2023
   type: Journal article
-  title: "Evaluation of patients' and occupational radiation risk dose during conventional and interventional radiology procedures"
-  venue: "Radiation Physics and Chemistry, 207, 110818"
-  doi: "10.1016/j.radphyschem.2023.110818"
+  title: Evaluation of patients' and occupational radiation risk dose during conventional and interventional radiology procedures
+  venue: Radiation Physics and Chemistry, 207, 110818
+  doi: 10.1016/j.radphyschem.2023.110818
+  authors: Tamam, N., Salah, H., Duong, T.T., Omer, H., Sulieman, A., Bradley, D.A.
+  authors_bib: Tamam, N. and Salah, H. and Duong, T.T. and Omer, H. and Sulieman, A. and Bradley, D.A.
+  first_author: false
+  corresponding_author: false
 - number: 31
   year: 2022
   type: Journal article
-  title: "Assessment of the effective radiation dose and radiogenic effect in intravenous urography imaging procedures"
-  venue: "Radiation Physics and Chemistry, 200, 110351"
-  doi: "10.1016/j.radphyschem.2022.110351"
+  title: Assessment of the effective radiation dose and radiogenic effect in intravenous urography imaging procedures
+  venue: Radiation Physics and Chemistry, 200, 110351
+  doi: 10.1016/j.radphyschem.2022.110351
+  authors: Jamb, L., Alkhorayef, M., Almuwanis, M., Omer, H., Alhasan, N., Duong, T.T., Sulieman, A. and Bradley, D.A.
+  authors_bib: Jamb, L. and Alkhorayef, M. and Almuwanis, M. and Omer, H. and Alhasan, N. and Duong, T.T. and Sulieman, A. and Bradley, D.A.
+  first_author: false
+  corresponding_author: false
 - number: 30
   year: 2022
   type: Journal article
-  title: "Evaluation of paediatric computed tomography imaging for brain and abdomen procedures"
-  venue: "Radiation Physics and Chemistry, 200, 110271"
-  doi: "10.1016/j.radphyschem.2022.110271"
+  title: Evaluation of paediatric computed tomography imaging for brain and abdomen procedures
+  venue: Radiation Physics and Chemistry, 200, 110271
+  doi: 10.1016/j.radphyschem.2022.110271
+  authors: Almujally, A., Tamam, N., Sulieman, A., Duong, T.T.*, Omer, H., Abuhadi, N., Salah, H., Mattar, E., and Bradley, D.A.
+  authors_bib: Almujally, A. and Tamam, N. and Sulieman, A. and Duong, T.T. and Omer, H. and Abuhadi, N. and Salah, H. and Mattar, E. and Bradley, D.A.
+  first_author: false
+  corresponding_author: true
 - number: 29
   year: 2022
   type: Journal article
-  title: "Determination of Fe and Tb concentrations in geological and environmental samples using instrumental neutron activation analysis combined with the gamma-gamma coincidence technique"
-  venue: "Radiation Physics and Chemistry, 200, 110203"
-  doi: "10.1016/j.radphyschem.2022.110203"
+  title: Determination of Fe and Tb concentrations in geological and environmental samples using instrumental neutron activation analysis combined with the gamma-gamma coincidence technique
+  venue: Radiation Physics and Chemistry, 200, 110203
+  doi: 10.1016/j.radphyschem.2022.110203
+  authors: Truong, V.M., Nguyen, X.H., Cao, D.V., Duong, T.T., Pham, D.K., Nguyen, H.P., Nguyen, H.T., Dinh, T.H., Cao, V.H., Phan, V.C., Omer, H., Sulieman, A., Bradley, D.A. and Nguyen, N.A.
+  authors_bib: Truong, V.M. and Nguyen, X.H. and Cao, D.V. and Duong, T.T. and Pham, D.K. and Nguyen, H.P. and Nguyen, H.T. and Dinh, T.H. and Cao, V.H. and Phan, V.C. and Omer, H. and Sulieman, A. and Bradley, D.A. and Nguyen, N.A.
+  first_author: false
+  corresponding_author: false
 - number: 28
   year: 2022
   type: Journal article
-  title: "Dosimetric and radiobiological comparison in head-and-neck radiotherapy using JO-IMRT and 3D-CRT"
-  venue: "Saudi Journal of Biological Sciences, 29(8), 103336"
-  doi: "10.1016/j.sjbs.2022.103336"
+  title: Dosimetric and radiobiological comparison in head-and-neck radiotherapy using JO-IMRT and 3D-CRT
+  venue: Saudi Journal of Biological Sciences, 29(8), 103336
+  doi: 10.1016/j.sjbs.2022.103336
+  authors: Duong, T.T.*, Luong, T.O., Pham, H.P., Sulieman, A., Abolaban, F.A., Omer, H. and Chow, J.C.L.
+  authors_bib: Duong, T.T. and Luong, T.O. and Pham, H.P. and Sulieman, A. and Abolaban, F.A. and Omer, H. and Chow, J.C.L.
+  first_author: true
+  corresponding_author: true
 - number: 27
   year: 2021
   type: Journal article
-  title: "Measurement of neutron dose equivalent within and outside of a linac treatment vault using a neutron survey meter"
-  venue: "Quantum Beam Science, 5(4), 33"
-  doi: "10.3390/qubs5040033"
+  title: Measurement of neutron dose equivalent within and outside of a linac treatment vault using a neutron survey meter
+  venue: Quantum Beam Science, 5(4), 33
+  doi: 10.3390/qubs5040033
+  authors: Duong, T.T.*, Truong, T.H.L., Sulieman, A., Tamam, N., Omer, H. and Bradley, D.A.
+  authors_bib: Duong, T.T. and Truong, T.H.L. and Sulieman, A. and Tamam, N. and Omer, H. and Bradley, D.A.
+  first_author: true
+  corresponding_author: true
 - number: 26
   year: 2022
   type: Journal article
-  title: "Elimination of biological and physical artifacts in abdomen and brain computed tomography procedures using filtering techniques"
-  venue: "Saudi Journal of Biological Sciences, 29(4), 2180-2186"
-  doi: "10.1016/j.sjbs.2021.11.043"
+  title: Elimination of biological and physical artifacts in abdomen and brain computed tomography procedures using filtering techniques
+  venue: Saudi Journal of Biological Sciences, 29(4), 2180-2186
+  doi: 10.1016/j.sjbs.2021.11.043
+  authors: Omer, H., Tamam, N., Algadi, S., Alameen, S., Duong, T.T. and Sulieman, A.
+  authors_bib: Omer, H. and Tamam, N. and Algadi, S. and Alameen, S. and Duong, T.T. and Sulieman, A.
+  first_author: false
+  corresponding_author: false
 - number: 25
   year: 2021
   type: Journal article
-  title: "A comparison of the JO-IMRT dose distribution calculated by the SOURCE 8 and 20 in the DOSXYZnrc for head-and-neck cancer"
-  venue: "International Journal of Radiation Research, 19(4), 853-860"
-  doi: "10.52547/ijrr.19.4.11"
+  title: A comparison of the JO-IMRT dose distribution calculated by the SOURCE 8 and 20 in the DOSXYZnrc for head-and-neck cancer
+  venue: International Journal of Radiation Research, 19(4), 853-860
+  doi: 10.52547/ijrr.19.4.11
+  authors: Duong, T.T.*, Hoang, D.T., Luong, T.O., Hamza, N., Truong, T.H.L. and Sitti, Y.
+  authors_bib: Duong, T.T. and Hoang, D.T. and Luong, T.O. and Hamza, N. and Truong, T.H.L. and Sitti, Y.
+  first_author: true
+  corresponding_author: true
 - number: 24
   year: 2021
   type: Journal article
-  title: "Calculation of jaws-only IMRT dose distributions based on the AAPM TG-119 test cases using Monte Carlo simulation and Prowess Panther treatment planning system"
-  venue: "Nuclear Engineering and Technology, 53(12), 4098-4105"
-  doi: "10.1016/j.net.2021.07.005"
+  title: Calculation of jaws-only IMRT dose distributions based on the AAPM TG-119 test cases using Monte Carlo simulation and Prowess Panther treatment planning system
+  venue: Nuclear Engineering and Technology, 53(12), 4098-4105
+  doi: 10.1016/j.net.2021.07.005
+  authors: Luong, T.O., Duong, T.T.*, Truong, T.H.L. and Chow, J.C.L.
+  authors_bib: Luong, T.O. and Duong, T.T. and Truong, T.H.L. and Chow, J.C.L.
+  first_author: false
+  corresponding_author: true
 - number: 23
   year: 2021
   type: Journal article
-  title: "Application of artificial neural network in neutron/gamma pulse-shape discrimination for EJ301 scintillation detector"
-  venue: "Science and Technology Development Journal - Engineering and Technology, 4(2), 910-919"
-  doi: "10.32508/stdjet.v4i2.803"
+  title: Application of artificial neural network in neutron/gamma pulse-shape discrimination for EJ301 scintillation detector
+  venue: Science and Technology Development Journal - Engineering and Technology, 4(2), 910-919
+  doi: 10.32508/stdjet.v4i2.803
+  authors: Phan, V.C., Nguyen, X.H., Nguyen, N.A., Pham, X.H., Mai, X.P., Pham, D.K., Truong, V.M., Duong, T.T., and Luu, H.T.D.
+  authors_bib: Phan, V.C. and Nguyen, X.H. and Nguyen, N.A. and Pham, X.H. and Mai, X.P. and Pham, D.K. and Truong, V.M. and Duong, T.T. and Luu, H.T.D.
+  first_author: false
+  corresponding_author: false
 - number: 22
   year: 2021
   type: Journal article
-  title: "Application of AAPM TG119 to evaluate the intensity-modulated radiotherapy (JO-IMRT) plan on the Prowess Panther treatment planning system"
-  venue: "Science and Technology Development Journal - Natural Sciences, 5(2), 1239-1244"
-  doi: "10.32508/stdjns.v5i2.979"
+  title: Application of AAPM TG119 to evaluate the intensity-modulated radiotherapy (JO-IMRT) plan on the Prowess Panther treatment planning system
+  venue: Science and Technology Development Journal - Natural Sciences, 5(2), 1239-1244
+  doi: 10.32508/stdjns.v5i2.979
+  authors: Luong, T.O., Duong, T.T.* and Truong, T.H.L.
+  authors_bib: Luong, T.O. and Duong, T.T. and Truong, T.H.L.
+  first_author: false
+  corresponding_author: true
 - number: 21
   year: 2020
   type: Journal article
-  title: "Monte Carlo evaluation of air cavity and small field effects in JO-IMRT dose distributions on patients with head and neck cancer"
-  venue: "Journal of Clinical Medicine Hue Central Hospital, 66, 50-55"
-  doi: "10.38103/jcmhch.2020.66.8"
+  title: Monte Carlo evaluation of air cavity and small field effects in JO-IMRT dose distributions on patients with head and neck cancer
+  venue: Journal of Clinical Medicine Hue Central Hospital, 66, 50-55
+  doi: 10.38103/jcmhch.2020.66.8
+  authors: Luong, T.O., Duong, T.T.* and Truong, T.H.L.
+  authors_bib: Luong, T.O. and Duong, T.T. and Truong, T.H.L.
+  first_author: false
+  corresponding_author: true
 - number: 20
   year: 2022
   type: Journal article
-  title: "Dosimetric comparison of intensity modulated radiation therapy (IMRT) and field-in-field (FIF) technique for head-and-neck cancer"
-  venue: "Journal of Radiotherapy in Practice, 21(2), 153-158"
-  doi: "10.1017/S1460396920000977"
+  title: Dosimetric comparison of intensity modulated radiation therapy (IMRT) and field-in-field (FIF) technique for head-and-neck cancer
+  venue: Journal of Radiotherapy in Practice, 21(2), 153-158
+  doi: 10.1017/S1460396920000977
+  authors: Nguyen, T.L., Hoang, D.V., Duong, T.T.* and Chow, J.C.L.
+  authors_bib: Nguyen, T.L. and Hoang, D.V. and Duong, T.T. and Chow, J.C.L.
+  first_author: false
+  corresponding_author: true
 - number: 19
   year: 2019
   type: Journal article
-  title: "Dosimetric evaluation of lung treatment plans produced by the Prowess Panther system using Monte Carlo simulation"
-  venue: "Biomedical Physics & Engineering Express, 5(5), 055005"
-  doi: "10.1088/2057-1976/ab367d"
+  title: Dosimetric evaluation of lung treatment plans produced by the Prowess Panther system using Monte Carlo simulation
+  venue: Biomedical Physics & Engineering Express, 5(5), 055005
+  doi: 10.1088/2057-1976/ab367d
+  authors: Luong, T.O., Duong, T.T.*, Truong, T.H.L. and Chow, J.C.L.
+  authors_bib: Luong, T.O. and Duong, T.T. and Truong, T.H.L. and Chow, J.C.L.
+  first_author: false
+  corresponding_author: true
 - number: 18
   year: 2019
   type: Journal article
-  title: "Application of variance reduction techniques in EGSnrc based Monte-Carlo method"
-  venue: "Science and Technology Development Journal, 22(2), 258-263"
-  doi: "10.32508/stdj.v22i2.1234"
+  title: Application of variance reduction techniques in EGSnrc based Monte-Carlo method
+  venue: Science and Technology Development Journal, 22(2), 258-263
+  doi: 10.32508/stdj.v22i2.1234
+  authors: Hoang, D.T., Duong, T.T.*, Luong, T.O. and Truong, T.H.L.
+  authors_bib: Hoang, D.T. and Duong, T.T. and Luong, T.O. and Truong, T.H.L.
+  first_author: false
+  corresponding_author: true
 - number: 17
   year: 2019
   type: Journal article
-  title: "Dosimetric and Monte Carlo verification of jaws-only IMRT plans calculated by the Collapsed Cone Convolution algorithm for head and neck cancers"
-  venue: "Reports of Practical Oncology and Radiotherapy, 24(1), 105-114"
-  doi: "10.1016/j.rpor.2018.11.004"
+  title: Dosimetric and Monte Carlo verification of jaws-only IMRT plans calculated by the Collapsed Cone Convolution algorithm for head and neck cancers
+  venue: Reports of Practical Oncology and Radiotherapy, 24(1), 105-114
+  doi: 10.1016/j.rpor.2018.11.004
+  authors: Duong, T.T.*, Luong, T.O., Nguyen, D.S., Truong, T.H.L. and Chow, J.C.L.
+  authors_bib: Duong, T.T. and Luong, T.O. and Nguyen, D.S. and Truong, T.H.L. and Chow, J.C.L.
+  first_author: true
+  corresponding_author: true
 - number: 16
   year: 2019
   type: Conference abstract
-  title: "Dosimetric verification of jaw-only IMRT on Prowess Panther system based on AAPM TG-119: A Monte Carlo study"
-  venue: "Medical Physics, 46(6), E618-E619"
+  title: 'Dosimetric verification of jaw-only IMRT on Prowess Panther system based on AAPM TG-119: A Monte Carlo study'
+  venue: Medical Physics, 46(6), E618-E619
+  authors: Duong, T.T.*, Nguyen, D.S., Luong, T.O., Truong, T.H.L. and Chow, J.C.L.
+  authors_bib: Duong, T.T. and Nguyen, D.S. and Luong, T.O. and Truong, T.H.L. and Chow, J.C.L.
+  first_author: true
+  corresponding_author: true
 - number: 15
   year: 2019
   type: Journal article
-  title: "Verifying the accuracy of 3D-CRT dose distributions based on the Prowess Panther treatment planning system with Monte Carlo simulation for head-and-neck patients"
-  venue: "Science and Technology Development Journal - Natural Sciences, 3(2), 90-99"
-  doi: "10.32508/stdjns.v3i2.518"
+  title: Verifying the accuracy of 3D-CRT dose distributions based on the Prowess Panther treatment planning system with Monte Carlo simulation for head-and-neck patients
+  venue: Science and Technology Development Journal - Natural Sciences, 3(2), 90-99
+  doi: 10.32508/stdjns.v3i2.518
+  authors: Luong, T.O., Duong, T.T.*, Truong, T.H.L. and Hoang, D.T.
+  authors_bib: Luong, T.O. and Duong, T.T. and Truong, T.H.L. and Hoang, D.T.
+  first_author: false
+  corresponding_author: true
 - number: 14
   year: 2018
   type: Journal article
-  title: "Evaluation of jaws-only intensity modulated radiation therapy treatment plans using Octavius 4D system"
-  venue: "Polish Journal of Medical Physics and Engineering, 24(2), 75-78"
-  doi: "10.2478/pjmpe-2018-0010"
+  title: Evaluation of jaws-only intensity modulated radiation therapy treatment plans using Octavius 4D system
+  venue: Polish Journal of Medical Physics and Engineering, 24(2), 75-78
+  doi: 10.2478/pjmpe-2018-0010
+  authors: Duong, T.T.*, Luong, T.O., Nguyen, D.S. and Truong, T.H.L.
+  authors_bib: Duong, T.T. and Luong, T.O. and Nguyen, D.S. and Truong, T.H.L.
+  first_author: true
+  corresponding_author: true
 - number: 13
   year: 2018
   type: Conference abstract
-  title: "Monte Carlo verification of jaws-only IMRT dose distributions from Prowess Panther system on Octavius 4D phantom"
-  venue: "Medical Physics, 45(6), E292"
+  title: Monte Carlo verification of jaws-only IMRT dose distributions from Prowess Panther system on Octavius 4D phantom
+  venue: Medical Physics, 45(6), E292
+  authors: Duong, T.T.*, Luong, T.O., Truong, T.H.L., and Chow, J.C.L.
+  authors_bib: Duong, T.T. and Luong, T.O. and Truong, T.H.L. and Chow, J.C.L.
+  first_author: true
+  corresponding_author: true
 - number: 12
   year: 2018
   type: Journal article
-  title: "Absorbed dose determination for high energy photon of Primus linear accelerator using the international code of practice on dosimetry in radiotherapy (TRS 398) in Dong Nai General Hospital"
-  venue: "Dong Nai University Journal of Science, 9, 130-137"
+  title: Absorbed dose determination for high energy photon of Primus linear accelerator using the international code of practice on dosimetry in radiotherapy (TRS 398) in Dong Nai General Hospital
+  venue: Dong Nai University Journal of Science, 9, 130-137
+  authors: Duong, T.T.* and Truong, T.D.
+  authors_bib: Duong, T.T. and Truong, T.D.
+  first_author: true
+  corresponding_author: true
 - number: 11
   year: 2017
   type: Journal article
-  title: "Quality assurance of the jaws-only intensity-modulated radiation therapy plans for head-and-neck cancer"
-  venue: "Physica Medica, 38, 148-152"
-  doi: "10.1016/j.ejmp.2017.05.059"
+  title: Quality assurance of the jaws-only intensity-modulated radiation therapy plans for head-and-neck cancer
+  venue: Physica Medica, 38, 148-152
+  doi: 10.1016/j.ejmp.2017.05.059
+  authors: Duong, T.T.*, Nguyen, D.S., Truong, T.H.L., and Anson, H.P.W.
+  authors_bib: Duong, T.T. and Nguyen, D.S. and Truong, T.H.L. and Anson, H.P.W.
+  first_author: true
+  corresponding_author: true
 - number: 10
   year: 2017
   type: Proceedings paper
-  title: "A method for determination of parameters of the initial electron beam hitting the target in LINAC"
-  venue: "Journal of Physics: Conference Series, 851, 012032"
-  doi: "10.1088/1742-6596/851/1/012032"
+  title: A method for determination of parameters of the initial electron beam hitting the target in LINAC
+  venue: 'Journal of Physics: Conference Series, 851, 012032'
+  doi: 10.1088/1742-6596/851/1/012032
+  authors: Duong, T.T.*, Hoang, D.T., Truong, T.H.L. and Nguyen, D.S.
+  authors_bib: Duong, T.T. and Hoang, D.T. and Truong, T.H.L. and Nguyen, D.S.
+  first_author: true
+  corresponding_author: true
 - number: 9
   year: 2018
   type: Proceedings paper
-  title: "Initial experiences of applying the jaws-only IMRT technique in Dong Nai General Hospital, Vietnam"
-  venue: "IFMBE Proceedings, 63, 335-339"
-  doi: "10.1007/978-981-10-4361-1_56"
+  title: Initial experiences of applying the jaws-only IMRT technique in Dong Nai General Hospital, Vietnam
+  venue: IFMBE Proceedings, 63, 335-339
+  doi: 10.1007/978-981-10-4361-1_56
+  authors: Duong, T.T.*, Truong, T.H.L., Nguyen, D.S. and Nguyen, T.H.T.
+  authors_bib: Duong, T.T. and Truong, T.H.L. and Nguyen, D.S. and Nguyen, T.H.T.
+  first_author: true
+  corresponding_author: true
 - number: 8
   year: 2017
   type: Journal article
-  title: "Evaluation and comparison of dose distributions for nasopharyngeal carcinoma patients treated by jaws-only IMRT technique and by 3D-CRT technique at Dong Nai General Hospital"
-  venue: "Science and Technology Development Journal - Natural Sciences, 1(T4), 79-87"
-  doi: "10.32508/stdjns.v1iT4.486"
+  title: Evaluation and comparison of dose distributions for nasopharyngeal carcinoma patients treated by jaws-only IMRT technique and by 3D-CRT technique at Dong Nai General Hospital
+  venue: Science and Technology Development Journal - Natural Sciences, 1(T4), 79-87
+  doi: 10.32508/stdjns.v1iT4.486
+  authors: Duong, T.T.*, Nguyen, D.S., Truong, T.H.L. and Nguyen, T.H.T.
+  authors_bib: Duong, T.T. and Nguyen, D.S. and Truong, T.H.L. and Nguyen, T.H.T.
+  first_author: true
+  corresponding_author: true
 - number: 7
   year: 2017
   type: Journal article
-  title: "Evaluating the impact of tissue heterogeneity corrections in a commercial treatment planning system (TPS), Prowess Panther with non-IMRT techniques"
-  venue: "International Journal of Radiology, 4(1), 124-127"
+  title: Evaluating the impact of tissue heterogeneity corrections in a commercial treatment planning system (TPS), Prowess Panther with non-IMRT techniques
+  venue: International Journal of Radiology, 4(1), 124-127
+  authors: Duong, T.T.*, Truong, T.D., Dinh, T.B., Mai, Q.A. and Nguyen, V.H.
+  authors_bib: Duong, T.T. and Truong, T.D. and Dinh, T.B. and Mai, Q.A. and Nguyen, V.H.
+  first_author: true
+  corresponding_author: true
 - number: 6
   year: 2017
   type: Journal article
-  title: "The verification of the monitor unit calculations"
-  venue: "Cancer Therapy and Oncology International Journal, 3(4), 555616"
+  title: The verification of the monitor unit calculations
+  venue: Cancer Therapy and Oncology International Journal, 3(4), 555616
+  authors: Duong, T.T.*, Truong, T.D. and Nguyen, V.H.
+  authors_bib: Duong, T.T. and Truong, T.D. and Nguyen, V.H.
+  first_author: true
+  corresponding_author: true
 - number: 5
   year: 2018
   type: Journal article
-  title: "The simulation of linear accelerator by using Monte Carlo code EGSnrc"
-  venue: "Science and Technology Development Journal - Natural Sciences, 2(4), 103-111"
-  doi: "10.32508/stdjns.v2i4.817"
+  title: The simulation of linear accelerator by using Monte Carlo code EGSnrc
+  venue: Science and Technology Development Journal - Natural Sciences, 2(4), 103-111
+  doi: 10.32508/stdjns.v2i4.817
+  authors: Duong, T.T.*, Hoang, D.T., Luong, T.O., Nguyen, D.S. and Truong, T.H.L.
+  authors_bib: Duong, T.T. and Hoang, D.T. and Luong, T.O. and Nguyen, D.S. and Truong, T.H.L.
+  first_author: true
+  corresponding_author: true
 - number: 4
   year: 2018
   type: Journal article
-  title: "Method for calculation absolute dose in Monte Carlo simulation"
-  venue: "Science and Technology Development Journal - Natural Sciences, 2(5), 90-96"
-  doi: "10.32508/stdjns.v2i5.783"
+  title: Method for calculation absolute dose in Monte Carlo simulation
+  venue: Science and Technology Development Journal - Natural Sciences, 2(5), 90-96
+  doi: 10.32508/stdjns.v2i5.783
+  authors: Luong, T.O., Dang, T.L. and Duong, T.T.*
+  authors_bib: Luong, T.O. and Dang, T.L. and Duong, T.T.
+  first_author: false
+  corresponding_author: true
 - number: 3
   year: 2017
   type: Journal article
-  title: "Application of 3D-conformal radiotherapy in Dong Nai General Hospital"
-  venue: "Dong Nai University Journal of Science, 4, 133-143"
+  title: Application of 3D-conformal radiotherapy in Dong Nai General Hospital
+  venue: Dong Nai University Journal of Science, 4, 133-143
+  authors: Duong, T.T.*, Truong, T.D., Dinh, T.B. and Nguyen, V.H.
+  authors_bib: Duong, T.T. and Truong, T.D. and Dinh, T.B. and Nguyen, V.H.
+  first_author: true
+  corresponding_author: true
 - number: 2
   year: 2016
   type: Conference abstract
-  title: "Quality control of the jaws-only IMRT plans for head-and-neck cancer"
-  venue: "Medical Physics International Journal, 2(4), 304a"
+  title: Quality control of the jaws-only IMRT plans for head-and-neck cancer
+  venue: Medical Physics International Journal, 2(4), 304a
+  authors: Duong, T.T.*, Nguyen, D.S., Truong, T.H.L. and Anson, H.P.W.
+  authors_bib: Duong, T.T. and Nguyen, D.S. and Truong, T.H.L. and Anson, H.P.W.
+  first_author: true
+  corresponding_author: true
 - number: 1
   year: 2016
   type: Conference abstract
-  title: "The simulation of linear accelerator by using Monte Carlo code EGSnrc"
-  venue: "Medical Physics International Journal, 2(4), 304b"
+  title: The simulation of linear accelerator by using Monte Carlo code EGSnrc
+  venue: Medical Physics International Journal, 2(4), 304b
+  authors: Duong, T.T.*, Nguyen, D.S., Truong, T.H.L., Hoang, D.T. and Anson, H.P.W.
+  authors_bib: Duong, T.T. and Nguyen, D.S. and Truong, T.H.L. and Hoang, D.T. and Anson, H.P.W.
+  first_author: true
+  corresponding_author: true

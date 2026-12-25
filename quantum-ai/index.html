@@ -120,7 +120,7 @@ canvas { width: 100%; display: block; border-radius: 10px; background: #070c17; 
 </script>
 </head><body>
 <header class="topbar">
-  <a class="brand" href="/innovation/">&larr; Innovation Hub | <h1 style="display:inline;font:inherit;margin:0;color:var(--accent)">4-Qubit Quantum CNN &amp; Data-Leakage Audit Lab</h1></a>
+  <div class="brand-wrap" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><a class="brand" href="/innovation/">&larr; Innovation Hub</a><span aria-hidden="true" style="opacity:0.45">|</span><h1 style="display:inline;font:inherit;font-weight:700;font-size:1.02rem;margin:0;color:var(--accent)">4-Qubit Quantum CNN &amp; Data-Leakage Audit Lab</h1></div>
   <div class="badges">
     <a class="badge" href="/">About</a><a class="badge" href="/cv/">CV</a>
     <span class="badge pub">Papers [57, 60, 69] · Diagnostics 2026</span>
@@ -168,7 +168,7 @@ canvas { width: 100%; display: block; border-radius: 10px; background: #070c17; 
   <div data-faq-parity="1" style="margin-top:10px;line-height:1.6;">
     <p style="margin:0.4rem 0;"><strong style="color:#f1f5f9;">Why is leakage-aware splitting essential when benchmarking hybrid quantum-classical medical imaging AI?</strong><br>Slice-level or ungrouped splits can place nearly identical MRI slices from the same patient in both training and test sets, artificially inflating accuracy. Our Diagnostics 2026 benchmark (DOI 10.3390/diagnostics16213485) enforces strict leakage-aware ablation to evaluate whether a 4-qubit variational layer adds genuine generalization over classical baselines.</p>
     <p style="margin:0.4rem 0;"><strong style="color:#f1f5f9;">How does a 4-qubit parameterized quantum circuit encode medical image features?</strong><br>Compact feature vectors extracted by a classical convolutional backbone are angle-encoded via RY rotation gates on 4 qubits, entangled through CNOT layers, and measured via Pauli-Z expectation values feeding the final classification head.</p>
-    <p style="margin:0.55rem 0 0;"><strong>Related Resources by Thanh-Tai Duong, Ph.D.:</strong> <a href="/research/ai-adaptive-radiotherapy-physics/" style="color:#38bdf8;">AI &amp; Adaptive Radiotherapy Guide</a> · <a href="/publications/" style="color:#38bdf8;">All 69 Publications</a> · <a href="/innovation/" style="color:#38bdf8;">All 14 Labs</a> · <a href="https://doi.org/10.5281/zenodo.25294923" target="_blank" rel="noopener" style="color:#38bdf8;">Zenodo DOI 10.5281/zenodo.25294923</a></p>
+    <p style="margin:0.55rem 0 0;"><strong>Related Resources by Thanh-Tai Duong, Ph.D.:</strong> <a href="/research/ai-adaptive-radiotherapy-physics/" style="color:#38bdf8;">AI &amp; Adaptive Radiotherapy Guide</a> · <a href="/publications/" style="color:#38bdf8;">All 69 Publications</a> · <a href="/innovation/" style="color:#38bdf8;">All 15 Labs</a> · <a href="https://doi.org/10.5281/zenodo.25294923" target="_blank" rel="noopener" style="color:#38bdf8;">Zenodo DOI 10.5281/zenodo.25294923</a></p>
   </div>
 </details>
 </main>

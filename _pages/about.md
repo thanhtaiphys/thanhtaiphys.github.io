@@ -11,18 +11,26 @@ excerpt: "Thanh-Tai Duong, Ph.D.: Iowa-licensed medical physicist, U.S. Permanen
   <div class="profile-hero-grid">
     <div class="profile-hero-main">
       <p class="eyebrow">THERAPEUTIC MEDICAL PHYSICIST &amp; RESEARCHER</p>
-      <h1>Bridging clinical radiation oncology physics with quantitative dosimetry and translational research.</h1>
+      <h1>Clinical radiotherapy physics, Monte Carlo dosimetry, and translational medical physics.</h1>
       <p class="hero-role">Thanh-Tai Duong, Ph.D.</p>
       <p class="hero-affiliations">Jaeger Corporation at Spencer Hospital (Iowa, USA) · Research Associate, Western University (Canada) · Lecturer, Nguyen Tat Thanh University (Vietnam)</p>
+      <div class="credential-pills" aria-label="Key credentials">
+        <span class="credential-pill">Iowa License RTH10115</span>
+        <span class="credential-pill">AMP — Brachytherapy</span>
+        <span class="credential-pill">Associate Editor, Medical Physics</span>
+        <span class="credential-pill">AAPM Mentor</span>
+        <span class="credential-pill">U.S. Permanent Resident (EB-1A)</span>
+      </div>
     </div>
     <figure class="hero-viz-wrap" aria-label="Interactive 3D Halcyon VMAT radiotherapy model">
-      <style>#hero-3d-poster:focus-visible{outline:2px solid #5eead4;outline-offset:-3px;}</style>
-      <div id="hero-3d-stage" style="position:relative;width:260px;height:260px;border-radius:8px;overflow:hidden;background:#0b1220;">
-        <iframe id="hero-3d-iframe" data-src="/3d-vmat/?hero=1" src="about:blank" loading="lazy" aria-hidden="true" tabindex="-1" title="Interactive 3D Halcyon VMAT Radiotherapy Model" style="width:260px;height:260px;border:0;border-radius:8px;display:block;background:#0b1220;"></iframe>
-        <button id="hero-3d-poster" type="button" style="position:absolute;inset:0;width:100%;height:100%;border:0;margin:0;padding:16px;background:radial-gradient(circle at 50% 42%,rgba(30,58,95,0.85),#0b1220 78%);color:#f1f5f9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;text-align:center;">
-          <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="28" fill="none" stroke="#5eead4" stroke-width="2" stroke-opacity="0.75"/><circle cx="36" cy="36" r="20" fill="none" stroke="#93c5fd" stroke-width="1.4" stroke-dasharray="4 3"/><polygon points="36,10 27,40 45,40" fill="#5eead4" fill-opacity="0.22" stroke="#5eead4" stroke-width="1.2"/><circle cx="36" cy="36" r="5" fill="#5eead4"/></svg>
-          <span style="font-size:13px;font-weight:600;line-height:1.3;color:#f8fafc;">3D Halcyon™ VMAT Studio</span>
-          <span id="hero-3d-poster-cta" aria-live="polite" style="font-size:11.5px;font-weight:600;color:#0b1220;background:#5eead4;padding:4px 10px;border-radius:999px;">Tap to Load 3D Model</span>
+      <div id="hero-3d-stage" class="hero-3d-stage">
+        <iframe id="hero-3d-iframe" class="hero-3d-iframe" data-src="/3d-vmat/?hero=1" src="about:blank" loading="lazy" aria-hidden="true" tabindex="-1" title="Interactive 3D Halcyon VMAT Radiotherapy Model"></iframe>
+        <button id="hero-3d-poster" class="hero-3d-poster" type="button" aria-label="Load interactive 3D Halcyon VMAT Studio">
+          <img src="/images/labs/3d-vmat-halcyon-adaptive-radiotherapy.webp" width="1200" height="675" fetchpriority="high" decoding="async" alt="3D Varian Halcyon VMAT linear accelerator and volumetric isodose preview">
+          <span class="hero-3d-poster-overlay">
+            <span class="hero-3d-poster-title">3D Halcyon™ VMAT Studio</span>
+            <span id="hero-3d-poster-cta" class="hero-3d-poster-cta" aria-live="polite">Launch Interactive 3D</span>
+          </span>
         </button>
       </div>
       <figcaption class="hero-viz-caption">3D Halcyon™ VMAT · Drag to Rotate</figcaption>
@@ -67,47 +75,31 @@ excerpt: "Thanh-Tai Duong, Ph.D.: Iowa-licensed medical physicist, U.S. Permanen
             iframe.src = iframe.dataset.src;
           }
           if (poster) poster.addEventListener('click', loadHero3D);
-          var isDesktop = window.matchMedia && window.matchMedia('(min-width: 769px)').matches;
-          var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          if (isDesktop && !reducedMotion) {
-            ['pointerdown','mousemove','scroll'].forEach(function(ev){
-              window.addEventListener(ev, loadHero3D, { once: true, passive: true });
-            });
-            window.addEventListener('load', function(){ setTimeout(loadHero3D, 4800); }, { once: true });
-          }
         })();
       </script>
     </figure>
   </div>
-  <p class="hero-lede">I am a Vietnamese medical physicist practicing in the United States, licensed in radiation therapy physics in Iowa, with clinical, research, and university teaching experience across three continents—Vietnam, Canada, and the U.S.—since 2009. My work connects routine clinical radiotherapy implementation with Monte Carlo dose verification, quantitative imaging, and personalized radiotheranostics.</p>
-  <div class="credential-pills" aria-label="Key credentials">
-    <span class="credential-pill">Iowa License RTH10115</span>
-    <span class="credential-pill">AMP — Brachytherapy</span>
-    <span class="credential-pill">Associate Editor, Medical Physics</span>
-    <span class="credential-pill">AAPM Mentorship Program Mentor</span>
-    <span class="credential-pill">U.S. Permanent Resident (EB-1A)</span>
-  </div>
-  <p class="name-variants"><strong>Indexed publication name variants:</strong> Thanh-Tai Duong · Thanh Tai Duong · Duong Thanh Tai</p>
+  <p class="hero-lede">Vietnamese medical physicist practicing in the United States, licensed in radiation therapy physics in Iowa, with clinical, postdoctoral, and university teaching experience across Vietnam, Canada, and the U.S. since 2009—connecting routine clinical LINAC/brachytherapy practice with Monte Carlo dosimetry, quantitative imaging, and personalized radiotheranostics.</p>
   <div class="hero-actions">
     <a class="btn btn--primary" href="/cv/">Curriculum Vitae</a>
     <a class="btn btn--inverse" href="/publications/">Publications (69)</a>
-    <a class="btn btn--inverse" href="/innovation/">Innovation Platform</a>
+    <a class="btn btn--inverse" href="/innovation/">3D Labs &amp; Calculators</a>
     <a class="btn btn--inverse" href="/contact/">Collaborate &amp; Contact</a>
   </div>
 </section>
 
 <section class="metrics-strip" aria-label="Academic and clinical overview">
   <div class="metric-box">
-    <span class="metric-value" data-count="2009">2009</span>
-    <span class="metric-label">Start of clinical &amp; academic career in medical physics</span>
+    <span class="metric-value">Top 1.31%</span>
+    <span class="metric-label">Worldwide in Monte Carlo productivity (ScholarGPS® 2024 · #148/14,983)</span>
   </div>
   <div class="metric-box">
     <span class="metric-value" data-count="69">69</span>
-    <span class="metric-label">Peer-reviewed articles, proceedings &amp; abstracts</span>
+    <span class="metric-label">Peer-reviewed articles, proceedings &amp; abstracts (33 first / 59 corr.)</span>
   </div>
   <div class="metric-box">
     <span class="metric-value" data-count="6">6</span>
-    <span class="metric-label">Current editorial board &amp; editor appointments</span>
+    <span class="metric-label">Current editorial appointments (incl. AE, <em>Medical Physics</em> &amp; <em>RPC</em>)</span>
   </div>
   <div class="metric-box">
     <span class="metric-value" data-count="127">127</span>
@@ -142,6 +134,96 @@ excerpt: "Thanh-Tai Duong, Ph.D.: Iowa-licensed medical physicist, U.S. Permanen
   </ul>
 </section>
 
+<section class="academic-section" aria-label="Flagship 3D studios and clinical physics calculators">
+  <p class="section-kicker">INTERACTIVE MEDICAL PHYSICS PLATFORM</p>
+  <h2>Flagship 3D Studios &amp; Clinical Protocol Calculators</h2>
+  <p style="margin:0 0 0.45rem;color:var(--acad-muted);font-size:0.9rem;">Zero-install browser simulations and evidence-grounded reference workbenches built for education and research (non-clinical; zero PHI):</p>
+
+  <div class="studio-spotlight-grid">
+    <a class="studio-card" href="/3d-vmat/">
+      <div class="studio-card-media">
+        <img src="/images/labs/3d-vmat-halcyon-adaptive-radiotherapy.webp" width="1200" height="675" loading="lazy" decoding="async" alt="3D Halcyon O-ring and Versa HD VMAT linear accelerator simulation">
+      </div>
+      <div class="studio-card-body">
+        <span class="studio-card-kicker">3D Studio 01 · Halcyon™ &amp; Versa HD</span>
+        <span class="studio-card-title">3D VMAT Linac &amp; Volumetric Isodose</span>
+        <span class="studio-card-desc">Rotate 360° and inspect dynamic 6 MV MLC modulation, 95%/80%/50% isodose shells, and OAR sparing.</span>
+        <span class="studio-card-go">Launch 3D VMAT →</span>
+      </div>
+    </a>
+    <a class="studio-card" href="/3d-brachy/">
+      <div class="studio-card-media">
+        <img src="/images/labs/3d-egs-brachy-hdr-cervical-dosimetry.webp" width="1200" height="675" loading="lazy" decoding="async" alt="3D Beyond TG-43 egs_brachy HDR cervical brachytherapy studio">
+      </div>
+      <div class="studio-card-body">
+        <span class="studio-card-kicker">3D Studio 02 · JACMP 2025 &amp; 2026</span>
+        <span class="studio-card-title">3D Beyond TG-43 HDR Brachytherapy</span>
+        <span class="studio-card-desc">Utrecht ¹⁹²Ir stepping source &amp; 3D pear isodose contraction across pelvic bone and rectal air (egs_brachy MC).</span>
+        <span class="studio-card-go">Launch 3D Brachy →</span>
+      </div>
+    </a>
+    <a class="studio-card" href="/3d-rpt/">
+      <div class="studio-card-media">
+        <img src="/images/labs/3d-177lu-psma-voxel-dosimetry.webp" width="1200" height="675" loading="lazy" decoding="async" alt="3D 177Lu-PSMA-617 personalized voxel dosimetry studio">
+      </div>
+      <div class="studio-card-body">
+        <span class="studio-card-kicker">3D Studio 03 · Frontiers in Oncology 2025</span>
+        <span class="studio-card-title">3D ¹⁷⁷Lu-PSMA-617 Voxel Dosimetry</span>
+        <span class="studio-card-desc">Compare 6 IGPC-2 patients (50.6–146.3 Gy tumor dose) with live Logan Plot (R² = 0.99997) &amp; β⁻/γ MC tracks.</span>
+        <span class="studio-card-go">Launch 3D RPT →</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="calc-compact-grid" aria-label="Educational clinical physics calculators">
+    <a class="calc-compact-card" href="/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/">
+      <span class="calc-compact-kicker">LINAC QA · TG-142 ↔ MPPG 8.b</span>
+      <span class="calc-compact-title">LINAC QA Tolerances Explorer</span>
+      <span class="calc-compact-sub">30 tests side-by-side (Daily/Monthly/Annual · Versa HD &amp; Halcyon).</span>
+    </a>
+    <a class="calc-compact-card" href="/research/aapm-tg51-iaea-trs398-dosimetry-workbench/">
+      <span class="calc-compact-kicker">Reference Dosimetry · MV &amp; FFF</span>
+      <span class="calc-compact-title">TG-51 (2014) vs. TRS-398 (2024)</span>
+      <span class="calc-compact-sub">P_TP/k_TP, sign-safe P_pol, P_ion/k_s, Table I k_Q &amp; ISL.</span>
+    </a>
+    <a class="calc-compact-card" href="/research/sbrt-conventional-oar-dose-constraints/">
+      <span class="calc-compact-kicker">SBRT · TG-101 / HyTEC / QUANTEC</span>
+      <span class="calc-compact-title">22-OAR Dose Constraints Lookup</span>
+      <span class="calc-compact-sub">1/3/5-fx SBRT &amp; conventional limits with HyTEC CNS updates.</span>
+    </a>
+    <a class="calc-compact-card" href="/research/sbrt-plan-quality-rtog-0813-0915-paddick-calculator/">
+      <span class="calc-compact-kicker">SBRT Plan Quality · RTOG 0813/0915</span>
+      <span class="calc-compact-title">R50%, D2cm, Paddick CI &amp; GI</span>
+      <span class="calc-compact-sub">Exact 11-bin RTOG interpolation (1.8–163 cc) &amp; ICRU 91 metrics.</span>
+    </a>
+    <a class="calc-compact-card" href="/research/lu177-tb161-stp-mtp-bed-dosimetry-workbench/">
+      <span class="calc-compact-kicker">Theranostics · EANM / MIRD</span>
+      <span class="calc-compact-title">¹⁷⁷Lu &amp; ¹⁶¹Tb STP / MTP / BED</span>
+      <span class="calc-compact-sub">Hänscheid/Madsen STP error maps, MTP TAC &amp; EBRT+RPT BED.</span>
+    </a>
+    <a class="calc-compact-card" href="/research/bed-eqd2-gap-compensation-radiobiology-calculator/">
+      <span class="calc-compact-kicker">Radiobiology · LQ / GEC-ESTRO / RCR</span>
+      <span class="calc-compact-title">BED, EQD2 &amp; Gap Compensation</span>
+      <span class="calc-compact-sub">EBRT + HDR summation, re-irradiation recovery &amp; RCR gap math.</span>
+    </a>
+    <a class="calc-compact-card" href="/research/brachytherapy-radiotheranostics-decay-calculator/">
+      <span class="calc-compact-kicker">Brachy &amp; RPT · 14 NuDat 3 Isotopes</span>
+      <span class="calc-compact-title">Decay, Air-Kerma (S_K) &amp; MIRD</span>
+      <span class="calc-compact-sub">Ir-192, Lu-177, Ac-225, I-125 decay, HDR exchange &amp; Ã.</span>
+    </a>
+    <a class="calc-compact-card" href="/research/medical-physics-in-vietnam/">
+      <span class="calc-compact-kicker">Featured Synthesis · Global Medical Physics</span>
+      <span class="calc-compact-title">Medical Physics in Vietnam &amp; VMPC</span>
+      <span class="calc-compact-sub">Clinical landscape, 1st Halcyon deployment, training &amp; VMPC hub.</span>
+    </a>
+  </div>
+
+  <p style="margin-top:0.85rem;">
+    <a class="btn btn--inverse" href="/innovation/">Explore Full Innovation Hub (15 Labs, 7 Calculators &amp; 7 Open-Source Toolkits / 5 PyPI) →</a>
+  </p>
+  <script defer src="/assets/js/site-motion.js"></script>
+</section>
+
 <section class="academic-section" aria-label="Current and ongoing appointments">
   <p class="section-kicker">APPOINTMENTS &amp; AFFILIATIONS</p>
   <h2>Clinical Practice &amp; Academic Engagement</h2>
@@ -168,17 +250,17 @@ excerpt: "Thanh-Tai Duong, Ph.D.: Iowa-licensed medical physicist, U.S. Permanen
     <article>
       <span class="focus-index">01</span>
       <h3>Radiation Therapy Physics</h3>
-      <p>Commissioning, beam modeling, TG-142/TG-119 quality assurance, IMRT/VMAT/SBRT planning, Halcyon O-ring workflows, and HDR/LDR brachytherapy.</p>
+      <p>Commissioning, beam modeling, TG-142/MPPG 8.b quality assurance, IMRT/VMAT/SBRT planning, Halcyon O-ring workflows, and HDR/LDR brachytherapy.</p>
     </article>
     <article>
       <span class="focus-index">02</span>
       <h3>Monte Carlo Dosimetry</h3>
-      <p>Physics-based independent dose verification and transport modeling using EGSnrc, BEAMnrc, TOPAS, egs_brachy, and egs_mird for external beam and brachytherapy.</p>
+      <p>Physics-based independent dose verification and transport modeling using EGSnrc, BEAMnrc, PHITS, TOPAS, egs_brachy, and egs_mird for external beam and brachytherapy.</p>
     </article>
     <article>
       <span class="focus-index">03</span>
       <h3>Quantitative Imaging &amp; Adaptive Foundations</h3>
-      <p>CT/CBCT calibration, image-to-dose workflows, stratified daily imaging risk modeling, and benchmarked deep-learning / radiomics classification.</p>
+      <p>CT/CBCT calibration, image-to-dose workflows, stratified daily imaging risk modeling, and leakage-aware deep-learning / radiomics classification.</p>
     </article>
     <article>
       <span class="focus-index">04</span>
@@ -186,104 +268,6 @@ excerpt: "Thanh-Tai Duong, Ph.D.: Iowa-licensed medical physicist, U.S. Permanen
       <p>Voxel-wise patient-specific dosimetry for ¹⁷⁷Lu-PSMA radioligand therapy from dynamic PET/CT and radiobiological modeling of combined-modality regimens.</p>
     </article>
   </div>
-</section>
-
-<section class="academic-section" aria-label="Interactive physics laboratories">
-  <p class="section-kicker">INTERACTIVE RESEARCH LABS</p>
-  <h2>Explore Published Physics Directly in Your Browser</h2>
-  <p style="margin:0 0 0.4rem;color:var(--acad-muted);font-size:0.92rem;">Hands-on simulations built directly from equations, source code, and clinical data in my peer-reviewed papers:</p>
-  <div class="labs-spotlight">
-    <a class="lab-mini-card" href="/3d-vmat/" style="border-left-width: 4px;">
-      <div class="lab-mini-head">
-        <svg class="lab-mini-svg" viewBox="0 0 56 44" aria-hidden="true"><circle cx="28" cy="22" r="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-opacity="0.75"/><circle cx="28" cy="22" r="12" fill="none" stroke="var(--acad-accent)" stroke-width="1" stroke-dasharray="2.5 2"/><polygon points="28,6 22,26 34,26" fill="currentColor" fill-opacity="0.18"/><circle cx="28" cy="21" r="4.5" fill="var(--acad-accent)"/><ellipse cx="28" cy="29" rx="5" ry="2.2" fill="currentColor" fill-opacity="0.55"/></svg>
-        <div>
-          <span class="lab-mini-kicker">★ 3D Studio 01 · Halcyon™ &amp; Versa HD</span>
-          <span class="lab-mini-title">3D VMAT Linac &amp; Volumetric Isodose</span>
-        </div>
-      </div>
-      <span class="lab-mini-desc">Rotate 360° &amp; watch 6 MV arcs sculpt 3D 95%/80%/50% isodose shells while sparing Spinal Cord &amp; Lungs.</span>
-      <span class="lab-mini-go">Launch 3D VMAT studio <span class="lab-mini-arrow">→</span></span>
-    </a>
-    <a class="lab-mini-card" href="/3d-brachy/" style="border-left-width: 4px;">
-      <div class="lab-mini-head">
-        <svg class="lab-mini-svg" viewBox="0 0 56 44" aria-hidden="true"><path d="M28 6 Q31 18 28 38" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="21" cy="28" rx="4.5" ry="6" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.2"/><ellipse cx="35" cy="28" rx="4.5" ry="6" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.2"/><path d="M28 8 C37 14 40 34 28 36 C16 34 19 14 28 8 Z" fill="var(--acad-accent)" fill-opacity="0.18" stroke="var(--acad-accent)" stroke-width="1.2" stroke-dasharray="2.5 2"/><circle cx="28" cy="18" r="2.8" fill="#ef4444"/></svg>
-        <div>
-          <span class="lab-mini-kicker">★ 3D Studio 02 · JACMP 2025 &amp; 2026</span>
-          <span class="lab-mini-title">3D Beyond TG-43 HDR Brachytherapy</span>
-        </div>
-      </div>
-      <span class="lab-mini-desc">Utrecht ¹⁹²Ir stepping source &amp; 3D pear isodose contraction across pelvic bone &amp; rectal air (egs_brachy MC).</span>
-      <span class="lab-mini-go">Launch 3D Brachy studio <span class="lab-mini-arrow">→</span></span>
-    </a>
-    <a class="lab-mini-card" href="/3d-rpt/" style="grid-column: 1 / -1; border-left-width: 4px;">
-      <div class="lab-mini-head">
-        <svg class="lab-mini-svg" viewBox="0 0 56 44" aria-hidden="true"><ellipse cx="28" cy="22" rx="22" ry="15" fill="currentColor" fill-opacity="0.10" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.55"/><circle cx="14" cy="22" r="4.5" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1"/><circle cx="42" cy="22" r="4.5" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1"/><circle cx="28" cy="23" r="6" fill="currentColor" fill-opacity="0.22"/><circle cx="30" cy="24" r="3.2" fill="#ef4444"/><path d="M22 6 L20 18 M34 6 L36 18" stroke="#ef4444" stroke-width="1.4" stroke-linecap="round"/></svg>
-        <div>
-          <span class="lab-mini-kicker">★ 3D Studio 03 · Frontiers in Oncology 2025 (1600821)</span>
-          <span class="lab-mini-title">3D Pre-Treatment ¹⁷⁷Lu-PSMA-617 Voxel Dosimetry (Proposed 1-PET vs. 3-Day SPECT)</span>
-        </div>
-      </div>
-      <span class="lab-mini-desc">Compare all 6 IGPC-2 patients (50.6–146.3 Gy tumor dose, 59.1–230.4 Gy BED, 5.3–11.0 Gy femur marrow) with live Logan Plot (R² = 0.99997), Iliac AIF flow, and ¹⁷⁷Lu β⁻/γ Monte Carlo tracks.</span>
-      <span class="lab-mini-go">Launch 3D ¹⁷⁷Lu-PSMA studio <span class="lab-mini-arrow">→</span></span>
-    </a>
-    <a class="lab-mini-card" href="/research/#lab-brachy">
-      <div class="lab-mini-head">
-        <svg class="lab-mini-svg" viewBox="0 0 56 44" aria-hidden="true"><circle cx="20" cy="22" r="16" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2"/><circle cx="20" cy="22" r="10" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="2 2"/><circle cx="20" cy="22" r="3.5" fill="var(--acad-accent)"/><rect x="34" y="10" width="14" height="24" rx="2" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2"/></svg>
-        <div>
-          <span class="lab-mini-kicker">Lab 01 · JACMP 2025 &amp; 2026</span>
-          <span class="lab-mini-title">Beyond TG-43: egs_brachy MC vs. Water</span>
-        </div>
-      </div>
-      <span class="lab-mini-desc">Compare 12 HDR cervical fractions across Patients A–C with live ¹⁹²Ir MC convergence.</span>
-      <span class="lab-mini-go">Launch interactive lab <span class="lab-mini-arrow">→</span></span>
-    </a>
-    <a class="lab-mini-card" href="/research/#lab-aircavity">
-      <div class="lab-mini-head">
-        <svg class="lab-mini-svg" viewBox="0 0 56 44" aria-hidden="true"><rect x="20" y="6" width="16" height="32" fill="var(--acad-accent)" fill-opacity="0.16"/><path d="M4 12 L20 15 Q28 33 36 16 L52 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 12 L20 15 L36 19 L52 24" fill="none" stroke="var(--acad-accent)" stroke-width="1.4" stroke-dasharray="3 2"/></svg>
-        <div>
-          <span class="lab-mini-kicker">Lab 02 · RPOR 2019 (Figs. 7–8)</span>
-          <span class="lab-mini-title">JO-IMRT Small-Field Air-Cavity Re-Buildup</span>
-        </div>
-      </div>
-      <span class="lab-mini-desc">Toggle 1×1, 3×3, and 5×5 cm² 6 MV jaws to see electronic disequilibrium &amp; EGSnrc vs. CCC.</span>
-      <span class="lab-mini-go">Launch interactive lab <span class="lab-mini-arrow">→</span></span>
-    </a>
-    <a class="lab-mini-card" href="/research/#lab-gamma">
-      <div class="lab-mini-head">
-        <svg class="lab-mini-svg" viewBox="0 0 56 44" aria-hidden="true"><path d="M4 32 L13 32 L17 10 L39 10 L43 32 L52 32" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 32 L15 32 L19 12 L41 12 L45 32 L52 32" fill="none" stroke="var(--acad-accent)" stroke-width="1.5" stroke-dasharray="2.5 2"/><rect x="14" y="36" width="28" height="4" rx="1.5" fill="#15803d" fill-opacity="0.75"/></svg>
-        <div>
-          <span class="lab-mini-kicker">Lab 03 · JKSUS 2023 Open Software</span>
-          <span class="lab-mini-title">1D Gamma Index QA Explorer</span>
-        </div>
-      </div>
-      <span class="lab-mini-desc">Drag spatial shift and dose-error sliders under 3%/3mm, TG-218 (3%/2mm), and 2%/2mm criteria.</span>
-      <span class="lab-mini-go">Launch interactive lab <span class="lab-mini-arrow">→</span></span>
-    </a>
-    <a class="lab-mini-card" href="/research/#lab-rpt">
-      <div class="lab-mini-head">
-        <svg class="lab-mini-svg" viewBox="0 0 56 44" aria-hidden="true"><path d="M6 10 Q18 14 28 24 T50 36 L50 38 L6 38 Z" fill="var(--acad-accent)" fill-opacity="0.16"/><path d="M6 10 Q18 14 28 24 T50 36" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="22" cy="19" r="3" fill="var(--acad-accent)"/></svg>
-        <div>
-          <span class="lab-mini-kicker">Lab 04 · Frontiers in Oncology 2025</span>
-          <span class="lab-mini-title">¹⁷⁷Lu-PSMA Dosimetry &amp; BED Calculator</span>
-        </div>
-      </div>
-      <span class="lab-mini-desc">Explore PET/CT avidity, injected GBq, and live 33.5-day decay &amp; Lea–Catcheside BED kinetics.</span>
-      <span class="lab-mini-go">Launch interactive lab <span class="lab-mini-arrow">→</span></span>
-    </a>
-    <a class="lab-mini-card" href="/research/#lab-cbct" style="grid-column: 1 / -1;">
-      <div class="lab-mini-head">
-        <svg class="lab-mini-svg" viewBox="0 0 56 44" aria-hidden="true"><rect x="6" y="8" width="16" height="30" fill="var(--acad-accent)" fill-opacity="0.16"/><path d="M6 10 Q18 24 50 36" fill="none" stroke="var(--acad-accent)" stroke-width="2"/><path d="M6 20 Q20 30 50 37" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2"/><circle cx="17" cy="19" r="2.8" fill="var(--acad-accent)"/></svg>
-        <div>
-          <span class="lab-mini-kicker">Lab 05 · JACMP 2025 (e70414) &amp; Open Python Toolkit</span>
-          <span class="lab-mini-title">Stratified Daily MV-CBCT Imaging Dose, NTCP &amp; Secondary Cancer Risk (EAR)</span>
-        </div>
-      </div>
-      <span class="lab-mini-desc">Compare 5 MU vs. 10 MU Varian Halcyon daily MV-CBCT across Breast (25 fx), Pelvis (28 fx), and Head &amp; Neck (35 fx) cohorts with live age-stratified Schneider EAR curves (&lt;40, 40–60, &gt;60 yrs).</span>
-      <span class="lab-mini-go">Launch interactive lab <span class="lab-mini-arrow">→</span></span>
-    </a>
-  </div>
-  <p style="margin-top:1rem;"><a class="btn btn--inverse" href="/innovation/">Explore Full Innovation Platform (3D Studios, Interactive Calculators &amp; 6 MIT Open-Source Toolkits) →</a></p>
-  <script defer src="/assets/js/site-motion.js"></script>
 </section>
 
 <section class="academic-section" aria-label="Global career trajectory">
@@ -401,6 +385,7 @@ excerpt: "Thanh-Tai Duong, Ph.D.: Iowa-licensed medical physicist, U.S. Permanen
       <p class="selected-pub-authors"><strong>Duong, T.T.*</strong>, Nguyen, T.A.T., Tran, T.T., Pham, A.T., Chamberland, M.J.P., Sandwall, P., Bradley, D.A., and Chow, J.C.L.</p>
     </article>
   </div>
+  <p class="name-variants" style="margin-bottom:0.85rem;"><strong>Indexed author name variants:</strong> Thanh-Tai Duong · Thanh Tai Duong · Duong Thanh Tai (ORCID <code>0000-0001-7276-8105</code>)</p>
   <p><a class="btn btn--inverse" href="/publications/">Browse all 69 publications →</a> <a class="btn btn--inverse" href="/editorial-service/">Editorial &amp; peer-review service →</a></p>
 </section>
 
@@ -409,15 +394,24 @@ excerpt: "Thanh-Tai Duong, Ph.D.: Iowa-licensed medical physicist, U.S. Permanen
   <h2>Clinical QA, Scientific Speaking &amp; Academic Milestones</h2>
   <div class="photo-gallery">
     <figure class="photo-card">
-      <img src="/images/aapm-2026-poster.jpg" width="1000" height="750" loading="lazy" decoding="async" alt="Dr. Thanh-Tai Duong presenting Monte Carlo LDR prostate brachytherapy poster at 2026 AAPM Spring Clinical Meeting in Orlando, FL">
+      <picture>
+        <source srcset="/images/aapm-2026-poster.webp" type="image/webp">
+        <img src="/images/aapm-2026-poster.jpg" width="1000" height="750" loading="lazy" decoding="async" alt="Dr. Thanh-Tai Duong presenting Monte Carlo LDR prostate brachytherapy poster at 2026 AAPM Spring Clinical Meeting in Orlando, FL">
+      </picture>
       <figcaption><strong>2026 AAPM Spring Clinical Meeting</strong>Presenting Monte Carlo LDR prostate brachytherapy dosimetry research in Orlando, FL (Mar 2026).</figcaption>
     </figure>
     <figure class="photo-card">
-      <img src="/images/clinical-linac-qa.jpg" width="1400" height="1050" loading="lazy" decoding="async" alt="Linear accelerator 3D water-tank dosimetry QA setup with medical physics colleagues">
+      <picture>
+        <source srcset="/images/clinical-linac-qa.webp" type="image/webp">
+        <img src="/images/clinical-linac-qa.jpg" width="1400" height="1050" loading="lazy" decoding="async" alt="Linear accelerator 3D water-tank dosimetry QA setup with medical physics colleagues">
+      </picture>
       <figcaption><strong>Clinical Linac Dosimetry QA</strong>Collaborative 3D water-phantom scanning setup under a clinical linear accelerator.</figcaption>
     </figure>
     <figure class="photo-card">
-      <img src="/images/talk-nghean-presentation.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="Dr. Thanh-Tai Duong delivering an invited scientific conference presentation">
+      <picture>
+        <source srcset="/images/talk-nghean-presentation.webp" type="image/webp">
+        <img src="/images/talk-nghean-presentation.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="Dr. Thanh-Tai Duong delivering an invited scientific conference presentation">
+      </picture>
       <figcaption><strong>Invited Conference Speaker</strong>Opening talk in the Nuclear Medicine &amp; Radiation Physics session (Aug 2026).</figcaption>
     </figure>
   </div>
