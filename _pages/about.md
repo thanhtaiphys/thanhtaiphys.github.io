@@ -136,7 +136,7 @@ excerpt: "Thanh-Tai Duong, Ph.D.: Iowa-licensed medical physicist, U.S. Permanen
 
 <section class="academic-section" aria-label="Flagship 3D studios and clinical physics calculators">
   <p class="section-kicker">INTERACTIVE MEDICAL PHYSICS PLATFORM</p>
-  <h2>Flagship 3D Studios &amp; Clinical Protocol Calculators</h2>
+  <h2>Flagship 3D Studios &amp; Educational Medical Physics Calculators</h2>
   <p style="margin:0 0 0.45rem;color:var(--acad-muted);font-size:0.9rem;">Zero-install browser simulations and evidence-grounded reference workbenches built for education and research (non-clinical; zero PHI):</p>
 
   <div class="studio-spotlight-grid">
@@ -145,8 +145,8 @@ excerpt: "Thanh-Tai Duong, Ph.D.: Iowa-licensed medical physicist, U.S. Permanen
         <img src="/images/labs/3d-vmat-halcyon-adaptive-radiotherapy.webp" width="1200" height="675" loading="lazy" decoding="async" alt="3D Halcyon O-ring and Versa HD VMAT linear accelerator simulation">
       </div>
       <div class="studio-card-body">
-        <span class="studio-card-kicker">3D Studio 01 · Halcyon™ &amp; Versa HD</span>
-        <span class="studio-card-title">3D VMAT Linac &amp; Volumetric Isodose</span>
+        <span class="studio-card-kicker">3D Studio 01 · Varian Halcyon™ / Ethos™ &amp; Versa HD</span>
+        <span class="studio-card-title">Varian Halcyon &amp; Ethos 3D VMAT Studio</span>
         <span class="studio-card-desc">Rotate 360° and inspect dynamic 6 MV MLC modulation, 95%/80%/50% isodose shells, and OAR sparing.</span>
         <span class="studio-card-go">Launch 3D VMAT →</span>
       </div>
@@ -178,8 +178,8 @@ excerpt: "Thanh-Tai Duong, Ph.D.: Iowa-licensed medical physicist, U.S. Permanen
   <div class="calc-compact-grid" aria-label="Educational clinical physics calculators">
     <a class="calc-compact-card" href="/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/">
       <span class="calc-compact-kicker">LINAC QA · TG-142 ↔ MPPG 8.b</span>
-      <span class="calc-compact-title">LINAC QA Tolerances Explorer</span>
-      <span class="calc-compact-sub">30 tests side-by-side (Daily/Monthly/Annual · Versa HD &amp; Halcyon).</span>
+      <span class="calc-compact-title">AAPM TG-142 vs. MPPG 8.b Calculator</span>
+      <span class="calc-compact-sub">30 tests side-by-side (Daily/Monthly/Annual · Versa HD &amp; Halcyon/Ethos).</span>
     </a>
     <a class="calc-compact-card" href="/research/aapm-tg51-iaea-trs398-dosimetry-workbench/">
       <span class="calc-compact-kicker">Reference Dosimetry · MV &amp; FFF</span>
@@ -198,12 +198,12 @@ excerpt: "Thanh-Tai Duong, Ph.D.: Iowa-licensed medical physicist, U.S. Permanen
     </a>
     <a class="calc-compact-card" href="/research/lu177-tb161-stp-mtp-bed-dosimetry-workbench/">
       <span class="calc-compact-kicker">Theranostics · EANM / MIRD</span>
-      <span class="calc-compact-title">¹⁷⁷Lu &amp; ¹⁶¹Tb STP / MTP / BED</span>
-      <span class="calc-compact-sub">Hänscheid/Madsen STP error maps, MTP TAC &amp; EBRT+RPT BED.</span>
+      <span class="calc-compact-title">Lu-177 &amp; Tb-161 Dosimetry Software</span>
+      <span class="calc-compact-sub">Free browser STP/MTP TAC, Hänscheid error maps &amp; EBRT+RPT BED.</span>
     </a>
     <a class="calc-compact-card" href="/research/bed-eqd2-gap-compensation-radiobiology-calculator/">
       <span class="calc-compact-kicker">Radiobiology · LQ / GEC-ESTRO / RCR</span>
-      <span class="calc-compact-title">BED, EQD2 &amp; Gap Compensation</span>
+      <span class="calc-compact-title">Gap Compensation &amp; EBRT+HDR BED</span>
       <span class="calc-compact-sub">EBRT + HDR summation, re-irradiation recovery &amp; RCR gap math.</span>
     </a>
     <a class="calc-compact-card" href="/research/brachytherapy-radiotheranostics-decay-calculator/">

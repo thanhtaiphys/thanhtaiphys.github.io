@@ -1,10 +1,11 @@
 ---
 layout: single
-title: "BED, EQD2, EBRT-HDR Boost & Gap Compensation Calculator"
+title: "Radiotherapy Gap Compensation (RCR/Dale), EBRT+HDR Boost & BED/EQD2"
+seo_title: "Radiotherapy Gap Compensation (RCR/Dale), EBRT+HDR & BED/EQD2"
 permalink: /research/bed-eqd2-gap-compensation-radiobiology-calculator/
 author_profile: true
 og_image: "labs/bed-eqd2-calculator-ebrt-hdr-brachytherapy.jpg"
-description: "Educational Linear-Quadratic radiobiology workbench: BED, EQD2, isoeffective schedules, multi-phase EBRT + HDR brachytherapy EQD2 (separate target D90 & OAR D2cc), re-irradiation recovery, and RCR/Dale treatment gap compensation."
+description: "Free RCR/Dale radiotherapy treatment gap compensation, multi-phase EBRT + HDR boost, re-irradiation recovery & LQ BED/EQD2 educational workbench."
 ---
 
 <nav aria-label="Breadcrumb" class="rb-breadcrumb">
@@ -25,7 +26,7 @@ description: "Educational Linear-Quadratic radiobiology workbench: BED, EQD2, is
 </div>
 
 <div class="research-note">
-  <strong>Answer-First Summary:</strong> This free, zero-login client-side workbench unites three daily clinical radiobiology calculations in one audited interface: (1) <strong>BED, EQD2 &amp; Isoeffective Fractionation Converter</strong> (Fowler 1989) with simultaneous Late-OAR (&alpha;/&beta; = 3 Gy, 100%-dose comparison) and ultra-hypofractionation guardrails; (2) <strong>Multi-Phase EBRT + HDR Brachytherapy Boost &amp; Re-Irradiation Accumulator</strong> (GEC-ESTRO / EMBRACE-I / ABS) with separate <strong>Phase 2 OAR <em>D</em><sub>2cm&sup3;</sub></strong> physical dose and optional OAR recovery factor <em>R</em>; and (3) <strong>Unscheduled Treatment Gap Compensation</strong> (RCR 2019 / Dale et al. 2002) distinguishing RCR Priority 1 (maintaining planned time <em>T</em><sub>plan</sub> with zero extra fractions) from Option A (extra fractions within extended time) and Option B (raising remaining dose/fx), displaying the exact Late-OAR EQD2 penalty for both. Companion Python package: <code>pip install radiobio-plan-eval</code> (<a href="https://pypi.org/project/radiobio-plan-eval/" target="_blank" rel="noopener">PyPI</a> · <a href="https://github.com/thanhtaiphys/Biological-model-for-breast-cancer" target="_blank" rel="noopener">GitHub</a> · <a href="https://colab.research.google.com/github/thanhtaiphys/Biological-model-for-breast-cancer/blob/main/notebooks/quickstart_colab.ipynb" target="_blank" rel="noopener">Open in Colab</a>).
+  <strong>Answer-First Summary:</strong> This free, zero-login client-side workbench unites three daily clinical radiobiology calculations in one audited interface (for a fast single-screen GEC-ESTRO converter, see also our <a href="/bed-eqd2/"><strong>Visual EQD2 &amp; BED Calculator →</strong></a>): (1) <strong>BED, EQD2 &amp; Isoeffective Fractionation Converter</strong> (Fowler 1989) with simultaneous Late-OAR (&alpha;/&beta; = 3 Gy, 100%-dose comparison) and ultra-hypofractionation guardrails; (2) <strong>Multi-Phase EBRT + HDR Brachytherapy Boost &amp; Re-Irradiation Accumulator</strong> (GEC-ESTRO / EMBRACE-I / ABS) with separate <strong>Phase 2 OAR <em>D</em><sub>2cm&sup3;</sub></strong> physical dose and optional OAR recovery factor <em>R</em>; and (3) <strong>Unscheduled Treatment Gap Compensation</strong> (RCR 2019 / Dale et al. 2002) distinguishing RCR Priority 1 (maintaining planned time <em>T</em><sub>plan</sub> with zero extra fractions) from Option A (extra fractions within extended time) and Option B (raising remaining dose/fx), displaying the exact Late-OAR EQD2 penalty for both. Companion Python package: <code>pip install radiobio-plan-eval</code> (<a href="https://pypi.org/project/radiobio-plan-eval/" target="_blank" rel="noopener">PyPI</a> · <a href="https://github.com/thanhtaiphys/Biological-model-for-breast-cancer" target="_blank" rel="noopener">GitHub</a> · <a href="https://colab.research.google.com/github/thanhtaiphys/Biological-model-for-breast-cancer/blob/main/notebooks/quickstart_colab.ipynb" target="_blank" rel="noopener">Open in Colab</a>).
 </div>
 
 <div class="lab-jump-nav" aria-label="Section navigation">
@@ -658,7 +659,7 @@ html[data-theme="dark"] .rb-svg-line-cur{stroke:#5eead4;}
     {
       "@type": "WebApplication",
       "@id": "https://thanhtaiduong.com/research/bed-eqd2-gap-compensation-radiobiology-calculator/#app",
-      "name": "BED, EQD2, EBRT-HDR Boost & Gap Compensation Radiobiology Workbench",
+      "name": "Radiotherapy Treatment Gap Compensation (RCR/Dale), EBRT+HDR & BED/EQD2 Workbench",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Web Browser",
       "isAccessibleForFree": true,
@@ -671,14 +672,14 @@ html[data-theme="dark"] .rb-svg-line-cur{stroke:#5eead4;}
     {
       "@type": "TechArticle",
       "@id": "https://thanhtaiduong.com/research/bed-eqd2-gap-compensation-radiobiology-calculator/#article",
-      "headline": "BED, EQD2, EBRT-HDR Boost & Gap Compensation Radiobiology Calculator",
+      "headline": "Radiotherapy Gap Compensation (RCR/Dale), EBRT+HDR Boost & Re-Irradiation Radiobiology Workbench",
       "description": "Educational Linear-Quadratic radiobiology workbench covering BED, EQD2, isoeffective conversion, EBRT + HDR brachytherapy boost, re-irradiation recovery, and RCR (2019) treatment gap compensation.",
       "mainEntityOfPage": "https://thanhtaiduong.com/research/bed-eqd2-gap-compensation-radiobiology-calculator/",
       "image": "https://thanhtaiduong.com/images/labs/bed-eqd2-calculator-ebrt-hdr-brachytherapy.jpg",
       "proficiencyLevel": "Expert",
-      "keywords": ["BED calculator", "EQD2 calculator", "EBRT HDR brachytherapy EQD2", "treatment gap compensation", "RCR 2019", "GEC-ESTRO EMBRACE-I", "radiobiology medical physics"],
+      "keywords": ["radiotherapy gap compensation calculator", "RCR gap compensation", "EBRT HDR boost EQD2", "re-irradiation recovery BED", "EBRT HDR brachytherapy EQD2", "treatment gap compensation", "RCR 2019", "GEC-ESTRO EMBRACE-I", "radiobiology medical physics"],
       "datePublished": "2026-12-19T00:00:00Z",
-      "dateModified": "2026-12-19T00:00:00Z",
+      "dateModified": "2026-12-26T00:00:00Z",
       "inLanguage": "en-US",
       "author": { "@id": "https://thanhtaiduong.com/#person" },
       "publisher": { "@id": "https://thanhtaiduong.com/#person" },

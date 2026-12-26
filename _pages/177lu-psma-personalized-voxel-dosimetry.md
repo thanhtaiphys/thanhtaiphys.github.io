@@ -1,10 +1,11 @@
 ---
 layout: single
-title: "Pre-Treatment 177Lu-PSMA Personalized Voxel Dosimetry & Radiotheranostics"
+title: "Pre-Treatment Lu-177 (177Lu) PSMA Personalized Voxel Dosimetry & Radiotheranostics"
+seo_title: "Lu-177 PSMA Dosimetry: Pre-Treatment Voxel & egs_mird Guide"
 permalink: /research/177lu-psma-personalized-voxel-dosimetry/
 author_profile: true
 og_image: "labs/3d-177lu-psma-voxel-dosimetry.jpg"
-description: "Peer-reviewed radiopharmaceutical therapy dosimetry framework by Thanh-Tai Duong, Ph.D. (Frontiers in Oncology 2025, 1600821; 2023 AAPM TACTIC #2 Phase 1 / Top 15): 22-minute dynamic 18F-DCFPyL PET/CT Logan graphical analysis, egs_mird Monte Carlo voxel dosimetry, and Extended LQ BED."
+description: "Lu-177 (177Lu) PSMA personalized voxel dosimetry guide (Frontiers in Oncology 2025): dynamic PET/CT Logan analysis, egs_mird MC & LQ BED."
 ---
 
 **Targeted radioligand therapy (RLT)** such as **<sup>177</sup>Lu-PSMA-617** for metastatic castration-resistant prostate cancer is traditionally delivered with fixed empirical activities (e.g., 7.4 GBq per cycle), while conventional patient-specific dosimetry requires burdensome multi-timepoint post-treatment SPECT/CT imaging over 3–7 days. Our translational radiotheranostics research investigates whether a **single pre-treatment diagnostic dynamic PET/CT scan** combined with graphical kinetic analysis and **Monte Carlo voxel dosimetry (`egs_mird`)** can predict therapeutic absorbed dose and biologically effective dose (BED) *before* therapy begins.
@@ -44,11 +45,26 @@ In Duong et al. (*Frontiers in Oncology*, 15:1600821, 2025; [`10.3389/fonc.2025.
 2. **Patient-Specific `egs_mird` Monte Carlo Voxel Dosimetry:** Translating time-integrated activity maps into full 3D voxel-level absorbed dose distributions for a simulated **7.4 GBq <sup>177</sup>Lu-PSMA-617** administration produced modeled **Tumor absorbed doses of 50.6–146.3 Gy**, **Extended Lea–Catcheside LQ BED of 59.1–230.4 Gy**, and **Femur Marrow doses of 5.3–11.0 Gy**.
 3. **Scope & Scientific Transparency:** As an explicit proof-of-concept investigation (*n* = 6), these findings demonstrate mathematical and computational feasibility for pre-treatment personalized dosimetry and uncertainty quantification rather than claiming established prospective clinical benefit.
 
-## 2. Bridging Macroscopic Voxel Dosimetry with Microdosimetry (`TOPAS-nBio`)
+## 2. Lu-177 PSMA Dosimetry Software & Method Comparison
+
+Clinical and research teams evaluating **Lu-177 (`177Lu`) PSMA dosimetry software** and kinetic workflows typically balance imaging burden against voxel-level precision:
+
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0.75rem 0 1.25rem;" markdown="1">
+
+| Dosimetry Workflow / Tool | Input Imaging Required | Core Physics Model | Primary Scope &amp; Reference |
+| :--- | :--- | :--- | :--- |
+| **Multi-Time-Point (MTP) SPECT/CT** | 3–4 post-therapy SPECT/CT scans (e.g., 4 h, 24 h, 72 h, 168 h) | Mono-/bi-exponential TAC fit + MIRD Pamphlet 21 S-values | EANM (2022) reference standard; explore in our [Lu-177 / Tb-161 Workbench](/research/lu177-tb161-stp-mtp-bed-dosimetry-workbench/) |
+| **Single-Time-Point (STP) Hänscheid / Madsen** | 1 post-therapy SPECT/CT scan (~48–96 h) | Analytical `Ã = (2/ln 2)·A(t)·t` (±10% window `0.764 ≤ t/T_eff ≤ 2.437`) | Reduced-burden clinical approximation; compare live in [Lu-177 Dosimetry Software Workbench](/research/lu177-tb161-stp-mtp-bed-dosimetry-workbench/) |
+| **Pre-Treatment Dynamic PET + `egs_mird` MC** | Single 22-min pre-treatment dynamic <sup>18</sup>F-DCFPyL PET/CT | Voxel-wise Logan LDV + Iliac AIF + `egs_mird` Monte Carlo + LQ BED | Proof-of-concept predictive dosimetry (*Frontiers in Oncology* 2025, `10.3389/fonc.2025.1600821`) · [3D Lu-177 Studio](/3d-rpt/) |
+| **Browser Educational Software (Zero-Install)** | Synthetic teaching presets only (zero PHI) | Client-side MIRD TAC, STP error map, Lea–Catcheside BED &amp; 3D WebGL | Free open education (non-clinical): [Lu-177/Tb-161 Workbench](/research/lu177-tb161-stp-mtp-bed-dosimetry-workbench/) · [14-Isotope Decay Tool](/research/brachytherapy-radiotheranostics-decay-calculator/) |
+
+</div>
+
+## 3. Bridging Macroscopic Voxel Dosimetry with Microdosimetry (`TOPAS-nBio`)
 
 For high-LET alpha emitters such as **<sup>225</sup>Ac** (where recoil daughter redistribution and sub-cellular energy deposition dominate biological response), macroscopic MIRD S-values alone are insufficient. Our open-source phase-space analyzer [`DBSCAN_StepByStep_Analyzer`](https://github.com/thanhtaiphys/DBSCAN_StepByStep_Analyzer) supports `TOPAS-nBio` microdosimetric DNA-damage clustering alongside our browser-based [Multiscale RPT Explorer (`/rpt-multiscale/`)](/rpt-multiscale/).
 
-## 3. Frequently Asked Questions (Pre-Treatment ¹⁷⁷Lu-PSMA Voxel Dosimetry)
+## 4. Frequently Asked Questions (Pre-Treatment Lu-177 PSMA Voxel Dosimetry)
 
 <details open class="innov-faq">
   <summary >Key Radiotheranostics Physics Questions (Dynamic PET + egs_mird)</summary>
@@ -62,7 +78,7 @@ For high-LET alpha emitters such as **<sup>225</sup>Ac** (where recoil daughter 
   </div>
 </details>
 
-## 4. Related Guides & Collaboration
+## 5. Related Guides & Collaboration
 
 - **Companion Research Guides &amp; Workbenches:** [¹⁷⁷Lu &amp; ¹⁶¹Tb STP/MTP/BED Dosimetry Workbench](/research/lu177-tb161-stp-mtp-bed-dosimetry-workbench/) · [Beyond TG-43: `egs_brachy` HDR Brachytherapy](/research/beyond-tg43-egs-brachy-hdr/) · [AI & Quantitative Physics for Adaptive Radiotherapy](/research/ai-adaptive-radiotherapy-physics/) · [Monte Carlo Shielding & 1D Gamma QA](/research/monte-carlo-proton-shielding-gamma-qa/)
 - **Full Bibliography & Contact:** [All 69 Publications](/publications/) · [Zenodo Software DOI `10.5281/zenodo.25294923`](https://doi.org/10.5281/zenodo.25294923) · [Contact Dr. Thanh-Tai Duong](/contact/)
@@ -76,18 +92,18 @@ For high-LET alpha emitters such as **<sup>225</sup>Ac** (where recoil daughter 
     {
       "@type": "TechArticle",
       "@id": "https://thanhtaiduong.com/research/177lu-psma-personalized-voxel-dosimetry/#article",
-      "headline": "Pre-Treatment 177Lu-PSMA Personalized Voxel Dosimetry & Radiotheranostics",
-      "description": "Peer-reviewed radiopharmaceutical therapy dosimetry synthesis by Thanh-Tai Duong, Ph.D. (Frontiers in Oncology 2025, 1600821; 2023 AAPM TACTIC #2 Phase 1): 22-min dynamic 18F-DCFPyL PET/CT Logan graphical analysis, egs_mird Monte Carlo voxel dosimetry, and Extended LQ BED.",
+      "headline": "Pre-Treatment Lu-177 (177Lu) PSMA Personalized Voxel Dosimetry & Radiotheranostics",
+      "description": "Lu-177 (177Lu) PSMA personalized voxel dosimetry guide (Frontiers in Oncology 2025, 1600821): 22-min dynamic 18F-DCFPyL PET/CT Logan analysis, egs_mird Monte Carlo & STP/MTP comparison.",
       "url": "https://thanhtaiduong.com/research/177lu-psma-personalized-voxel-dosimetry/",
       "image": "https://thanhtaiduong.com/images/labs/3d-177lu-psma-voxel-dosimetry.jpg",
       "inLanguage": "en-US",
       "datePublished": "2026-12-14T00:00:00Z",
-      "dateModified": "2026-12-16T00:00:00Z",
+      "dateModified": "2026-12-26T00:00:00Z",
       "author": { "@id": "https://thanhtaiduong.com/#person" },
       "publisher": { "@id": "https://thanhtaiduong.com/#person" },
       "isPartOf": { "@id": "https://thanhtaiduong.com/#website" },
       "about": [
-        "177Lu-PSMA-617 Personalized Voxel Dosimetry",
+        "Lu-177 (177Lu) PSMA-617 Personalized Voxel Dosimetry",
         "Dynamic 18F-DCFPyL PET/CT Logan Graphical Analysis",
         "egs_mird Monte Carlo Simulation",
         "Radiopharmaceutical Therapy and Radiotheranostics"

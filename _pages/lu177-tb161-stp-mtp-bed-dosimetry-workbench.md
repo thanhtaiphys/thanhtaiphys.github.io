@@ -1,11 +1,12 @@
 ---
 layout: single
-title: "177Lu & 161Tb Dosimetry: STP Hänscheid, MTP & BED"
+title: "Lu-177 (177Lu) & Tb-161 Dosimetry Software Workbench: STP Hänscheid, MTP & BED"
+seo_title: "Lu-177 & Tb-161 Dosimetry Software: Free STP, MTP & BED Tool"
 date: 2026-12-21
 permalink: /research/lu177-tb161-stp-mtp-bed-dosimetry-workbench/
 author_profile: true
 og_image: "labs/3d-177lu-psma-voxel-dosimetry.jpg"
-description: "Interactive 177Lu & 161Tb theranostics dosimetry workbench: MTP SPECT TAC & MIRD dose, STP Hänscheid vs. Madsen error map, and Lea–Catcheside BED + EBRT."
+description: "Free browser Lu-177 & Tb-161 dosimetry software for education: MTP SPECT TAC, MIRD dose, STP Hänscheid/Madsen error map & Lea–Catcheside BED."
 ---
 
 <nav aria-label="Breadcrumb" class="rpt-breadcrumb">
@@ -1922,9 +1923,9 @@ description: "Interactive 177Lu & 161Tb theranostics dosimetry workbench: MTP SP
       "@type": "TechArticle",
       "@id": "https://thanhtaiduong.com/research/lu177-tb161-stp-mtp-bed-dosimetry-workbench/#article",
       "mainEntityOfPage": "https://thanhtaiduong.com/research/lu177-tb161-stp-mtp-bed-dosimetry-workbench/",
-      "headline": "177Lu & 161Tb Theranostics Dosimetry Workbench: STP (Hänscheid / Madsen), MTP TAC & Lea–Catcheside BED",
-      "name": "177Lu & 161Tb Dosimetry: STP Hänscheid, MTP & BED",
-      "description": "Educational 177Lu and 161Tb radiotheranostics dosimetry workbench featuring multi-time-point SPECT TAC integration (linear trapezoidal and linear-up/log-down with EANM physical-decay tail bounds and matched-Tbio 177Lu vs 161Tb comparison), single-time-point Hänscheid vs Madsen dual-curve error map, and bi-exponential Lea-Catcheside BED for RPT and combined EBRT.",
+      "headline": "Lu-177 (177Lu) & Tb-161 Dosimetry Software Workbench: STP Hänscheid, MTP & BED",
+      "name": "Lu-177 (177Lu) & Tb-161 Dosimetry Software Workbench: STP Hänscheid, MTP & BED",
+      "description": "Free browser Lu-177 (177Lu) & Tb-161 (161Tb) dosimetry software workbench for education: MTP SPECT TAC, MIRD dose, STP Hänscheid vs. Madsen error map & Lea–Catcheside BED.",
       "url": "https://thanhtaiduong.com/research/lu177-tb161-stp-mtp-bed-dosimetry-workbench/",
       "image": {
         "@type": "ImageObject",
@@ -1933,13 +1934,15 @@ description: "Interactive 177Lu & 161Tb theranostics dosimetry workbench: MTP SP
         "height": 675
       },
       "datePublished": "2026-12-21T21:45:00Z",
-      "dateModified": "2026-12-21T22:15:00Z",
+      "dateModified": "2026-12-26T00:00:00Z",
       "inLanguage": "en-US",
       "proficiencyLevel": "Expert",
       "author": { "@id": "https://thanhtaiduong.com/#person" },
       "publisher": { "@id": "https://thanhtaiduong.com/#person" },
       "isPartOf": { "@id": "https://thanhtaiduong.com/#website" },
       "keywords": [
+        "Lu-177 dosimetry software",
+        "Lu-177 PSMA dosimetry",
         "177Lu dosimetry calculator",
         "161Tb theranostics dosimetry",
         "Hänscheid single time point dosimetry",
@@ -1974,8 +1977,8 @@ description: "Interactive 177Lu & 161Tb theranostics dosimetry workbench: MTP SP
     {
       "@type": "WebApplication",
       "@id": "https://thanhtaiduong.com/research/lu177-tb161-stp-mtp-bed-dosimetry-workbench/#app",
-      "name": "177Lu & 161Tb Theranostics Dosimetry Workbench (STP, MTP & BED)",
-      "description": "Browser-based educational radiopharmaceutical dosimetry workbench for 177Lu and 161Tb supporting MTP SPECT TAC integration, STP Hänscheid vs. Madsen dual-curve error analysis, and Lea-Catcheside BED.",
+      "name": "Lu-177 & Tb-161 Dosimetry Software Workbench (STP, MTP & BED)",
+      "description": "Free educational Lu-177 (177Lu) & Tb-161 (161Tb) radiopharmaceutical dosimetry software workbench: MTP SPECT TAC, STP Hänscheid/Madsen error map & Lea–Catcheside BED.",
       "url": "https://thanhtaiduong.com/research/lu177-tb161-stp-mtp-bed-dosimetry-workbench/#rpt-workbench",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Any (Web Browser)",

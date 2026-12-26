@@ -1,10 +1,11 @@
 ---
 layout: single
-title: "AI & Quantitative Physics for Adaptive Radiotherapy"
+title: "Varian Halcyon & Ethos Adaptive Radiotherapy: AI & Quantitative Physics"
+seo_title: "Varian Halcyon & Ethos Adaptive Radiotherapy: QA & Physics"
 permalink: /research/ai-adaptive-radiotherapy-physics/
 author_profile: true
 og_image: "labs/3d-vmat-halcyon-adaptive-radiotherapy.jpg"
-description: "Peer-reviewed medical physics synthesis by Thanh-Tai Duong, Ph.D. (Executive Guest Editor, Radiation Physics and Chemistry 2027 Special Issue): Varian Halcyon O-ring workflows, stratified daily MV-CBCT NTCP/EAR (JACMP 2025 e70414), MLC logfile QA, and leakage-aware quantum-classical MRI benchmarking."
+description: "Varian Halcyon commissioning, daily MV-CBCT NTCP/EAR (e70414), MLC logfile QA, Halcyon-to-Ethos adaptive RT synthesis & 2027 AI Special Issue."
 ---
 
 Online and offline **adaptive radiotherapy (ART)** promises tighter target margins and improved organ-at-risk (OAR) sparing by accounting for inter-fraction and intra-fraction anatomical changes. Translating rapid O-ring linear accelerators, daily cone-beam CT (CBCT), and machine-learning pipelines into safe routine clinical practice requires rigorous medical physics evidence—spanning beam commissioning, multi-leaf collimator (MLC) delivery fidelity, imaging-dose risk stratification, and leakage-free AI benchmarking.
@@ -43,13 +44,23 @@ To ensure unambiguous citation accuracy across clinical physics teams and schola
 
 ---
 
-## 1. O-Ring LINAC Integration & Daily CBCT Precision
+## 1. Varian Halcyon™ to Ethos™ O-Ring Integration & Daily CBCT Precision
 
-Fast bore-based linear accelerators such as the Varian Halcyon™ O-ring system have accelerated high-throughput image-guided radiotherapy (IGRT) and established the mechanical and imaging foundation for Ethos™ online adaptation.
+Fast bore-based linear accelerators—beginning with the **Varian Halcyon™** O-ring system and evolving into **Varian Ethos™** AI-driven online adaptive radiotherapy—share the same 6 MV FFF dual-layer MLC O-ring hardware foundation while expanding from rapid IGRT into daily on-couch plan adaptation.
 
-- **Global Clinical Synthesis:** Our systematic review in *Physica Medica* (2026; [`10.1016/j.ejmp.2026.107206`](https://doi.org/10.1016/j.ejmp.2026.107206)) evaluated clinical efficacy, workflow efficiency, and daily imaging integration across global Halcyon implementations.
+<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0.75rem 0 1.25rem;" markdown="1">
+
+| Platform Capability | Varian Halcyon™ (O-Ring IGRT) | Varian Ethos™ (O-Ring Online Adaptive RT) | Core Medical Physics QA Focus |
+| :--- | :--- | :--- | :--- |
+| **Beamline &amp; MLC** | 6 MV FFF single-energy, up to 4 RPM bore (2 RPM max VMAT; 6 RPM HyperSight CBCT), dual-layer staggered SX2 MLC (10 mm leaves staggered for 5 mm effective resolution, 28×28 cm²) | Shared 6 MV FFF O-ring beamline &amp; rotating dual-layer SX2 MLC (±90°) | Beam matching (*NSE* 2025), dual-layer MLC logfile QA (*RPC* 2025), MPC + independent ion-chamber verification |
+| **Daily Imaging (IGRT)** | Mandatory pre-fraction MV-CBCT / kV-CBCT / iCBCT (HyperSight option) | High-speed kV-CBCT / HyperSight supporting auto-contouring, synthetic-CT (iCBCT), or direct CBCT dose calculation (HyperSight) | CT-to-RED stability (*RPC* 2025), stratified daily imaging dose ΔNTCP &amp; EAR (*JACMP* 2025 e70414) |
+| **Clinical Workflow** | High-throughput standardized coplanar IMRT/VMAT delivery | AI-assisted online adaptive replanning (scheduled vs. adapted plan evaluation per fraction) | Independent secondary dose calculation, online QA checklists, leakage-aware AI validation (*Diagnostics* 2026) |
+
+</div>
+
+- **Global Clinical Synthesis &amp; Editorial Leadership:** Our EFOMP Featured systematic review in *Physica Medica* (2026; [`10.1016/j.ejmp.2026.107206`](https://doi.org/10.1016/j.ejmp.2026.107206)) evaluated clinical efficacy, workflow efficiency, and daily imaging integration across global Halcyon implementations, complemented by my service as **Executive Guest Editor** for both the *JRRAS* **Halcyon/Ethos™ Radiotherapy System** Special Issue (2025–2026) and the *RPC* 2027 **AI for Adaptive Radiotherapy** Special Issue.
 - **Daily Setup Verification:** Retrospective analysis of daily CBCT positioning accuracy on Halcyon in the *Japanese Journal of Clinical Oncology* (2025; [`10.1093/jjco/hyaf067`](https://doi.org/10.1093/jjco/hyaf067)) quantified inter-fraction setup shifts across anatomical sites to guide clinical PTV margin evaluation.
-- **Hands-On 3D Comparison:** Explore O-ring vs. C-arm VMAT gantry dynamics, dynamic MLC modulation, and volumetric isodose sculpting in the [3D VMAT Radiotherapy Studio](/3d-vmat/) and inspect respiratory gating geometry in the [4D Respiratory Motion VMAT Lab](/vmat-4d/).
+- **Hands-On 3D Comparison:** Explore O-ring (Halcyon/Ethos) vs. C-arm (Versa HD) VMAT gantry dynamics, dynamic MLC modulation, and volumetric isodose sculpting in the [3D VMAT Radiotherapy Studio](/3d-vmat/) and compare [AAPM TG-142 vs. MPPG 8.b LINAC QA Tolerances](/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/).
 
 ## 2. Stratified Daily MV-CBCT Imaging Dose: ΔNTCP & Schneider EAR
 
@@ -77,6 +88,8 @@ As deep learning and hybrid quantum–classical models enter medical imaging, au
 <details open class="innov-faq">
   <summary >Key Clinical Physics &amp; Special Issue Questions</summary>
   <div style="margin-top:0.65rem;font-size:0.92rem;line-height:1.6;">
+    <p><strong>How does the Varian Halcyon O-ring platform transition to Varian Ethos online adaptive radiotherapy?</strong><br>
+    Varian Ethos builds directly on the closed-bore 6 MV FFF dual-layer MLC Halcyon hardware foundation, layering AI-assisted auto-segmentation, synthetic CT generation, and real-time online adaptive replanning on top of mandatory daily CBCT—making rigorous beam matching (<em>NSE</em> 2025), MLC logfile verification (<em>RPC</em> 2025), and CT-to-RED/imaging-dose QA (<em>JACMP</em> 2025 e70414) essential prerequisites for safe adaptive delivery.</p>
     <p><strong>Why stratify daily MV-CBCT protocols (5 MU vs. 10 MU) on a Varian Halcyon O-ring LINAC?</strong><br>
     Daily megavoltage CBCT adds cumulative concomitant dose to organs at risk. In our 67-patient clinical modeling study (<em>JACMP</em> 2025, <code>10.1002/acm2.70414</code>; open code Zenodo DOI <a href="https://doi.org/10.5281/zenodo.25294539" target="_blank" rel="noopener"><code>10.5281/zenodo.25294539</code></a>), combining logistic/LKB ΔNTCP with age-stratified Schneider Excess Absolute Risk (EAR) guides site- and age-appropriate imaging protocol selection.</p>
     <p><strong>What distinguishes the 2027 Elsevier Special Issue on Artificial Intelligence for Adaptive Radiotherapy?</strong><br>
@@ -92,7 +105,7 @@ As deep learning and hybrid quantum–classical models enter medical imaging, au
 - **All Research Programs & 3D Studios:** [Research](/research/) · [Innovation & Open-Source Hub](/innovation/) · [Zenodo DOI `10.5281/zenodo.25294539`](https://doi.org/10.5281/zenodo.25294539)
 - **Research Collaboration & Special Issue Inquiries:** [Contact Dr. Thanh-Tai Duong](/contact/)
 
-<p class="cv-note"><em>Educational &amp; Research Disclaimer: This synthesis and its linked interactive browser simulations are provided solely for academic, research, and educational demonstration purposes. They are not validated clinical treatment planning systems and must not be used for patient-specific clinical decision-making.</em></p>
+<p class="cv-note"><em>Educational &amp; Research Disclaimer: This synthesis and its linked interactive browser simulations are provided solely for academic, research, and educational demonstration purposes. They are not validated clinical treatment planning systems and must not be used for patient-specific clinical decision-making. Varian, Halcyon, Ethos, and HyperSight are trademarks of Varian Medical Systems / Siemens Healthineers.</em></p>
 
 <script type="application/ld+json">
 {
@@ -101,17 +114,18 @@ As deep learning and hybrid quantum–classical models enter medical imaging, au
     {
       "@type": "TechArticle",
       "@id": "https://thanhtaiduong.com/research/ai-adaptive-radiotherapy-physics/#article",
-      "headline": "AI & Quantitative Physics for Adaptive Radiotherapy: From Daily CBCT & Halcyon Workflows to Leakage-Aware Clinical Validation",
-      "description": "Peer-reviewed medical physics synthesis by Thanh-Tai Duong, Ph.D., integrating Varian Halcyon O-ring systematic review (Physica Medica 2026), stratified daily MV-CBCT NTCP/EAR modeling (JACMP 2025 e70414), MLC logfile QA, and leakage-aware hybrid quantum-classical MRI benchmarking.",
+      "headline": "Varian Halcyon & Ethos Adaptive Radiotherapy: AI & Quantitative Physics",
+      "description": "Varian Halcyon commissioning, daily MV-CBCT NTCP/EAR (JACMP 2025 e70414), MLC logfile QA, Halcyon-to-Ethos adaptive RT physics synthesis & 2027 AI Special Issue.",
       "url": "https://thanhtaiduong.com/research/ai-adaptive-radiotherapy-physics/",
       "image": "https://thanhtaiduong.com/images/labs/3d-vmat-halcyon-adaptive-radiotherapy.jpg",
       "inLanguage": "en-US",
       "datePublished": "2026-12-13T00:00:00Z",
-      "dateModified": "2026-12-16T00:00:00Z",
+      "dateModified": "2026-12-26T00:00:00Z",
       "author": { "@id": "https://thanhtaiduong.com/#person" },
       "publisher": { "@id": "https://thanhtaiduong.com/#person" },
       "isPartOf": { "@id": "https://thanhtaiduong.com/#website" },
       "about": [
+        "Varian Ethos Online Adaptive Radiotherapy",
         "Adaptive Radiotherapy",
         "Varian Halcyon O-Ring Linear Accelerator",
         "Daily MV-CBCT NTCP and Excess Absolute Risk",
@@ -140,6 +154,14 @@ As deep learning and hybrid quantum–classical models enter medical imaging, au
     {
       "@type": "FAQPage",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does the Varian Halcyon O-ring platform transition to Varian Ethos online adaptive radiotherapy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Varian Ethos builds directly on the closed-bore 6 MV FFF dual-layer MLC Halcyon hardware foundation, layering AI-assisted auto-segmentation, synthetic CT generation, and real-time online adaptive replanning on top of mandatory daily CBCT—making rigorous beam matching (NSE 2025), MLC logfile verification (RPC 2025), and CT-to-RED/imaging-dose QA (JACMP 2025 e70414) essential prerequisites for safe adaptive delivery."
+          }
+        },
         {
           "@type": "Question",
           "name": "Why stratify daily MV-CBCT protocols (5 MU vs. 10 MU) on a Varian Halcyon O-ring LINAC?",

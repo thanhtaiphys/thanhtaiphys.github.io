@@ -5,23 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
   <link rel="icon" href="/images/favicon.ico" />
-  <title>3D ¹⁷⁷Lu-PSMA-617 Personalized Radiotheranostics — Thanh-Tai Duong, Ph.D.</title>
-  <meta name="description" content="Interactive 3D pre-treatment 177Lu-PSMA-617 voxel dosimetry studio from 22-min dynamic 18F-DCFPyL PET/CT Logan LDV and egs_mird Monte Carlo (Frontiers in Oncology 2025)." />
+  <title>Lu-177 PSMA-617 3D Voxel Dosimetry Studio | T.-T. Duong</title>
+  <meta name="description" content="Interactive 3D Lu-177 PSMA-617 voxel dosimetry studio from dynamic 18F-DCFPyL PET/CT Logan LDV &amp; egs_mird Monte Carlo (Frontiers 2025)." />
   <link rel="canonical" href="https://thanhtaiduong.com/3d-rpt/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="3D ¹⁷⁷Lu-PSMA-617 Personalized Radiotheranostics — ThanhTaiDuong.com" />
-  <meta property="og:description" content="Interactive 3D pre-treatment 177Lu-PSMA-617 voxel dosimetry studio from 22-min dynamic 18F-DCFPyL PET/CT Logan LDV and egs_mird Monte Carlo (Frontiers in Oncology 2025)." />
+  <meta property="og:title" content="Lu-177 PSMA-617 3D Voxel Dosimetry Studio — ThanhTaiDuong.com" />
+  <meta property="og:description" content="Interactive 3D Lu-177 (177Lu) PSMA-617 personalized voxel dosimetry studio from 22-min dynamic 18F-DCFPyL PET/CT Logan LDV and egs_mird Monte Carlo (Frontiers in Oncology 2025)." />
   <meta property="og:url" content="https://thanhtaiduong.com/3d-rpt/" />
-  <meta property="og:image" content="https://thanhtaiduong.com/images/og-image.png" />
+  <meta property="og:image" content="https://thanhtaiduong.com/images/labs/3d-177lu-psma-voxel-dosimetry.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="3D ¹⁷⁷Lu-PSMA-617 Personalized Radiotheranostics — Thanh-Tai Duong, Ph.D." />
-  <meta name="twitter:description" content="Interactive 3D pre-treatment 177Lu-PSMA-617 voxel dosimetry studio from dynamic 18F-DCFPyL PET/CT and egs_mird Monte Carlo." />
-  <meta name="twitter:image" content="https://thanhtaiduong.com/images/og-image.png" />
+  <meta name="twitter:title" content="Lu-177 PSMA-617 3D Voxel Dosimetry Studio — Thanh-Tai Duong, Ph.D." />
+  <meta name="twitter:description" content="Interactive 3D Lu-177 PSMA-617 voxel dosimetry studio from dynamic 18F-DCFPyL PET/CT and egs_mird Monte Carlo." />
+  <meta name="twitter:image" content="https://thanhtaiduong.com/images/labs/3d-177lu-psma-voxel-dosimetry.jpg" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "3D 177Lu-PSMA-617 Personalized Radiotheranostics Studio",
+  "name": "Lu-177 PSMA-617 3D Personalized Radiotheranostics Dosimetry Studio",
   "applicationCategory": "EducationalApplication",
   "operatingSystem": "Web Browser",
   "url": "https://thanhtaiduong.com/3d-rpt/",
@@ -37,7 +37,7 @@
       "https://www.semanticscholar.org/author/Thanh-Tai-Duong/2189581273"
     ]
   },
-  "description": "Interactive 3D educational simulation of pre-treatment 177Lu-PSMA-617 voxel dosimetry from 22-minute dynamic 18F-DCFPyL PET/CT Logan LDV and egs_mird Monte Carlo.",
+  "description": "Interactive 3D educational simulation of pre-treatment Lu-177 (177Lu) PSMA-617 voxel dosimetry from 22-minute dynamic 18F-DCFPyL PET/CT Logan LDV and egs_mird Monte Carlo.",
   "isPartOf": {
     "@type": "SoftwareSourceCode",
     "name": "Interactive 3D Medical Physics Educational Laboratories",
@@ -314,7 +314,7 @@
     body.is-embed .workflow-card { bottom: 76px; left: 10px; width: 270px; padding: 8px 10px; }
     body.is-embed #wf-mini-canvas { height: 60px; }
     body.is-embed .hud-bottom { bottom: 10px; left: 10px; right: 10px; }
-    body.is-embed .legend-box { display: none; }
+    body.is-embed .legend-box:not(.rpt-seo-faq) { display: none; }
     @media (max-width: 560px) {
       .hud-top { max-width: calc(100vw - 24px); left: 12px; top: 10px; padding: 9px 11px; }
       .hud-title { font-size: 15px; }
@@ -325,7 +325,7 @@
       .t-card { padding: 2px 6px; border-right: 0; }
       .t-v { font-size: 13px; }
       .t-k, .t-sub { font-size: 8.2px; }
-      .legend-box { display: none; }
+      .legend-box:not(.rpt-seo-faq) { display: none; }
     }
   </style>
   <script type="importmap">
@@ -436,7 +436,7 @@
       <span><span class="dot" style="background:#ef4444;"></span>Common Iliac AIF</span>
       <span><span class="dot" style="background:#e2e8f0;"></span>Femur Bone Marrow</span>
     </div>
-    <details class="legend-box" style="max-width:520px;cursor:pointer;">
+    <details class="legend-box rpt-seo-faq" style="max-width:520px;cursor:pointer;">
       <summary style="font-weight:700;color:#fbbf24;list-style:none;">Physics Guide &amp; FAQ: <sup>177</sup>Lu-PSMA Voxel Dosimetry ▾</summary>
       <div style="margin-top:8px;max-height:38vh;overflow-y:auto;line-height:1.55;font-size:12px;color:#cbd5e1;white-space:normal;">
         <p style="margin:0 0 6px;"><strong>Pre-Treatment Personalized Radioligand Dosimetry:</strong> Rather than relying solely on multi-timepoint post-therapy SPECT/CT, a single 22-minute pre-treatment dynamic <sup>18</sup>F-DCFPyL PET/CT scan with an image-derived arterial input function (AIF) enables voxel-level estimation of <sup>177</sup>Lu-PSMA-617 time-integrated activity (TIA), absorbed dose, and biologically effective dose (BED) via Monte Carlo transport.</p>

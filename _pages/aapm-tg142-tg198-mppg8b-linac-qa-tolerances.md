@@ -1,11 +1,11 @@
 ---
 layout: single
-title: "AAPM MPPG 8.b vs. TG-142 & TG-198: Interactive LINAC QA Lookup"
-seo_title: "AAPM MPPG 8.b vs. TG-142 & TG-198 LINAC QA — T.-T. Duong"
+title: "AAPM TG-142 vs. MPPG 8.b & TG-198: LINAC QA Tolerances Calculator"
+seo_title: "AAPM TG-142 vs. MPPG 8.b LINAC QA Tolerances Calculator"
 permalink: /research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/
 author_profile: true
 og_image: "labs/exploded-medical-linac-head-anatomy.jpg"
-description: "Free interactive lookup comparing AAPM MPPG 8.b (2023), TG-142 (2009) & TG-198 (2021) Daily/Weekly/Monthly/Annual LINAC QA limits (Versa HD & Halcyon)."
+description: "Free AAPM TG-142, TG-198 & MPPG 8.b LINAC QA tolerances calculator & interactive lookup (Daily, Weekly, Monthly, Annual) for Elekta Versa HD & Varian Halcyon/Ethos."
 hreflang_en: "https://thanhtaiduong.com/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/"
 hreflang_vi: "https://thanhtaiduong.com/tu-van/commissioning-qa-linac-halcyon-aapm/"
 ---
@@ -208,9 +208,9 @@ A foundational advancement across **TG-142 (2009)**, **TG-198 (2021)**, and **MP
 
 ---
 
-<h2 id="platform-notes">3. Platform-Specific Clinical QA Notes: Elekta Versa HD vs. Varian Halcyon O-Ring</h2>
+<h2 id="platform-notes">3. Platform-Specific Clinical QA Notes: Elekta Versa HD vs. Varian Halcyon / Ethos O-Ring</h2>
 
-<p class="qa-lead">Because <strong>MPPG 8.b strictly targets standard C-arm LINACs</strong>, real-world clinical physics QA programs must tailor applicability carefully between multi-energy C-arm machines and closed-bore O-ring accelerators.</p>
+<p class="qa-lead">Because <strong>MPPG 8.b strictly targets standard C-arm LINACs</strong>, real-world clinical physics QA programs must tailor applicability carefully between multi-energy C-arm machines and closed-bore O-ring accelerators (<strong>Varian Halcyon™</strong> and <strong>Varian Ethos™</strong>, which shares the Halcyon 6X-FFF dual-layer MLC beamline while adding AI-driven online adaptive replanning QA requirements).</p>
 
 <div class="qa-simple-wrap">
   <table class="qa-simple-table">
@@ -218,7 +218,7 @@ A foundational advancement across **TG-142 (2009)**, **TG-198 (2021)**, and **MP
       <tr>
         <th>Hardware / QA Feature</th>
         <th>Elekta Versa HD (C-Arm)</th>
-        <th>Varian Halcyon O-Ring (Closed-Bore)</th>
+        <th>Varian Halcyon / Ethos O-Ring (Closed-Bore)</th>
       </tr>
     </thead>
     <tbody>
@@ -240,7 +240,7 @@ A foundational advancement across **TG-142 (2009)**, **TG-198 (2021)**, and **MP
       <tr>
         <td><strong>Couch Degrees of Freedom</strong></td>
         <td>Conventional 4DOF or <strong>HexaPOD 6DOF robotic couch</strong> (<code>M14</code> 1 mm / 0.5° applicable)</td>
-        <td><strong>3DOF translational couch only</strong> (vertical, longitudinal, lateral; no pitch/roll/yaw — <code>M14</code> 6DOF N/A)</td>
+        <td><strong>Standard 3DOF translational couch</strong> (vertical, longitudinal, lateral; <code>M14</code> N/A unless equipped with optional 6DOF dynamic couch)</td>
       </tr>
       <tr>
         <td><strong>On-Board IGRT &amp; Daily Self-Check</strong></td>
@@ -460,7 +460,7 @@ A foundational advancement across **TG-142 (2009)**, **TG-198 (2021)**, and **MP
 </div>
 
 <div class="qa-governance-footer">
-  <strong>Independence, Trademark &amp; Data-Privacy Governance Statement:</strong> This page is an independent personal academic and educational publication by Thanh-Tai Duong, Ph.D. It does <strong>not</strong> represent, and is not endorsed by, AAPM, <em>Medical Physics</em>, <em>JACMP</em>, Wiley, Jaeger Corporation, Spencer Hospital (Abben Cancer Center), June E. Nylen Cancer Center, University Medical ShingMark Hospital, Nguyen Tat Thanh University, Western University, Elekta AB, or Varian Medical Systems / Siemens Healthineers. <em>Elekta</em>, <em>Versa HD</em>, <em>Agility</em>, <em>XVI</em>, <em>HexaPOD</em>, <em>Monaco</em>, and <em>MOSAIQ</em> are trademarks of Elekta AB; <em>Varian</em>, <em>Halcyon</em>, <em>Eclipse</em>, and <em>MPC</em> are trademarks of Varian Medical Systems / Siemens Healthineers. <strong>Zero-PHI &amp; Zero-Vendor-Manual Attestation:</strong> Zero patient health information (PHI), zero confidential hospital QA records, and zero proprietary vendor service-manual specifications or internal interlock tables are included on this page.
+  <strong>Independence, Trademark &amp; Data-Privacy Governance Statement:</strong> This page is an independent personal academic and educational publication by Thanh-Tai Duong, Ph.D. It does <strong>not</strong> represent, and is not endorsed by, AAPM, <em>Medical Physics</em>, <em>JACMP</em>, Wiley, Jaeger Corporation, Spencer Hospital (Abben Cancer Center), June E. Nylen Cancer Center, University Medical ShingMark Hospital, Nguyen Tat Thanh University, Western University, Elekta AB, or Varian Medical Systems / Siemens Healthineers. <em>Elekta</em>, <em>Versa HD</em>, <em>Agility</em>, <em>XVI</em>, <em>HexaPOD</em>, <em>Monaco</em>, and <em>MOSAIQ</em> are trademarks of Elekta AB; <em>Varian</em>, <em>Halcyon</em>, <em>Ethos</em>, <em>Eclipse</em>, and <em>MPC</em> are trademarks of Varian Medical Systems / Siemens Healthineers. <strong>Zero-PHI &amp; Zero-Vendor-Manual Attestation:</strong> Zero patient health information (PHI), zero confidential hospital QA records, and zero proprietary vendor service-manual specifications or internal interlock tables are included on this page.
 </div>
 
 <style>
@@ -704,18 +704,20 @@ html[data-theme="dark"] .qa-link-btn{color:#5eead4;}
     {
       "@type": "TechArticle",
       "@id": "https://thanhtaiduong.com/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/#article",
-      "headline": "AAPM MPPG 8.b vs. TG-142 & TG-198: Interactive LINAC QA Lookup",
-      "description": "Free interactive lookup comparing AAPM MPPG 8.b (2023), TG-142 (2009) & TG-198 (2021) Daily/Weekly/Monthly/Annual LINAC QA limits (Versa HD & Halcyon).",
+      "headline": "AAPM TG-142 vs. MPPG 8.b & TG-198: LINAC QA Tolerances Calculator",
+      "description": "Free AAPM TG-142, TG-198 & MPPG 8.b LINAC QA tolerances calculator & interactive lookup (Daily, Weekly, Monthly, Annual) for Elekta Versa HD & Varian Halcyon/Ethos.",
       "proficiencyLevel": "Expert",
       "inLanguage": "en-US",
       "datePublished": "2026-12-18T00:00:00Z",
-      "dateModified": "2026-12-23T00:00:00Z",
+      "dateModified": "2026-12-26T00:00:00Z",
       "image": "https://thanhtaiduong.com/images/labs/exploded-medical-linac-head-anatomy.jpg",
       "mainEntityOfPage": "https://thanhtaiduong.com/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/",
       "author": { "@id": "https://thanhtaiduong.com/#person" },
       "publisher": { "@id": "https://thanhtaiduong.com/#person" },
       "isPartOf": { "@id": "https://thanhtaiduong.com/#website" },
       "keywords": [
+        "LINAC QA tolerances calculator",
+        "Varian Halcyon/Ethos QA",
         "AAPM TG-142 tolerances",
         "AAPM MPPG 8.b action limits",
         "AAPM TG-198 implementation",
@@ -744,7 +746,7 @@ html[data-theme="dark"] .qa-link-btn{color:#5eead4;}
     {
       "@type": "WebApplication",
       "@id": "https://thanhtaiduong.com/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/#app",
-      "name": "Interactive AAPM TG-142, TG-198 & MPPG 8.b LINAC QA Explorer",
+      "name": "AAPM TG-142 vs. MPPG 8.b & TG-198 LINAC QA Tolerances Calculator",
       "url": "https://thanhtaiduong.com/research/aapm-tg142-tg198-mppg8b-linac-qa-tolerances/#qa-explorer",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Any (Web Browser)",

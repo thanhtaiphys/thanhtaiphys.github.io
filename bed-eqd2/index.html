@@ -5,29 +5,29 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
   <link rel="icon" href="/images/favicon.ico">
-  <title>BED &amp; EQD2 Calculator (EBRT + HDR GEC-ESTRO) | T.-T. Duong</title>
-  <meta name="description" content="Free online BED &amp; EQD2 calculator with exact Linear-Quadratic (LQ) formulas, EBRT + HDR brachytherapy summation (GEC-ESTRO), and isoeffective dose conversion.">
+  <title>EQD2 &amp; BED Calculator (Free Online LQ, EBRT + HDR GEC-ESTRO)</title>
+  <meta name="description" content="Free online EQD2 &amp; BED calculator: exact Linear-Quadratic (LQ) formulas, EBRT + HDR summation (GEC-ESTRO), OAR EQD2_3 &amp; isoeffective schedules." />
   <link rel="canonical" href="https://thanhtaiduong.com/bed-eqd2/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="BED &amp; EQD2 Calculator (EBRT + HDR GEC-ESTRO) | T.-T. Duong">
-  <meta property="og:description" content="Free online BED &amp; EQD2 calculator with exact Linear-Quadratic (LQ) formulas, EBRT + HDR brachytherapy summation (GEC-ESTRO), and isoeffective dose conversion.">
+  <meta property="og:title" content="EQD2 &amp; BED Calculator (Free Online LQ, EBRT + HDR GEC-ESTRO)">
+  <meta property="og:description" content="Free online EQD2 &amp; BED calculator using exact Linear-Quadratic (LQ) formulas, EBRT + HDR brachytherapy summation (GEC-ESTRO), OAR EQD2_3 tracking, and isoeffective conversion.">
   <meta property="og:url" content="https://thanhtaiduong.com/bed-eqd2/">
   <meta property="og:image" content="https://thanhtaiduong.com/images/labs/bed-eqd2-calculator-ebrt-hdr-brachytherapy.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="BED &amp; EQD2 Calculator (EBRT + HDR GEC-ESTRO) | T.-T. Duong">
-  <meta name="twitter:description" content="Free online BED &amp; EQD2 calculator with exact Linear-Quadratic (LQ) formulas, EBRT + HDR brachytherapy summation (GEC-ESTRO), and isoeffective dose conversion.">
+  <meta name="twitter:title" content="EQD2 &amp; BED Calculator (Free Online LQ, EBRT + HDR GEC-ESTRO)">
+  <meta name="twitter:description" content="Free online EQD2 &amp; BED calculator: exact Linear-Quadratic (LQ) formulas, EBRT + HDR summation (GEC-ESTRO), OAR EQD2_3 &amp; isoeffective schedules.">
   <meta name="twitter:image" content="https://thanhtaiduong.com/images/labs/bed-eqd2-calculator-ebrt-hdr-brachytherapy.jpg">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "BED & EQD2 Calculator (EBRT + HDR Brachytherapy, GEC-ESTRO)",
+  "name": "EQD2 & BED Calculator (EBRT + HDR Brachytherapy, GEC-ESTRO)",
   "applicationCategory": "EducationalApplication",
   "operatingSystem": "Web Browser",
   "url": "https://thanhtaiduong.com/bed-eqd2/",
-  "dateModified": "2026-12-23T00:00:00Z",
+  "dateModified": "2026-12-26T00:00:00Z",
   "author": {
     "@id": "https://thanhtaiduong.com/#person",
     "@type": "Person",
@@ -39,7 +39,7 @@
       "https://www.semanticscholar.org/author/Thanh-Tai-Duong/2189581273"
     ]
   },
-  "description": "Free client-side Linear-Quadratic BED and EQD2 calculator supporting combined EBRT plus HDR brachytherapy summation per GEC-ESTRO conventions, OAR EQD2_3 tracking, and exact isoeffective fractionation conversion.",
+  "description": "Free client-side Linear-Quadratic EQD2 and BED calculator supporting combined EBRT plus HDR brachytherapy summation per GEC-ESTRO conventions, OAR EQD2_3 tracking, and exact isoeffective fractionation conversion.",
   "isAccessibleForFree": true,
   "isPartOf": {
     "@type": "SoftwareSourceCode",
@@ -183,7 +183,7 @@
   </header>
 
   <main class="wrap">
-    <h1>Interactive BED &amp; EQD2 Calculator (EBRT + HDR Brachytherapy)</h1>
+    <h1>Interactive EQD2 &amp; BED Calculator (EBRT + HDR Brachytherapy)</h1>
     <p class="sub">Exact Linear-Quadratic (LQ) Biologically Effective Dose (BED), Equivalent Dose in 2 Gy fractions (EQD2), combined EBRT + HDR brachytherapy summation (GEC-ESTRO), and isoeffective fractionation schedule solver.</p>
 
     <div class="presets" role="group" aria-label="Clinical educational presets">
@@ -235,7 +235,7 @@
             </div>
           </div>
           <div id="highDoseWarn" class="caution-box">
-            <strong>High Dose-per-Fraction Notice (&gt;10 Gy/fx):</strong> Standard LQ modeling may overestimate biological effect at ultra-high fractional doses (SBRT/SRS). Interpret alongside LQ-L / USC literature.
+            <strong>High Dose-per-Fraction Notice (&ge;10 Gy/fx):</strong> Standard LQ modeling may overestimate biological effect at ultra-high fractional doses (SBRT/SRS). Interpret alongside LQ-L / USC literature.
           </div>
         </section>
 
@@ -306,6 +306,25 @@
         </section>
       </div>
     </div>
+
+    <section class="panel" aria-label="Common clinical fractionation EQD2 and BED reference examples" style="margin-bottom:16px;">
+      <h2>Common Clinical Fractionation EQD2 &amp; BED Examples (Exact LQ Formula)</h2>
+      <div class="table-wrap">
+        <table class="ref-tbl">
+          <thead>
+            <tr><th>Clinical Regimen (Educational Example)</th><th>Physical Dose / Fx</th><th>α/β (Gy)</th><th>BED (Gy)</th><th>EQD2 (Gy)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Prostate Moderate Hypofractionation (CHHiP)</strong></td><td>60.0 Gy / 20 fx (3.0 Gy/fx)</td><td>1.5</td><td>180.00</td><td><strong>77.14</strong></td></tr>
+            <tr><td><strong>Breast Moderate Hypofractionation (START-B)</strong></td><td>40.05 Gy / 15 fx (2.67 Gy/fx)</td><td>4.0</td><td>66.78</td><td><strong>44.52</strong></td></tr>
+            <tr><td><strong>Cervical EBRT + HDR Boost (GEC-ESTRO)</strong></td><td>45 Gy / 25 fx + 28 Gy / 4 fx</td><td>10.0</td><td>100.70</td><td><strong>83.92</strong></td></tr>
+            <tr><td><strong>Head &amp; Neck Conventional Reference</strong></td><td>70.0 Gy / 35 fx (2.0 Gy/fx)</td><td>10.0</td><td>84.00</td><td><strong>70.00</strong></td></tr>
+            <tr><td><strong>Lung SBRT 5-Fraction Reference*</strong></td><td>50.0 Gy / 5 fx (10.0 Gy/fx)</td><td>10.0</td><td>100.00</td><td><strong>83.33*</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin:8px 0 0;font-size:0.8rem;color:var(--muted);">*Standard LQ caveat: at ≥ 10 Gy/fx, LQ may overestimate cell kill relative to LQ-L models. Need unscheduled treatment gap compensation (RCR/Dale) or re-irradiation recovery? Open the <a href="/research/bed-eqd2-gap-compensation-radiobiology-calculator/" style="color:var(--accent);">Radiotherapy Gap Compensation &amp; Re-Irradiation Workbench →</a>.</p>
+    </section>
 
     <section class="panel" aria-label="Standard literature alpha/beta reference table">
       <h2>Standard Radiobiology α/β Reference Ranges (Educational Summary)</h2>
@@ -441,7 +460,7 @@
       $('outPhys').textContent = totPhys.toFixed(2) + ' Gy';
       $('outPhysSub').textContent = `${eD.toFixed(1)} Gy / ${eN} fx + ${hD.toFixed(1)} Gy / ${hN} fx`;
 
-      $('highDoseWarn').style.display = (eT.d > 10 || hT.d > 10) ? 'block' : 'none';
+      $('highDoseWarn').style.display = (eT.d >= 10 || hT.d >= 10) ? 'block' : 'none';
 
       /* Phase breakdown table */
       $('phaseTableBody').innerHTML = `
